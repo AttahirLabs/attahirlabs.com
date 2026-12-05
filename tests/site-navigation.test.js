@@ -56,6 +56,7 @@ function assertConsistentNav(relativePath, { requiresSiteNavCss = false } = {}) 
   const nav = primaryNav(html, relativePath);
 
   if (relativePath === 'index.html' && html.includes('data-design="navy-district"')) {
+    assert.ok(html.includes('Check a supported U.S. quartz surface entry.'));
     assert.match(nav, /aria-label="Main navigation"/);
     for (const [label, route] of [['Apps', '/apps/'], ['Free tools', '/tools/'], ['Web design', '/web-design/'], ['Guides', '/blog/']]) {
       assert.match(nav, new RegExp(`href="${route}"[^>]*>${label}<`), `${label} opens its destination page`);
@@ -83,6 +84,8 @@ function assertConsistentNav(relativePath, { requiresSiteNavCss = false } = {}) 
   for (const className of ['nav-item-apps', 'apps-dropdown', 'nav-item-tools', 'tools-dropdown']) {
     assert.ok(nav.includes(className), `${relativePath} should include ${className}`);
   }
+
+  assert.ok(nav.includes('<a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a>'), `${relativePath} should name the supported import before sending readers to the calculator`);
 
   for (const route of expectedDropdownRoutes) {
     assert.ok(nav.includes(`href="${route}"`), `${relativePath} nav dropdowns should link to ${route}`);

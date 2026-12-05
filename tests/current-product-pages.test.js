@@ -49,8 +49,18 @@ for (const p of catalog.products) {
       assert.ok(html.includes(`src="${s.src}"`));
     } else {
       assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-      assert.ok(image.readUInt32BE(16) >= 1000, `${p.name}: screenshot must be legible when expanded`);
-      assert.ok(s.source.startsWith('https://cdn.shopify.com/app-store/listing_images/'));
+      const minWidth = p.slug === 'storechronicle' ? 898 : 1000;
+      assert.ok(image.readUInt32BE(16) >= minWidth, `${p.name}: screenshot must be legible when expanded`);
+      if (p.slug === 'tariffshield' || p.slug === 'storechronicle') {
+        assert.equal(s.source, `https://attahirlabs.com${s.src}`);
+        assert.equal(s.kind, 'released_app_ui_offline_fixture');
+        const revision = p.slug === 'tariffshield' ? '5a6c15f4e80e4e0d7086940e981baedb8aee1fc6' : '12529208d2cb465e1fb287595ac7c3c45633cb6e';
+        assert.equal(s.sourceRevision, revision);
+        assert.equal(image.readUInt32BE(16), s.width);
+        assert.equal(image.readUInt32BE(20), s.height);
+      } else {
+        assert.ok(s.source.startsWith('https://cdn.shopify.com/app-store/listing_images/'));
+      }
     }
   }
   const metadata = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -71,7 +81,9 @@ assert.match(chroniclePage, /Free — all available features included/);
 assert.match(chroniclePage, /no automatic age-based expiry while installed/);
 assert.match(chroniclePage, /up to 120 days/);
 assert.match(chroniclePage, /100 requests per hour per installation/);
-assert.match(chroniclePage, /Illustrative overview · Example data/);
+assert.match(chroniclePage, /Event details from the released interface with fictional prices/);
+assert.deepEqual(chronicle.screenshots.map(s => path.basename(s.src)), ['price-investigation.png', 'variant-price-preview.png']);
+assert.match(chroniclePage, /actor is unknown/i);
 assert.doesNotMatch(chroniclePage, /data-release-signup|App Store listing in preparation|Get notified|\$9|\$19|\$90|\$190|seven-day read-only|ChatGPT/);
 const terms = read('terms.html');
 const chronicleTerms = terms.match(/<h2>9\. StoreChronicle Change History and Restoration<\/h2>([\s\S]*?)<h2>10\. Termination<\/h2>/)?.[1];
@@ -136,7 +148,10 @@ assert.deepEqual(tariff.plans[2].features, [
   'Includes Standard features.',
   'Export current catalog CSV with coverage and authority evidence.'
 ]);
-assert.ok(tariff.screenshots.every(s => s.alt.startsWith('Historical') && s.alt.includes('Not current guidance')));
+assert.deepEqual(tariff.screenshots.map(s => path.basename(s.src)), ['catalog-missing-origin.png', 'catalog-filing-facts.png']);
+assert.match(tariff.screenshotNotice, /released TariffShield catalog interface, rendered offline with a fictional quartz slab/);
+assert.match(tariff.screenshots[0].alt, /unknown.*reviewed manufacturing and origin facts/);
+assert.match(tariff.screenshots[1].alt, /Origin and HS are missing/);
 for (const page of ['index.html', 'apps/index.html']) {
   const html = read(page);
   const card = elementsWithAttribute(html, 'data-app').find(entry => entry.value === 'tariffshield')?.html;

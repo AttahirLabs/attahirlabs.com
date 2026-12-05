@@ -315,6 +315,10 @@
           "Supported current U.S. QSP calculations are available while signed evidence is current. Pro includes current catalog CSV export. Unsupported and incomplete products have no duty or margin estimate."
         ],
         [
+          "What if my quartz slab is missing its origin or HS code?",
+          "Open Current catalog and select Review filing facts for that variant. A Shopify selling price alone cannot establish duty. Review the manufacturing origin and exact classification with your customs professional. An incomplete entry stays unknown, with no duty, margin or suggested price."
+        ],
+        [
           "Will my prices change automatically?",
           "No. Every price update requires explicit confirmation of the displayed variant and amounts. Bulk confirmation is available on Standard and Pro."
         ],
@@ -353,19 +357,22 @@
       "listing": "https://apps.shopify.com/tariffshield",
       "screenshots": [
         {
-          "src": "/assets/apps/tariffshield/screen-1.png",
-          "alt": "Historical product analysis with prior tariff results · Not current guidance",
-          "source": "https://cdn.shopify.com/app-store/listing_images/7db8e1619b935dab1efc3d6d26d5ae14/desktop_screenshot/CMnEou_2mZUDEAE=.png?height=720&width=1280"
+          "src": "/assets/apps/tariffshield/catalog-missing-origin.png",
+          "alt": "Example quartz slab marked unknown. TariffShield asks for reviewed manufacturing and origin facts before showing a duty, margin or suggested price.",
+          "source": "https://attahirlabs.com/assets/apps/tariffshield/catalog-missing-origin.png",
+          "kind": "released_app_ui_offline_fixture",
+          "sourceRevision": "5a6c15f4e80e4e0d7086940e981baedb8aee1fc6",
+          "width": 1520,
+          "height": 259
         },
         {
-          "src": "/assets/apps/tariffshield/screen-2.png",
-          "alt": "Historical settings with prior alerts and sync controls · Not current guidance",
-          "source": "https://cdn.shopify.com/app-store/listing_images/7db8e1619b935dab1efc3d6d26d5ae14/desktop_screenshot/CO3bq-_2mZUDEAE=.png?height=720&width=1280"
-        },
-        {
-          "src": "/assets/apps/tariffshield/screen-3.png",
-          "alt": "Historical sourcing simulator preview · Not current guidance",
-          "source": "https://cdn.shopify.com/app-store/listing_images/7db8e1619b935dab1efc3d6d26d5ae14/desktop_screenshot/CN2Ete_2mZUDEAE=.png?height=720&width=1280"
+          "src": "/assets/apps/tariffshield/catalog-filing-facts.png",
+          "alt": "Filing facts for the same example slab. Origin and HS are missing. The displayed selling price is sample data.",
+          "source": "https://attahirlabs.com/assets/apps/tariffshield/catalog-filing-facts.png",
+          "kind": "released_app_ui_offline_fixture",
+          "sourceRevision": "5a6c15f4e80e4e0d7086940e981baedb8aee1fc6",
+          "width": 1520,
+          "height": 250
         }
       ],
       "showAvailabilityNotice": false,
@@ -375,31 +382,32 @@
       "homePreviewLabel": "Illustrative workflow",
       "planCoverageNote": "Plan benefits never expand tariff coverage. Custom rate overrides and broad multi-market analysis remain unavailable.",
       "setupDescription": "Scan your catalog → review complete filing facts and costs → calculate, compare or confirm an action.",
-      "historicalScreenshots": true,
-      "screenshotNotice": "Historical interface examples · Not current guidance. These images show earlier broad-market workflows, rates and settings outside current coverage.",
-      "walkthroughTitle": "Historical interface preview",
-      "walkthroughDescription": "Historical interface examples · Not current guidance. Use the current features and supported scope described above.",
+      "screenshotNotice": "The released TariffShield catalog interface, rendered offline with a fictional quartz slab. The two views show the same variant before and after selecting Review filing facts.",
+      "walkthroughTitle": "What happens when a quartz slab has no country of origin?",
+      "walkthroughDescription": "Follow the fictional slab from its catalog row to its filing facts. These website examples use the released interface with synthetic data.",
       "demo": [
         [
-          "Historical product analysis",
-          "Earlier broad-market example; not current guidance."
+          "Read the coverage warning",
+          "The catalog marks the slab as unknown and asks for reviewed manufacturing and origin facts."
         ],
         [
-          "Historical account settings",
-          "Earlier settings example; not current supported controls."
-        ],
-        [
-          "Historical sourcing simulator",
-          "Earlier sourcing example; not current supported scenarios."
+          "Open Review filing facts",
+          "Check which facts Shopify supplied. Obtain the missing origin and exact classification from your records and customs professional before using them."
         ]
       ],
-      "previewCaption": "Historical illustrative workspace · Not current guidance.",
+      "previewCaption": "Illustrative workflow for a supported U.S. quartz entry.",
       "copyApprovedAt": "2026-10-05",
       "ctaLabel": "View TariffShield on Shopify",
-      "pricingChecked": "October 5, 2026"
+      "pricingChecked": "October 5, 2026",
+      "heroScreenshot": {
+        "caption": "A fictional quartz slab in the released catalog interface.",
+        "link": "#walkthrough",
+        "linkText": "See which filing facts are missing"
+      }
     },
     {
       "slug": "shelflife",
+      "detailsFile": "data/shelflife-details.inc",
       "name": "ShelfLife",
       "listingName": "ShelfLife: Expiry Date Tracker",
       "icon": "/assets/icons/shelflife-suite.png",
@@ -447,7 +455,7 @@
           "Enter two lots for the same variant and location, or preview a batch CSV using your unique Shopify SKU. Give each lot its own expiry date and quantity."
         ],
         [
-          "Check stock at risk",
+          "Find the first lot to pick",
           "After saving your batches, open the FEFO picking view. For lots at the same location, pick the eligible lot with the earliest expiry date. Update lot quantities as stock moves or is sold."
         ],
         [
@@ -595,19 +603,15 @@
       ],
       "demo": [
         [
-          "Find the change",
-          "In this example, find the medium Canvas Tee and its price record at 10:15 UTC."
+          "Find the recorded price change",
+          "The medium Canvas Tee moved from USD 48 to USD 36 at 10:15 UTC. The event is labeled as a product update. The person responsible is unknown."
         ],
         [
-          "Understand the context",
-          "The retained price fell from USD 48 to USD 36. The record establishes the difference. The person who made the edit is unknown."
-        ],
-        [
-          "Assess recovery",
-          "Check the current variant price and any later edits. Review the restoration preview if the field is eligible. A preview alone does not change the price."
+          "Review an eligible restoration",
+          "The preview compares the current USD 36 with the retained USD 48. Check for later edits and review the proposed value before confirming any price change."
         ]
       ],
-      "walkthroughDescription": "Worked example with fictional data. A store operator investigates a price change on the medium Canvas Tee.",
+      "walkthroughDescription": "Follow a recorded variant price change from event details to a read-only restoration preview. Both screens use fictional store data in the released StoreChronicle interface.",
       "plans": [
         {
           "name": "Free",
@@ -669,7 +673,33 @@
       "previewCaption": "Illustrative overview · Example data.",
       "homePreview": "<strong>Store change history</strong><div><span>Product price</span><b>Review values</b></div><div><span>Collections</span><b>View changes</b></div><div><span>Recovery</span><b>Check eligibility</b></div>",
       "termsLabel": "app terms",
-      "detailsFile": "data/storechronicle-details.inc"
+      "detailsFile": "data/storechronicle-details.inc",
+      "screenshotNotice": "These screens show the released StoreChronicle interface running offline with fictional store data. The variant identifier is masked in the event details.",
+      "screenshots": [
+        {
+          "src": "/assets/apps/storechronicle/price-investigation.png",
+          "width": 898,
+          "height": 712,
+          "alt": "Event details show the Canvas Tee price changing from 48.00 to 36.00. The actor is unknown.",
+          "source": "https://attahirlabs.com/assets/apps/storechronicle/price-investigation.png",
+          "kind": "released_app_ui_offline_fixture",
+          "sourceRevision": "12529208d2cb465e1fb287595ac7c3c45633cb6e"
+        },
+        {
+          "src": "/assets/apps/storechronicle/variant-price-preview.png",
+          "width": 1436,
+          "height": 630,
+          "alt": "The read-only preview compares a current price of USD 36 with a proposed retained price of USD 48.",
+          "source": "https://attahirlabs.com/assets/apps/storechronicle/variant-price-preview.png",
+          "kind": "released_app_ui_offline_fixture",
+          "sourceRevision": "12529208d2cb465e1fb287595ac7c3c45633cb6e"
+        }
+      ],
+      "heroScreenshot": {
+        "caption": "Event details from the released interface with fictional prices.",
+        "link": "#price-restoration-preview",
+        "linkText": "Review the restoration preview"
+      }
     }
   ],
   "unlistedApps": [

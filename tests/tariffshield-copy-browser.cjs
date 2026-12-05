@@ -13,7 +13,7 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
     const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
     const localRoute = async route => {
       const url = new URL(route.request().url());
-      if (url.hostname !== 'website-fixture.invalid') return route.abort();
+      if (url.hostname !== 'website-fixture.invalid' || url.pathname === '/assets/analytics.js') return route.abort();
       let relative = decodeURIComponent(url.pathname).replace(/^\//, '');
       if (!relative || relative.endsWith('/')) relative += 'index.html';
       const file = path.resolve(root, relative);
@@ -33,8 +33,9 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
         assert.equal(response.status(), 200);
         const main = route === '/apps/tariffshield/' ? page.locator('main') : page.locator('[data-app="tariffshield"]');
         await main.scrollIntoViewIfNeeded();
-        assert.ok((await main.innerText()).includes(route === '/apps/tariffshield/' ? tariff.headline : tariff.summary));
-        assert.ok((await main.innerText()).includes('Complete reviewed filing facts are required.'));
+        const expectedSummary = route === '/' ? tariff.homeSummary : route === '/apps/' ? tariff.summary : tariff.headline;
+        assert.ok((await main.innerText()).includes(expectedSummary), `Missing scope on ${route} at ${width}px`);
+        if (route !== '/') assert.ok((await main.innerText()).includes('Complete reviewed filing facts are required.'));
         if (route === '/apps/tariffshield/') {
           assert.ok((await main.innerText()).includes(tariff.scopeNote));
           for (const details of await page.locator('#faq details').all()) {
@@ -43,17 +44,19 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
           }
           for (const image of await page.locator('#screenshots img').all()) {
             await image.scrollIntoViewIfNeeded();
-            assert.ok((await image.getAttribute('alt')).includes('Not current guidance'));
+            const imageAlt = await image.getAttribute('alt');
+            const imageSrc = await image.getAttribute('src');
+            assert.ok(tariff.screenshots.some(screen => screen.alt === imageAlt && screen.src === imageSrc));
           }
-          assert.ok((await page.locator('#screenshots').innerText()).includes('Historical interface examples'));
-          assert.ok((await page.locator('.product-shot figcaption').innerText()).includes('Historical'));
+          assert.ok((await page.locator('#screenshots').innerText()).includes('rendered offline with a fictional quartz slab'));
+          assert.ok((await page.locator('.product-shot figcaption').innerText()).includes('Illustrative workflow for a supported U.S. quartz entry'));
           const plans = await page.locator('.plan-card').allTextContents();
           assert.equal(plans.length, 3);
           assert.match(plans[1], /Standard[\s\S]*\$19[\s\S]*Billed monthly/);
           assert.match(plans[2], /Pro[\s\S]*\$190[\s\S]*Billed annually/);
           if (artifactDir && [390, 1440].includes(width)) {
             fs.mkdirSync(artifactDir, { recursive: true });
-            await page.locator('#screenshots').screenshot({ path: path.join(artifactDir, `historical-gallery-${width}.png`) });
+            await page.locator('#screenshots').screenshot({ path: path.join(artifactDir, `filing-facts-gallery-${width}.png`) });
             // Capture a fresh initial viewport; an element taller than the viewport
             // otherwise moves the sticky navigation over the stitched screenshot.
             await page.goto('http://website-fixture.invalid' + route);
@@ -71,45 +74,32 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
         checks.push({ route, width, ...geometry });
       }
     }
-    // Execute the actual commerce modules and select the public panel through
-    // keyboard navigation; DOM injection would miss the panel-selection path.
-    const liveContext = await browser.newContext({ javaScriptEnabled: true, reducedMotion: 'reduce' });
-    await liveContext.route('**/*', localRoute);
-    const live = await liveContext.newPage();
+    const interactive = await browser.newContext({ javaScriptEnabled: true, reducedMotion: 'reduce' });
+    await interactive.route('**/*', localRoute);
+    const live = await interactive.newPage();
     const errors = [];
     live.on('pageerror', e => errors.push(e.message));
-    const webglChecks = [];
+    const workflowChecks = [];
     for (const width of [320, 390, 768, 1440]) {
       await live.setViewportSize({ width, height: 1000 });
       await live.goto('http://website-fixture.invalid/');
-      const hero = live.locator('[data-commerce-hero]');
-      await live.waitForSelector('[data-commerce-state="ready"]');
-      await hero.focus();
-      const panel = live.locator('[data-commerce-panel="5"]');
+      await live.getByRole('link', { name: 'Explore TariffShield' }).click();
+      await live.waitForURL('**/apps/tariffshield/');
+      const step = live.getByRole('button', { name: /Open Review filing facts/ });
+      await step.focus();
+      await live.keyboard.press('Enter');
+      assert.equal(await step.getAttribute('aria-pressed'), 'true');
+      const panel = live.locator('#demo-panel-1');
       assert.ok(await panel.isVisible());
-      // Two keyboard laps include the alternate homewares app panel, then
-      // return to the same TariffShield panel through the real selection path.
-      for (let i = 0; i < 12; i++) await live.keyboard.press('ArrowRight');
-      assert.equal(await hero.getAttribute('data-active-panel'), '5');
-      const displayed = await panel.innerText();
-      assert.match(displayed, /U\.S\. quartz surface/);
-      assert.match(displayed, /Complete reviewed facts/);
-      assert.match(displayed, /Ordinary General U.S./);
-      assert.match(displayed, /Confirm exact amounts/);
-      assert.match(displayed, /Illustrative workflow/);
-      assert.doesNotMatch(displayed, /Ceramic table lamp|Import duty|Landed cost|\$[0-9]/);
-      assert.ok(await live.locator('.commerce-canvas canvas').isVisible());
-      const geometry = await live.evaluate(() => {
-        const panel = document.querySelector('[data-commerce-panel="5"]').getBoundingClientRect();
-        const frame = document.querySelector('[data-commerce-hero]').getBoundingClientRect();
-        return { documentWidth: document.documentElement.scrollWidth, panelLeft: panel.left, panelRight: panel.right, panelBottom: panel.bottom, frameBottom: frame.bottom };
-      });
-      assert.ok(geometry.documentWidth <= width + 1);
-      assert.ok(geometry.panelLeft >= -1 && geometry.panelRight <= width + 1 && geometry.panelBottom < geometry.frameBottom - 8, JSON.stringify({ width, ...geometry }));
-      if (artifactDir && [390, 1440].includes(width)) await hero.screenshot({ path: path.join(artifactDir, `webgl-qsp-hero-${width}.png`) });
-      webglChecks.push({ width, displayed, ...geometry });
+      assert.equal(await panel.locator('img').getAttribute('src'), tariff.screenshots[1].src);
+      const gallery = live.locator('#screenshots');
+      for (const screen of tariff.screenshots) {
+        const link = gallery.locator('a').filter({ has: live.getByAltText(screen.alt, { exact: true }) });
+        assert.equal(await link.getAttribute('href'), screen.src);
+      }
+      workflowChecks.push({ width, route: '/apps/tariffshield/', activeStep: 'Review filing facts' });
     }
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ result: 'PASS', cases: checks.length, javaScriptEnabled: false, externalNetwork: false, checks, webgl: { javaScriptEnabled: true, cases: webglChecks.length, checks: webglChecks } }, null, 2));
+    console.log(JSON.stringify({ result: 'PASS', staticCases: checks.length, externalNetwork: false, workflowChecks }, null, 2));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

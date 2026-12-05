@@ -309,7 +309,7 @@ const pages = [
   },
   {
     slug: "shopify-import-duties",
-    workflow: 'For a supported U.S. quartz surface import, use the <a href="/blog/quartz-countertop-tariffs-2026/#filing-facts">quartz filing-facts worksheet</a> with your customs professional. TariffShield requires reviewed classification, origin, entry and quota facts along with applicable rate evidence. Leave unsupported or incomplete entries in review.',
+    workflow: 'For a supported U.S. quartz surface import, use the <a href="/blog/quartz-countertop-tariffs-2026/#filing-facts">quartz filing-facts worksheet</a> with your customs professional. TariffShield requires reviewed classification, origin, entry and quota facts along with applicable rate evidence. If the catalog is missing an origin, see <a href="/apps/tariffshield/#screenshots">how TariffShield shows a quartz variant with unknown coverage</a>. Leave unsupported or incomplete entries in review.',
     sourceHeading: "How to use the July 2026 source notes",
     meta: "Merchant worksheet updated December 5, 2026 · Historical sources checked July 25, 2026",
     editedDate: "2026-12-05",
