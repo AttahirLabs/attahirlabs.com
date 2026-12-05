@@ -141,7 +141,7 @@
   },
   "/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/": {
     "surface": "blog_article",
-    "title": "How to Track Who Changed a Shopify Product (and Why Shopify&#x27;s Native Logs Fall Short) | Attahir Labs"
+    "title": "How to See Who Changed a Product in Shopify | Attahir Labs"
   },
   "/blog/hts-code-lookup/": {
     "surface": "blog_article",

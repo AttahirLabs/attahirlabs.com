@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
     <script src="/assets/analytics.js"></script>
-    <title>How to Track Who Changed a Shopify Product (and Why Shopify&#x27;s Native Logs Fall Short) | Attahir Labs</title>
-    <meta name="description" content="Trace a Shopify variant price change using its time and retained values. See how to investigate an unknown source and check which changes qualify for restoration.">
+    <title>How to See Who Changed a Product in Shopify | Attahir Labs</title>
+    <meta name="description" content="Find the actor and changed fields in Shopify’s Store activity log. Follow a variant price example and see what to check when the actor or previous value is missing.">
     <link rel="canonical" href="https://attahirlabs.com/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/">
     <meta property="og:image" content="https://attahirlabs.com/assets/apps/storechronicle/before-after-illustration.png">
     <meta property="og:image:width" content="1600">
@@ -18,8 +18,8 @@
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "How to Track Who Changed a Shopify Product (and Why Shopify's Native Logs Fall Short)",
-      "description": "Trace a Shopify variant price change using its time and retained values. See how to investigate an unknown source and check which changes qualify for restoration.",
+      "headline": "How to See Who Changed a Product in Shopify",
+      "description": "Find the actor and changed fields in Shopify’s Store activity log. Follow a variant price example and see what to check when the actor or previous value is missing.",
       "datePublished": "2026-06-26",
       "dateModified": "2026-12-05",
       "author": {
@@ -34,7 +34,7 @@
       "image": "https://attahirlabs.com/assets/apps/storechronicle/before-after-illustration.png"
     }
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Shopify show who edited a product?","acceptedAnswer":{"@type":"Answer","text":"Shopify can provide some account, permission, and activity context, but merchants should not assume the native admin gives a complete field-level audit trail for every product change. For reliable investigations, use a dedicated product change log that records before-and-after values."}},{"@type":"Question","name":"Can Shopify show the old value before a product changed?","acceptedAnswer":{"@type":"Answer","text":"Not consistently for every product field. Current product data is easy to see, but historical old values usually require saved exports, external snapshots, backups, or a dedicated changelog system."}},{"@type":"Question","name":"Do Shopify apps change products automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Apps with product write permissions can update product and variant data through Shopify's APIs. Feed apps, inventory apps, bulk editors, subscriptions, translations, merchandising tools, and custom integrations may all change product records depending on their scope and configuration."}},{"@type":"Question","name":"How do I know whether a staff member or an app changed a product?","acceptedAnswer":{"@type":"Answer","text":"Look at the timing, affected fields, app permissions, recent imports, and sync schedules. A proper audit log should also store the actor or source when available. Without that, you may need to reconstruct the change from surrounding evidence."}},{"@type":"Question","name":"What product fields should I track?","acceptedAnswer":{"@type":"Answer","text":"Track titles, handles, descriptions, status, tags, vendor, product type, SEO fields, variant price, compare-at price, SKU, barcode, option values, media, metafields, HS codes, country of origin, and any field used by fulfillment, feeds, duty, tax, or marketplace workflows."}},{"@type":"Question","name":"Are product change logs useful for customs compliance?","acceptedAnswer":{"@type":"Answer","text":"They can support internal traceability, especially when product data feeds customs, landed-cost, or marketplace workflows. They do not replace customs compliance review, broker advice, or official classification work. CBP's basic import guidance [1] , the USITC Harmonized Tariff Schedule [2] , WTO customs valuation materials [3] , and CBSA commercial importing guidance [4] remain better sources for import-rule questions than an internal changelog."}},{"@type":"Question","name":"Should I rely on CSV exports as a product audit trail?","acceptedAnswer":{"@type":"Answer","text":"CSV exports are better than nothing, but they are not a complete audit trail. Shopify's Admin API product resource [5] is useful for understanding the current product data model that exports and integrations commonly work from, but a point-in-time copy usually does not show who changed a field, exactly when it changed, or what automation caused it. Exports also require disciplined storage and comparison."}},{"@type":"Question","name":"Can I roll back product changes in Shopify?","acceptedAnswer":{"@type":"Answer","text":"You can manually restore values if you know what they were. Some apps and backup tools support restoration workflows. The important part is having accurate previous values and understanding whether an external system will overwrite the rollback again."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Shopify show who edited a product?","acceptedAnswer":{"@type":"Answer","text":"Yes, when Shopify records an actor. With full log access, choose View activity on the product, select the change and read the Actor column. An entry can identify a staff member, collaborator, app or Shopify. Some changes have no recorded actor."}},{"@type":"Question","name":"Can Shopify show the old value before a product changed?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the full log recorded the field values. Open the entry to compare its previous and new values. If the entry omits the earlier value, look for an export or snapshot saved before the edit."}},{"@type":"Question","name":"Do Shopify apps change products automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Apps with product write permissions can update product and variant data through Shopify's APIs. Feed apps, inventory apps, bulk editors, subscriptions, translations, merchandising tools, and custom integrations may all change product records depending on their scope and configuration."}},{"@type":"Question","name":"How do I know whether a staff member or an app changed a product?","acceptedAnswer":{"@type":"Answer","text":"Read the Actor column in the full store activity log. A named app can be the recorded actor. If the entry shows “Via” and an app name, Shopify recorded the route but could not identify the actor. Check the app’s job history for the same time."}},{"@type":"Question","name":"What product fields should I track?","acceptedAnswer":{"@type":"Answer","text":"Track titles, handles, descriptions, status, tags, vendor, product type, SEO fields, variant price, compare-at price, SKU, barcode, option values, media, metafields, HS codes, country of origin, and any field used by fulfillment, feeds, duty, tax, or marketplace workflows."}},{"@type":"Question","name":"Are product change logs useful for customs compliance?","acceptedAnswer":{"@type":"Answer","text":"They can support internal traceability, especially when product data feeds customs, landed-cost, or marketplace workflows. They do not replace customs compliance review, broker advice, or official classification work. CBP's basic import guidance [1] , the USITC Harmonized Tariff Schedule [2] , WTO customs valuation materials [3] , and CBSA commercial importing guidance [4] remain better sources for import-rule questions than an internal changelog."}},{"@type":"Question","name":"Should I rely on CSV exports as a product audit trail?","acceptedAnswer":{"@type":"Answer","text":"CSV exports are better than nothing, but they are not a complete audit trail. Shopify's Admin API product resource [5] is useful for understanding the current product data model that exports and integrations commonly work from, but a point-in-time copy usually does not show who changed a field, exactly when it changed, or what automation caused it. Exports also require disciplined storage and comparison."}},{"@type":"Question","name":"Can I roll back product changes in Shopify?","acceptedAnswer":{"@type":"Answer","text":"You can manually restore values if you know what they were. Some apps and backup tools support restoration workflows. The important part is having accurate previous values and understanding whether an external system will overwrite the rollback again."}}]}</script>
 
     <style>
         :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#0f766e; --bg:#ffffff; }
@@ -101,8 +101,8 @@
     <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
 
     <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:title" content="How to Track Who Changed a Shopify Product (and Why Shopify&#x27;s Native Logs Fall Short)">
-    <meta property="og:description" content="Trace a Shopify variant price change using its time and retained values. See how to investigate an unknown source and check which changes qualify for restoration.">
+<meta property="og:title" content="How to See Who Changed a Product in Shopify">
+    <meta property="og:description" content="Find the actor and changed fields in Shopify’s Store activity log. Follow a variant price example and see what to check when the actor or previous value is missing.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://attahirlabs.com/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/">
 <link rel="stylesheet" href="/assets/vector.css?v=20260922">
@@ -119,12 +119,12 @@
 <main id="main">
 <article class="post-content">
 <p class="post-meta">June 26, 2026 · Updated December 5, 2026</p>
-<h1 data-cinematic-reveal>How to Track Who Changed a Shopify Product (and Why Shopify's Native Logs Fall Short)</h1>
+<h1 data-cinematic-reveal>How to See Who Changed a Product in Shopify</h1>
 
-<p>Start with the exact product variant and the price that changed. A supported change captured after StoreChronicle setup can show the recorded time and retained before-and-after values. A Shopify activity label can help you investigate. It cannot, by itself, establish who made the edit.</p>
+<p>In Shopify admin, open <strong>Settings → General → Store activity log</strong>. With full log access, you can also open the product and choose <strong>View activity</strong> to see just its changes. Select the relevant entry. The Actor column can identify a staff member, collaborator, app or Shopify. Open the details to check which field changed and, when recorded, its previous and new values. <a href="https://help.shopify.com/en/manual/shopify-admin/activity-logs">Shopify’s activity log instructions</a>.</p>
 <section id="price-investigation" aria-labelledby="price-heading">
 <h2 id="price-heading">How do I check a Shopify variant’s price history?</h2>
-<p>This fictional exercise follows a medium Canvas Tee advertised at USD 48. Someone on the team notices the storefront shows USD 36.</p>
+<p>If StoreChronicle was already set up when the price changed, you can compare its retained observations for that variant. In this fictional example, the medium Canvas Tee was advertised at USD 48 and now shows USD 36.</p>
 <ol>
 <li><strong>Find the recorded change.</strong> Filter the retained history to the product and locate the medium variant’s price. In this example the history shows a change at 10:15 UTC from USD 48 to USD 36, a decrease of USD 12.</li>
 <li><strong>Separate the value from the source.</strong> The record labels this as a product update and shows the size and direction of the change. The actor is unknown because Shopify supplied no trusted staff attribution. Compare the time with the team’s promotion schedule or a known import before assigning responsibility.</li>
@@ -154,34 +154,15 @@
 <li>When did the change happen?</li>
 <li>What did the product look like before the change?</li>
 </ol>
-<p>Shopify can help with parts of that. It usually cannot answer all four questions with enough detail for serious operations.</p>
-<h2>What Shopify's Native Logs Can Show</h2>
-<p>Shopify has several native places where you may find clues.</p>
-<p>The Shopify admin can show some account and store activity. Shopify's API access-scope documentation shows that product data access is permissioned by scope, including read and write access for products. Shopify also exposes product and variant data through the admin, CSV exports, and APIs.</p>
-<p>For simple cases, these tools may be enough. If only one person has product permissions and a product changed during their work session, the likely answer is clear. If a change was made through a known import at a known time, the import itself may explain it. If an app has narrow permissions and only updates inventory, you may be able to rule it in or out for a specific kind of change.</p>
-<p>Native Shopify visibility is useful for:</p>
+<h2 id="store-activity-log">How to read Shopify’s Store activity log</h2>
+<p>Shopify rebuilt the log in November 2026. Suppose a boot’s title or price changed during a promotion. In the full log, filter by product and date, then by changed field if you know it. Open the entry and compare the timestamp, recorded actor and field details with the planned edit. <a href="https://changelog.shopify.com/posts/review-store-changes-in-the-new-store-activity-log">Shopify’s November 13 release note</a>.</p>
+<p>A named staff member or app is evidence of who made the change. A label such as “Via” followed by an app name identifies the route the update took while the actor is unknown. Check the app’s import or sync history for that time before attributing the edit to a person.</p>
+<h2>What to check if a change is missing</h2>
 <ul>
-<li>Reviewing which staff accounts have product-editing access.</li>
-<li>Checking whether a known app has permission to read or write products.</li>
-<li>Looking at current product and variant values.</li>
-<li>Exporting product data to compare against another saved copy.</li>
-<li>Seeing some high-level admin activity, depending on store plan, configuration, and available Shopify logging surfaces.</li>
+<li><strong>Access.</strong> Some staff can see only their own activity, without field values. Ask a store owner or administrator with full log access to check the entry.</li>
+<li><strong>Recording dates.</strong> Shopify keeps up to 18 months of entries. Each type of change has its own recording start date. An earlier edit or an unrecorded action can leave a gap.</li>
+<li><strong>Missing details.</strong> If an entry omits an earlier value, compare a dated export or a snapshot taken before the edit. A current export shows only today’s value.</li>
 </ul>
-<p>The key phrase is "some visibility." Native logs are not designed to be a complete product version-control system.</p>
-<h2>Where Shopify's Native Logs Fall Short</h2>
-<p>The biggest gap is field-level before-and-after detail.</p>
-<p>If a product title changed from "Women's Waterproof Hiking Boot" to "Trail Boot," you need the old value, the new value, the timestamp, and the actor. If a variant price changed from 89.00 to 69.00, you need to know whether it was a staff edit, a scheduled sale app, a feed sync, a bulk editor, a script, or a custom app. If a metafield changed, you need to know which namespace and key changed, not just that the product was updated.</p>
-<p>Native Shopify tools often fall short in several ways:</p>
-<ul>
-<li>They may not keep a detailed historical version of every product field.</li>
-<li>They may not show a clear diff between old and new values.</li>
-<li>They may not attribute every product change to a human user versus an app or integration.</li>
-<li>They may not preserve the context behind automated updates.</li>
-<li>They may not make rollback easy.</li>
-<li>They may not cover every field a merchant cares about, especially metafields and variant-level data.</li>
-<li>They may not retain enough history for long-running investigations.</li>
-</ul>
-<p>This matters because many product incidents are discovered late. A merchant may notice a wrong product attribute only after a customer complaint, failed marketplace sync, ad disapproval, fulfillment exception, or unexpected duty estimate. By then, the original admin session is gone, the app sync has run multiple times, and the current product state no longer tells the story.</p>
 <h2>Common Sources of Product Changes</h2>
 <p>Before you can track changes well, you need to understand where they come from.</p>
 <p>The obvious source is manual staff editing. Someone opens the product page in Shopify admin and changes a title, description, price, SKU, inventory policy, option name, or media asset. This is easy to imagine, but it is not always the most common source in mature stores.</p>
@@ -191,7 +172,7 @@
 <p>Finally, theme and storefront work can indirectly change product presentation. Theme code usually does not modify product records by itself, but theme edits can change how product fields are displayed. A product may look "changed" to customers even when the underlying product record is unchanged.</p>
 <p>Good tracking separates these cases. It distinguishes product data changes from theme display changes, staff edits from app updates, and current state from historical state.</p>
 <h2>How to Track Shopify Product Changes Properly</h2>
-<p>The practical solution is to create an independent audit trail for product and variant records.</p>
+<p>Start with the native activity entry. If your team also needs its own record of selected fields, decide which products, variants and changes are worth retaining.</p>
 <p>At minimum, a product change log should capture:</p>
 <ul>
 <li>Product ID and variant ID.</li>
@@ -203,7 +184,7 @@
 <li>Source, such as admin, app, API, import, or scheduled job.</li>
 <li>Related metadata, such as app name, user email, webhook event, or job ID.</li>
 </ul>
-<p>For most Shopify stores, the best architecture is event-driven plus snapshot-based.</p>
+<p>If you maintain a separate product history, change notifications and saved snapshots serve different purposes.</p>
 <p>Shopify product webhooks can alert your system when a product is created, updated, or deleted. But a webhook alone is not the full audit trail. The webhook tells you that a product changed; your logging layer still needs to compare the new product state against the last known state and store the diff. This is how you get from "product updated" to "variant 431 price changed from 89.00 to 69.00."</p>
 <p>Snapshots are the second half. A snapshot is a stored copy of the relevant product data at a point in time. When a new update arrives, the change tracker compares the latest product state with the previous snapshot, records the differences, and then updates the snapshot.</p>
 <p>This pattern gives you both the investigation view and the rollback data. You can see the field-level change history and, where appropriate, restore the old values.</p>
@@ -216,7 +197,7 @@
 <h2>How to Investigate a Product Change</h2>
 <p>When you discover a suspicious product change, do not start by guessing.</p>
 <p>Start with the product ID and the exact field that looks wrong. If the issue is visible on the storefront, confirm whether the underlying Shopify product data is wrong or whether the theme is rendering it incorrectly. If the Shopify admin value is correct but the storefront is wrong, the investigation may belong in theme code, app blocks, markets, translations, or cached feed data.</p>
-<p>If the Shopify product data is wrong, check the timestamp if you have one. Look for recent imports, app syncs, feed pushes, bulk edits, or staff work around that time. Review app permissions and recent operational jobs. If the change is variant-specific, check whether the same field changed across many variants or just one. A broad pattern often points to automation; a single odd edit often points to manual work or a narrowly scoped workflow.</p>
+<p>If the Shopify product data is wrong, find the product’s change in the activity log and check its time, actor and available field values. If the actor is unknown, compare the entry with staff work, an import or a sync job. A change across many variants can narrow the investigation. The pattern alone cannot identify who made it.</p>
 <p>With a proper change log, this process becomes much faster. You search the product, open the relevant field history, review the before-and-after values, look for reliable source evidence, and decide whether to restore the previous value.</p>
 <p>Without a change log, the process becomes reconstruction. You compare exports, ask staff, inspect apps, check external systems, and hope the missing value exists somewhere else.</p>
 <h2>Prevention: Reduce the Number of Mystery Changes</h2>
@@ -226,21 +207,19 @@
 <p>Use scheduled changes carefully. Promotions, price updates, seasonal collections, and launch campaigns should have a named owner and a rollback plan. Store the source file for imports and record what it was intended to change.</p>
 <p>Finally, monitor high-risk fields. A daily or real-time alert for major price changes, deleted products, status changes, HS code changes, or mass tag updates can catch problems before customers or border paperwork do.</p>
 <h2>Where StoreChronicle Fits</h2>
-<p>StoreChronicle is built for the gap between Shopify's current-state admin and the audit trail merchants actually need.</p>
-<p>Instead of only showing what a product looks like now, a dedicated changelog can preserve product history, field-level diffs, and operational context. That makes it easier to answer "who changed this?" and "what did it used to be?" without digging through exports, staff memories, and app sync logs.</p>
-<p>For teams with multiple staff accounts, multiple apps, and product data flowing through several systems, this is not a nice-to-have. It is basic operational visibility.</p>
-<p>The ideal outcome is simple: when a product changes, you can see the change. When something breaks, you can find the cause. When a value needs to be restored, you have the previous value available.</p>
+<p>StoreChronicle keeps a separate history of supported changes observed after setup. Use it when you need to compare retained values for one variant or review a possible restoration. In the tee example, two saved observations support a price preview. Neither observation identifies the person who changed the price.</p>
+<p>Check which field the record covers, whether the earlier value is available and whether the current value has changed again. Supported restorations require an eligibility check and separate confirmation. If evidence is missing, leave that part of the investigation open.</p>
 <h2>Product Changes and Duties Are Connected</h2>
 <p>If your Shopify catalog feeds cross-border selling, do not treat product edits as harmless housekeeping. Product descriptions, variant details, origin data, HS codes, and customs attributes can affect downstream duty and landed-cost workflows. CBP's importing guidance emphasizes importer responsibility for accurate entry information, and the USITC Harmonized Tariff Schedule is the official U.S. classification reference.</p>
 <h2>FAQ</h2>
 <h3>Can Shopify show who edited a product?</h3>
-<p>Shopify can provide some account, permission, and activity context, but merchants should not assume the native admin gives a complete field-level audit trail for every product change. For reliable investigations, use a dedicated product change log that records before-and-after values.</p>
+<p>Yes, when Shopify records an actor. With full log access, choose View activity on the product, select the change and read the Actor column. An entry can identify a staff member, collaborator, app or Shopify. Some changes have no recorded actor.</p>
 <h3>Can Shopify show the old value before a product changed?</h3>
-<p>Not consistently for every product field. Current product data is easy to see, but historical old values usually require saved exports, external snapshots, backups, or a dedicated changelog system.</p>
+<p>Yes, when the full log recorded the field values. Open the entry to compare its previous and new values. If the entry omits the earlier value, look for an export or snapshot saved before the edit.</p>
 <h3>Do Shopify apps change products automatically?</h3>
 <p>Yes. Apps with product write permissions can update product and variant data through Shopify's APIs. Feed apps, inventory apps, bulk editors, subscriptions, translations, merchandising tools, and custom integrations may all change product records depending on their scope and configuration.</p>
 <h3>How do I know whether a staff member or an app changed a product?</h3>
-<p>Look at the timing, affected fields, app permissions, recent imports, and sync schedules. A proper audit log should also store the actor or source when available. Without that, you may need to reconstruct the change from surrounding evidence.</p>
+<p>Read the Actor column in the full store activity log. A named app can be the recorded actor. If the entry shows “Via” and an app name, Shopify recorded the route but could not identify the actor. Check the app’s job history for the same time.</p>
 <h3>What product fields should I track?</h3>
 <p>Track titles, handles, descriptions, status, tags, vendor, product type, SEO fields, variant price, compare-at price, SKU, barcode, option values, media, metafields, HS codes, country of origin, and any field used by fulfillment, feeds, duty, tax, or marketplace workflows.</p>
 <h3>Are product change logs useful for customs compliance?</h3>
