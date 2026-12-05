@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Record each delivery on its own row.
+Both lots have the same SKU and shelf.
+
+00:00:04.000 --> 00:00:08.000
+TEA-A contains 12 units. TEA-B contains 30.
+Use a SKU unique to one Shopify variant.
+
+00:00:08.000 --> 00:00:12.500
+In Inventory, open Import CSV.
+Paste the header and both rows.
+
+00:00:12.500 --> 00:00:17.000
+This copy has a zero in TEA-B’s quantity.
+Select Preview import.
+
+00:00:17.000 --> 00:00:21.000
+ShelfLife flags row 3. The header is row 1.
+A received lot needs a positive quantity.
+
+00:00:21.000 --> 00:00:25.000
+Check the delivery record.
+Correct TEA-B from 0 to 30.
+
+00:00:25.000 --> 00:00:29.500
+Preview again. Both rows pass.
+Check the quantities, dates and shelf.
+
+00:00:29.500 --> 00:00:34.000
+Previewing saves no lots. Choose Import valid CSV
+when you are ready to save them.
+
+00:00:34.000 --> 00:00:39.000
+Open Ship soonest-expiring first (FEFO).
+Enable guidance in Settings if needed.
+
+00:00:39.000 --> 00:00:44.000
+TEA-A expires in April, before TEA-B in June.
+Pick TEA-A first and update quantities as stock moves.

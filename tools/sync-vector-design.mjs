@@ -27,7 +27,10 @@ for(const file of publicPages(root)){
  if(!html.includes('</head>')||!/<nav\b/.test(html))continue;
  const relative=path.relative(root,file);
  if(relative==='index.html'||relative==='web-design/start/index.html')continue;
- if(!html.includes('class="product-nav"'))html=html.replace(/<nav\b[\s\S]*?<\/nav>/,nav=>nav.includes('href="/web-design/"')?nav:nav.replace('<li><a href="/blog/">Blog</a></li>','<li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li>'));
+ if(!html.includes('class="product-nav"'))html=html.replace(/<nav\b[\s\S]*?<\/nav>/,nav=>{
+  const scopedNav=nav.replace('<a href="/duty/"><strong>Duty calculator</strong><span>Import duty and landed-cost estimates</span>', '<a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span>');
+  return scopedNav.includes('href="/web-design/"')?scopedNav:scopedNav.replace('<li><a href="/blog/">Blog</a></li>','<li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li>');
+ });
  const type=/^apps\/[^/]+\/index.html$/.test(relative)?'product':relative==='blog/index.html'?'blog-index':relative.startsWith('blog/')?'article':relative==='index.html'?'home':relative==='web-design/index.html'?'services':'utility';
  if(type==='home'){
   html=html.replace('<h1>Build a better<br>e-commerce<br>business.</h1>','<h1>Better stores.<br>Smarter commerce.</h1>');

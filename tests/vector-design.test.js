@@ -9,7 +9,14 @@ for(const slug of products){
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.ok(html.includes('class="product-brand"'));
  assert.ok(html.includes('data-demo'));
- assert.equal((html.match(/data-step=/g)||[]).length,3);
+ const expectedSteps = ['storechronicle', 'tariffshield'].includes(slug) ? 2 : 3;
+ const stepButtons = [...html.matchAll(/data-step="(\d+)"[^>]*aria-controls="([^"]+)"/g)];
+ assert.equal(stepButtons.length, expectedSteps, `${slug}: expected workflow steps`);
+ stepButtons.forEach(([, step, panel], index) => {
+  assert.equal(Number(step), index);
+  assert.equal(panel, `demo-panel-${index}`);
+  assert.ok(html.includes(`id="${panel}"`), `${slug}: missing workflow panel`);
+ });
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(new Set(ids).size,ids.length,`${slug}: duplicate IDs`);
  for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),`${slug}: missing anchor ${m[1]}`);

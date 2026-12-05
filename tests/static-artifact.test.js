@@ -11,6 +11,7 @@ const {pathToFileURL} = require('node:url');
   const published = [
     'index.html','contact.html','privacy.html','terms.html','site-nav.css','favicon.svg','robots.txt','sitemap.xml','site.webmanifest','_headers','_redirects',
     'd31e55a42fcdc115698ed01271ccac0d.txt','IndexNow-proof.txt',
+    'assets/apps/stockclearance/variant-markdown-review.pdf',
     'assets/apps/shelflife/two-lot-example.csv','assets/apps/tariffshield/quartz-filing-worksheet.txt','web-design/shopify-store-setup-brief.txt',
     'assets/cinema/motion.js','assets/cinema/motion.css','assets/cinema/district.webp','assets/cinema/district-loop.mp4','assets/cinema/scene-credits.txt',
     'assets/apps/stockclearance/chatgpt-review-demo-20261008.vtt','assets/commerce/motion.mjs','assets/commerce/vendor/THREE-LICENSE.txt','assets/fonts/Manrope-OFL.txt','assets/fonts/manrope-latin.woff2',
@@ -23,6 +24,7 @@ const {pathToFileURL} = require('node:url');
     'functions/api/release-signup.js','.github/workflows/deploy-pages.yml','.git/config','.wrangler/state.sqlite','tests/private.test.js',
     'prototypes/unreal-cafe/SourceAssets/Snow/snow.blend','prototypes/commerce-world/index.html','releases/backup/index.html','review/private/index.html',
     'data/public-apps.json','tools/sync-product-pages.mjs','tools/internal/index.html',
+    'assets/apps/stockclearance/private-markdown-review.pdf',
     'assets/apps/shelflife/merchant-export.csv','web-design/private-notes.txt',
     'assets/commerce/package.json','assets/commerce/vendor/README.md','assets/READMESECRETS.txt','assets/secret.json','assets/a.js.map',
     'assets/SourceAssets/rig.js','assets/SourceAssets/original.blend','assets/.private/secret.js','apps/node_modules/token.js','blog/releases/old/index.html',

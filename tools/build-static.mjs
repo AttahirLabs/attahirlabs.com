@@ -17,6 +17,7 @@ const publicExtensions = new Set([
 ]);
 // Explicit exceptions for public downloads and rights notices. Other CSV and text files stay private.
 const publicFileExceptions = new Set([
+  'assets/apps/stockclearance/variant-markdown-review.pdf',
   'assets/apps/shelflife/two-lot-example.csv', 'assets/apps/tariffshield/quartz-filing-worksheet.txt',
   'web-design/shopify-store-setup-brief.txt',
   'assets/commerce/vendor/THREE-LICENSE.txt', 'assets/fonts/Manrope-OFL.txt', 'assets/cinema/scene-credits.txt',

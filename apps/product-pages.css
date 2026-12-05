@@ -17,6 +17,7 @@
 .product-page .card p { font-size: 1rem; }
 .product-page .card { padding: 1.5rem; }
 .product-page .route-band { background: var(--product-wash); }
+body[data-product="tariffshield"] .screenshot-grid { grid-template-columns: minmax(0, 1fr); max-width: 950px; }
 .screenshot-grid figure { margin: 0; min-width: 0; }
 .screenshot-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; transition: box-shadow .15s ease; }
 .screenshot-grid a:hover img { box-shadow: var(--shadow); }

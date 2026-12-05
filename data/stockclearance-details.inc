@@ -10,5 +10,8 @@
       <a href="/assets/apps/stockclearance/price-preview-and-approval.mp4">Download the video</a>
     </video>
     <p>In this example, a $100 price previews at $95 and a $40 price at $38. One variant has no known cost and another has no stock. The merchant reviews the eligible selections in Shopify before confirming a schedule.</p>
+    <h3 id="first-scan">Review your first scan</h3>
+    <p>Start with one product you know. Check when its inventory and sales history were last scanned. Select the slow-selling variant, then confirm the other sizes are outside your selection. In the price preview, compare the first and later stages with your minimum price and review any excluded variants.</p>
+    <p><a href="/assets/apps/stockclearance/variant-markdown-review.pdf">Download the fillable variant markdown review sheet (one-page PDF)</a>. It includes a worked example and space for your own prices, exclusions and schedule.</p>
   </div>
 </section>

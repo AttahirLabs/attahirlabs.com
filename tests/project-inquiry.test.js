@@ -88,8 +88,8 @@ for (const name of ['business', 'website', 'budget', 'timeline']) {
 }
 assert.match(html, /data-inquiry-copy[^>]*hidden/);
 assert.match(html, /data-inquiry-status[^>]*role="status"/);
-assert.ok(html.includes('Your email app opens a draft for you to review and send.'));
-assert.ok(html.includes('Nothing is submitted or stored by this form.'));
+assert.match(html, /id="inquiry-delivery-note"[^>]*>[^<]*<a[^>]+>support@attahirlabs\.com<\/a>\. Send the draft from your email app to reach the studio\.<\/p>[\s\S]*?<input id="project-name"/);
+assert.match(html, /type="submit">Open email draft/);
 assert.doesNotMatch(source, /\bfetch\s*\(|\b(?:localStorage|sessionStorage|dataLayer|AttahirAnalytics)\b/, 'inquiry values have no network, analytics or browser-storage path');
 
 function browser({ values = {}, nativeValid = true, clipboard = 'success', search = '' } = {}) {
