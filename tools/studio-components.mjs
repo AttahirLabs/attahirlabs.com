@@ -2,8 +2,11 @@ import { escapeHTML as esc } from './design-components.mjs';
 
 // Compact, explicitly illustrative interfaces keep hero text selectable and crisp.
 export function studioPreview(p) {
+  if (p.slug === 'stockclearance') {
+    const image = p.screenshots[0];
+    return `<figure class="product-shot"><a href="${esc(image.src)}" aria-label="Open the full-size StockClearance price preview"><img src="${esc(image.src)}" alt="StockClearance showing original and target prices for selected variants in a development store" width="${image.width}" height="${image.height}" style="display:block;width:100%;height:auto"></a><figcaption>Development-store campaign preview. <a href="#price-preview-video">Watch the 45-second price review ↗</a></figcaption></figure>`;
+  }
   const previews = {
-    stockclearance: { title: 'Inventory age', metric: 'Review aging stock', labels: ['Product', 'Days held', 'Next step'], rows: [['Canvas tote', '124 days', 'Review stock'], ['Travel flask', '96 days', 'Plan clearance'], ['Daily essentials', '28 days', 'Keep moving']] },
     shelflife: { title: 'Batch overview', metric: 'Needs attention', value: '3', labels: ['Product', 'Batch', 'Expiry risk'], rows: [['Green tea', 'GT-001', 'At risk'], ['Vitamin D3', 'VD-002', 'Expiring soon'], ['Oat milk', 'OM-014', 'Healthy']] },
     storechronicle: { title: 'Store change history', metric: 'Review retained changes', labels: ['Store data', 'Change', 'Next step'], rows: [['Product', 'Price changed', 'Review values'], ['Collection', 'Membership updated', 'View event'], ['Recovery', 'Retained evidence', 'Check eligibility']] },
     tariffshield: { title: 'Reviewed filing facts', metric: 'Supported U.S. QSP', value: 'Review', labels: ['Filing fact', 'Next step'], rows: [['Product scope', 'Review'], ['Manufacturing origin', 'Required'], ['Scenarios', 'Unsaved'], ['Price updates', 'Confirm amounts']] }

@@ -4,12 +4,13 @@
   "products": [
     {
       "slug": "stockclearance",
+      "detailsFile": "data/stockclearance-details.inc",
       "name": "StockClearance",
       "listingName": "StockClearance & Markdown",
       "icon": "/assets/icons/stockclearance-suite.png",
       "iconAlt": "StockClearance logo",
       "headline": "Give slow-moving stock a clearance plan.",
-      "description": "StockClearance by Attahir Labs is an inventory clearance app for Shopify. Find dead stock and slow-moving inventory, select individual variants, and review staged markdowns before starting a campaign.",
+      "description": "StockClearance by Attahir Labs is an inventory clearance app for Shopify. Put one slow-selling size on clearance while the other sizes keep their regular price. Select the variant, set a price floor and preview each stage before approving the campaign.",
       "summary": "Review variant markdowns and manage staged inventory clearance campaigns.",
       "homeFeatures": [
         "Variant selection and staged markdowns",
@@ -48,7 +49,7 @@
       "steps": [
         [
           "Scan and select",
-          "Review completed catalog and sales observations. Choose the variants that fit your clearance policy."
+          "Review the scan and choose individual variants. For a shirt sold in small, medium and large, you can select medium alone."
         ],
         [
           "Preview and confirm",
@@ -88,7 +89,7 @@
         ],
         [
           "Can I clear selected sizes or colors?",
-          "Yes. Choose individual variants or all variants matching your filters. Product tags and collections still apply at product level."
+          "Yes. In a worked example, a $40 shirt sells well in small and large. Select only medium, set a $32 floor and preview a 15% first stage at $34. Small and large stay at $40. Product tags and collections still apply at product level."
         ],
         [
           "How do staged markdowns work?",
@@ -143,8 +144,8 @@
           "Review and end active campaigns, recover pending operations, and deactivate offers before uninstalling. Free access has no app subscription to cancel. Uninstalling removes the access needed for further price restoration."
         ]
       ],
-      "guide": "/blog/dead-stock-clearance-q2-2026/",
-      "guideLabel": "Read the dead-stock guide",
+      "guide": "/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown",
+      "guideLabel": "See a one-size markdown example",
       "sourceRevision": "91dbafd0665c8d71478eef96ce44489eb312940e",
       "listing": "https://apps.shopify.com/stockclearance",
       "screenshots": [
@@ -220,7 +221,7 @@
       "icon": "/assets/icons/tariffshield-suite.png",
       "iconAlt": "TariffShield app icon",
       "headline": "Review duties and margins for U.S. quartz surface products.",
-      "description": "Scan your Shopify catalog, enter reviewed filing facts, and see duties and margins for supported U.S. quartz surface product entries. Unknown products show what needs review. Compare scenarios, receive opted-in summaries, and confirm price updates using the exact amounts displayed.",
+      "description": "Review supported U.S. quartz surface imports in Shopify. Start with the reviewed classification, origin, customs value and entry facts. Incomplete cases stay in review. When a reviewed release covers the entry, you can compare duties and margins and confirm price updates.",
       "summary": "Supported U.S. quartz surface duty and margin review, catalog scans, scenarios and confirmed price updates. Complete reviewed filing facts are required.",
       "homeFeatures": [
         "Catalog scans",
@@ -346,8 +347,8 @@
           "The app uses product, variant, inventory, price, available cost, origin, classification, and configuration data, along with saved analysis and price-action records. See the TariffShield section of our privacy policy."
         ]
       ],
-      "guide": "/blog/shopify-import-duties/",
-      "guideLabel": "Read the import duties guide",
+      "guide": "/blog/quartz-countertop-tariffs-2026/#filing-facts",
+      "guideLabel": "Use the quartz filing-facts worksheet",
       "sourceRevision": "85f14f1db4a1ce35b5c35e3e43ef2c55dd6296e8",
       "listing": "https://apps.shopify.com/tariffshield",
       "screenshots": [
@@ -429,7 +430,7 @@
         ],
         [
           "Pick by earliest expiry",
-          "Use location-aware first-expired, first-out (FEFO) picking guidance."
+          "Use first-expiry, first-out (FEFO) guidance to choose an eligible lot of the same variant at the same location."
         ],
         [
           "Bring records in and out",
@@ -443,11 +444,11 @@
       "steps": [
         [
           "Add your first batches",
-          "Install from Shopify and record batches or lots without a plan limit. Include quantity, location, and expiry date."
+          "Enter two lots for the same variant and location, or preview a batch CSV using your unique Shopify SKU. Give each lot its own expiry date and quantity."
         ],
         [
           "Check stock at risk",
-          "Run an expiry check and review the batches that need attention. Update quantities as stock moves or is sold."
+          "After saving your batches, open the FEFO picking view. For lots at the same location, pick the eligible lot with the earliest expiry date. Update lot quantities as stock moves or is sold."
         ],
         [
           "Choose the tools you need",
@@ -475,12 +476,16 @@
           "Yes. ShelfLife is free to use with unlimited batches and its currently supported features."
         ],
         [
+          "Can I import my existing batch spreadsheet?",
+          "Yes. Save one row per new lot as a CSV. Each row needs a SKU that matches exactly one Shopify variant, a product title, an expiry date and a positive whole-number quantity. Preview the file and correct any errors before saving."
+        ],
+        [
           "Does ShelfLife automatically maintain batch quantities?",
           "Merchants maintain quantities in ShelfLife. Update batch records as inventory moves or is sold so expiry reports and picking guidance reflect your records."
         ],
         [
           "What does FEFO do?",
-          "First-expired, first-out guidance helps you identify which batches to pick first by expiry date and location. It is included in Free."
+          "First-expiry, first-out (FEFO) guidance ranks eligible lots of the same variant at the same location. The lot with the nearest future expiry comes first. Expired and fully held lots are excluded."
         ],
         [
           "Will it send emails as soon as I install?",
@@ -495,11 +500,23 @@
           "Uninstall starts cleanup of your batch, settings, alert, session, and measurement records. Limited protected identifiers can remain to prevent delayed work from recreating erased data. Use available cleanup controls for Shopify-hosted copies while the app is still installed; after uninstall it no longer has Shopify Admin access. Our privacy policy explains these boundaries."
         ]
       ],
-      "guide": "/blog/product-expiry-date-management-shopify/",
-      "guideLabel": "Read the expiry management guide",
+      "guide": "/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example",
+      "guideLabel": "Try the two-lot CSV and picking example",
       "sourceRevision": "c947e920fadb117c94c7f61fd1d32b20bd6d76df",
       "listing": "https://apps.shopify.com/shelflife",
       "screenshots": [
+        {
+          "src": "/assets/apps/shelflife/csv-preview.png",
+          "width": 1600,
+          "height": 900,
+          "alt": "ShelfLife CSV import preview in the published listing, showing validation before batches are saved",
+          "source": "https://cdn.shopify.com/app-store/listing_images/9f075409fec94fc71617d972198910b1/desktop_screenshot/CIXB25zbhJcDEAE=.png?height=900&width=1600"
+        },
+        {
+          "src": "/assets/apps/shelflife/screen-3.png",
+          "alt": "FEFO queue ranks earliest expiries for picking guidance",
+          "source": "https://cdn.shopify.com/app-store/listing_images/9f075409fec94fc71617d972198910b1/desktop_screenshot/CO20iIjQnZYDEAE=.png?height=720&width=1280"
+        },
         {
           "src": "/assets/apps/shelflife/screen-1.png",
           "alt": "Overview risk cards highlight batches needing attention",
@@ -509,17 +526,13 @@
           "src": "/assets/apps/shelflife/screen-2.png",
           "alt": "Batch and lot tags keep expiry details together",
           "source": "https://cdn.shopify.com/app-store/listing_images/9f075409fec94fc71617d972198910b1/desktop_screenshot/CK3z_YfQnZYDEAE=.png?height=720&width=1280"
-        },
-        {
-          "src": "/assets/apps/shelflife/screen-3.png",
-          "alt": "FEFO queue ranks earliest expiries for picking guidance",
-          "source": "https://cdn.shopify.com/app-store/listing_images/9f075409fec94fc71617d972198910b1/desktop_screenshot/CO20iIjQnZYDEAE=.png?height=720&width=1280"
         }
       ],
       "pricingHeading": "All supported features are free.",
       "pricingDescription": "Use the available tools without a subscription charge.",
       "pricingChecked": "September 30, 2026",
-      "homeHeadline": "Know what expires next."
+      "homeHeadline": "Know what expires next.",
+      "screenshotNotice": "The published ShelfLife listing illustrates CSV validation and picking guidance. The worked guide uses a separate two-lot sample you can download."
     },
     {
       "slug": "storechronicle",
@@ -583,18 +596,18 @@
       "demo": [
         [
           "Find the change",
-          "Review supported events in your store history."
+          "In this example, find the medium Canvas Tee and its price record at 10:15 UTC."
         ],
         [
           "Understand the context",
-          "Inspect retained before-and-after values where available."
+          "The retained price fell from USD 48 to USD 36. The record establishes the difference. The person who made the edit is unknown."
         ],
         [
           "Assess recovery",
-          "Review eligibility and the available values before deciding what to restore. Not every change can be reversed."
+          "Check the current variant price and any later edits. Review the restoration preview if the field is eligible. A preview alone does not change the price."
         ]
       ],
-      "walkthroughDescription": "Illustrative workflow · Example data. Review the released app for the available controls.",
+      "walkthroughDescription": "Worked example with fictional data. A store operator investigates a price change on the medium Canvas Tee.",
       "plans": [
         {
           "name": "Free",
@@ -650,8 +663,8 @@
           "Authenticated Shopify uninstall and shop-deletion notifications trigger store-data cleanup. Reinstalling does not guarantee recovery of deleted history. See the StoreChronicle privacy disclosure for backup and external-recipient handling."
         ]
       ],
-      "guide": "/blog/shopify-changelog-best-practices/",
-      "guideLabel": "Read the change-history guide",
+      "guide": "/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/#price-investigation",
+      "guideLabel": "Investigate an example Shopify price change",
       "previewTitle": "Store change history",
       "previewCaption": "Illustrative overview · Example data.",
       "homePreview": "<strong>Store change history</strong><div><span>Product price</span><b>Review values</b></div><div><span>Collections</span><b>View changes</b></div><div><span>Recovery</span><b>Check eligibility</b></div>",

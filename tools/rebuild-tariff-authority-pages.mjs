@@ -309,6 +309,10 @@ const pages = [
   },
   {
     slug: "shopify-import-duties",
+    workflow: 'For a supported U.S. quartz surface import, use the <a href="/blog/quartz-countertop-tariffs-2026/#filing-facts">quartz filing-facts worksheet</a> with your customs professional. TariffShield requires reviewed classification, origin, entry and quota facts along with applicable rate evidence. Leave unsupported or incomplete entries in review.',
+    sourceHeading: "How to use the July 2026 source notes",
+    meta: "Merchant worksheet updated December 5, 2026 · Historical sources checked July 25, 2026",
+    editedDate: "2026-12-05",
     title: "Shopify Import Duties in 2026: Use a Source-and-Status Workflow",
     description:
       "Replace flat country tables with a product, HTS, origin, entry-time, and exception workflow.",
@@ -316,8 +320,8 @@ const pages = [
     sourceKeys: ["s122", "forced", "canada", "usmca", "hts", "cbp"],
     points: [
       "A checkout or catalog needs a review state when current product facts are incomplete; a flat country table is not a customs result.",
-      "The former Section 122 surcharge is historical, the forced-labor action is product-dependent, and the future Canada action covers only listed products.",
-      "USMCA remains in force, but it does not erase every separate product-targeted measure.",
+      "The original July 2026 review described three different U.S. trade actions. Verify the status of any measure for the specific product and entry date using current official sources.",
+      "Prefer a recorded classification, origin determination and review of applicable programs over a blanket assumption about goods shipped from a particular country.",
     ],
   },
   {
@@ -458,14 +462,14 @@ ${page.faq
     : "";
   return `<article class="post-content" data-tariff-authority-state="review-required">
 <a class="back-link" href="/blog/">← Back to Blog</a>
-<p class="post-meta">Authority status update · July 25, 2026</p>
+<p class="post-meta">${page.meta || "Authority status update · July 25, 2026"}</p>
 <h1>${page.title}</h1>
 <p class="lead">${page.description}</p>
 <div class="callout">
 <p><strong>${universalWarning}</strong></p>
 <p>Classification, product scope, origin, entry time, MFN treatment, Section 232 status, and exemptions can change the result. When any required selector is missing, the safe output is <strong>indeterminate / review required</strong>.</p>
 </div>
-<h2>What the reviewed sources support</h2>
+<h2>${page.sourceHeading || "What the reviewed sources support"}</h2>
 <ul>
 ${points}
 </ul>
@@ -476,7 +480,7 @@ ${points}
 <li>Evaluate product schedules, transition rules, Section 232 interaction, and exclusions.</li>
 <li>Keep the result in review-required state until every selector and source is resolved.</li>
 </ol>
-<p>The Attahir Labs rate table and TariffShield use fail-closed containment while the legacy country snapshots lack current row-level provenance. They must not supply a current numeric customs result.</p>
+<p>${page.workflow || "The Attahir Labs rate table and TariffShield use fail-closed containment while the legacy country snapshots lack current row-level provenance. They must not supply a current numeric customs result."}</p>
 ${faq}
 <section class="references" id="sources">
 <h2>Reviewed official sources</h2>
@@ -547,7 +551,7 @@ function transformDocument(html, page) {
   html = replaceMetaTag(
     html,
     { attribute: "property", value: "article:modified_time" },
-    `<meta property="article:modified_time" content="${modifiedDate}">`,
+    `<meta property="article:modified_time" content="${page.editedDate || modifiedDate}">`,
   );
   html = html.replace(
     /<meta\b(?=[^>]*\bname\s*=\s*["']keywords["'])[^>]*>\s*/i,
@@ -577,7 +581,7 @@ function transformDocument(html, page) {
     headline: page.title,
     description: page.description,
     mainEntityOfPage: canonical,
-    dateModified: modifiedDate,
+    dateModified: page.editedDate || modifiedDate,
     author: { "@type": "Organization", name: "Attahir Labs" },
     publisher: { "@type": "Organization", name: "Attahir Labs" },
   };
@@ -764,7 +768,8 @@ function updateSitemap() {
     if (!pattern.test(xml)) {
       throw new Error(`Sitemap is missing ${pathname}`);
     }
-    xml = xml.replace(pattern, `$1${modifiedDate}`);
+    const editedDate = pages.find((page) => pagePath(page) === pathname)?.editedDate;
+    xml = xml.replace(pattern, `$1${editedDate || modifiedDate}`);
   }
   for (const page of pages.filter((item) => item.newPage)) {
     const canonical = `https://attahirlabs.com${pagePath(page)}`;
@@ -822,6 +827,7 @@ function writeManifest() {
       eventIds: page.events,
       authorityIds: page.sourceKeys.map((key) => eventSourceIds[key]),
       numericClaims: page.numericClaims ?? [],
+      modifiedDate: page.editedDate || modifiedDate,
     })),
     {
       path: "/blog/",
@@ -836,7 +842,7 @@ function writeManifest() {
     ...record,
     canonicalUrl: `https://attahirlabs.com${record.path}`,
     publicationStatus: "published",
-    modifiedDate,
+    modifiedDate: record.modifiedDate || modifiedDate,
     verifiedThrough: checkedAt,
     reviewAfter,
     failClosedWording: universalWarning,

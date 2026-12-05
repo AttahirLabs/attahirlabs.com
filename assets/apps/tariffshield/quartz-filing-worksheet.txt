@@ -1,0 +1,22 @@
+Attahir Labs | U.S. quartz surface import filing-facts worksheet
+
+Use one copy per proposed entry. Record the evidence and reviewer for each
+field. Mark unresolved fields "needs review." Confirm current treatment with
+your customs professional before using a number for a filing or pricing decision.
+
+Entry or SKU reference:
+Product description and composition:
+Evidence for reviewed product scope:
+Reviewed 10-digit HTSUS classification and schedule revision:
+Country of manufacture and reviewed customs origin:
+Proposed entry date, time and time zone:
+Reviewed customs value in USD:
+Reviewed base MFN duty rate and source:
+Applicable Chapter 99 headings and reviewed treatment:
+Quota disposition and source or certification:
+Reviewed trade-remedy treatment, including AD/CVD, and exceptions:
+Reviewer, official sources and review dates:
+Missing facts, next question and responsible reviewer:
+
+Optional margin analysis: record actual cost of goods separately from customs value.
+Source: https://attahirlabs.com/blog/quartz-countertop-tariffs-2026/#filing-facts

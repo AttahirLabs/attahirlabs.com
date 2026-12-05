@@ -65,43 +65,41 @@ const pages = [
   },
   {
     slug: "quartz-countertop-tariffs-2026",
-    title: "Quartz Countertop Tariffs 2026: 25% or 50% Started August 15",
-    description: "U.S. safeguard tariffs on covered quartz surface products took effect August 15, 2026. The exact rate depends on product scope, origin exemption, and quota heading.",
+    title: "U.S. Quartz Surface Imports: A Filing-Facts Worksheet",
+    description: "Gather the reviewed classification, origin, entry and quota facts for a U.S. quartz surface shipment. Includes a downloadable worksheet and a dated August 2026 source note.",
     publishedDate: modifiedDate,
-    meta: "August 17, 2026 · 7 min read",
-    calculatorSupport: "release3_pending_live",
+    editedDate: "2026-12-05",
+    cardMeta: '<span class="post-tag">Worksheet</span> December 5, 2026',
+    meta: "December 5, 2026 · Filing worksheet · Historical review dated August 17, 2026",
+    calculatorSupport: "supported_exact_inputs_only",
     alt: "Editorial photo of quartz countertop samples, a measuring tape, and a warehouse inspection table with no readable labels.",
     faq: [
-      ["Is every quartz countertop charged 25%?", "No. Product scope, country exemptions, and quota status all matter."],
-      ["What happens after the quota fills?", "Covered non-exempt entries move from heading 9903.45.30 to the over-quota heading 9903.45.31, which carries a 50% additional rate in the first year."],
-      ["Are granite and marble included?", "No. U.S. note 41 excludes quarried stone surfaces such as granite, marble, soapstone, and quartzite."],
-      ["Can TariffShield decide whether my shipment is inside the quota?", "No. That status comes from the filing facts and CBP quota administration; it shouldn’t be guessed from product value or origin."],
+      [
+        "Can I start with just a country and SKU?",
+        "Start a worksheet with those details and record the missing classification, product scope and filing facts. Leave the estimate blank until a reviewer resolves them."
+      ],
+      [
+        "Can TariffShield determine quota disposition for me?",
+        "Supply a reviewed quota disposition and its supporting source. A previous shipment or a similar product does not establish that fact for a new entry."
+      ]
     ],
     body: `
-<p class="lead">A new U.S. safeguard tariff on quartz surface products is already live. For covered goods from non-exempt countries, the first-year additional rate is <span data-tariff-claim-id="qsp-within-quota-rate">25%</span> inside the quota and <span data-tariff-claim-id="qsp-over-quota-rate">50%</span> after the quota is exhausted.</p>
-<figure class="post-figure" data-generated-visual="editorial-gpt-image-2"><picture><img src="/assets/blog/quartz-countertop-tariffs-2026/hero.jpg" alt="Editorial photo of quartz countertop samples, a measuring tape, and a warehouse inspection table with no readable labels." width="3840" height="2160" decoding="async" fetchpriority="high"></picture><figcaption>The tariff follows the legal product definition and quota heading, not the marketing name on a sample rack.</figcaption></figure>
-<div class="callout callout-danger"><p><strong>Effective date: August 15, 2026 at 12:01 a.m. Eastern.</strong> This one is active, not proposed.</p></div>
-<h2>The rate table</h2>
-<table><thead><tr><th>Entry period</th><th>Within quota · 9903.45.30</th><th>Over quota · 9903.45.31</th></tr></thead><tbody>
-<tr><td>Aug. 15, 2026–Aug. 14, 2027</td><td><strong>25% additional</strong></td><td><strong>50% additional</strong></td></tr>
-<tr><td>Aug. 15, 2027–Aug. 14, 2028</td><td>23% additional</td><td>49% additional</td></tr>
-<tr><td>Aug. 15, 2028–Aug. 14, 2029</td><td>21% additional</td><td>48% additional</td></tr>
-<tr><td>Aug. 15, 2029–Aug. 14, 2030</td><td>19% additional</td><td>47% additional</td></tr>
-</tbody></table>
-<p>Those rates are cumulative. They sit on top of the ordinary Chapter 68 or Chapter 70 duty and any antidumping, countervailing, or other applicable charges.</p>
-<h2>What counts as QSP</h2>
-<p>U.S. note 41 covers slabs and other surfaces made from a mixture that contains predominantly silica plus a resin binder, where silica is greater by actual weight than any other single material. Finished countertops, backsplashes, vanity tops, flooring, wall facing, shower surrounds, mantels, and tiles can all be caught. Cutting or finishing the slab in a third country doesn’t automatically remove it from scope.</p>
-<p>The listed classifications are 6810.99.0020, 6810.99.0040, and 7020.00.6000. But the HTS number isn’t the whole test. The physical composition and product description still control.</p>
-<p>Quarried stone products—granite, marble, soapstone, and quartzite—are outside this QSP definition. “Looks like stone” is not a classification method. Neither is “the supplier called it engineered quartz.”</p>
-<h2>The quota is real</h2>
-<p>For the first year, the annual quota is 13,006,426 square meters, divided into four quarterly limits of 3,251,606 square meters. CBP can carry unused quantity into the next quarter. Once the available quantity is gone, covered entries use the over-quota heading.</p>
-<p>That means yesterday’s entry result doesn’t prove today’s quota status. A calculator can model the rate tied to the Chapter 99 heading you supply, but it shouldn’t pretend to know how much quota remains at the instant your shipment enters.</p>
-<h2>Country exemptions</h2>
-<p>The exemption list is long. Canada and Mexico are exempt, as are listed free-trade partners, developing countries, and Caribbean Basin beneficiaries in U.S. note 41(c). Don’t simplify that into “all FTA countries” or “all developing countries.” Check the current note against the actual origin.</p>
-<h2>Margin damage</h2>
-<p>On $40,000 of covered customs value, a 25% additional duty is $10,000. The 50% over-quota rate is $20,000. That’s before the ordinary duty, trade-remedy charges, brokerage, or delivery costs.</p>
-<p>If you sell countertops, vanities, tile, or furniture made with imported quartz surfaces, recheck open purchase orders now. Don’t wait for the carrier invoice to explain your margin.</p>
-<div class="cta-box"><h3>Keep the filing facts exact</h3><p>TariffShield does not decide quota status or infer a Chapter 99 heading. Until the reviewed QSP input is live on the public calculator, this program remains review-required and number-free there.</p><a href="/apps/tariffshield/">See TariffShield</a></div>
+<p class="lead">Reviewing a U.S. quartz surface shipment? Use this worksheet to record the filing facts behind a duty review. If the origin, product scope or quota treatment is unresolved, keep the estimate blank and take that question to your customs professional.</p>
+<figure class="post-figure" data-generated-visual="editorial-gpt-image-2"><picture><img src="/assets/blog/quartz-countertop-tariffs-2026/hero.jpg" alt="Editorial photo of quartz countertop samples, a measuring tape, and a warehouse inspection table with no readable labels." width="3840" height="2160" decoding="async" fetchpriority="high"></picture><figcaption>Use the product description and supporting documents to start the entry review.</figcaption></figure>
+<section aria-labelledby="filing-facts">
+<h2 id="filing-facts">What filing facts do I need for a U.S. quartz surface entry?</h2>
+<p>Start one worksheet per entry. Record the source and the date each fact was reviewed. <a href="/assets/apps/tariffshield/quartz-filing-worksheet.txt" download>Download the blank filing-facts worksheet</a> to fill in or print.</p>
+<ul>
+<li><strong>Product and scope.</strong> Describe the surface and its composition. Record the scope determination, its source and the reviewed 10-digit HTSUS classification.</li>
+<li><strong>Origin and timing.</strong> Record the manufacturing country, reviewed customs origin and intended entry date, time and time zone.</li>
+<li><strong>Value and treatment.</strong> Record the customs value in USD, reviewed base MFN rate, applicable Chapter 99 headings and treatment of any trade remedies, including AD/CVD. Keep actual cost of goods separate for a margin analysis.</li>
+<li><strong>Quota and exceptions.</strong> Record the reviewed quota disposition, certifications and any exceptions with the supporting documents. Write “needs review” against missing facts.</li>
+</ul>
+<p><strong>Worked example.</strong> A supplier provides the invoice and product composition for a slab, but the reviewer has yet to confirm quota treatment. Keep that field open, request the reviewed disposition and leave the duty estimate blank.</p>
+</section>
+<div class="cta-box"><h3>Check a supported entry</h3><p>Use the <a href="/duty/">U.S. quartz surface duty calculator</a> to inspect the required inputs. <a href="/apps/tariffshield/">TariffShield for Shopify</a> can review supported entries when their filing facts and the applicable rate evidence are current.</p></div>
+<details id="august-2026-archive"><summary>Historical source note from August 17, 2026</summary>
+<p>The August review recorded a <span data-tariff-claim-id="qsp-within-quota-rate">25%</span> first-year additional rate within quota and a <span data-tariff-claim-id="qsp-over-quota-rate">50%</span> first-year additional rate over quota for the covered entries described in that publication. The review window closed on August 24, 2026. These figures document that earlier source review. Use current official sources and a reviewed entry determination for a new shipment.</p></details>
 <h2 id="faq">Quick answers</h2>`,
     sources: [
       ["Federal Register — Proclamation 11051", "https://www.federalregister.gov/documents/2026/08/05/2026-15975/to-facilitate-positive-adjustment-to-competition-from-imports-of-quartz-surface-products"],
@@ -264,11 +262,11 @@ function transform(template, page) {
     ["property", "og:image:alt", `<meta property="og:image:alt" content="${escapeAttribute(page.alt)}">`],
     ["name", "twitter:image", `<meta name="twitter:image" content="${image}">`],
     ["property", "article:published_time", `<meta property="article:published_time" content="${page.publishedDate}">`],
-    ["property", "article:modified_time", `<meta property="article:modified_time" content="${modifiedDate}">`],
+    ["property", "article:modified_time", `<meta property="article:modified_time" content="${page.editedDate || modifiedDate}">`],
   ]) html = replaceMeta(html, attribute, value, replacement);
   html = html.replace(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>\s*/gi, "");
   html = html.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
-  const articleJson = { "@context": "https://schema.org", "@type": "Article", headline: page.title, description: page.description, mainEntityOfPage: canonical, datePublished: page.publishedDate, dateModified: modifiedDate, image, author: { "@type": "Organization", name: "Attahir Labs" }, publisher: { "@type": "Organization", name: "Attahir Labs" } };
+  const articleJson = { "@context": "https://schema.org", "@type": "Article", headline: page.title, description: page.description, mainEntityOfPage: canonical, datePublished: page.publishedDate, dateModified: page.editedDate || modifiedDate, image, author: { "@type": "Organization", name: "Attahir Labs" }, publisher: { "@type": "Organization", name: "Attahir Labs" } };
   const faqJson = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: page.faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
   html = html.replace("</head>", `<link rel="canonical" href="${canonical}">\n<script type="application/ld+json">${JSON.stringify(articleJson)}</script>\n<script type="application/ld+json">${JSON.stringify(faqJson)}</script>\n</head>`);
   return html;
@@ -283,7 +281,7 @@ for (const page of pages) {
   fs.writeFileSync(target, transform(template, page));
 }
 
-const newCards = pages.slice(1).map((page) => `<div class="post-card has-image"><a href="/blog/${page.slug}/"><img alt="${escapeAttribute(page.alt)}" class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/${page.slug}/hero.jpg" width="3840"/><div class="post-meta"><span class="post-tag">Tariffs</span><span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">New</span> August 17, 2026 · 8 min read</div><div class="post-title">${page.title}</div><p class="post-excerpt">${page.description}</p><span class="read-more">Read the guide →</span></a></div>`).join("\n");
+const newCards = pages.slice(1).map((page) => `<div class="post-card has-image"><a href="/blog/${page.slug}/"><img alt="${escapeAttribute(page.alt)}" class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/${page.slug}/hero.jpg" width="3840"/><div class="post-meta"><span class="post-tag">Tariffs</span>${page.cardMeta || '<span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">New</span> August 17, 2026 · 8 min read'}</div><div class="post-title">${page.title}</div><p class="post-excerpt">${page.description}</p><span class="read-more">Read the guide →</span></a></div>`).join("\n");
 const indexPath = path.join(root, "blog/index.html");
 let index = fs.readFileSync(indexPath, "utf8");
 index = index.replace(/<a class="featured-link" href="\/blog\/de-minimis-threshold-2026\/">[\s\S]*?<\/a>/, `<a class="featured-link" href="/blog/de-minimis-threshold-2026/"><div class="featured-label">Breaking ruling</div><div class="featured-title">The $800 Exemption Stays Suspended</div><div class="featured-copy">The trade court upheld the de minimis suspension. Here’s what changed, what didn’t, and why low value still isn’t a tariff rate.</div></a>`);
@@ -296,7 +294,7 @@ const sitemapPath = path.join(root, "sitemap.xml");
 let sitemap = fs.readFileSync(sitemapPath, "utf8");
 for (const page of pages) {
   const canonical = `https://attahirlabs.com/blog/${page.slug}/`;
-  const block = `<url>\n    <loc>${canonical}</loc>\n    <lastmod>${modifiedDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`;
+  const block = `<url>\n    <loc>${canonical}</loc>\n    <lastmod>${page.editedDate || modifiedDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`;
   const pattern = new RegExp(`<url>\\s*<loc>${canonical.replaceAll("/", "\\/")}<\\/loc>[\\s\\S]*?<\\/url>`);
   sitemap = pattern.test(sitemap) ? sitemap.replace(pattern, block) : sitemap.replace("</urlset>", `  ${block}\n</urlset>`);
 }
@@ -340,10 +338,10 @@ for (const [page, eventId, authorityIds, numeric] of additions) {
     contentRole: "event_canonical",
     eventIds: [eventId],
     authorityIds,
-    numericClaims: numeric.map(([claimId, value]) => ({ claimId, value, unit: "percent", status: eventId === "us_qsp_safeguard_2026" ? "supported_scope_limited" : "supported_future_scope_limited" })),
+    numericClaims: numeric.map(([claimId, value]) => ({ claimId, value, unit: "percent", status: eventId === "us_qsp_safeguard_2026" ? "historical_review" : "supported_future_scope_limited" })),
     canonicalUrl: `https://attahirlabs.com/blog/${page.slug}/`,
     publicationStatus: "published",
-    modifiedDate,
+    modifiedDate: page.editedDate || modifiedDate,
     verifiedThrough: checkedAt,
     reviewAfter,
     failClosedWording: warning,

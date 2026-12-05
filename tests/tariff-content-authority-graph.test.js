@@ -120,14 +120,21 @@ for (const page of manifest.pages) {
   for (const authorityId of page.authorityIds) {
     assert.ok(registryIds.has(authorityId), `${page.path} has unknown authority ${authorityId}`);
   }
+  const archive = page.path === '/blog/quartz-countertop-tariffs-2026/'
+    ? html.match(/<details id="august-2026-archive">[\s\S]*?<\/details>/)?.[0]
+    : undefined;
+  if (page.path === '/blog/quartz-countertop-tariffs-2026/') {
+    assert.ok(archive?.includes('Historical source note'), 'expired QSP figures belong in the historical source note');
+    assert.doesNotMatch(html.replace(archive, ''), /(?:25|50)%/, 'expired QSP rates must stay out of current copy and metadata');
+  }
   for (const claim of page.numericClaims) {
     assert.match(claim.claimId, /^[a-z0-9][a-z0-9-]+$/);
     assert.ok(
-      ['supported_scope_limited', 'supported_future_scope_limited'].includes(claim.status),
+      archive ? claim.status === 'historical_review' : ['supported_scope_limited', 'supported_future_scope_limited'].includes(claim.status),
       `${claim.claimId} has an unsafe publication status`,
     );
     assert.ok(
-      html.includes(`data-tariff-claim-id="${claim.claimId}"`),
+      (archive || html).includes(`data-tariff-claim-id="${claim.claimId}"`),
       `${claim.claimId} lacks a visible binding`,
     );
     assert.ok(

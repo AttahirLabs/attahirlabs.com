@@ -189,7 +189,7 @@
   },
   "/blog/quartz-countertop-tariffs-2026/": {
     "surface": "blog_article",
-    "title": "Quartz Countertop Tariffs 2026: 25% or 50% Started August 15 | Attahir Labs"
+    "title": "U.S. Quartz Surface Imports: A Filing-Facts Worksheet | Attahir Labs"
   },
   "/blog/qvc-bankruptcy-stock-clearance-2026/": {
     "surface": "blog_article",
