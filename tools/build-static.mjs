@@ -15,7 +15,10 @@ const publicExtensions = new Set([
   '.html', '.css', '.js', '.mjs', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif',
   '.ico', '.woff', '.woff2', '.ttf', '.otf', '.mp4', '.webm', '.vtt',
 ]);
-const publicNotices = new Set([
+// Explicit exceptions for public downloads and rights notices. Other CSV and text files stay private.
+const publicFileExceptions = new Set([
+  'assets/apps/shelflife/two-lot-example.csv', 'assets/apps/tariffshield/quartz-filing-worksheet.txt',
+  'web-design/shopify-store-setup-brief.txt',
   'assets/commerce/vendor/THREE-LICENSE.txt', 'assets/fonts/Manrope-OFL.txt', 'assets/cinema/scene-credits.txt',
   'assets/navy-district/cafe-credits.txt', 'assets/navy-district/scene-credits.txt',
 ]);
@@ -59,7 +62,7 @@ export function listPublicFiles(sourceRoot = repoRoot) {
       if (entry.name.startsWith('.') || privateDirectories.has(entry.name.toLowerCase())) continue;
       const candidate = posix(path.join(relative, entry.name));
       if (entry.isDirectory()) { walk(candidate); continue; }
-      if (!publicNotices.has(candidate) && !publicExtensions.has(path.extname(entry.name).toLowerCase())) continue;
+      if (!publicFileExceptions.has(candidate) && !publicExtensions.has(path.extname(entry.name).toLowerCase())) continue;
       if (checkedFile(sourceRoot, candidate)) files.add(candidate);
     }
   }

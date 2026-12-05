@@ -15,6 +15,8 @@ Dead stock ties up cash and operating attention. The right response depends on t
 
 Choose products using store evidence such as days since last sale, sell-through, weeks of supply, and remaining margin. Avoid discounting the whole catalog just because a subset is slow.
 
+If one size is slow and the rest still sell at full price, [see how to preview a markdown for one size](/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown).
+
 Set a clear start and end, explain the offer accurately, and choose a markdown that remains acceptable for the business. There is no universal duration or discount percentage that works across products. Review the result against a written baseline, including units sold, contribution margin, and whether full-price products were displaced.
 
 Email and on-site promotion can both be useful when the audience and message fit. Segment only with data your store is permitted to use, and avoid false scarcity or unsupported former-price comparisons.

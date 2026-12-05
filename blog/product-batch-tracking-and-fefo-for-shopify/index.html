@@ -6,7 +6,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
     <script src="/assets/analytics.js"></script>
     <title>Product batch tracking and FEFO for Shopify | Attahir Labs</title>
-    <meta name="description" content="Learn how Shopify merchants can use batch tracking, expiry dates, FEFO picking, and official recall context to manage dated inventory.">
+    <meta name="description" content="Import two lots from a sample CSV, preview their expiry dates in ShelfLife, and see which batch to pick first for one Shopify variant at one location.">
     <link rel="canonical" href="https://attahirlabs.com/blog/product-batch-tracking-and-fefo-for-shopify/">
     <meta property="og:image" content="https://attahirlabs.com/assets/blog/product-batch-tracking-and-fefo-for-shopify/hero.jpg">
     <meta property="og:image:width" content="3840">
@@ -19,9 +19,9 @@
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Product batch tracking and FEFO for Shopify",
-      "description": "Learn how Shopify merchants can use batch tracking, expiry dates, FEFO picking, and official recall context to manage dated inventory.",
+      "description": "Import two lots from a sample CSV, preview their expiry dates in ShelfLife, and see which batch to pick first for one Shopify variant at one location.",
       "datePublished": "2026-07-01",
-      "dateModified": "2026-07-01",
+      "dateModified": "2026-12-05",
       "author": {
         "@type": "Organization",
         "name": "Attahir Labs"
@@ -102,7 +102,7 @@
 
     <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
 <meta property="og:title" content="Product batch tracking and FEFO for Shopify">
-    <meta property="og:description" content="Learn how Shopify merchants can use batch tracking, expiry dates, FEFO picking, and official recall context to manage dated inventory.">
+    <meta property="og:description" content="Import two lots from a sample CSV, preview their expiry dates in ShelfLife, and see which batch to pick first for one Shopify variant at one location.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://attahirlabs.com/blog/product-batch-tracking-and-fefo-for-shopify/">
 <link rel="stylesheet" href="/assets/vector.css?v=20260922">
@@ -118,7 +118,7 @@
 <nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>Import duty and landed-cost estimates</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
 <main id="main">
 <article class="post-content">
-<p class="post-meta">July 01, 2026</p>
+<p class="post-meta">July 01, 2026 · Updated December 5, 2026</p>
 <h1 data-cinematic-reveal>Product batch tracking and FEFO for Shopify</h1>
 
         <figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
@@ -130,10 +130,26 @@
 
 <p>Shopify is excellent at selling individual SKUs. It is less opinionated about what happens after a merchant buys, receives, stores, picks, and ships physical inventory that ages. For many stores, that gap is harmless. A mug, poster, phone case, or wrench does not usually need lot-level rotation. But for food, supplements, cosmetics, pet products, medical-adjacent goods, seeds, chemicals, and other date-sensitive products, a plain SKU count is not enough.</p>
 <p>Those merchants need product batch tracking and FEFO.</p>
-<p>Batch tracking records which lot, batch, or production run a unit belongs to. FEFO, short for first-expired, first-out, is the inventory rotation method that prioritizes stock with the earliest expiry or best-before date. Together, they help Shopify merchants reduce waste, catch aging inventory before it becomes unsellable, and respond faster when a supplier, manufacturer, or regulator identifies a safety issue.</p>
+<p>Batch tracking records which lot, batch, or production run a unit belongs to. FEFO, short for first-expiry, first-out, is the inventory rotation method that prioritizes stock with the earliest expiry or best-before date. Together, they help Shopify merchants reduce waste, catch aging inventory before it becomes unsellable, and respond faster when a supplier, manufacturer, or regulator identifies a safety issue.</p>
 <p>This guide explains how batch tracking and FEFO work in a Shopify operation, what data to capture, how to design a practical workflow, and where apps such as ShelfLife fit.</p>
 <h2>Quick answer</h2>
 <p>Product batch tracking gives each lot or production run its own record, while FEFO tells the team to pick the earliest-expiring eligible batch first. Shopify merchants selling dated goods should capture lot code, expiry date, received quantity, location, and shipped batch history so aging stock, supplier notices, and recall workflows are not rebuilt from spreadsheets after the fact.</p>
+<section id="two-lot-example" aria-labelledby="two-lot-heading">
+<h2 id="two-lot-heading">How do I import batch expiry dates from a spreadsheet?</h2>
+<p>Use one row per lot. In this fictional example, two deliveries of the same 12-pack of green tea share one Shopify variant and one location. The earlier expiry belongs to the smaller lot.</p>
+<p><a href="/assets/apps/shelflife/two-lot-example.csv" download>Download the two-lot ShelfLife CSV</a></p>
+<table>
+<caption>Green tea, 12 pack · Main shelf</caption>
+<thead><tr><th scope="col">Lot</th><th scope="col">Expiry</th><th scope="col">Units</th></tr></thead>
+<tbody><tr><th scope="row">TEA-A</th><td>April 15, 2027</td><td>12</td></tr><tr><th scope="row">TEA-B</th><td>June 1, 2027</td><td>30</td></tr></tbody>
+</table>
+<ol>
+<li><strong>Prepare the sample.</strong> Replace <code>DEMO-TEA-12</code> on both rows with the same SKU from your development store. It must identify exactly one Shopify variant. Use the matching product title and the same location on both rows. If either sample date has passed, replace both with future dates and keep TEA-A earlier.</li>
+<li><strong>Preview the rows.</strong> In ShelfLife, open <em>Import batches from CSV</em>, paste the CSV including its header and select <em>Preview import</em>. Check the matched variant, quantities and expiry dates. An unknown or ambiguous SKU must be corrected before saving. A preview creates no lots.</li>
+<li><strong>Choose the first lot.</strong> To follow the example in a development store, use <em>Import valid CSV</em> after reviewing the preview. Open the FEFO picking view for the variant and Main shelf. If picking guidance is disabled, enable it in Settings. With both lots available, TEA-A is marked <em>Ship first</em>. A fully held or expired lot is excluded. Staff maintain the batch quantities as stock moves.</li>
+</ol>
+<p><a href="/apps/shelflife/#screenshots">See the ShelfLife import preview and picking queue</a>.</p>
+</section>
 <h2>What product batch tracking means</h2>
 <p>Product batch tracking is the practice of attaching inventory movement to a batch identifier, lot number, production code, expiry date, best-before date, or receiving date.</p>
 <p>In a simple Shopify setup, a merchant may know that a location has 120 units of a SKU. Batch tracking answers the more useful operational questions:</p>
@@ -147,7 +163,7 @@
 </ul>
 <p>The exact term varies by industry. Food and supplement teams often say "lot" or "batch." Beauty brands may use batch codes. Warehouses may talk about production runs, received lots, or expiry groups. The important point is that inventory is no longer treated as one undifferentiated pool.</p>
 <h2>What FEFO means</h2>
-<p>FEFO means first-expired, first-out. When an order is picked, the earliest-expiring eligible batch should be selected before later-expiring stock.</p>
+<p>FEFO means first-expiry, first-out. When an order is picked, the earliest-expiring eligible batch should be selected before later-expiring stock.</p>
 <p>FEFO is different from FIFO, which means first-in, first-out. FIFO rotates stock based on receiving date. FEFO rotates stock based on expiry or best-before date. In many operations those are close enough, but not always. A later supplier delivery might contain older production stock than an earlier delivery. A return might re-enter inventory with less shelf life than the units around it. A purchase order might include mixed lots with different dates.</p>
 <p>For date-sensitive Shopify stores, FEFO is usually the stronger rule because it is anchored to sellable life rather than warehouse chronology.</p>
 <h2>Why Shopify merchants need more than SKU inventory</h2>

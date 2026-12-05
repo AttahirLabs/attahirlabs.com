@@ -1,0 +1,40 @@
+Shopify store setup brief
+Attahir Labs
+
+Copy this brief into your editor and replace the prompts with your answers.
+Send public product links or files you own. Keep passwords and customer records private.
+
+Business and scope
+Business name and public website:
+What do you sell, and who buys it?
+Are you opening a new store, moving an existing one or redesigning it?
+What should a first-time mobile visitor be able to do?
+Who will approve the design? What are the target date, budget range and currency?
+
+First collection
+Give three representative products. For each, include its name, collection,
+options (such as size or colour), price, currency and public photo link.
+Which items should appear first? Which collection names do shoppers use?
+
+1.
+2.
+3.
+
+Photos and copy
+For each product, identify a front image and detail image, any missing shots,
+and who may approve their use. Include your logo, a short brand description,
+the store contact address and links to your shipping and returns information.
+
+Mobile handoff
+Name one shopper task to use in design review. List the steps from the homepage
+to the cart (or enquiry) and what a shopper should see after the last step.
+Example for the illustrative ALDER store: open Tops, select the Everyday Tee,
+choose Medium, then confirm the cart shows the tee in Medium and its price.
+
+Launch decisions
+What will the merchant supply? Who will configure navigation and collections?
+Who confirms prices, shipping settings and the order journey before launch?
+Open questions and items to review later:
+
+To discuss a setup, open https://attahirlabs.com/web-design/start/?service=shopify-setup
+with a short project summary. Your email app opens a draft you can send.
