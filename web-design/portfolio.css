@@ -1,0 +1,14 @@
+.studio-portfolio figure { margin: 0; }
+.portfolio-case, .portfolio-films { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.portfolio-case { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+.portfolio-case img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.portfolio-case figcaption { margin-top: .65rem; font-size: .875rem; line-height: 1.5; }
+.portfolio-case h3, .portfolio-films h3 { margin: 0 0 .5rem; }
+.portfolio-case p, .portfolio-films p { margin: 0 0 1rem; line-height: 1.6; }
+.portfolio-films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.portfolio-films article { display: flex; flex-direction: column; align-items: flex-start; }
+.portfolio-films video { display: block; width: min(100%, 20rem); height: auto; margin: auto 0 1rem; border-radius: .6rem; background: #102733; }
+.studio-portfolio p a, .portfolio-films a { text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 720px) {
+  .portfolio-case, .portfolio-films { grid-template-columns: minmax(0, 1fr); }
+}
