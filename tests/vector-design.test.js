@@ -23,6 +23,17 @@ for(const slug of products){
  for(const m of html.matchAll(/(?:src|href)="(\/assets\/[^"?]+)(?:\?[^"]*)?"/g))assert.ok(fs.existsSync('.'+m[1]),`${slug}: missing asset ${m[1]}`);
  assert.ok(html.indexOf('/assets/vector.css')>html.indexOf('/apps/product-pages.css'),'theme overrides load last');
 }
+for (const [slug, cta, evidence] of [
+ ['accessshield', 'Get notified when AccessShield launches', ['&lt;label for=&quot;contact-email&quot;&gt;', 'screen reader']],
+ ['warrantytracker', 'Notify me at launch', ['Order 1042', 'January 11, 2027', 'Awaiting photo']]
+]) {
+ const page = fs.readFileSync(`apps/${slug}/index.html`, 'utf8');
+ const example = page.match(/<section class="walkthrough"[\s\S]+?<\/section>/)[0];
+ for (const text of evidence) assert.ok(example.includes(text), `${slug}: missing worked example detail ${text}`);
+ assert.ok(example.includes(`href="#notify">${cta}</a>`), `${slug}: the example must link to its launch form`);
+ const signup = page.match(/<section id="notify"[\s\S]+?<\/section>/)[0];
+ assert.ok(signup.includes(`name="app" value="${slug}"`), `${slug}: the form must name the correct app`);
+}
 const privacy=fs.readFileSync('privacy.html','utf8');
 for(const text of ['App measurement:', 'off by default', 'independent deletion log', 'The current Free plan has no automatic age-based expiry', 'up to 120 days']) assert.ok(privacy.includes(text),`Preserve live StoreChronicle disclosure: ${text}`);
 const content=fs.readFileSync('data/storechronicle-details.inc','utf8');
