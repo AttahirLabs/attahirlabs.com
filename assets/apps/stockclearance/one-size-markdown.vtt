@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:03.151
+All three shirt sizes start at forty dollars.
+
+00:00:03.571 --> 00:00:05.142
+Medium has six units.
+
+00:00:05.562 --> 00:00:07.969
+Select only Medium for this campaign.
+
+00:00:09.281 --> 00:00:16.842
+For this example, set fifteen percent off after ninety days since the
+last sale, and twenty-five percent after a hundred and fifty days.
+
+00:00:17.123 --> 00:00:19.719
+Both discounts use the original forty dollars.
+
+00:00:20.420 --> 00:00:25.641
+At ninety days, fifteen percent off forty dollars takes six dollars
+off the price.
+
+00:00:26.061 --> 00:00:29.092
+The first preview shows thirty-four dollars for Medium.
+
+00:00:30.420 --> 00:00:33.302
+Set the lowest allowed price to thirty-two dollars.
+
+00:00:33.722 --> 00:00:38.513
+At a hundred and fifty days, twenty-five percent off forty would be
+thirty dollars.
+
+00:00:38.933 --> 00:00:41.256
+The floor keeps the preview at thirty-two.
+
+00:00:42.183 --> 00:00:45.427
+Small and Large are still outside the selection at forty dollars.
+
+00:00:45.609 --> 00:00:48.869
+Review the variant and the floor before you apply a real campaign.
+
+00:00:49.052 --> 00:00:50.817
+This walkthrough stops at preview.
