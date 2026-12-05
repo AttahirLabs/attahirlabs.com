@@ -21,7 +21,7 @@ const publicBlocks = {
 <aside class="blog-app-cta" data-app-cta="stockclearance">
 <p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
 <h2>Turn inventory signals into a reviewed clearance plan</h2>
-<p>StockClearance helps Shopify merchants identify slow, dead, and seasonal inventory, see capital at risk, and organize products for clearance review. Start with up to 25 products on Free, or try a paid plan for 14 days. Review pricing, discount, bundle, collection, and disposal decisions, including any Pro rules you configure.</p>
+<p>All current StockClearance features are free, with no subscription or product-count plan limit. Find slow-selling variants and preview their prices at each markdown stage before you start a clearance campaign.</p>
 <a data-app-store-cta href="https://apps.shopify.com/stockclearance" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
 </aside>
 `,

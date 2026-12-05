@@ -102,6 +102,14 @@ for (const slug of articleSlugs) {
   }
   if (/Until the public App Store listing is ready/i.test(html)) fail(`${relative} has stale pre-launch ShelfLife copy`);
 
+  if (assigned === 'stockclearance') {
+    const offer = html.match(/<aside\b[^>]*data-app-cta="stockclearance"[^>]*>([\s\S]*?)<\/aside>/i)?.[1] || '';
+    if (!/all current StockClearance features are free/i.test(textContent(offer)) ||
+        /25 products on free|paid plan for 14 days|Pro rules/i.test(textContent(offer))) {
+      fail(`${relative} must describe the current free StockClearance offer`);
+    }
+  }
+
   if (assigned === 'official-sources') {
     const articleBody = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1] || html;
     const withoutResourceCta = articleBody.replace(/<aside\b[^>]*data-resource-cta=["']official-sources["'][^>]*>[\s\S]*?<\/aside>/gi, '');
