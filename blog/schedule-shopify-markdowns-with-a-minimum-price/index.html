@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
+    <script src="/assets/analytics.js"></script>
+    <title>How to schedule Shopify markdowns without going below your minimum price | Attahir Labs</title>
+    <meta name="description" content="Schedule a staged Shopify markdown for one variant. See how a $40 shirt goes to $34 and then stops at a $32 floor, and what to check before restoring its price.">
+    <link rel="canonical" href="https://attahirlabs.com/blog/schedule-shopify-markdowns-with-a-minimum-price/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to schedule Shopify markdowns without going below your minimum price">
+    <meta property="og:description" content="Schedule a staged Shopify markdown for one variant. See how a $40 shirt goes to $34 and then stops at a $32 floor, and what to check before restoring its price.">
+    <meta property="og:url" content="https://attahirlabs.com/blog/schedule-shopify-markdowns-with-a-minimum-price/">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/hero.jpg">
+    <meta property="og:image:width" content="3840">
+    <meta property="og:image:height" content="2160">
+    <meta property="og:image:alt" content="Uneven stacks of folded shirts on a boutique table.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/hero.jpg">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to schedule Shopify markdowns without going below your minimum price",
+  "description": "Schedule a staged Shopify markdown for one variant. See how a $40 shirt goes to $34 and then stops at a $32 floor, and what to check before restoring its price.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "Attahir Labs"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Attahir Labs"
+  },
+  "mainEntityOfPage": "https://attahirlabs.com/blog/schedule-shopify-markdowns-with-a-minimum-price/",
+  "image": "https://attahirlabs.com/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/hero.jpg"
+}
+    </script>
+    <style>
+        :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#0f766e; --bg:#ffffff; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; overflow-x: hidden; }
+        /* Shared article nav: keep all primary links visible and readable. */
+        .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .site-nav .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+        .site-nav .nav-logo { color: #ffffff; font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
+        .site-nav .nav-logo span { color: #818cf8; }
+        .site-nav .nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; flex-wrap: nowrap; }
+        .site-nav .nav-links li { margin: 0; }
+        .site-nav .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+        .site-nav .nav-links a:hover { color: #ffffff; text-decoration: none; }
+        @media (max-width: 768px) {
+            .site-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .site-nav .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+            .site-nav .nav-logo { flex: 0 0 auto; }
+            .site-nav .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; scrollbar-width: none; }
+            .site-nav .nav-links::-webkit-scrollbar { display: none; }
+            .site-nav .nav-links li { flex: 0 0 auto; }
+            .site-nav .nav-links a { display: block; font-size: 0.85rem; }
+        }
+        main { width: min(900px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 4rem; }
+        article { width: min(760px, 100%); margin: 0 auto; min-width: 0; }
+        h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; margin: 1.5rem 0 1rem; letter-spacing:-0.035em; overflow-wrap: anywhere; }
+        h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height:1.2; margin: 2.5rem 0 0.9rem; }
+        h3 { font-size: 1.2rem; margin: 1.7rem 0 0.6rem; }
+        p, li { font-size: 1.05rem; overflow-wrap: anywhere; }
+        a { color: var(--brand); }
+        .post-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .lead { font-size: 1.2rem; color: #334155; }
+        article img { display: block; max-width: 100%; height: auto; }
+        .post-figure { width: 100%; margin: 2rem 0; }
+        .post-figure img { width: 100%; border-radius: 18px; object-fit: cover; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12); }
+        .post-figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+        ul, ol { padding-left: 1.4rem; }
+        blockquote { border-left: 4px solid var(--brand); padding-left: 1rem; color:#334155; margin-left:0; }
+        table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.95rem; }
+        th, td { border:1px solid var(--line); padding:0.65rem; text-align:left; vertical-align:top; }
+        th { background:#f8fafc; }
+        .cta-box { position: relative; margin: 2.25rem 0; padding: 1.45rem; border: 1px solid #5eead4; border-top: 5px solid var(--brand); border-radius: 16px; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); box-shadow: 0 18px 45px rgba(15, 118, 110, 0.12); }
+        .cta-box strong { display: block; margin: 0.35rem 0 0.45rem; color: var(--ink); font-size: 1.22rem; line-height: 1.25; }
+        .cta-box p { margin-bottom: 0; }
+        .cta-box a[data-app-store-cta] { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 410px); margin-top: 1.1rem; padding: 0.9rem 1.08rem; border-radius: 11px; background: var(--brand); color: #ffffff; font-weight: 800; text-decoration: none; box-shadow: 0 12px 24px rgba(15, 118, 110, 0.22); }
+        .cta-box a[data-app-store-cta]:hover { background: #115e59; text-decoration: none; }
+        footer { border-top:1px solid var(--line); color:var(--muted); padding:2rem 1.5rem; text-align:center; }
+        @media (max-width: 640px) {
+            main { width: calc(100% - 2rem); max-width: 358px; margin-left: 1rem; margin-right: 1rem; }
+            h1 { font-size: 1.7rem; letter-spacing: 0; }
+            h2 { font-size: 1.35rem; }
+            p, li { font-size: 1rem; }
+            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.85rem; white-space: nowrap; }
+        }
+
+        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
+        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
+        .citation a:hover { text-decoration: underline; }
+        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
+        .references h2 { margin-top: 0; }
+        .references ol { padding-left: 1.4rem; }
+        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
+    </style>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
+
+    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
+
+
+
+
+<link rel="stylesheet" href="/assets/vector.css?v=20260922">
+<script defer src="/assets/vector.js?v=20260922"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/studio.css?v=20261003">
+<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
+<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
+<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+</head>
+<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
+<main id="main">
+<article class="post-content">
+<p class="post-meta"><time datetime="2026-12-05">December 5, 2026</time> · Attahir Labs</p>
+<h1 data-cinematic-reveal>How to schedule Shopify markdowns without going below your minimum price</h1>
+<p>Set the lowest price you’d accept for the variant, then preview every stage against its original price. If medium is the only shirt size piling up, you can schedule two markdowns for medium and keep small and large at full price.</p>
+<figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
+  <picture><img src="/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/hero.jpg" width="3840" height="2160" alt="Uneven stacks of folded shirts on a boutique table." fetchpriority="high" decoding="async"></picture>
+  <figcaption>Check sales by size before marking down a whole style. One slow seller can hide between two sizes that still sell at full price.</figcaption>
+</figure>
+
+<h2>Choose the size and set the floor</h2>
+<p>Suppose all three sizes sell for $40. Medium has six units left. Small and large still sell at $40, so leave them out of the campaign. If you need help deciding which size to pick, use the <a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/">weekly dead-stock check</a> to compare inventory with recent sales.</p>
+<p>Say the medium shirt costs you $24 and you want to keep a 25% gross margin on the item before fees. The floor is <strong>$24 ÷ (1 − 0.25) = $32</strong>. At $32, you have $8 left before payment fees, shipping, returns and other costs. If those costs make $32 too low, raise the floor before you schedule anything.</p>
+
+<h2>Preview both stages against the same $40</h2>
+<p>In StockClearance, select medium, choose the price list and currency you intend to change, and enter the schedule in your shop’s time zone. In this example, the stage thresholds count days since the variant’s last sale.</p>
+<table>
+  <caption>Price preview for the medium shirt with a $32 minimum</caption>
+  <thead><tr><th scope="col">Days since last sale</th><th scope="col">Planned markdown</th><th scope="col">Medium price</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">90 days</th><td>15% off $40 = $34</td><td>$34</td></tr>
+    <tr><th scope="row">150 days</th><td>25% off $40 = $30</td><td>$32 after the floor</td></tr>
+  </tbody>
+</table>
+<p>The second stage starts from the saved $40. Check your maximum discount too. A 20% cap would also stop this $40 shirt at $32. If you set a tighter 10% cap, the lowest allowed price would be $36. Use the price in the preview when deciding whether to confirm.</p>
+
+<h2 id="watch-the-preview">Watch the one-size preview</h2>
+<figure class="post-figure">
+  <video controls playsinline preload="none" width="1280" height="720" style="display:block;width:100%;height:auto" aria-labelledby="watch-the-preview" poster="/assets/apps/stockclearance/one-size-markdown.jpg">
+    <source src="/assets/apps/stockclearance/one-size-markdown.mp4" type="video/mp4">
+    <track kind="captions" src="/assets/apps/stockclearance/one-size-markdown.vtt" srclang="en" label="English" default>
+    <a href="/assets/apps/stockclearance/one-size-markdown.mp4">Download the one-size markdown video</a>
+  </video>
+  <figcaption>The demo uses fictional inventory and ends at preview. You can also <a href="/apps/stockclearance/mark-down-one-shirt-size/">read the full transcript</a>.</figcaption>
+</figure>
+
+<h2>Decide how the sale ends</h2>
+<p>Before you confirm, check the variant, starting price, floor, discount cap, dates and currency. Look at the end action too. The last stage holds its price until the campaign’s end date or your end action takes effect. A floor sets how low the scheduled price can go. It won’t turn off a separate Shopify discount at checkout.</p>
+<ul>
+  <li><strong>Pause</strong> to stop future changes. A medium already at $34 stays at $34.</li>
+  <li><strong>End and keep</strong> if you want to leave the verified markdown in place and stop the schedule.</li>
+  <li><strong>End and restore</strong> if you want to return eligible app-set prices to their saved originals. If someone edits medium to $36 in Shopify after the app sets it to $34, that mismatch is flagged for review. Check why the price changed before deciding what to do.</li>
+</ul>
+<p>For a first run, write the expected prices on the <a href="/assets/apps/stockclearance/variant-markdown-review.pdf">one-page markdown review sheet</a> and compare them with the preview. If small or large appears in the selection, fix that before confirming.</p>
+
+<h2>Can I schedule this on the free plan?</h2>
+<p>Yes. All current features are free, with no app subscription charge or product-count plan limit. A single campaign supports up to 2,048 selected variants. For a large catalog, check capacity before planning a storewide run. See <a href="/apps/stockclearance/#pricing">StockClearance pricing and campaign limits</a>.</p>
+<aside class="blog-app-cta" data-app-cta="stockclearance">
+<p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
+<h2>Turn inventory signals into a reviewed clearance plan</h2>
+<p>All current StockClearance features are free, with no subscription or product-count plan limit. Find slow-selling variants and preview their prices at each markdown stage before you start a clearance campaign.</p>
+<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=blog_cta" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
+</aside>
+</article>
+</main>
+<footer>© 2026 Attahir Labs.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+</body>
+</html>

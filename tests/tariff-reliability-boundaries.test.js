@@ -384,7 +384,7 @@ test('blog DutyCalc links are claim-safe and the repaired CUSMA sources and FAQ 
   const blogFiles = Object.keys(ctaContract.articles)
     .map((slug) => path.join('blog', slug, 'index.html'))
     .sort();
-  assert.equal(blogFiles.length, 70, 'canonical CTA-contract blog scan unexpectedly narrowed');
+  assert.equal(blogFiles.length, 73, 'canonical CTA-contract blog scan unexpectedly narrowed');
 
   let contextCount = 0;
   const dutyLinkedBlogFiles = [];

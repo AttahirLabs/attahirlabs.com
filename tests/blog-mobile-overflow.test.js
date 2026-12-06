@@ -14,7 +14,7 @@ const canonicalArticles = Object.keys(ctaContract.articles)
   .sort((left, right) => left.localeCompare(right))
   .map((slug) => path.join(blogRoot, slug, 'index.html'));
 
-assert.equal(canonicalArticles.length, 70, 'the mobile guard must cover all 70 canonical articles');
+assert.equal(canonicalArticles.length, 73, 'the mobile guard must cover all 73 canonical articles');
 for (const articlePath of canonicalArticles) {
   const article = fs.readFileSync(articlePath, 'utf8');
   assert.match(
