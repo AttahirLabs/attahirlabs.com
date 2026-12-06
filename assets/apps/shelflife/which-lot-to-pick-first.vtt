@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Two green tea lots share a shelf. TEA-A’s 12 units
+expire on April 15, before TEA-B’s 30 on June 1.
+
+00:00:05.000 --> 00:00:11.000
+In Inventory, open Import CSV. Include the header and
+one row per lot, with the same variant SKU and shelf.
+
+00:00:11.000 --> 00:00:17.000
+Preview flags row 3: TEA-B has a quantity of 0.
+Each received lot needs a positive whole number.
+
+00:00:17.000 --> 00:00:23.000
+Check the delivery, enter 30 and preview again.
+Review both rows before choosing Import valid CSV.
+
+00:00:23.000 --> 00:00:29.000
+The picking view marks TEA-A “Ship first.”
+It expires sooner. Update quantities as stock moves.
+
+00:00:29.000 --> 00:00:36.000
+Open the two-lot guide, download the sample CSV
+and try the steps with a development-store SKU.

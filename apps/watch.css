@@ -1,0 +1,42 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/assets/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f9faf8;
+  color: #152526;
+  font: 1rem/1.6 Manrope, system-ui, sans-serif;
+}
+a { color: #125753; text-underline-offset: .18em; }
+a:focus-visible, video:focus-visible { outline: 3px solid #11666a; outline-offset: 4px; }
+header { border-bottom: 1px solid #d5ded9; }
+nav, main, footer { max-width: 72rem; margin: auto; padding-inline: clamp(1.1rem, 4vw, 3.5rem); }
+nav { display: flex; align-items: center; justify-content: space-between; padding-block: .85rem; gap: .75rem; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; color: #152526; font-weight: 800; text-decoration: none; }
+.brand img { border-radius: .4rem; }
+h1 { max-width: 24ch; margin: 1.6rem 0 1.1rem; font-size: clamp(1.9rem, 4.1vw, 3.6rem); letter-spacing: -.045em; line-height: 1.1; }
+.watch { display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); gap: clamp(1.3rem, 3vw, 3rem); align-items: start; }
+figure { margin: 0; min-width: 0; }
+video { display: block; width: 100%; height: auto; border-radius: .7rem; background: #142525; }
+.portrait { max-height: 66vh; width: auto; max-width: 100%; margin: auto; }
+.portrait-stage { background: #deebe4; border-radius: .7rem; }
+figcaption, footer, .duration { color: #435457; font-size: .9rem; }
+figcaption { margin-top: .6rem; }
+h2 { font-size: 1.4rem; margin: 0 0 .5rem; line-height: 1.25; }
+p { margin: 0 0 1rem; }
+.duration { margin-bottom: .4rem; }
+.guide { display: inline-block; padding: .7rem 1.1rem; background: #114945; color: white; border-radius: .35rem; font-weight: 700; text-decoration: none; }
+.guide:hover { background: #0e3835; }
+.transcript { border-top: 1px solid #c7d4cd; margin-top: 2rem; padding-top: 1.5rem; }
+.transcript p { max-width: 74ch; }
+footer { padding-block: 2.2rem; background: #061823; }
+footer a { color: #c7ece8; }
+@media (max-width: 700px) {
+  .watch { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-height: 62vh; }
+  h1 { margin-top: 1.2rem; }
+}
