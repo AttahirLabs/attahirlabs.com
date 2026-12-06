@@ -412,7 +412,7 @@
       "listingName": "ShelfLife: Expiry Date Tracker",
       "icon": "/assets/icons/shelflife-suite.png",
       "iconAlt": "ShelfLife app icon showing product shelves inside a countdown ring",
-      "headline": "Fresh stock. Clear priorities.",
+      "headline": "Track batch expiry dates in Shopify and see which lot to pick first.",
       "description": "Keep expiry dates, batches, suppliers, and locations together. Review stock at risk, plan what to pick first, and keep traceability records close at hand.",
       "summary": "Track batches and expiry risk, with picking guidance and supplier records.",
       "homeFeatures": [
@@ -549,7 +549,7 @@
       "listing": "https://apps.shopify.com/storechangelog",
       "icon": "/assets/icons/storechronicle-suite.png",
       "iconAlt": "StoreChronicle logo",
-      "headline": "Your store changes. Keep the context.",
+      "headline": "See when a Shopify product price changed and what it was before.",
       "description": "Review supported Shopify store changes, retained before-and-after values, and the evidence available for selective restoration. All available features are free; additional access, configuration, and confirmation still apply.",
       "summary": "Keep supported store change history, review retained values, and assess selective restoration.",
       "homeHeadline": "Keep the context.",

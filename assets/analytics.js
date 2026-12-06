@@ -29,9 +29,17 @@
     "surface": "app_page",
     "title": "ShelfLife for Shopify Expiry, Batch, and Recall Workflows | Attahir Labs"
   },
+  "/apps/shelflife/which-lot-to-pick-first/": {
+    "surface": "app_page",
+    "title": "Which lot should you pick first on Shopify? | ShelfLife"
+  },
   "/apps/stockclearance/": {
     "surface": "app_page",
     "title": "StockClearance: Shopify Dead Stock &amp; Staged Markdowns"
+  },
+  "/apps/stockclearance/mark-down-one-shirt-size/": {
+    "surface": "app_page",
+    "title": "Can I mark down one shirt size on Shopify? | StockClearance"
   },
   "/apps/storechronicle/": {
     "surface": "app_page",
