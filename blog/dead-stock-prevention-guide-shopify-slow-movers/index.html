@@ -139,6 +139,25 @@
 <p><strong>Worked example.</strong> You have six medium shirts available and sold two mediums in the last four weeks. At half a shirt a week, that’s about 12 weeks of cover. Your supplier takes four weeks to deliver and you usually keep one extra week on hand. Leave medium off the next order. Check small and large against their own sales before buying either size.</p>
 <p>If medium still lags, <a href="#one-size-markdown">see how to preview a markdown for that size</a>. Use <a href="/apps/stockclearance/">StockClearance</a> to find other variants worth reviewing. For imported stock, the <a href="/duty/">duty calculator</a> can help you review costs before choosing a price.</p>
 </section>
+<section aria-labelledby="spreadsheet-dead-stock">
+<h2 id="spreadsheet-dead-stock">How to find dead stock in Shopify with a spreadsheet</h2>
+<p>Start with today’s available inventory by variant. A sales export alone misses the sizes that never sold. Pick one location or the whole store and use the same scope for both your stock count and your sales. In this example we’ll use the whole store and the last 60 complete days.</p>
+<ol>
+<li>From <strong>Products → Inventory</strong>, <a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv">export your inventory</a> and make a sheet called <strong>Stock</strong>. Put one row per variant, its unique SKU in column A, and sellable units in column B. Sum across locations if you’re using the whole store. Leave damaged stock and unreceived deliveries out.</li>
+<li>For this whole-store example, <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders">export orders for the date window</a> from <strong>Orders → Export</strong>. Make a sheet called <strong>Sales</strong> with <strong>Lineitem SKU</strong> in column A and <strong>Lineitem quantity</strong> in column B. Exclude every line belonging to a canceled or test order. Keep returns separate so a returned sale doesn’t look like a variant that nobody ordered.</li>
+<li>In <strong>Stock!C2</strong>, enter <code>=SUMIF(Sales!A:A,A2,Sales!B:B)</code> and fill it down. This totals all matching sales rows. Format both key columns as text to preserve leading zeroes. Use a stable variant ID in both sheets if your SKUs contain wildcards, are missing, reused, or changed, or differ only by case. If you can’t match a variant reliably, flag it for review.</li>
+<li>Filter for available units greater than zero and units sold equal to zero. Check how long each variant was actually stocked and visible. A new arrival and a shirt that sat unsold for two months can produce the same zero.</li>
+</ol>
+<table>
+<caption>Example after joining two exports from the same store</caption>
+<thead><tr><th scope="col">SKU</th><th scope="col">Available today</th><th scope="col">Units sold in 60 days</th><th scope="col">Decision</th></tr></thead>
+<tbody>
+<tr><th scope="row">TEE-BLU-M</th><td>12</td><td>0</td><td>Available to buy throughout the period. Check the listing, then review a markdown for medium.</td></tr>
+<tr><th scope="row">TEE-BLU-L</th><td>5</td><td>7</td><td>Large is still selling. Keep its price when you review medium.</td></tr>
+<tr><th scope="row">TEE-GRN-M</th><td>8</td><td>0</td><td>Arrived four days ago. Let it trade and check again next week.</td></tr>
+</tbody></table>
+<p>Once you’ve picked a candidate, <a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/">see how to schedule a markdown with a price floor</a>. For leftover gift stock, use the <a href="/blog/post-holiday-overstock-shopify/">post-holiday overstock guide</a> to decide whether to hold, bundle, or discount it.</p>
+</section>
 <section aria-labelledby="one-size-markdown">
 <h2 id="one-size-markdown">How to mark down one size on Shopify</h2>
 <p>Suppose your $40 shirt is selling through in small and large, but medium has six units left and few recent sales. You can put medium on clearance while keeping the other sizes at $40.</p>

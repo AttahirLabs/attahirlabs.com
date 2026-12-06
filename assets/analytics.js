@@ -65,6 +65,10 @@
     "surface": "blog_article",
     "title": "At Home Is Changing CEOs After Bankruptcy. Shopify Merchants Should Treat It as a Dead-Stock Warning | Attahir Labs"
   },
+  "/blog/best-shopify-dead-stock-apps/": {
+    "surface": "blog_article",
+    "title": "Best Shopify dead stock apps for four clearance jobs | Attahir Labs"
+  },
   "/blog/canada-canned-vegetable-safeguard-tariff-2026/": {
     "surface": "blog_article",
     "title": "Canada's Canned-Vegetable Safeguard Tariff: What Shopify Merchants Should Notice | Attahir Labs"
@@ -183,6 +187,10 @@
     "surface": "blog_article",
     "title": "Is Shopify ADA Compliant? What Merchants Still Need to Fix in 2026 | Attahir Labs"
   },
+  "/blog/post-holiday-overstock-shopify/": {
+    "surface": "blog_article",
+    "title": "How to clear post-holiday overstock on Shopify | Attahir Labs"
+  },
   "/blog/product-batch-tracking-and-fefo-for-shopify/": {
     "surface": "blog_article",
     "title": "Product batch tracking and FEFO for Shopify | Attahir Labs"
@@ -218,6 +226,10 @@
   "/blog/saks-simon-rent-settlement-inventory-lessons-shopify-2026/": {
     "surface": "blog_article",
     "title": "Saks and Simon Settled Their Rent Fight. Shopify Merchants Should Read It as an Inventory Warning | Attahir Labs"
+  },
+  "/blog/schedule-shopify-markdowns-with-a-minimum-price/": {
+    "surface": "blog_article",
+    "title": "How to schedule Shopify markdowns without going below your minimum price | Attahir Labs"
   },
   "/blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/": {
     "surface": "blog_article",
