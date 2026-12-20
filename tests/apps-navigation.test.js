@@ -98,7 +98,7 @@ assert.ok(stockClearance.includes('https://apps.shopify.com/stockclearance'), 'S
 assert.ok(stockClearance.includes('utm_content=app_page_hero'), 'StockClearance install CTA should be campaign-trackable');
 assert.ok(stockClearance.includes('Getting started'), 'StockClearance page should expose the early aha path');
 assert.ok(stockClearance.includes('From stock review to a confirmed clearance plan.'), 'StockClearance page should explain the reviewed clearance workflow');
-assert.ok(stockClearance.includes('Built for reviewed variant clearance.'), 'StockClearance page should describe reviewed variant clearance');
+assert.ok(stockClearance.includes('Review your prices'), 'StockClearance page should describe reviewed variant clearance');
 assert.ok(stockClearance.includes('"@type": "SoftwareApplication"'), 'StockClearance page should include software application schema');
 assert.ok(stockClearance.includes('"@type": "FAQPage"'), 'StockClearance page should include FAQ schema');
 assert.ok(stockClearance.includes('https://attahirlabs.com/assets/icons/stockclearance-512.png'), 'StockClearance page should use the StockClearance icon for social previews');
