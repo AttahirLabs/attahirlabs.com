@@ -20,8 +20,8 @@ const publicBlocks = {
   stockclearance: `
 <aside class="blog-app-cta" data-app-cta="stockclearance">
 <p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
-<h2>Turn inventory signals into a reviewed clearance plan</h2>
-<p>All current StockClearance features are free, with no subscription or product-count plan limit. Find slow-selling variants and preview their prices at each markdown stage before you start a clearance campaign.</p>
+<h2>Which size should go on sale?</h2>
+<p>The free StockClearance plan lets you compare sales by variant and preview staged markdowns. Choose a slow-selling size and set a minimum price while other sizes stay at full price.</p>
 <a data-app-store-cta href="https://apps.shopify.com/stockclearance" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
 </aside>
 `,
