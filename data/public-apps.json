@@ -9,8 +9,8 @@
       "listingName": "StockClearance & Markdown",
       "icon": "/assets/icons/stockclearance-suite.png",
       "iconAlt": "StockClearance logo",
-      "headline": "Clear dead stock one size at a time.",
-      "description": "StockClearance helps Shopify merchants find slow-moving inventory and plan markdowns. Put one size on sale and keep the others at full price. For one-of-a-kind products, you can automate markdowns as stock ages.",
+      "headline": "Clear dead stock. Keep bestsellers at full price.",
+      "description": "Find slow sellers, choose which items to discount and preview every price. Run a timed sale or set automatic markdowns for one-of-a-kind stock.",
       "summary": "Find dead stock, preview prices by variant and schedule markdowns.",
       "homeFeatures": [
         "Clearance by size or color",
@@ -22,42 +22,42 @@
       "workflowTitle": "From stock review to a confirmed clearance plan.",
       "features": [
         [
-          "Spot a slow size",
-          "Compare sales and stock across variants. Check recent restocks and the date of your last scan before you decide what needs a discount."
+          "Find slow sellers",
+          "Compare inventory with recent sales. Check new deliveries before discounting a product that just came back in stock."
         ],
         [
-          "Schedule a clearance sale",
-          "Choose sizes or colors, preview the price at each stage and schedule changes in your store’s time zone. Set minimum prices and maximum discounts."
+          "Schedule a flash sale",
+          "Choose the products and dates. When the sale ends, StockClearance checks for price edits before restoring eligible prices."
         ],
         [
-          "Automate one-of-a-kind items",
-          "Set age-based rules for eligible products with one variant and one unit in stock. Approve daily catalog refreshes to include future matches."
+          "Protect a bestseller",
+          "Mark down one size or color while the rest stay at full price. Set a minimum price and a maximum discount before you approve."
         ],
         [
-          "Protect your prices",
-          "Use verified costs to set a minimum margin. Pause future changes, keep verified sale prices or restore eligible prices. Review conflicts in Inbox."
+          "Automate one-of-a-kind stock",
+          "Set age-based rules for eligible items. Daily catalog checks can pick up new arrivals after you approve the program."
         ],
         [
           "Prepare a clearance collection",
-          "Use campaign tags, a manual collection or Shopify Flow. Tags and collections apply to the whole product even if only one size goes on sale."
+          "Use tags, a manual collection or Shopify Flow. Tags and collections apply to the whole product, even if only one size goes on sale."
         ],
         [
-          "Check sales and refunds",
-          "Open Reports to check recorded sales, refunds and sell-through. Review cost coverage before interpreting profit, then export a CSV."
+          "Review sales and refunds",
+          "See net sales, refunds and sell-through in Reports. Check cost coverage before interpreting profit or exporting a CSV."
         ]
       ],
       "steps": [
         [
-          "Compare sizes in Inventory",
-          "Start with a product you know. If medium shirts are sitting while small and large sell, select only medium and choose Review selection."
+          "Scan your inventory",
+          "Check inventory and recent sales together. Look for older stock that has barely moved."
         ],
         [
-          "Preview in Clearance",
-          "In Custom clearance, preview the proposed prices. On a $40 shirt, a 15% markdown gives $34. A $32 minimum price stops a later 25% stage at $32. Check the selected sizes and dates before approving."
+          "Review your prices",
+          "Choose the items, set a price floor and check each stage. Approve a sale or an ongoing program."
         ],
         [
-          "Check the result",
-          "Review any price conflicts in Inbox. Use Reports to see how many units sold and how refunds affected net sales."
+          "Follow the results",
+          "Check Inbox for price conflicts and Reports for sales and refunds. Pause future changes whenever you need to."
         ]
       ],
       "plans": [
@@ -68,29 +68,16 @@
           "alternate": null,
           "trialDays": 0,
           "features": [
-            "Inventory scans and stock reviews",
-            "Staged variant markdowns",
-            "Automatic markdowns for eligible one-of-a-kind products",
-            "Supported market catalog pricing",
-            "Campaign tags, manual collections and Shopify Flow",
-            "Campaign outcomes and CSV exports",
-            "Reusable clearance policies",
-            "Curated quantity offers"
+            "Inventory scans",
+            "Dead stock visibility",
+            "Basic inventory reports"
           ]
         }
       ],
       "faqs": [
         [
           "What is StockClearance?",
-          "StockClearance by Attahir Labs is an inventory clearance app for Shopify. It helps you find dead stock, choose variants for a sale and preview staged markdowns. You can also set rules for one-of-a-kind inventory."
-        ],
-        [
-          "Can I start for free?",
-          "Yes. You can start on the free plan shown on the Shopify App Store. Check Access and billing in the app for your store’s catalog limits."
-        ],
-        [
-          "Can I clear selected sizes or colors?",
-          "Yes. In a worked example, a $40 shirt sells well in small and large. Select only medium, set a $32 floor and preview a 15% first stage at $34. Small and large stay at $40. Product tags and collections still apply at product level."
+          "StockClearance is a Shopify app for finding slow-moving inventory and planning clearance sales. You can discount selected variants, schedule flash sales or automate markdowns for eligible one-of-a-kind products."
         ],
         [
           "Does a manual inventory scan change my Shopify prices?",
@@ -109,8 +96,12 @@
           "Each stage starts from the saved original price. On a $40 item, a 20% second stage means $32 even if the first stage took the price to $34. Your minimum price and discount cap still apply."
         ],
         [
-          "Can I schedule a clearance campaign?",
-          "Yes. The guided workflow lets you select stock, enter a schedule in your shop’s time zone, and review prices before confirming. Saved future campaigns can be revised or ended before they start."
+          "What happens when I stop a campaign?",
+          "Pausing stops future changes and leaves current prices in place. When you end a campaign, you can keep verified sale prices or request restoration. StockClearance checks that prices still match its changes before restoring saved originals. Conflicting edits need review."
+        ],
+        [
+          "Does it overwrite compare-at prices?",
+          "Custom clearance preserves compare-at prices by default. Automatic markdowns default to the saved original selling price as the compare-at price. Check the setting before approval. Storefront display depends on your theme, variant and market."
         ],
         [
           "Can it protect my margin?",
@@ -121,32 +112,8 @@
           "Base prices and supported geographic market catalogs can be managed separately. A catalog supports up to eight market contexts and eight active countries with matching effective prices and compare-at values. Competing catalogs, B2B company-location and retail contexts are blocked. Cross-currency inherited pricing requires Markets and publication read access; shop-currency costs remain unknown in another currency."
         ],
         [
-          "What happens when I stop a campaign?",
-          "Pausing stops future changes and leaves current prices in place. When you end a campaign, you can keep verified sale prices or request restoration. StockClearance checks that prices still match its changes before restoring saved originals. Conflicting edits need review."
-        ],
-        [
-          "Does it overwrite compare-at prices?",
-          "Custom clearance preserves compare-at prices by default. Automatic markdowns default to the saved original selling price as the compare-at price. Check the setting before approval. Storefront display depends on your theme, variant and market."
-        ],
-        [
-          "Can I reuse a clearance policy?",
-          "Yes. Save and copy policies, or import a template for another shop. Templates contain configuration, stay inactive, and require a fresh stock selection and price review."
-        ],
-        [
-          "How do I follow scan progress?",
-          "The workspace shows saved waiting, running, retry and failure states. Review completed catalog observations before selecting stock. Unavailable sales history stays labelled unavailable."
-        ],
-        [
-          "Does it create bundle products?",
-          "Curated offers create quantity discounts on 2–5 selected variants. Repeated units of one eligible SKU can qualify. They do not create a new bundle product or require one of every item."
-        ],
-        [
           "What do campaign outcomes measure?",
           "Reports match recorded order lines to the times items were in a campaign and account for refunds. Gaps in sales history limit what you can measure. A sale during a campaign does not establish that a markdown caused it."
-        ],
-        [
-          "Does it send customer promotions?",
-          "Marketing briefs prepare editable draft copy after checking stock and prices. Exports and Flow events do not themselves send customer marketing or buy ads."
         ],
         [
           "What data does StockClearance use?",
@@ -163,67 +130,61 @@
       "listing": "https://apps.shopify.com/stockclearance",
       "screenshots": [
         {
-          "src": "/assets/apps/stockclearance/01-variant-selection.jpg",
-          "alt": "Actual StockClearance campaign interface showing original and target prices during owned development-store controlled QA on October 6, 2026, with example data",
-          "source": "https://attahirlabs.com/assets/apps/stockclearance/01-variant-selection.jpg",
-          "kind": "actual_app_ui",
+          "src": "/assets/apps/stockclearance/gallery-01-clearance-plan.jpg",
+          "alt": "Spot dead stock in a home goods inventory before a sale",
+          "source": "https://attahirlabs.com/assets/apps/stockclearance/gallery-01-clearance-plan.jpg",
+          "kind": "illustrated_app_example",
           "width": 1600,
           "height": 900
         },
         {
-          "src": "/assets/apps/stockclearance/02-staged-markdowns.jpg",
-          "alt": "Explanatory staged markdown example with an original-price baseline, price floors and discount caps",
-          "source": "https://attahirlabs.com/assets/apps/stockclearance/02-staged-markdowns.jpg",
-          "kind": "explanatory_diagram",
+          "src": "/assets/apps/stockclearance/gallery-02-variant-review.jpg",
+          "alt": "Discount XL and keep the medium jacket at full price",
+          "source": "https://attahirlabs.com/assets/apps/stockclearance/gallery-02-variant-review.jpg",
+          "kind": "illustrated_app_example",
           "width": 1600,
           "height": 900
         },
         {
-          "src": "/assets/apps/stockclearance/03-catalog-pricing.jpg",
-          "alt": "Explanatory pricing scope diagram for base prices or a supported geographic market catalog",
-          "source": "https://attahirlabs.com/assets/apps/stockclearance/03-catalog-pricing.jpg",
-          "kind": "explanatory_diagram",
+          "src": "/assets/apps/stockclearance/gallery-03-price-preview.jpg",
+          "alt": "Preview electronics prices and skip items with missing costs",
+          "source": "https://attahirlabs.com/assets/apps/stockclearance/gallery-03-price-preview.jpg",
+          "kind": "illustrated_app_example",
           "width": 1600,
           "height": 900
         },
         {
-          "src": "/assets/apps/stockclearance/04-campaign-controls.jpg",
-          "alt": "Explanatory campaign controls for pause, end and restore, or end and keep",
-          "source": "https://attahirlabs.com/assets/apps/stockclearance/04-campaign-controls.jpg",
-          "kind": "explanatory_diagram",
+          "src": "/assets/apps/stockclearance/gallery-04-automatic-markdowns.jpg",
+          "alt": "Set automatic markdowns by age for a vintage lamp",
+          "source": "https://attahirlabs.com/assets/apps/stockclearance/gallery-04-automatic-markdowns.jpg",
+          "kind": "illustrated_app_example",
           "width": 1600,
           "height": 900
         },
         {
-          "src": "/assets/apps/stockclearance/05-flow-merchandising.jpg",
-          "alt": "Explanatory diagram of supported StockClearance campaign events for Shopify Flow",
-          "source": "https://attahirlabs.com/assets/apps/stockclearance/05-flow-merchandising.jpg",
-          "kind": "explanatory_diagram",
+          "src": "/assets/apps/stockclearance/gallery-05-flash-sale.jpg",
+          "alt": "Review sale and restoration prices for two mug sizes",
+          "source": "https://attahirlabs.com/assets/apps/stockclearance/gallery-05-flash-sale.jpg",
+          "kind": "illustrated_app_example",
           "width": 1600,
           "height": 900
         },
         {
-          "src": "/assets/apps/stockclearance/06-outcomes-handoff.jpg",
-          "alt": "Explanatory outcomes and export choices for campaign records and marketing briefs",
-          "source": "https://attahirlabs.com/assets/apps/stockclearance/06-outcomes-handoff.jpg",
-          "kind": "explanatory_diagram",
+          "src": "/assets/apps/stockclearance/gallery-06-reports.jpg",
+          "alt": "Track sports and fitness sales and refunds in reports",
+          "source": "https://attahirlabs.com/assets/apps/stockclearance/gallery-06-reports.jpg",
+          "kind": "illustrated_app_example",
           "width": 1600,
           "height": 900
         }
       ],
-      "pricingHeading": "Start with the free plan.",
-      "pricingDescription": "Shopify lists a free plan. Check Access and billing for the features and limits available to your store. A campaign supports up to 2,048 selected variants, subject to your settings.",
+      "pricingHeading": "Start with a free inventory scan.",
+      "pricingDescription": "The free plan includes inventory scans, dead stock visibility and basic reporting. Check Access and billing in the app for your store’s limits and access to flash sales, automatic markdowns and advanced reports.",
       "pricingChecked": "December 20, 2026",
       "homeHeadline": "Give slow-moving stock a clearance plan.",
-      "walkthroughScreenshotIndices": [
-        0,
-        1,
-        3
-      ],
       "pageTitle": "Shopify Dead Stock & Automatic Markdowns | StockClearance",
-      "metaDescription": "Find slow-moving Shopify inventory, mark down one size and set a minimum price. See how automatic markdowns work for one-of-a-kind products.",
-      "screenshotNotice": "Open any image to view the details. The first graphic contains the actual app interface from an owned development store during controlled QA on October 6, 2026, with example data; the remaining graphics are labelled explanatory diagrams.",
-      "walkthroughDescription": "Explore reviewed variant selection, staged markdowns and campaign controls with an actual October 6 controlled-QA price review and labelled explanatory diagrams."
+      "metaDescription": "Find dead stock on Shopify. Try a flash sale, preview a single variant discount or explore automatic markdowns. Estimate the cost of unsold inventory.",
+      "screenshotNotice": "These examples pair StockClearance screens with sample inventory and prices. Select any image to enlarge it."
     },
     {
       "slug": "tariffshield",

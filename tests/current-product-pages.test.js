@@ -11,7 +11,7 @@ const sync = spawnSync(process.execPath, ['tools/sync-product-pages.mjs', '--che
 assert.equal(sync.status, 0, sync.stdout + sync.stderr);
 assert.deepEqual(catalog.products.map(p => p.slug).sort(), ['shelflife', 'stockclearance', 'storechronicle', 'tariffshield']);
 const privacy = read('privacy.html');
-const stockImages = ['01-variant-selection.jpg','02-staged-markdowns.jpg','03-catalog-pricing.jpg','04-campaign-controls.jpg','05-flow-merchandising.jpg','06-outcomes-handoff.jpg'];
+const stockImages = ["gallery-01-clearance-plan.jpg","gallery-02-variant-review.jpg","gallery-03-price-preview.jpg","gallery-04-automatic-markdowns.jpg","gallery-05-flash-sale.jpg","gallery-06-reports.jpg"];
 function jpegSize(image) {
   assert.equal(image.readUInt16BE(0), 0xffd8, 'StockClearance asset must be JPEG');
   let offset = 2;
@@ -42,10 +42,10 @@ for (const p of catalog.products) {
       assert.equal(p.screenshots.length, 6);
       assert.equal(s.src, `/assets/apps/stockclearance/${stockImages[index]}`);
       assert.equal(s.source, `https://attahirlabs.com${s.src}`);
-      assert.equal(s.kind, index === 0 ? 'actual_app_ui' : 'explanatory_diagram');
+      assert.equal(s.kind, 'illustrated_app_example');
       assert.deepEqual(jpegSize(image), [1600, 900]);
       assert.equal(s.width, 1600); assert.equal(s.height, 900);
-      assert.match(s.alt, index === 0 ? /^Actual StockClearance campaign interface/ : /^Explanatory /);
+      assert.ok(s.alt.length > 15 && s.alt.length <= 64);
       assert.ok(html.includes(`src="${s.src}"`));
     } else {
       assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
@@ -107,9 +107,9 @@ for (const page of ['index.html', 'apps/index.html']) {
   assert.match(card, /Install StoreChronicle/);
   assert.doesNotMatch(card, /Listing in preparation|Get notified/);
 }
-assert.match(stockPage, /actual app interface from an owned development store/);
-assert.match(stockPage, /remaining graphics are labelled explanatory diagrams/);
-assert.match(stockPage, /Built for reviewed variant clearance/);
+assert.match(stockPage, /StockClearance screens with sample inventory and prices/);
+assert.match(stockPage, /Select any image to enlarge it/);
+assert.ok(stockPage.replace(/<[^>]+>/g,'').includes('Clear dead stock. Keep bestsellers at full price.'));
 assert.match(stockPage, /2,048 selected variants/);
 assert.match(stockPage, /eight market contexts and eight active countries/);
 assert.match(stockPage, /B2B company-location and retail contexts are blocked/);
