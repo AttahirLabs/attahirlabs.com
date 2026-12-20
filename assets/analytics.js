@@ -35,7 +35,7 @@
   },
   "/apps/stockclearance/": {
     "surface": "app_page",
-    "title": "StockClearance: Shopify Dead Stock &amp; Staged Markdowns"
+    "title": "Shopify Dead Stock &amp; Automatic Markdowns | StockClearance"
   },
   "/apps/stockclearance/mark-down-one-shirt-size/": {
     "surface": "app_page",
@@ -107,7 +107,7 @@
   },
   "/blog/dead-stock-prevention-guide-shopify-slow-movers/": {
     "surface": "blog_article",
-    "title": "Dead Stock Prevention Guide: How Shopify Merchants Can Find Slow Movers Before They Become Write-Offs | Attahir Labs"
+    "title": "How do I avoid dead stock on my Shopify store? | Attahir Labs"
   },
   "/blog/dead-stock-prevention-guide-stockclearance-tie-in/": {
     "surface": "blog_article",

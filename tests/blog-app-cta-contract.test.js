@@ -104,8 +104,8 @@ for (const slug of articleSlugs) {
 
   if (assigned === 'stockclearance') {
     const offer = html.match(/<aside\b[^>]*data-app-cta="stockclearance"[^>]*>([\s\S]*?)<\/aside>/i)?.[1] || '';
-    if (!/all current StockClearance features are free/i.test(textContent(offer)) ||
-        /25 products on free|paid plan for 14 days|Pro rules/i.test(textContent(offer))) {
+    if (!/the free StockClearance plan lets you compare sales by variant and preview staged markdowns/i.test(textContent(offer)) ||
+        /all current StockClearance features are free|25 products on free|paid plan for 14 days|Pro rules/i.test(textContent(offer))) {
       fail(`${relative} must describe the current free StockClearance offer`);
     }
   }
