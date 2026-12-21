@@ -49,11 +49,11 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
             assert.ok(tariff.screenshots.some(screen => screen.alt === imageAlt && screen.src === imageSrc));
           }
           assert.ok((await page.locator('#screenshots').innerText()).includes('rendered offline with a fictional quartz slab'));
-          assert.ok((await page.locator('.product-shot figcaption').innerText()).includes('Illustrative workflow for a supported U.S. quartz entry'));
+          assert.ok((await page.locator('.product-shot figcaption').innerText()).includes(tariff.heroScreenshot.caption));
           const plans = await page.locator('.plan-card').allTextContents();
-          assert.equal(plans.length, 3);
-          assert.match(plans[1], /Standard[\s\S]*\$19[\s\S]*Billed monthly/);
-          assert.match(plans[2], /Pro[\s\S]*\$190[\s\S]*Billed annually/);
+          assert.equal(plans.length, 1);
+          assert.match(plans[0], /Free[\s\S]*No subscription charge[\s\S]*Track unlimited variants/);
+          assert.doesNotMatch(await main.innerText(), /\$19|\b(?:Standard|Pro)\b|paid[ -]plan|10 (?:SKUs|variants)/i);
           if (artifactDir && [390, 1440].includes(width)) {
             fs.mkdirSync(artifactDir, { recursive: true });
             await page.locator('#screenshots').screenshot({ path: path.join(artifactDir, `filing-facts-gallery-${width}.png`) });
