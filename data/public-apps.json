@@ -202,7 +202,7 @@
         "Unsaved scenarios",
         "Confirmed price updates"
       ],
-      "priceSummary": "Free plan · Standard $19/month · Pro $190/year",
+      "priceSummary": "Free to use",
       "trialSummary": "Complete reviewed filing facts are required.",
       "workflowTitle": "Review complete filing facts, then choose your next action.",
       "features": [
@@ -216,11 +216,11 @@
         ],
         [
           "Unsaved scenarios",
-          "Standard and Pro can compare different supported filing facts without replacing saved analysis."
+          "Compare supported scenarios without changing your saved analysis."
         ],
         [
           "Confirmed price updates",
-          "Review each variant and the exact before-and-after price. Confirm individual changes, or page-level bulk changes on paid plans. Changed Shopify facts block stale requests."
+          "Review the exact before-and-after prices. Confirm changes individually or in bulk for the current page. Changed Shopify facts block stale requests."
         ],
         [
           "Opted-in notifications",
@@ -228,7 +228,7 @@
         ],
         [
           "Current CSV export",
-          "Pro can download current catalog facts, covered estimates, coverage reasons and authority identities. Unknown estimates are blank."
+          "Download a CSV with catalog facts, covered estimates, coverage reasons and authority identities. Unknown estimates are blank."
         ]
       ],
       "steps": [
@@ -253,40 +253,18 @@
           "alternate": null,
           "trialDays": 0,
           "features": [
-            "Track up to 10 variants.",
-            "Review supported U.S. QSP duties and margins.",
-            "Confirm individual suggested price changes."
-          ]
-        },
-        {
-          "name": "Standard",
-          "price": 19,
-          "period": "month",
-          "alternate": null,
-          "trialDays": 0,
-          "features": [
             "Track unlimited variants.",
-            "Compare unsaved scenarios with complete supported filing facts.",
-            "Confirm individual or page-level bulk price changes.",
-            "Opt into covered-margin alerts and weekly summaries."
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": 190,
-          "period": "year",
-          "alternate": null,
-          "trialDays": 0,
-          "features": [
-            "Includes Standard features.",
-            "Export current catalog CSV with coverage and authority evidence."
+            "Compare supported duty and margin scenarios.",
+            "Confirm individual or bulk price changes.",
+            "Opt into margin alerts and weekly summaries.",
+            "Export catalog data to CSV."
           ]
         }
       ],
       "faqs": [
         [
           "Can I calculate duties or export results?",
-          "Supported current U.S. QSP calculations are available while signed evidence is current. Pro includes current catalog CSV export. Unsupported and incomplete products have no duty or margin estimate."
+          "You can export your catalog to CSV for free. Duty and margin estimates require complete filing facts and a current review covering the entry. Unsupported estimates stay blank."
         ],
         [
           "What if my quartz slab is missing its origin or HS code?",
@@ -294,7 +272,7 @@
         ],
         [
           "Will my prices change automatically?",
-          "No. Every price update requires explicit confirmation of the displayed variant and amounts. Bulk confirmation is available on Standard and Pro."
+          "No. Every price update requires explicit confirmation of the displayed variant and amounts. You can confirm changes individually or in bulk."
         ],
         [
           "What products and markets are supported?",
@@ -313,12 +291,8 @@
           "Current numeric guidance stops until a reviewed release is active. Historical records remain labeled separately."
         ],
         [
-          "What are the current billing options?",
-          "The Shopify listing offers Free, Standard at $19 per month, and Pro at $190 per year. The annual option is listed as Pro. Review the features and subscription terms on Shopify before approving a plan."
-        ],
-        [
-          "Does TariffShield offer a paid-plan trial?",
-          "The current listing offers a free plan for 10 SKUs and does not advertise a paid-plan free trial."
+          "Is TariffShield free?",
+          "Yes. TariffShield is free to install and use. All supported features are included, with no subscription fee or limit on the number of variants you can track."
         ],
         [
           "What data does TariffShield use?",
@@ -354,7 +328,7 @@
       "scopeNote": "Current coverage: ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins. Product scope, manufacturing origin, AD/CVD treatment and quota disposition must be reviewed. Unsupported or incomplete inputs produce no estimate.",
       "homePreview": "<strong>Reviewed filing facts</strong><div><span>Catalog scan</span><b>Review facts</b></div><div><span>Unknown products</span><b>Need review</b></div><div><span>Scenarios</span><b>Unsaved</b></div><div><span>Price updates</span><b>Confirm amounts</b></div>",
       "homePreviewLabel": "Illustrative workflow",
-      "planCoverageNote": "Plan benefits never expand tariff coverage. Custom rate overrides and broad multi-market analysis remain unavailable.",
+      "planCoverageNote": "Custom rate overrides and broad multi-market analysis remain unavailable.",
       "setupDescription": "Scan your catalog → review complete filing facts and costs → calculate, compare or confirm an action.",
       "screenshotNotice": "The released TariffShield catalog interface, rendered offline with a fictional quartz slab. The two views show the same variant before and after selecting Review filing facts.",
       "walkthroughTitle": "What happens when a quartz slab has no country of origin?",
@@ -372,12 +346,16 @@
       "previewCaption": "Illustrative workflow for a supported U.S. quartz entry.",
       "copyApprovedAt": "2026-10-05",
       "ctaLabel": "View TariffShield on Shopify",
-      "pricingChecked": "October 5, 2026",
+      "pricingChecked": "December 21, 2026",
       "heroScreenshot": {
         "caption": "A fictional quartz slab in the released catalog interface.",
         "link": "#walkthrough",
         "linkText": "See which filing facts are missing"
-      }
+      },
+      "pricingHeading": "TariffShield is free.",
+      "pricingDescription": "All supported features are included, regardless of catalog size.",
+      "termsLabel": "terms of service",
+      "pricingNavLabel": "Pricing"
     },
     {
       "slug": "shelflife",

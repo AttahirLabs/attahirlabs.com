@@ -116,8 +116,6 @@ assert.match(stockPage, /B2B company-location and retail contexts are blocked/);
 assert.doesNotMatch(stockPage, /45,000|Built for product-level inventory decisions/);
 // Trial promises and annual billing must remain specific to each app.
 const tariff = catalog.products.find(p => p.slug === 'tariffshield');
-assert.ok(tariff.plans.every(p => p.trialDays === 0));
-assert.equal(tariff.plans.find(p => p.name === 'Pro').period, 'year');
 const tariffHtml = read('apps/tariffshield/index.html');
 assert.equal(tariff.headline, 'Review duties and margins for U.S. quartz surface products.');
 assert.match(tariffHtml, /Current coverage: ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins/);
@@ -129,25 +127,15 @@ assert.match(tariffHtml, /Current numeric guidance stops until a reviewed releas
 assert.match(tariffHtml, /Custom rate overrides and broad multi-market analysis remain unavailable/);
 assert.equal(tariff.features.length, 6);
 assert.deepEqual(tariff.plans.map(({ name, price, period, alternate, trialDays }) => ({ name, price, period, alternate, trialDays })), [
-  { name: 'Free', price: 0, period: '', alternate: null, trialDays: 0 },
-  { name: 'Standard', price: 19, period: 'month', alternate: null, trialDays: 0 },
-  { name: 'Pro', price: 190, period: 'year', alternate: null, trialDays: 0 }
+  { name: 'Free', price: 0, period: '', alternate: null, trialDays: 0 }
 ]);
-assert.deepEqual(tariff.plans[0].features, [
-  'Track up to 10 variants.',
-  'Review supported U.S. QSP duties and margins.',
-  'Confirm individual suggested price changes.'
-]);
-assert.deepEqual(tariff.plans[1].features, [
-  'Track unlimited variants.',
-  'Compare unsaved scenarios with complete supported filing facts.',
-  'Confirm individual or page-level bulk price changes.',
-  'Opt into covered-margin alerts and weekly summaries.'
-]);
-assert.deepEqual(tariff.plans[2].features, [
-  'Includes Standard features.',
-  'Export current catalog CSV with coverage and authority evidence.'
-]);
+assert.ok(tariff.plans[0].features.includes('Track unlimited variants.'));
+assert.match(tariffHtml, /TariffShield is free\./);
+const retiredTariffPricing = /\b(?:Standard|Pro)\b|\$19|paid[ -]plan|10 (?:SKUs|variants)|billed (?:monthly|annually)|free trial|before subscribing/i;
+assert.doesNotMatch(tariffHtml, retiredTariffPricing);
+const tariffApp = [...tariffHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map(m => JSON.parse(m[1])).find(x => x['@type'] === 'SoftwareApplication');
+assert.deepEqual(tariffApp.offers.map(o => [o.name, o.price]), [['Free', '0']]);
 assert.deepEqual(tariff.screenshots.map(s => path.basename(s.src)), ['catalog-missing-origin.png', 'catalog-filing-facts.png']);
 assert.match(tariff.screenshotNotice, /released TariffShield catalog interface, rendered offline with a fictional quartz slab/);
 assert.match(tariff.screenshots[0].alt, /unknown.*reviewed manufacturing and origin facts/);
@@ -161,7 +149,11 @@ for (const page of ['index.html', 'apps/index.html']) {
   if (page === 'index.html') {
     assert.doesNotMatch(card, /HTSUS|app-scope/, 'the homepage stays a concise app introduction');
     assert.match(card, /Explore TariffShield/);
-  } else assert.match(card, /Complete reviewed filing facts are required/);
+  } else {
+    assert.match(card, /Complete reviewed filing facts are required/);
+    assert.match(card, /Free to use/);
+    assert.doesNotMatch(card, retiredTariffPricing);
+  }
 }
 assert.ok(tariffHtml.includes(tariff.scopeNote), 'full current coverage stays on the detailed app page');
 assert.doesNotMatch(tariffHtml, /currently paused|temporarily unavailable|wait for verified data|Calculation features shown are paused/i);
