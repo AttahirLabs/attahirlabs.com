@@ -340,9 +340,10 @@ assert.deepEqual(
   published,
 );
 assert.deepEqual(
-  [...rail.matchAll(/data-stop="(\d)"/g)].map((m) => Number(m[1])),
+  [...rail.matchAll(/data-demo-index="(\d)"/g)].map((m) => Number(m[1])),
   [0, 1, 2, 3],
 );
+assert.doesNotMatch(rail, /data-stop=|id="(?:rail|play|jump)"|tour-skip|tour-index/);
 assert.doesNotMatch(rail, /AccessShield|WarrantyTracker|Only M goes on sale|quartz|slab|HTSUS/i);
 assert.match(
   rail,
@@ -357,11 +358,12 @@ assert.deepEqual(
 for (const [i, stop] of captions.entries()) {
   const intro = tour.chapter(tour.atSecond(stop.title)),
     example = tour.chapter(tour.atSecond(stop.example));
-  assert(intro.i === i && intro.intro === 1 && intro.example === 0 && intro.label === 'Try example');
+  assert(intro.i === i && intro.intro === 1 && intro.example === 0);
   assert(example.i === i && example.intro === 0 && example.example === 1 && stop.title < stop.example);
   assert(stop.explain[0] - stop.enter[1] > 3.8 && stop.leave[0] - stop.demo[1] > 4);
-  assert.equal(intro.cue, tour.atSecond(stop.example));
-  assert.equal(example.cue, i < 3 ? tour.atSecond(captions[i + 1].title) : 'apps');
+  assert.equal(intro.at.id, published[i]);
+  assert.equal(example.at.id, published[i]);
+  if (i + 1 < captions.length) assert(stop.example < captions[i + 1].title);
 }
 assert.deepEqual(
   [6, 12, 18, 30].map(tour.teaPick).map((q) => [q.a, q.b]),

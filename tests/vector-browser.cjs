@@ -86,7 +86,7 @@ if (shots) mkdirSync(shots, { recursive: true });
         });
         if (results.overflow || results.broken.length || results.missing.length || results.repeats.length)
           faults.push(tag + ' ' + JSON.stringify(results));
-        if (route === '/' && (await p.locator('#rail').isVisible()))
+        if (route === '/' && (await p.locator('#route.is-tour').isVisible()))
           faults.push(tag + ' reduced-motion tour must be hidden');
         if (!js) {
           if (route === '/apps/shelflife/') assert.equal(await p.locator('[data-panel]:visible').count(), 4);

@@ -86,29 +86,29 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
     for (const width of [390, 1440]) {
       const { p, loaded } = await page(width, engine === 'chromium' ? 'gpu' : 'fallback');
       const q = (s) => p.locator(s);
-      assert.equal(await q('#rail input[type="range"], #seek, #meter, #points, #slider').count(), 0);
-      assert(await q('#rail').evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+      assert.equal(await q('#rail, #play, #jump, .tour-index, .tour-skip, #seek, #meter, #points, #slider').count(), 0);
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      await q('#play').focus();
+      await p.mouse.move(20, 350);
+      await p.mouse.wheel(0, 100);
+      await p.waitForFunction(() => window.scrollY > 50);
       if (engine === 'chromium') {
         await q('#stage.rendered').waitFor({ timeout: 18000 });
         assert(loaded());
         await p.waitForFunction(() => document.getElementById('walk').readyState >= 2);
       }
-      await q('#play').click();
-      await p.waitForFunction(() => window.scrollY > 60);
-      assert.equal(await q('#play').innerText(), 'Pause tour');
+      // A scroll starts ambient motion without advancing the page on its own.
       await p.keyboard.press('Escape');
-      assert.equal(await q('#play').innerText(), 'Play tour');
+      // WebKit can deliver the pending scroll after the Escape keydown.
+      await p.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert(await q('#walk').evaluate((v) => v.paused));
+      assert(Math.abs((await p.evaluate(() => scrollY)) - 100) < 2);
       await q('#hero .cta').first().focus();
       await move(p, 12.8, '#stock');
-      assert.equal(await p.evaluate(() => document.activeElement.id), 'play');
-      assert.match(await q('#rail').getAttribute('aria-label'), /StockClearance/);
+      assert.equal(await p.evaluate(() => document.activeElement.id), 'stage');
       assert.equal(await q('#stock').evaluate((el) => el.inert), false);
       assert.equal(await q('#hero').evaluate((el) => el.inert), true);
       assert.equal(await q('#demo').evaluate((el) => el.inert), true);
       assert(await q('#walk').evaluate((v) => v.paused));
-      assert.equal(await q('#jump span').innerText(), 'Try example');
       assert.match(await q('#stock p').innerText(), /Shopify app.*slow sellers.*clearance sale/);
       assert.deepEqual(
         await q('[data-chapter]').evaluateAll((nodes) => nodes.map((el) => el.dataset.chapter)),
@@ -117,7 +117,6 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       await move(p, 30, '#demo');
       await move(p, 0, '#hero');
       assert.equal(await q('#hero').evaluate((el) => el.inert), false);
-      assert.equal(await q('#jump span').innerText(), 'StockClearance');
       for (const [start, end, slug, feature, input, output] of [
         [44.7, 54.1, 'shelflife', 'tea', '30', /12 from lot A, then 18 from lot B/],
         [65.6, 75, 'tariffshield', 'margin', '16', /30% margin.*\$93\.34/],
@@ -139,10 +138,8 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         assert.equal(next.searchParams.get('example'), input);
       }
       await move(p, 100, '[data-exercise="history"]');
-      await p.waitForFunction(() => document.querySelector('#play span').textContent === 'Replay tour');
       assert.equal(await q('#demo').evaluate((el) => el.inert), true);
       assert.equal(await q('[data-exercise="history"]').evaluate((el) => el.inert), false);
-      assert.equal(await q('#play').innerText(), 'Replay tour');
       await move(p, 30.7, '#demo');
       assert.equal(await q('#demo').evaluate((el) => el.inert), false);
       // When scrolling back, an old state must never be visible behind the new choice.
@@ -183,7 +180,7 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
     for (const mode of ['data', 'reduce', 'fallback']) {
       const { p, loaded } = await page(390, mode);
       if (mode === 'fallback') {
-        await p.locator('.tour-skip').click();
+        await p.locator('.skip-link[href="#apps"]').press('Enter');
         await p.waitForFunction(
           () => document.getElementById('apps').getBoundingClientRect().top < innerHeight * 0.35,
         );
@@ -192,21 +189,15 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         await move(p, 30.7, '#demo');
         assert(!(await p.locator('#stage').evaluate((el) => el.classList.contains('rendered'))));
         await p.locator('[data-size="S"]').click();
-        await p.locator('.tour-index summary').press('Enter');
-        await p.locator('[data-stop="3"]').press('Enter');
-        await p.waitForFunction(() => document.activeElement.id === 'history-title');
-        await p.locator('#jump').press('Enter');
+        await move(p, 86.1, '#history');
+        await p.locator('#history [data-demo-index]').press('Enter');
         await p.waitForFunction(() => document.activeElement.id === 'history-label');
-        assert.equal(await p.locator('#jump span').innerText(), 'All apps');
-        await p.locator('#jump').click();
-        await p.waitForFunction(
-          () => document.getElementById('apps').getBoundingClientRect().top < innerHeight * 0.35,
-        );
+        await p.locator('#apps').scrollIntoViewIfNeeded();
         assert(await p.locator('#walk').evaluate((v) => v.paused));
         await p.emulateMedia({ reducedMotion: 'reduce' });
-        await p.locator('#rail').waitFor({ state: 'hidden' });
+        await p.waitForFunction(() => !document.getElementById('route').classList.contains('is-tour'));
       } else {
-        assert(await p.locator('#rail').isHidden());
+        assert.equal(await p.locator('#route.is-tour').count(), 0);
         assert(!(await p.locator('#demo').evaluate((el) => el.inert)));
         await p.locator('[data-size="S"]').click();
         assert(!loaded(), mode + ' must not download 3D or film');

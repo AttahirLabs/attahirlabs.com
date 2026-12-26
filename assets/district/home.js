@@ -4,7 +4,6 @@ import {
   atSecond,
   atPosition,
   stockTime,
-  shotDuration as duration,
   stops,
   teaPick,
   margin,
@@ -26,21 +25,17 @@ import {
     return t * t * (3 - 2 * t);
   };
   const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
-  const progressAt = atSecond;
   const crossing = crossingCue();
   const el = $('#stage'),
     route = $('#route'),
     canvas = $('#film'),
     titles = all('[data-chapter]'),
     examples = all('[data-exercise]'),
-    index = $('.tour-index'),
     hero = $('#hero'),
     day = $('#day'),
     top = $('#top'),
     shade = $('#shade'),
     demo = $('#demo'),
-    play = $('#play'),
-    jump = $('#jump'),
     video = $('#walk'),
     still = $('#stills'),
     streetImage = $('#street');
@@ -58,7 +53,6 @@ import {
     distance,
     active = false,
     selection = 'M',
-    sceneName = '',
     current = 0,
     target = 0;
   let camera = null,
@@ -70,7 +64,7 @@ import {
     porterTime = 0,
     clearance = 0,
     ambientUntil = 0;
-  let running = null,
+  let demoMove = null,
     offscreen = false,
     scrollOwned = null,
     paused = false;
@@ -133,7 +127,7 @@ import {
   }
   // Keep a return mark in the current history entry. It is valid only when
   // traversing back from the linked product, never on a new visit or a reload.
-  // The scene can be several screens shorter before the sticky rail is ready.
+  // The scene can be several screens shorter before the sticky stage is ready.
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href]');
     if (
@@ -180,7 +174,6 @@ import {
         porterTime = gate.seconds;
         clearance = gate.clearance;
         draw(target, motion, undefined, porterTime);
-        label();
         warm();
       }
     }
@@ -189,7 +182,6 @@ import {
     returnToTour();
     titleTransition(e.viewTransition, window.navigation?.activation?.from?.url);
   });
-  const controls = $('#rail');
   const vignette = $('#vignette');
 
   const letter = $('#transfer'),
@@ -281,7 +273,7 @@ import {
   function draw(q, t, decoded, cue, lift = clearance) {
     const v = phone,
       route = chapter(q);
-    const { s, i, p, at, intro, example, push, page, label: jumpName, shop, narration } = route;
+    const { s, i, p, at, intro, example, push, page, shop } = route;
     if (camera) {
       try {
         camera.draw(p, t, decoded, cue, lift, route, selection);
@@ -322,7 +314,7 @@ import {
     const reveal = (node, alpha, transform, enabled = alpha >= 0.43) => {
       const wasVisible = node.style.opacity !== '0';
       if (!alpha && !wasVisible && node.inert) return;
-      if (!enabled && node.contains(document.activeElement)) play.focus({ preventScroll: true });
+      if (!enabled && node.contains(document.activeElement)) el.focus({ preventScroll: true });
       node.style.opacity = alpha;
       node.style.transform = transform;
       if (node.inert === enabled) node.inert = !enabled;
@@ -359,35 +351,7 @@ import {
     if (v) shade.style.setProperty('--example', i ? step(at.explain[0] - 0.18, at.explain[1] + 0.25, s) : 0);
     const navOpacity = Math.max(a, shift, c);
     header(navOpacity, dayAlpha);
-    controls.style.setProperty(
-      '--dim',
-      String(
-        Math.max(
-          (camera ? step(0.763, 0.813, p) : 0) * (1 - step(0.923, 0.947, p)),
-          step(24.52, 25.48, s) * (1 - step(28, 29.46, s)),
-          shop && s > 26.6 ? (1 - shift) * 0.84 : 0,
-        ),
-      ),
-    );
-    controls.classList.toggle(
-      'over-photo',
-      !!camera && ((p >= 0.782 && p < 0.935) || (s > 25.07 && s < 27.5)),
-    );
     vignette.style.opacity = shop ? step(27.05, 28.31, s) : step(0.015, 0.16, p) * (1 - step(0.8, 0.87, p));
-    const name = narration + jumpName;
-    if (sceneName !== name) {
-      sceneName = name;
-      jump.querySelector('span').textContent = jumpName;
-      jump.dataset.to = String(route.cue);
-      jump.querySelector('b').textContent = '↓';
-      controls.setAttribute('aria-label', 'Storefront tour · ' + narration);
-      controls.dataset.part = String(i);
-      for (const btn of index.querySelectorAll('button')) {
-        if (s >= stops[i].enter[0] && Number(btn.dataset.stop) === i)
-          btn.setAttribute('aria-current', 'step');
-        else btn.removeAttribute('aria-current');
-      }
-    }
     current = q;
   }
   function loseCamera() {
@@ -424,7 +388,8 @@ import {
   }
   function warm() {
     if (!active || document.hidden || offscreen || scrollY > distance) return;
-    if (!paused) ambientUntil = performance.now() + 7500;
+    // Let the people finish a short gesture when the visitor stops scrolling.
+    if (!paused) ambientUntil = performance.now() + 4800;
     request();
     if (!camera && !loading && !unavailable) {
       loading = true;
@@ -464,45 +429,23 @@ import {
     if (!active || document.hidden || offscreen) return;
     const dt = last === 0 ? 1 / 60 : Math.min(0.08, (now - last) / 1000);
     last = now;
-    const live = !paused && (!!running || now < ambientUntil);
+    const live = !paused && (!!demoMove || now < ambientUntil);
     const lastMotion = motion;
     let destination = null;
-    if (live && !running?.full) motion += dt;
-    if (running) {
-      const { start, from, to, len, full } = running;
-      // Spend the opening beat on the street while assets decode. Never trap
-      // the visitor on a slow connection or when WebGL isn't available.
-      if (
-        loading &&
-        full &&
-        from === 0 &&
-        now - start < 2800 &&
-        now - start > 1050 &&
-        !camera &&
-        !unavailable
-      ) {
-        running.heldAt ??= now;
-        draw(target, motion, undefined, porterTime);
-        request();
-        return;
-      }
-      if (running.heldAt) {
-        running.start += now - running.heldAt;
-        running.heldAt = 0;
-      }
-      const t = clamp((now - running.start) / (len * 1000));
-      if (full) motion = running.take + t * len;
-      setP(full ? progressAt(t * len + from) : mix(from, to, ease(t)));
+    if (live) motion += dt;
+    if (demoMove) {
+      const { start, from, to, len, focus } = demoMove;
+      const t = clamp((now - start) / (len * 1000));
+      setP(mix(from, to, ease(t)));
       if (t === 1) {
-        destination = running.focus;
-        running = null;
-        label();
+        destination = focus;
+        demoMove = null;
       }
     }
     // A critically damped carriage rounds the start AND end of a wheel notch.
     // Two stable poles, evaluated analytically for arbitrary refresh rates.
     let next = target;
-    if (!running && scrollY <= distance + 2 && Math.abs(current - target) > 0.00006) {
+    if (!demoMove && scrollY <= distance + 2 && Math.abs(current - target) > 0.00006) {
       if (damping == null || (damping - current) * (target - current) < 0) damping = current;
       const w = dt * 25.6,
         decay = Math.exp(-w);
@@ -521,136 +464,38 @@ import {
     if (!live || next >= atSecond(6.35)) stopVideo();
     else if (next < atSecond(6.35)) startVideo();
     if (
-      running ||
+      demoMove ||
       next !== target ||
       (live && (next < atSecond(19) || next > atSecond(24.4)) && (camera || !video.paused))
     )
       request();
   }
-  function label() {
-    const text = running ? 'Pause tour' : target > 0.995 ? 'Replay tour' : 'Play tour';
-    if (play.querySelector('span').textContent === text) return;
-    play.querySelector('span').textContent = text;
-    play
-      .querySelector('path')
-      .setAttribute('d', running ? 'M4 3H10V21H4ZM14 3H20V21H14Z' : 'M6 3L21 12 6 21Z');
-  }
   function cancel() {
-    if (!running) return;
-    running = null;
+    if (!demoMove) return;
+    demoMove = null;
     target = current;
     ambientUntil = 0;
     stopVideo();
-    label();
   }
-  // A jump between nonadjacent apps would compress up to a minute of motion
-  // into two seconds. Use a short dissolve for that shortcut. Normal scrolling
-  // and moves to the next scene follow the continuous camera path.
-  function go(to, keyboard = false) {
-    cancel();
-    paused = false;
-    index.open = false;
-    if (to === 'apps') {
-      const apps = $('#apps');
-      apps.scrollIntoView({ behavior: 'instant' });
-      if (keyboard) {
-        apps.tabIndex = -1;
-        apps.focus({ preventScroll: true });
-      }
-      return;
-    }
-    const end = chapter(+to);
-    const section = end.example > 0.5 ? (end.i ? examples[end.i - 1] : demo) : titles[end.i];
-    const focus = keyboard && section?.querySelector('h2');
-    if (Math.abs(+to - current) > 0.254) {
-      const place = () => {
-        if (!active) return;
-        setP(+to);
-        current = damping = target;
-        const gate = crossing(end.p, 0);
-        porterTime = gate.seconds;
-        clearance = gate.clearance;
-        draw(current, motion, undefined, porterTime);
-        label();
-        if (focus) {
-          focus.tabIndex = -1;
-          focus.focus({ preventScroll: true });
-        }
-        warm();
-      };
-      if (document.startViewTransition) {
-        const cut = document.startViewTransition(place);
-        cut.ready.catch(() => {});
-      } else place();
-      return;
-    }
-    running = {
-      focus,
-      start: performance.now(),
-      from: current,
-      to: +to,
-      len: Math.min(2.4, Math.max(1.06, Math.abs(current - to) * 11.4)),
-    };
-    label();
-    warm();
-    request();
-  }
-  play.addEventListener('click', () => {
-    if (running) {
-      paused = true;
+  // Only an explicit “Try it” request advances to an example.
+  for (const button of all('[data-demo-index]')) {
+    const i = Number(button.dataset.demoIndex);
+    button.addEventListener('click', (event) => {
+      if (!active) return;
       cancel();
-      return;
-    }
-    paused = false;
-    let from = 0;
-    if (current > 0.004 && current < 0.995) {
-      from = atPosition(current);
-    }
-    if (!from) {
-      porterTime = 0;
-      motion = 0;
-      clearance = 0;
-      crossing(0, 0, true);
-      if (video.readyState >= 1) video.currentTime = 0;
-    }
-    running = { start: performance.now(), from, len: duration - from, full: true, take: motion };
-    attempted = false;
-    label();
-    warm();
-    request();
-  });
-  all('[data-to]').forEach((b) =>
-    b.addEventListener('click', (event) => go(b.dataset.to, event.detail === 0)),
-  );
-  index.addEventListener('toggle', () => {
-    if (index.open) cancel();
-  });
-  document.addEventListener('pointerdown', (e) => {
-    if (index.open && !index.contains(e.target)) index.open = false;
-  });
-  index.addEventListener('focusout', (e) => {
-    if (e.relatedTarget && !index.contains(e.relatedTarget)) index.open = false;
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && index.open) {
-      index.open = false;
-      index.querySelector('summary').focus({ preventScroll: true });
-    }
-  });
-  index.querySelector('a').addEventListener('click', () => {
-    index.open = false;
-  });
-  all('[data-stop]').forEach((btn) =>
-    btn.addEventListener('click', (e) => {
-      index.querySelector('summary').focus({ preventScroll: true });
-      go(atSecond(stops[Number(btn.dataset.stop)].title), e.detail === 0);
-    }),
-  );
-  all('[data-demo-index]').forEach((btn) =>
-    btn.addEventListener('click', (e) => {
-      if (active) go(atSecond(stops[Number(btn.dataset.demoIndex)].example), e.detail === 0);
-    }),
-  );
+      paused = false;
+      const to = atSecond(stops[i].example);
+      const section = i ? examples[i - 1] : demo;
+      demoMove = {
+        focus: event.detail === 0 && section.querySelector('h2'),
+        start: performance.now(),
+        from: current,
+        to,
+        len: Math.min(2.4, Math.max(1.06, Math.abs(current - to) * 11.4)),
+      };
+      warm();
+    });
+  }
   function remember(key, value) {
     try {
       history.replaceState({ ...history.state, [key]: value }, '');
@@ -760,12 +605,6 @@ import {
           !['Tab', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape', ' '].includes(e.key)
         )
           return;
-        if (
-          e.target?.closest?.('#play') &&
-          ['pointerdown', 'touchstart', 'keydown'].includes(name) &&
-          e.key !== 'Escape'
-        )
-          return;
         cancel();
         if (e.key === 'Escape') {
           paused = true;
@@ -773,20 +612,13 @@ import {
           stopVideo();
           return;
         }
-        if (['wheel', 'touchstart', 'keydown'].includes(name)) paused = false;
-        if (e.key !== 'Escape' && !e.target?.closest?.('a,.al-header')) warm();
+        // Resume on fresh input, never on a pending scroll event after Escape.
+        paused = false;
+        if (!e.target?.closest?.('a,.al-header')) warm();
       },
       { passive: true },
     );
   }
-  controls.addEventListener(
-    'pointerenter',
-    (e) => {
-      if (e.pointerType === 'mouse') warm();
-    },
-    { passive: true },
-  );
-  controls.addEventListener('focusin', warm, { passive: true });
   function scroll() {
     if (!active) {
       header();
@@ -798,8 +630,7 @@ import {
       return;
     }
     scrollOwned = null;
-    if (running) cancel();
-    paused = false;
+    if (demoMove) cancel();
     target = clamp(scrollY / distance);
     if (target === 1 || target === 0) frameBox = null;
     offscreen = scrollY > distance + H + 8;
@@ -810,7 +641,6 @@ import {
       return;
     }
     if (target > 0 && scrollY <= distance) warm();
-    label();
     request();
   }
   addEventListener('scroll', scroll, { passive: true });
@@ -841,8 +671,6 @@ import {
     cancel();
     paused = false;
     route.classList.toggle('is-tour', active);
-    controls.hidden = !active;
-    if (!active) index.open = false;
     if (!active) {
       stopVideo();
       ambientUntil = 0;
@@ -874,7 +702,6 @@ import {
     current = target = clamp(scrollY / distance);
     offscreen = scrollY > distance + H;
     draw(target, motion, undefined, porterTime);
-    label();
     if (was) request();
     if (current > 0 && !offscreen) warm();
   }
@@ -909,7 +736,7 @@ import {
         return;
       startVideo();
       setTimeout(() => {
-        if (!running && performance.now() > ambientUntil) stopVideo();
+        if (!demoMove && performance.now() > ambientUntil) stopVideo();
       }, 4200);
     },
     { passive: true },
@@ -928,7 +755,7 @@ import {
       draw(p, t, decoded, elevation = 0) {
         cancelAnimationFrame(frame);
         frame = 0;
-        running = null;
+        demoMove = null;
         target = p;
         motion = t;
         ambientUntil = 0;
