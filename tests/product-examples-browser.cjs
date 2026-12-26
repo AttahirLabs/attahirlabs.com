@@ -89,11 +89,30 @@ const server = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         assert.equal(await text('[data-pick-b]'), b ? 'Pick ' + b : 'Keep');
       }
       await go('tariffshield');
+      assert.equal(await el('[data-option="12"]').getAttribute('aria-pressed'), 'true');
+      assert.equal(await text('[data-margin]'), '35%');
       for (const quote of [16, 12, 8]) {
         await el('[data-option="' + quote + '"]').click();
         assert.equal(await text('[data-profit]'), '$' + (40 - quote));
         assert.equal(await text('[data-margin]'), ((40 - quote) * 100) / 80 + '%');
+        const answer = await text('.sandbox-answer');
+        const price = {8: '$80', 12: '$86.67', 16: '$93.34'}[quote];
+        assert.ok(answer.includes(price) && answer.includes('40%'), answer);
       }
+      // Only the existing example choices can travel from the homepage.
+      await open('/apps/tariffshield/?example=16#tour-example');
+      assert.equal(await text('[data-margin]'), '30%');
+      assert.match(await text('.sandbox-answer'), /\$93\.34/);
+      for (const input of ['8&example=16', '-1', '12.5', 'arbitrary', '']) {
+        await open('/apps/tariffshield/?example=' + input + '#tour-example');
+        assert.equal(await text('[data-margin]'), '35%');
+      }
+      await open('/apps/shelflife/?example=30&size=S#tour-example');
+      assert.equal(await text('[data-pick-b]'), 'Pick 18');
+      assert.equal(await text('.sandbox-scene strong'), 'Sencha · Green tea');
+      await open('/apps/storechronicle/?example=35&size=L#tour-example');
+      assert.equal(await text('.sandbox-scene strong'), 'Everyday knit · Size L');
+      assert.equal(await text('[data-now]'), '$35');
       await go('storechronicle');
       await el('[data-option="35"]').click();
       assert.match(await text('.sandbox-answer'), /changed again/);

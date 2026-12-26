@@ -54,7 +54,7 @@ for (const p of catalog.products) {
       if (p.slug === 'tariffshield' || p.slug === 'storechronicle') {
         assert.equal(s.source, `https://attahirlabs.com${s.src}`);
         assert.equal(s.kind, 'released_app_ui_offline_fixture');
-        const revision = p.slug === 'tariffshield' ? '5a6c15f4e80e4e0d7086940e981baedb8aee1fc6' : '12529208d2cb465e1fb287595ac7c3c45633cb6e';
+        const revision = p.slug === 'tariffshield' ? 'e9626c0ef22f15f1b3b962eefe477bdceec8ee57' : '12529208d2cb465e1fb287595ac7c3c45633cb6e';
         assert.equal(s.sourceRevision, revision);
         assert.equal(image.readUInt32BE(16), s.width);
         assert.equal(image.readUInt32BE(20), s.height);
@@ -117,11 +117,25 @@ assert.doesNotMatch(stockPage, /45,000|Built for product-level inventory decisio
 // Trial promises and annual billing must remain specific to each app.
 const tariff = catalog.products.find(p => p.slug === 'tariffshield');
 const tariffHtml = read('apps/tariffshield/index.html');
-assert.equal(tariff.headline, 'Can your margin absorb a higher import cost?');
+assert.equal(tariff.headline, 'What price keeps your margin?');
+for (const copy of [tariff.headline, tariff.description, tariff.homeSummary, tariff.summary, tariff.metaDescription,
+  tariff.walkthroughDescription, tariff.walkthroughTitle, tariff.homeHeadline, ...tariff.features.flat()]) {
+  assert.doesNotMatch(copy, /quartz|slab|HTSUS|filing facts/i);
+}
+assert.match(tariff.description, /import costs.*each variant/);
+assert.match(tariffHtml, /Compare sourcing options/);
+assert.match(tariffHtml, /Review price changes/);
+assert.match(tariffHtml, /Check profit by variant/);
+assert.match(tariffHtml, /Export catalog data and saved quotes/);
+assert.match(tariffHtml, /selected U\.S\. quartz surface imports/);
+assert.match(tariffHtml, /Complete reviewed filing facts are required\./);
+assert(tariffHtml.indexOf('id="estimates"') > tariffHtml.indexOf('id="setup"'));
+assert(tariffHtml.indexOf('id="walkthrough"') < tariffHtml.indexOf('id="estimates"'));
+assert(tariffHtml.includes(tariff.coverageGuide) && tariffHtml.includes(tariff.guide));
 assert.match(tariff.description, /your own rates or broker quotes/);
-assert.match(tariffHtml, /Current coverage: ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins/);
+assert.match(tariffHtml, /Coverage is limited to ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins/);
 assert.match(tariffHtml, /Unsupported or incomplete inputs produce no estimate/);
-assert.match(tariffHtml, /Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this authority slice/);
+assert.match(tariffHtml, /Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this coverage/);
 assert.match(tariffHtml, /Every price update requires explicit confirmation of the displayed variant and amounts/);
 assert.match(tariffHtml, /Unknown estimates are blank/);
 assert.match(tariffHtml, /Current numeric guidance stops until a reviewed release is active/);
@@ -138,10 +152,12 @@ assert.doesNotMatch(tariffHtml, retiredTariffPricing);
 const tariffApp = [...tariffHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(m => JSON.parse(m[1])).find(x => x['@type'] === 'SoftwareApplication');
 assert.deepEqual(tariffApp.offers.map(o => [o.name, o.price]), [['Free', '0']]);
-assert.deepEqual(tariff.screenshots.map(s => path.basename(s.src)), ['catalog-missing-origin.png', 'catalog-filing-facts.png']);
-assert.match(tariff.screenshotNotice, /released TariffShield catalog interface, rendered offline with a fictional quartz slab/);
-assert.match(tariff.screenshots[0].alt, /unknown.*reviewed manufacturing and origin facts/);
-assert.match(tariff.screenshots[1].alt, /Origin and HS are missing/);
+assert.deepEqual(tariff.screenshots.map(s => path.basename(s.src)), ['quote-comparison.png', 'price-review.png']);
+assert.match(tariff.screenshotNotice, /rendered offline with fictional products/);
+assert.match(tariffApp.image, /quote-comparison\.png$/);
+assert.deepEqual(tariffApp.featureList,tariff.features.map(([title])=>title));
+assert.match(tariff.screenshots[0].alt, /40% margin.*35%.*86\.67/);
+assert.match(tariff.screenshots[1].alt, /proposed prices.*unchecked/);
 for (const page of ['index.html', 'apps/index.html']) {
   const html = read(page);
   const card = elementsWithAttribute(html, 'data-app').find(entry => entry.value === 'tariffshield')?.html;
@@ -152,7 +168,8 @@ for (const page of ['index.html', 'apps/index.html']) {
     assert.doesNotMatch(card, /HTSUS|app-scope/, 'the homepage stays a concise app introduction');
     assert.match(card, /Explore TariffShield/);
   } else {
-    assert.match(card, /Complete reviewed filing facts are required/);
+    assert.doesNotMatch(card, /quartz|filing facts|HTSUS/i);
+    assert.match(card, /sourcing options.*target margin/);
     assert.match(card, /Free to use/);
     assert.doesNotMatch(card, retiredTariffPricing);
   }

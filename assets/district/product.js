@@ -66,7 +66,7 @@
     if (!controls) continue;
     const options = [...controls.querySelectorAll('button')];
     const answer = $('.sandbox-answer');
-    roving(options, (i) => {
+    function update(i, animate = true) {
       options.forEach((button, k) => button.setAttribute('aria-pressed', String(k === i)));
       const value = Number(options[i].dataset.option);
       if (box.dataset.example === 'shelflife') {
@@ -86,7 +86,13 @@
         $('[data-margin]').textContent = (100 * profit) / 80 + '%';
         $('.stack i:nth-child(2)').style.width = (100 * value) / 80 + '%';
         $('.stack i:nth-child(3)').style.width = (100 * profit) / 80 + '%';
-        answer.textContent = `With ${value === 8 ? 'an' : 'a'} $${value} quote, you keep $${profit} of the $80 price before other costs.`;
+        // Match the app's upward rounding to the first cent that reaches the target.
+        const targetCents = Math.ceil(((40 + value) * 10000) / (100 - 40));
+        const price = (targetCents / 100).toFixed(2);
+        answer.textContent =
+          targetCents === 8000
+            ? 'With an $8 import charge, the $80 price meets your 40% margin target.'
+            : `With a $${value} import charge, a price of $${price} restores your 40% margin.`;
       } else {
         $('[data-now]').textContent = '$' + value;
         answer.dataset.review = String(value !== 36);
@@ -95,9 +101,44 @@
             ? 'The current price still matches the record. Preview the earlier $48 price.'
             : 'The price changed again. Stop and check the newer edit before considering a restoration.';
       }
-      cue(answer);
-    });
+      if (animate) cue(answer);
+    }
+    roving(options, update);
     controls.hidden = false;
+    // Only a choice from this demo is valid. Never reflect URL text in the UI.
+    if (location.hash === '#tour-example') {
+      const query = new URLSearchParams(location.search);
+      const requested = query.getAll('example');
+      if (requested.length !== 1) continue;
+      const index = options.findIndex((button) => button.dataset.option === requested[0]);
+      if (index < 0) continue;
+      update(index, false);
+      const sizes = query.getAll('size');
+      if (sizes.length === 1 && ['S', 'M', 'L'].includes(sizes[0])) {
+        const item = $('.sandbox-scene strong');
+        if (box.dataset.example === 'shelflife')
+          item.textContent = { S: 'Sencha', M: 'Matcha', L: 'Longjing' }[sizes[0]] + ' · Green tea';
+        if (box.dataset.example === 'storechronicle') item.textContent = 'Everyday knit · Size ' + sizes[0];
+      }
+      const active = options[index];
+      let owner;
+      function carry(transition, other) {
+        if (!transition || motion.matches || !other || active.getAttribute('aria-pressed') !== 'true') return;
+        const home = new URL(other);
+        if (home.origin !== location.origin || home.pathname !== '/') return;
+        const rect = active.getBoundingClientRect();
+        if (rect.top > innerHeight || rect.bottom <= 0) return;
+        owner = transition;
+        active.style.viewTransitionName = 'tour-choice';
+        transition.finished.then(() => {
+          if (owner === transition) active.style.removeProperty('view-transition-name');
+        });
+      }
+      addEventListener('pagereveal', (event) =>
+        carry(event.viewTransition, window.navigation?.activation?.from?.url),
+      );
+      addEventListener('pageswap', (event) => carry(event.viewTransition, event.activation?.entry?.url));
+    }
   }
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const images = [...document.querySelectorAll('main figure a[href^="/assets/apps/"]')];

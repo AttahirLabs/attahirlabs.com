@@ -19,6 +19,11 @@
   border: 0;
   background: none;
 }
+/* The tour changes the document's height when it becomes sticky. Keep the
+   browser from compensating a second time during history restoration. */
+html:has(#route.is-tour) {
+  overflow-anchor: none;
+}
 #route {
   height: auto;
 }
@@ -292,9 +297,9 @@
 .picture strong {
   position: absolute;
   left: 48.9%;
-  top: 55.5%;
+  top: 53.9%;
   transform: translate(-50%, -50%) rotate(5deg);
-  color: #272217;
+  color: #1d211f;
   font-size: min(2.65vw, 5.3svh);
   letter-spacing: -0.04em;
   font-weight: 800;
@@ -625,7 +630,7 @@
   transform-origin: 50% 50%;
 }
 .picture {
-  transform-origin: 48.9% 55.5%;
+  transform-origin: 48.9% 53.9%;
 }
 .picture strong {
   letter-spacing: 0;
@@ -1149,5 +1154,657 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   }
   #jump b {
     display: none;
+  }
+}
+
+/* Keep controls legible when the light paper reaches the bottom edge. */
+#route.is-tour #rail::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -48px calc(-1 * var(--edge)) 0;
+  opacity: var(--dim, 0);
+  background: linear-gradient(transparent, #051824df 57%, #051824 100%);
+}
+#route.is-tour #rail.over-photo {
+  --accent: #7aedcf;
+  --line: #c2dee33b;
+  --fg: #fff8ee;
+}
+
+/* Four chapters on one normal scrollbar. Copy and actions stay native HTML. */
+#route.is-tour {
+  --distance: 810svh;
+}
+#route .copy.chapter,
+#route .copy.exercise {
+  opacity: 0;
+}
+#stage .count {
+  font: 720 0.97em/1 Manrope;
+  letter-spacing: 0.08em;
+  border-right: 1px solid #73dbb960;
+  padding-right: 0.9em;
+}
+#stage .chapter .kicker:before {
+  display: none;
+}
+#stage .chapter h2 {
+  font-size: min(5.33vw, 9.45svh);
+  width: fit-content;
+}
+#stage .chapter .cta:hover {
+  color: var(--ink);
+}
+#stage .chapter p {
+  max-width: min(21em, 37vw);
+}
+#stage .chapter .actions {
+  margin-top: 1.58em;
+}
+#stage .exercise {
+  width: min(42vw, 82svh);
+  font-size: clamp(16px, min(1.47vw, 2.85svh), 26px);
+}
+#stage .exercise h2 {
+  font-size: min(4.14vw, 7.4svh);
+  line-height: 1.08;
+  text-wrap: balance;
+  max-width: 10em;
+  margin: 0.36em 0 0.32em;
+  letter-spacing: -0.058em;
+}
+#stage .exercise p {
+  width: 100%;
+  line-height: 1.4;
+}
+.choices {
+  font-size: clamp(15px, min(1.4vw, 2.53svh), 24px);
+  font-variant-numeric: tabular-nums;
+  max-width: 25em;
+}
+.choices > span {
+  display: block;
+  color: #d7e7e8;
+  font-size: 0.93em;
+  font-weight: 700;
+  margin: 1.5em 0 0.65em;
+}
+.choices > div {
+  display: flex;
+  gap: 0.55em;
+}
+#stage .choices button {
+  border: 1px solid #a7c6cb94;
+  border-radius: 0.42em;
+  flex: 1 1 auto;
+  min-height: 46px;
+  padding: 0.54em 0.67em;
+  background: #062231b8;
+  font-weight: 720;
+  line-height: 1.2;
+}
+#stage .choices button[aria-pressed='true'] {
+  background: #d5f8e9;
+  color: #052625;
+  border-color: #d5f8e9;
+}
+#stage .choices button:hover {
+  border-color: var(--accent);
+}
+#stage .choices output {
+  display: block;
+  min-height: 3.05em;
+  line-height: 1.4;
+  margin: 0.91em 0 0.35em;
+  color: #f8f3ec;
+  max-width: 25em;
+  text-wrap: pretty;
+}
+.choices output strong {
+  color: #8ff4d4;
+  font-weight: 800;
+}
+.chapter-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.42em;
+  font-size: clamp(14px, min(1.25vw, 2.29svh), 21px);
+  font-weight: 760;
+}
+#stage .chapter-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  color: var(--accent);
+}
+#stage .chapter-actions a + a {
+  color: #f6f7f3;
+}
+#stage .chapter-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.36em;
+}
+#stage .chapter-actions span {
+  font: normal 1.32em Arial;
+}
+#stage .sizes small {
+  font-size: max(13px, 0.68em);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+#stage .demo-note {
+  margin-top: min(1.5svh, 14px);
+}
+#stage #demo h2 {
+  font-size: min(5.6vw, 10.35svh);
+}
+#stage .kicker {
+  font-size: clamp(13px, min(1.06vw, 2.18svh), 19px);
+}
+#route .still-room.shop {
+  background-position: 68% center;
+  background-color: #081923;
+}
+#stage .copy[style*='opacity: 0;'] {
+  pointer-events: none;
+}
+#stage .copy:not([inert]) {
+  z-index: 2;
+}
+#stage #demo:not([inert]) {
+  z-index: 3;
+}
+#stage.light .tour-skip {
+  display: flex;
+}
+#stage .tour-index {
+  position: relative;
+  min-width: 44px;
+}
+.tour-index summary {
+  display: grid;
+  cursor: pointer;
+  place-items: center;
+  list-style: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+.tour-index summary::-webkit-details-marker {
+  display: none;
+}
+.tour-index summary:hover,
+.tour-index[open] summary {
+  background: #87e1d11e;
+  color: var(--accent);
+}
+.tour-index > div {
+  position: absolute;
+  background: #06212c;
+  color: #fef7ed;
+  box-shadow: 0 8px 28px #05111d4f;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 226px;
+  padding: 9px;
+  border: 1px solid #adc9cd4d;
+  border-radius: 13px;
+}
+#stage .tour-index button,
+#stage .tour-index a {
+  width: 100%;
+  text-align: left;
+  padding: 0.28em 0.84em;
+  min-height: 46px;
+  border-radius: 7px;
+  font-size: clamp(15px, 1vw, 21px);
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  letter-spacing: -0.03em;
+}
+#stage .tour-index a {
+  border-top: 1px solid #adc9cd4d;
+  border-radius: 0;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+#stage .tour-index span {
+  font-size: 0.86em;
+  font-weight: 720;
+  color: #88dfc5;
+  letter-spacing: 0.04em;
+}
+#stage .tour-index :is(button, a):hover,
+#stage .tour-index [aria-current] {
+  background: #123741;
+  color: #86f9d6;
+}
+#stage #rail :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+#points {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#points i {
+  position: absolute;
+  top: 50%;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--fg);
+  opacity: 0.74;
+}
+#rail #slider {
+  z-index: 1;
+}
+#stage #rail {
+  gap: 1.96vw;
+}
+#stage #rail #play {
+  min-width: 8.12em;
+}
+#stage #rail #jump {
+  min-width: 9.52em;
+  justify-content: flex-end;
+}
+#stage #rail #meter:after {
+  width: 9px;
+  height: 9px;
+  top: -3.5px;
+}
+#stage .tour-index:has(summary:focus-visible) {
+  outline: 0;
+}
+#route:not(.is-tour) #stage .chapter,
+#route:not(.is-tour) #stage .exercise {
+  position: relative;
+  display: block;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  opacity: 1;
+  padding: min(6vw, 80px) 7vw;
+  order: 3;
+  will-change: auto;
+}
+#route:not(.is-tour) #stage #stock {
+  order: 2;
+}
+#route:not(.is-tour) #stage .chapter {
+  border-top: 1px solid #90acc43d;
+  padding-block: max(2.5rem, 5vw) 1rem;
+}
+#route:not(.is-tour) #stage .copy:not(#hero) p {
+  max-width: 42em;
+  width: 100%;
+  text-wrap: pretty;
+}
+#route:not(.is-tour) #stage .exercise {
+  padding-block: 1rem max(2.6rem, 5vw);
+}
+#route:not(.is-tour) #stage .exercise h2 {
+  font-size: clamp(1.55rem, 3.4vw, 3.1rem);
+  max-width: none;
+}
+#route:not(.is-tour) #stage .try,
+#route:not(.is-tour) #stage .chapter:not(#stock) .actions {
+  display: none;
+}
+#route:not(.is-tour) #stage .exercise .kicker:before {
+  display: none;
+}
+#route:not(.is-tour) #stage .chapter h2 {
+  font-size: clamp(2.12rem, 6.4vw, 5rem);
+}
+#route:not(.is-tour) #stage #demo {
+  order: 2;
+}
+#route:not(.is-tour) #stage #demo h2 {
+  font-size: clamp(2rem, 5.5vw, 5.5rem);
+}
+#route:not(.is-tour) #stage .chapter .kicker {
+  font-size: clamp(12.5px, 1vw, 17px);
+}
+@media (max-aspect-ratio: 1/1) {
+  #route.is-tour {
+    --distance: 890svh;
+  }
+  #stage .chapter,
+  #stage .exercise {
+    width: 90%;
+    top: calc(var(--bar-height) + 3.2svh);
+    font-size: clamp(15.5px, min(4.22vw, 2.12svh), 21px);
+  }
+  #stage .chapter p {
+    max-width: 27em;
+    line-height: 1.42;
+    width: 100%;
+    text-wrap: pretty;
+  }
+  #stage .chapter h2 {
+    font-size: min(11.64vw, 6.55svh);
+    margin-top: 0.26em;
+    margin-bottom: 0.27em;
+  }
+  #stage .chapter .kicker,
+  #stage .exercise .kicker {
+    font-size: clamp(12.6px, 3.1vw, 16px);
+    gap: 0.68em;
+    letter-spacing: 0.085em;
+  }
+  #stage .chapter .actions {
+    margin-top: 1.92svh;
+  }
+  #stage .exercise h2 {
+    font-size: min(8.2vw, 4.48svh);
+    max-width: none;
+    margin: 0.3em 0 0.23em;
+  }
+  #stage .exercise p {
+    line-height: 1.37;
+    text-wrap: pretty;
+  }
+  #stage .exercise {
+    top: calc(var(--bar-height) + 1.91svh);
+  }
+  #stage .choices {
+    font-size: inherit;
+    max-width: min(100%, 25em);
+  }
+  #stage .choices > span {
+    margin: 0.78em 0 0.4em;
+    font-size: 0.915em;
+  }
+  #stage .choices > div {
+    gap: 8px;
+  }
+  #stage .choices button {
+    min-height: 44px;
+    padding: 0.42em 0.65em;
+  }
+  #stage .choices output {
+    margin: 0.59em 0 0.09em;
+    min-height: 2.65em;
+    line-height: 1.36;
+    max-width: 22.5em;
+  }
+  #stage .chapter-actions {
+    font-size: clamp(14px, 3.59vw, 19px);
+    gap: 1.42em;
+  }
+  #stage .chapter-actions a {
+    gap: 0.4em;
+  }
+  #stage .exercise .choices output {
+    color: #fff;
+  }
+  #stage #demo h2 {
+    font-size: min(8.19vw, 4.72svh);
+    white-space: normal;
+  }
+  #stage #demo .intro p {
+    font-size: clamp(15px, min(4.2vw, 2.1svh), 19px);
+    line-height: 1.42;
+    color: #324f4e;
+  }
+  #stage #demo .product {
+    width: min(86vw, 46svh);
+  }
+  #stage .picture strong {
+    font-size: min(6.2vw, 3.3svh);
+  }
+  #stage .sizes button {
+    font-size: clamp(16px, 2.19svh, 22px);
+    padding-block: 0.29em;
+    line-height: 1.25;
+  }
+  #stage #rail {
+    gap: 7px;
+  }
+  #stage #rail #play {
+    min-width: 0;
+    gap: 4px;
+  }
+  #stage #rail #jump {
+    min-width: 0;
+    gap: 4px;
+  }
+  #stage .tour-index {
+    min-width: 38px;
+  }
+  .tour-index summary {
+    width: 38px;
+  }
+  #stage .tour-skip {
+    min-width: 34px;
+  }
+  #points i {
+    width: 4px;
+    height: 4px;
+  }
+  #stage #rail #meter:after {
+    width: 6px;
+    height: 6px;
+    top: -2px;
+  }
+  #stage #shade {
+    background: none;
+  }
+  #stage #shade::before,
+  #stage #shade::after {
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+  #stage #shade::before {
+    background: linear-gradient(
+      #041724 1%,
+      #041724fa 24%,
+      #041724db 34%,
+      #04172422 48%,
+      transparent 56%,
+      transparent 84%,
+      #03131eef 98%
+    );
+  }
+  #stage #shade::after {
+    opacity: var(--example, 0);
+    background: linear-gradient(
+      #041724 4%,
+      #041724fa 31%,
+      #041724ed 39%,
+      #04172430 51%,
+      transparent 59%,
+      transparent 85%,
+      #03131e 99%
+    );
+  }
+  #route .still-room.shop {
+    background-position: 72% center;
+  }
+  #route:not(.is-tour) #stage #demo h2 {
+    font-size: clamp(1.55rem, 8.24vw, 3.1rem);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 771px) {
+  #stage .chapter {
+    top: calc(var(--bar-height) + 2svh);
+  }
+  #stage .exercise {
+    top: calc(var(--bar-height) + 1.25svh);
+  }
+  #stage .chapter p,
+  #stage .exercise p {
+    font-size: 15px;
+    line-height: 1.36;
+  }
+  #stage .exercise h2 {
+    font-size: min(8.02vw, 4.13svh);
+  }
+  #stage .chapter .actions {
+    margin-top: 1.32svh;
+  }
+  #stage .choices {
+    font-size: 15px;
+  }
+  #stage .choices > span {
+    margin: 0.44em 0 0.32em;
+  }
+  #stage .choices output {
+    margin-top: 0.47em;
+  }
+  #stage #demo .product {
+    width: min(82vw, 41svh);
+  }
+  #stage .picture strong {
+    font-size: min(5.9vw, 2.96svh);
+  }
+  #stage .demo-note {
+    margin-top: 5px;
+  }
+  #stage #demo {
+    gap: 0.79svh;
+  }
+  #stage .productName {
+    margin-block: 0.75svh;
+  }
+}
+@media (max-width: 370px) {
+  #stage #rail #play svg {
+    width: 13px;
+  }
+  #stage #rail {
+    gap: 5px;
+  }
+  #stage .chapter .kicker,
+  #stage .exercise .kicker {
+    font-size: 12px;
+    letter-spacing: 0.055em;
+  }
+  #stage .chapter-actions {
+    font-size: 13.5px;
+    gap: 1em;
+    white-space: nowrap;
+  }
+  #stage .chapter-actions a {
+    gap: 0.3em;
+  }
+  #stage .chapter .actions .cta {
+    padding-inline: 0.8em;
+  }
+  #stage .chapter .actions .try {
+    margin-left: 0.4em;
+  }
+  #stage .tour-skip,
+  #stage.light .tour-skip {
+    display: none;
+  }
+}
+@media (max-height: 660px) and (max-aspect-ratio: 1/1) {
+  #stage .exercise .kicker:before {
+    display: none;
+  }
+  #stage .exercise .choices > span {
+    margin-top: 0.25em;
+  }
+  #stage .exercise .choices output {
+    min-height: 1.45em;
+  }
+  #stage .exercise {
+    top: calc(var(--bar-height) + 0.5svh);
+  }
+}
+
+/* Keep the native scrubber wide enough for a finger, even below 360px. */
+@media (max-width: 650px) and (max-aspect-ratio: 1/1) {
+  #stage #rail {
+    display: grid;
+    grid-template-columns: 1fr auto 44px auto;
+    grid-template-rows: 26px 44px;
+    height: 77px;
+    padding-bottom: 7px;
+    row-gap: 0;
+    column-gap: 14px;
+    border: 0;
+  }
+  #stage #rail #seek {
+    grid-column: 1/-1;
+    grid-row: 1;
+    align-self: end;
+    top: 7px;
+    height: 38px;
+  }
+  #stage #rail #slider {
+    height: 38px;
+  }
+  #stage #rail #play {
+    justify-self: start;
+  }
+  #stage #rail #jump {
+    justify-self: end;
+  }
+  #stage .tour-index summary,
+  #stage .tour-skip,
+  #stage.light .tour-skip {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+  }
+  #stage #points i {
+    width: 7px;
+    height: 7px;
+  }
+  #stage #rail #meter:after {
+    width: 9px;
+    height: 9px;
+    top: -3px;
+  }
+  #stage #demo {
+    inset-block: var(--bar-height) 78px;
+  }
+  #stage #rail {
+    font-size: clamp(13px, 3.6vw, 15.5px);
+  }
+  #stage #rail .tour-index > div {
+    right: -34px;
+  }
+  #stage #rail:before {
+    inset: -46px calc(-1 * var(--edge)) 0;
+  }
+}
+@media (max-width: 375px) {
+  #stage #rail {
+    column-gap: 6px;
+  }
+  #stage #rail #jump b {
+    display: none;
+  }
+}
+@media (max-width: 344px) and (max-aspect-ratio: 1/1) {
+  #stage #rail {
+    grid-template-columns: 1fr auto 44px auto;
+    column-gap: 2px;
+    font-size: 12.75px;
+  }
+  #stage #rail #play svg {
+    height: 12px;
+    width: 12px;
+  }
+}
+
+#stage #transfer {
+  z-index: 4;
+}
+@media (max-aspect-ratio: 1/1) {
+  #stage [data-exercise='tea'] output {
+    min-height: 1.45em;
   }
 }

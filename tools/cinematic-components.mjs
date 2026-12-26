@@ -1,8 +1,17 @@
 // Shared, static site shell. Only the home page needs the camera runtime.
 import { applyCTAContract } from './cta-components.mjs';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { searchMetadata } from './search-metadata.mjs';
 const version = '20261226';
+// The tour ships independently from the shared site shell.
+const tourVersion = (file) =>
+  createHash('sha256')
+    .update(fs.readFileSync(new URL(`../assets/district/${file}`, import.meta.url)))
+    .digest('hex')
+    .slice(0, 12);
+const tourStyle = tourVersion('tour.css');
+const tourScript = tourVersion('home.js');
 const { products, unlistedApps } = JSON.parse(
   fs.readFileSync(new URL('../data/public-apps.json', import.meta.url)),
 );
@@ -123,10 +132,21 @@ const styles = {
   rates: ['district/calculators'],
   watch: ['district/watch'],
 };
-function resources(route, withSheet) {
-  const css = (name) => `<link rel="stylesheet" href="/assets/${name}.css?v=${version}">`;
-  const js = (name) =>
-    `<script defer${name === 'district/site' && ['journal', 'article', 'product', 'home', 'apps'].includes(route) ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${version}"></script>`;
+function resources(route, withSheet, relative) {
+  const hasTourExample = /^apps\/(?:shelflife|tariffshield|storechronicle)\/index\.html$/.test(relative);
+  const css = (name) => {
+    const revision = name === 'district/tour' ? tourStyle
+      : name === 'district/product' && hasTourExample ? tourVersion('product.css') : version;
+    return `<link rel="stylesheet" href="/assets/${name}.css?v=${revision}">`;
+  };
+  const js = (name) => {
+    if (name === 'district/home')
+      return `<link rel="modulepreload" href="/assets/district/journey.js">\n<script type="module" blocking="render" src="/assets/district/home.js?v=${tourScript}"></script>`;
+    // Prepare the selected example before the first frame of a cross-page transition.
+    const sample = name === 'district/product' && hasTourExample;
+    const shell = name === 'district/site' && ['journal', 'article', 'product', 'home', 'apps'].includes(route);
+    return `<script defer${sample || shell ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${sample ? tourVersion('product.js') : version}"></script>`;
+  };
   return [
     '<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">',
     css('district/site'),
@@ -151,9 +171,10 @@ export function applyCinematic(source, relative) {
       /<script\b[^>]*src="\/assets\/(?:vector|cinema\/motion|navy-district\/scene|district\/(?:site|product|journal|home|services|worksheet))\.js[^"]*"[^>]*><\/script>\s*/g,
       '',
     )
+    .replace(/<link rel="modulepreload" href="\/assets\/district\/journey\.js">\s*/g, '')
     .replace(/<link rel="preload" href="\/assets\/fonts\/manrope-latin\.woff2"[^>]*>\s*/g, '')
     .replace(/<meta http-equiv="X-Content-Type-Options"[^>]*>\s*/gi, '')
-    .replace(/\s*<\/head>/, `\n${resources(route, html.includes('data-sheet='))}\n</head>`)
+    .replace(/\s*<\/head>/, `\n${resources(route, html.includes('data-sheet='), relative)}\n</head>`)
     .replace(
       /<body([^>]*)>/,
       (_, attrs) =>

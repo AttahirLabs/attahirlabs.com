@@ -6,7 +6,8 @@ const html = fs.readFileSync(require('node:path').join(__dirname, '..', 'index.h
 const {elementsWithAttribute} = require('./helpers/html-elements.cjs');
 const tariffPanel = elementsWithAttribute(html, 'data-app').find(entry => entry.value === 'tariffshield')?.html;
 assert.ok(tariffPanel, 'homepage must retain the current public TariffShield entry');
-assert.match(tariffPanel, /U\.S\. quartz surface/);
+assert.match(tariffPanel, /import costs by variant.*target margin/i);
+assert.doesNotMatch(tariffPanel, /quartz|HTSUS|filing facts/i);
 assert.match(tariffPanel, /href="\/apps\/tariffshield\/"/);
 assert.match(tariffPanel, /Explore TariffShield/);
 const tariffDetails = fs.readFileSync(require('node:path').join(__dirname, '..', 'apps/tariffshield/index.html'), 'utf8');

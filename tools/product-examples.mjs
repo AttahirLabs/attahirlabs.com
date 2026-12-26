@@ -2,7 +2,6 @@
 const scene = {
   shelflife: 'product-batch-tracking-and-fefo-for-shopify',
   storechronicle: 'schedule-shopify-markdowns-with-a-minimum-price',
-  tariffshield: 'quartz-countertop-tariffs-2026',
   accessshield: 'is-shopify-ada-compliant-2026',
   warrantytracker: 'shopify-warranty-management-what-merchants-need-to-track',
 };
@@ -28,22 +27,23 @@ const illustrations = {
     note: 'Both lots are eligible. Your team updates quantities as stock moves.',
   },
   tariffshield: {
-    title: 'One imported item',
+    title: 'Canvas tote · Sand',
+    scene: '/assets/apps/tariffshield/harbor.webp',
     context: '$80 selling price · $40 unit cost',
     control: choices(
-      'Quoted cost per unit',
+      'Import charge per tote',
       [
         [8, '$8'],
         [12, '$12'],
         [16, '$16'],
       ],
-      8,
+      12,
     ),
-    example: `<div class="split-metrics"><div><span>Left per unit</span><strong data-profit>$32</strong></div><div><span>Margin</span><strong data-margin>40%</strong></div></div>
-    <div class="stack" aria-hidden="true"><i style="width:50%"></i><i style="width:10%"></i><i style="width:40%"></i></div>
-    <div class="stack-key"><span>Unit cost</span><span>Quote</span><span>Margin</span></div>`,
-    result: 'With an $8 quote, you keep $32 of the $80 price before other costs.',
-    note: 'Illustrative figures in USD. Excludes shipping, taxes and fees. No duty rate is calculated.',
+    example: `<div class="split-metrics"><div><span>Left per unit</span><strong data-profit>$28</strong></div><div><span>Margin</span><strong data-margin>35%</strong></div></div>
+    <div class="stack" aria-hidden="true"><i style="width:50%"></i><i style="width:15%"></i><i style="width:35%"></i></div>
+    <div class="stack-key"><span>Unit cost</span><span>Import charge</span><span>Margin</span></div>`,
+    result: 'With a $12 import charge, a price of $86.67 restores your 40% margin.',
+    note: 'Sample amounts in USD, before other costs. No duty rate is calculated and no prices are changed.',
   },
   storechronicle: {
     title: 'Canvas Tee · Medium',
@@ -64,9 +64,9 @@ const illustrations = {
 export function productExample(p) {
   const item = illustrations[p.slug];
   const title = item?.title || p.title;
-  return `<div class="sandbox" data-example="${p.slug}" role="group" aria-label="${p.name} ${item ? 'example' : 'concept'}">
+  return `<div class="sandbox"${item ? ' id="tour-example"' : ''} data-example="${p.slug}" role="group" aria-label="${p.name} ${item ? 'example' : 'concept'}">
     <div class="sandbox-scene">
-      <img src="/assets/blog/${scene[p.slug]}/thumb.webp" alt="" width="640" height="360">
+      <img src="${item?.scene || `/assets/blog/${scene[p.slug]}/thumb.webp`}" alt="" width="640" height="360">
       <div><span>${item ? 'Sample data' : 'App concept'}</span><strong>${title}</strong>${item ? `<p>${item.context}</p>` : ''}</div>
     </div>
     <div class="sandbox-body">${
