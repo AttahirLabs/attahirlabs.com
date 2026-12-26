@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rootFiles = new Set([
-  'index.html', 'contact.html', 'privacy.html', 'terms.html', 'site-nav.css',
+  'index.html', '404.html', 'contact.html', 'privacy.html', 'terms.html', 'site-nav.css',
   'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
   'tariffshield-icon.png', 'robots.txt', 'sitemap.xml', 'site.webmanifest', '_headers', '_redirects',
 ]);

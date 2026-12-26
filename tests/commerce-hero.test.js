@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const html = fs.readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-// The selected district uses two large app cards and two compact entries.
+// The selected district links four live apps without duplicating filing rules on the homepage.
 // The homepage introduces the supported product; the app page keeps full coverage.
 const {elementsWithAttribute} = require('./helpers/html-elements.cjs');
 const tariffPanel = elementsWithAttribute(html, 'data-app').find(entry => entry.value === 'tariffshield')?.html;
@@ -10,7 +10,7 @@ assert.match(tariffPanel, /U\.S\. quartz surface/);
 assert.match(tariffPanel, /href="\/apps\/tariffshield\/"/);
 assert.match(tariffPanel, /Explore TariffShield/);
 const tariffDetails = fs.readFileSync(require('node:path').join(__dirname, '..', 'apps/tariffshield/index.html'), 'utf8');
-assert.match(tariffDetails, /Complete reviewed filing facts are required\./);
+assert.match(tariffDetails, /complete reviewed declarations/i);
 assert.match(tariffDetails, /Unsupported or incomplete inputs produce no estimate\./);
 const tariffScope = require('../data/public-apps.json').products.find(product => product.slug === 'tariffshield').scopeNote;
 assert.ok(tariffDetails.includes(tariffScope), 'the directly linked app page retains full supported tariff scope');

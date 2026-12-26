@@ -86,7 +86,7 @@ assert.deepEqual(chronicle.screenshots.map(s => path.basename(s.src)), ['price-i
 assert.match(chroniclePage, /actor is unknown/i);
 assert.doesNotMatch(chroniclePage, /data-release-signup|App Store listing in preparation|Get notified|\$9|\$19|\$90|\$190|seven-day read-only|ChatGPT/);
 const terms = read('terms.html');
-const chronicleTerms = terms.match(/<h2>9\. StoreChronicle Change History and Restoration<\/h2>([\s\S]*?)<h2>10\. Termination<\/h2>/)?.[1];
+const chronicleTerms = terms.match(/<h2 id="storechronicle">9\. StoreChronicle Change History and Restoration<\/h2>([\s\S]*?)<h2 id="termination">10\. Termination<\/h2>/)?.[1];
 assert.ok(chronicleTerms, 'StoreChronicle retains a scoped terms section');
 assert.match(chronicleTerms, /single Free plan/);
 assert.match(chronicleTerms, /no app subscription charge/);
@@ -95,7 +95,7 @@ assert.match(chronicleTerms, /up to 120 days/);
 assert.match(chronicleTerms, /Shorter merchant settings, uninstall cleanup, and applicable privacy deletion requests take precedence/);
 assert.match(chronicleTerms, /requires confirmation before attempting a change/);
 assert.match(chronicleTerms, /Whole-store, order, and theme restoration are not offered/);
-assert.match(chronicleTerms, /href="\/privacy\.html#storechronicle"/);
+assert.match(chronicleTerms, /href="\/privacy#storechronicle"/);
 assert.doesNotMatch(chronicleTerms, /\bStandard\b|\bPro\b|paid plans|downgrade|grace period|seven days|selected plan/);
 assert.match(terms, /Last updated: October 13, 2026/);
 for (const page of ['index.html', 'apps/index.html']) {
@@ -117,14 +117,16 @@ assert.doesNotMatch(stockPage, /45,000|Built for product-level inventory decisio
 // Trial promises and annual billing must remain specific to each app.
 const tariff = catalog.products.find(p => p.slug === 'tariffshield');
 const tariffHtml = read('apps/tariffshield/index.html');
-assert.equal(tariff.headline, 'Review duties and margins for U.S. quartz surface products.');
+assert.equal(tariff.headline, 'Can your margin absorb a higher import cost?');
+assert.match(tariff.description, /your own rates or broker quotes/);
 assert.match(tariffHtml, /Current coverage: ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins/);
 assert.match(tariffHtml, /Unsupported or incomplete inputs produce no estimate/);
 assert.match(tariffHtml, /Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this authority slice/);
 assert.match(tariffHtml, /Every price update requires explicit confirmation of the displayed variant and amounts/);
 assert.match(tariffHtml, /Unknown estimates are blank/);
 assert.match(tariffHtml, /Current numeric guidance stops until a reviewed release is active/);
-assert.match(tariffHtml, /Custom rate overrides and broad multi-market analysis remain unavailable/);
+assert.match(tariffHtml, /Use your own rates or quotes to compare sourcing costs and margins across markets/);
+assert.match(tariffHtml, /A planning scenario does not verify the rate, classify your goods or produce a reviewed filing estimate/);
 assert.equal(tariff.features.length, 6);
 assert.deepEqual(tariff.plans.map(({ name, price, period, alternate, trialDays }) => ({ name, price, period, alternate, trialDays })), [
   { name: 'Free', price: 0, period: '', alternate: null, trialDays: 0 }

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <meta charset="UTF-8">
     <script src="/assets/analytics.js" data-analytics-transport="disabled"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,27 +10,31 @@
     <meta name="robots" content="noindex,follow">
     <link rel="canonical" href="https://accesschecker.attahirlabs.com/">
     <meta http-equiv="refresh" content="0; url=https://accesschecker.attahirlabs.com/">
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0a1628; color: #e2e8f0; min-height: 100vh; margin: 0; }
-        main { min-height: calc(100vh - 64px); display: grid; place-items: center; padding: 2rem; text-align: center; }
-        a { color: #a5b4fc; }
-    </style>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/utility.css?v=20261226">
+<script defer src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="utility" data-cinematic-site data-cinematic-route="access-checker">
+<body data-page="utility" data-view="access-checker">
 <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-    <main id="main">
-        <h1 data-cinematic-reveal>Opening the accessibility checker...</h1>
-        <p><a href="https://accesschecker.attahirlabs.com/">Continue to AccessChecker</a></p>
+    <header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/" data-section="active">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+    <main id="main" class="privacy-choice al-width">
+        <h1 class="al-heading">Opening the accessibility checker…</h1>
+        <p><a class="al-link" href="https://accesschecker.attahirlabs.com/">Continue to AccessChecker</a></p>
     </main>
-<aside class="cinema-footer-controls" aria-label="Scene attribution"><div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></aside>
+
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

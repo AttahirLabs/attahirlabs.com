@@ -26,7 +26,11 @@ function sectionBefore(html, id, laterMarker) {
 }
 
 const dutyNotice = sectionBefore(duty, 'dutyAccuracyNotice', '<div class="calc-grid">');
-const ratesNotice = sectionBefore(rates, 'ratesAccuracyNotice', '<div class="filters">');
+const ratesNotice = sectionBefore(rates, 'ratesAccuracyNotice', '</aside>');
+assert.ok(rates.indexOf('id="load-rates"') > rates.indexOf('</aside>'), 'archive action must follow the permanent warning');
+assert.match(rates, /<aside class="accuracy-panel" id="ratesAccuracyNotice" aria-labelledby="ratesAccuracyTitle">/);
+assert.match(rates, /<div id="rate-table" hidden>/);
+assert.doesNotMatch(rates, /^init\(\);/m, 'historical data loads only by request');
 
 assert.match(dutyNotice, /Release 4 exact-QSP calculation/i);
 assert.match(dutyNotice, /signed reviewed authority/i);

@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-09-13",
+  "verifiedAt": "2026-12-26",
   "currency": "USD",
   "products": [
     {
@@ -10,8 +10,8 @@
       "icon": "/assets/icons/stockclearance-suite.png",
       "iconAlt": "StockClearance logo",
       "headline": "Clear dead stock. Keep bestsellers at full price.",
-      "description": "Find slow sellers, choose which items to discount and preview every price. Run a timed sale or set automatic markdowns for one-of-a-kind stock.",
-      "summary": "Find dead stock, preview prices by variant and schedule markdowns.",
+      "description": "Compare stock with recent sales in Shopify. Discount one size, schedule a flash sale or approve automatic markdowns for eligible one-of-a-kind items.",
+      "summary": "Spot slow sellers by size or color. Preview each price before scheduling a sale.",
       "homeFeatures": [
         "Clearance by size or color",
         "Automatic markdowns for one-of-a-kind stock",
@@ -109,7 +109,7 @@
         ],
         [
           "Which market catalogs are supported?",
-          "Base prices and supported geographic market catalogs can be managed separately. A catalog supports up to eight market contexts and eight active countries with matching effective prices and compare-at values. Competing catalogs, B2B company-location and retail contexts are blocked. Cross-currency inherited pricing requires Markets and publication read access; shop-currency costs remain unknown in another currency."
+          "Base prices and supported geographic market catalogs can be managed separately. A catalog supports up to eight market contexts and eight active countries with matching effective prices and compare-at values. Competing catalogs, B2B company-location and retail contexts are blocked. Cross-currency inherited pricing requires Markets and publication read access. Shop-currency costs remain unknown in another currency."
         ],
         [
           "What do campaign outcomes measure?",
@@ -180,69 +180,70 @@
       ],
       "pricingHeading": "Start with a free inventory scan.",
       "pricingDescription": "The free plan includes inventory scans, dead stock visibility and basic reporting. Check Access and billing in the app for your store’s limits and access to flash sales, automatic markdowns and advanced reports.",
-      "pricingChecked": "December 20, 2026",
+      "pricingChecked": "December 26, 2026",
       "homeHeadline": "Give slow-moving stock a clearance plan.",
       "pageTitle": "Shopify Dead Stock & Automatic Markdowns | StockClearance",
       "metaDescription": "Find dead stock on Shopify. Try a flash sale, preview a single variant discount or explore automatic markdowns. Estimate the cost of unsold inventory.",
-      "screenshotNotice": "These examples pair StockClearance screens with sample inventory and prices. Select any image to enlarge it."
+      "screenshotNotice": "These examples pair StockClearance screens with sample inventory and prices. Select any image to enlarge it.",
+      "outcome": "Clear slow sellers",
+      "scenario": "The medium is piling up. Other sizes still sell."
     },
     {
       "slug": "tariffshield",
-      "homeSummary": "Review duties and margins for supported U.S. quartz surface imports.",
-      "homeCtaLabel": "View on Shopify",
+      "homeSummary": "Compare broker quotes and check margins on U.S. quartz surface imports.",
       "name": "TariffShield",
       "listingName": "TariffShield: Margin Analyzer",
       "icon": "/assets/icons/tariffshield-suite.png",
       "iconAlt": "TariffShield app icon",
-      "headline": "Review duties and margins for U.S. quartz surface products.",
-      "description": "Review supported U.S. quartz surface imports in Shopify. Start with the reviewed classification, origin, customs value and entry facts. Incomplete cases stay in review. When a reviewed release covers the entry, you can compare duties and margins and confirm price updates.",
-      "summary": "Supported U.S. quartz surface duty and margin review, catalog scans, scenarios and confirmed price updates. Complete reviewed filing facts are required.",
+      "headline": "Can your margin absorb a higher import cost?",
+      "description": "Compare sourcing options with your own rates or broker quotes. See what you’d keep per unit and the price you’d need to hit your target margin.",
+      "summary": "Compare quotes across markets. Automatic duty estimates cover select U.S. quartz imports. Complete reviewed filing facts are required.",
       "homeFeatures": [
-        "Catalog scans",
-        "Unsaved scenarios",
-        "Confirmed price updates"
+        "Compare broker quotes",
+        "Test a target margin",
+        "Review supported duty estimates"
       ],
       "priceSummary": "Free to use",
-      "trialSummary": "Complete reviewed filing facts are required.",
-      "workflowTitle": "Review complete filing facts, then choose your next action.",
+      "trialSummary": "Use your own quotes even without an automatic estimate.",
+      "workflowTitle": "Compare your options before updating Shopify.",
       "features": [
         [
-          "Current catalog",
-          "Scan native Shopify product, variant, price, cost, origin and HS facts. Missing facts remain unknown."
+          "Start with a variant",
+          "Check the selling price, unit cost, origin and tariff code available in Shopify. Missing values stay unknown."
         ],
         [
-          "Reviewed duty and margin",
-          "Calculate supported per-unit economics from explicit filing facts and actual COGS. A customs value is separate from actual COGS."
+          "Compare sourcing costs",
+          "Use your own rates or broker quotes to test different origins and destinations. A quote is a planning input, separate from an automatic estimate."
         ],
         [
-          "Unsaved scenarios",
-          "Compare supported scenarios without changing your saved analysis."
+          "Check your target margin",
+          "Compare profit per unit and the price needed for your target. Review the costs that are included before deciding on a price."
         ],
         [
-          "Confirmed price updates",
-          "Review the exact before-and-after prices. Confirm changes individually or in bulk for the current page. Changed Shopify facts block stale requests."
+          "Review automatic estimates",
+          "Check coverage and filing facts for eligible U.S. quartz imports. Customs value and cost of goods are different inputs."
         ],
         [
-          "Opted-in notifications",
-          "Covered-margin alerts and weekly summaries include covered and unknown counts. Refresh uses the configured hourly worker and requires a valid Shopify connection."
+          "Review price changes",
+          "Compare old and new prices before confirming a supported update. A change in Shopify can block an outdated request."
         ],
         [
-          "Current CSV export",
-          "Download a CSV with catalog facts, covered estimates, coverage reasons and authority identities. Unknown estimates are blank."
+          "Watch for changes",
+          "Opt in to margin alerts and weekly summaries. Export the catalog to CSV to see which entries have coverage. Unknown estimates are blank."
         ]
       ],
       "steps": [
         [
-          "Scan your catalog",
-          "Scan native Shopify product, variant, price, cost, origin and HS facts. Missing facts remain unknown."
+          "Check your costs",
+          "Pick a variant and verify its price and actual cost of goods. Check the currency and the units used on your quote."
         ],
         [
-          "Review complete filing facts and costs",
-          "Calculate supported per-unit economics from explicit filing facts and actual COGS. A customs value is separate from actual COGS."
+          "Compare two options",
+          "Enter a rate or broker quote for the relevant route. Compare the result with a second sourcing option at the same selling price."
         ],
         [
-          "Calculate, compare or confirm an action",
-          "Compare scenarios, receive opted-in summaries, and confirm price updates using the exact amounts displayed."
+          "Review the difference",
+          "Check the margin and the price needed to meet your target. Review any proposed price change separately before confirming it."
         ]
       ],
       "plans": [
@@ -254,7 +255,7 @@
           "trialDays": 0,
           "features": [
             "Track unlimited variants.",
-            "Compare supported duty and margin scenarios.",
+            "Compare broker quotes and supported duty estimates.",
             "Confirm individual or bulk price changes.",
             "Opt into margin alerts and weekly summaries.",
             "Export catalog data to CSV."
@@ -263,32 +264,32 @@
       ],
       "faqs": [
         [
-          "Can I calculate duties or export results?",
-          "You can export your catalog to CSV for free. Duty and margin estimates require complete filing facts and a current review covering the entry. Unsupported estimates stay blank."
+          "Can I use a broker quote if there’s no automatic estimate?",
+          "Yes. Use your own rates or quotes to compare sourcing costs and margins across markets. A planning scenario does not verify the rate, classify your goods or produce a reviewed filing estimate."
         ],
         [
           "What if my quartz slab is missing its origin or HS code?",
-          "Open Current catalog and select Review filing facts for that variant. A Shopify selling price alone cannot establish duty. Review the manufacturing origin and exact classification with your customs professional. An incomplete entry stays unknown, with no duty, margin or suggested price."
+          "Open Current catalog and select Review filing facts. Review the manufacturing origin and exact classification with your customs professional. Without those facts there is no automatic duty, margin or suggested price for that entry."
         ],
         [
           "Will my prices change automatically?",
           "No. Every price update requires explicit confirmation of the displayed variant and amounts. You can confirm changes individually or in bulk."
         ],
         [
-          "What products and markets are supported?",
-          "Ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, with supported origins and complete reviewed declarations. Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this authority slice. Broad multi-market analysis remains unavailable."
+          "Which imports qualify for automatic duty estimates?",
+          "Ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, with supported origins and complete reviewed declarations. Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this authority slice."
         ],
         [
           "Does the app classify my products or verify broker documents?",
-          "No. You supply reviewed classification, Note 41(a) product scope, original slab provenance, customs value, AD/CVD determination and quota evidence where applicable. The app checks whether those declarations match signed authority."
+          "No. You supply reviewed classification, Note 41(a) product scope, original slab provenance, customs value, AD/CVD determination and quota evidence where applicable. The app checks whether those declarations match its reviewed coverage."
         ],
         [
           "Are these final customs charges?",
           "No. Results are planning estimates for the exact supplied facts, not customs classification, liquidation or legal determinations. Brokerage, taxes, processing fees and unsupported programs are excluded."
         ],
         [
-          "What happens when evidence expires?",
-          "Current numeric guidance stops until a reviewed release is active. Historical records remain labeled separately."
+          "What happens if the automatic duty data expires?",
+          "Current numeric guidance stops until a reviewed release is active. Historical records stay separate. You can still compare your own quotes."
         ],
         [
           "Is TariffShield free?",
@@ -324,15 +325,13 @@
         }
       ],
       "showAvailabilityNotice": false,
-      "homeHeadline": "Review duties and margins for U.S. quartz surface products.",
+      "homeHeadline": "Check the margin before you change a price.",
       "scopeNote": "Current coverage: ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins. Product scope, manufacturing origin, AD/CVD treatment and quota disposition must be reviewed. Unsupported or incomplete inputs produce no estimate.",
-      "homePreview": "<strong>Reviewed filing facts</strong><div><span>Catalog scan</span><b>Review facts</b></div><div><span>Unknown products</span><b>Need review</b></div><div><span>Scenarios</span><b>Unsaved</b></div><div><span>Price updates</span><b>Confirm amounts</b></div>",
-      "homePreviewLabel": "Illustrative workflow",
-      "planCoverageNote": "Custom rate overrides and broad multi-market analysis remain unavailable.",
-      "setupDescription": "Scan your catalog → review complete filing facts and costs → calculate, compare or confirm an action.",
+      "planCoverageNote": "Your own rate or quote can help you plan across markets. It cannot override a reviewed automatic duty rate.",
+      "setupDescription": "",
       "screenshotNotice": "The released TariffShield catalog interface, rendered offline with a fictional quartz slab. The two views show the same variant before and after selecting Review filing facts.",
-      "walkthroughTitle": "What happens when a quartz slab has no country of origin?",
-      "walkthroughDescription": "Follow the fictional slab from its catalog row to its filing facts. These website examples use the released interface with synthetic data.",
+      "walkthroughTitle": "What happens when a slab has no origin on file?",
+      "walkthroughDescription": "The catalog flags missing evidence before displaying any automatic estimate.",
       "demo": [
         [
           "Read the coverage warning",
@@ -343,19 +342,22 @@
           "Check which facts Shopify supplied. Obtain the missing origin and exact classification from your records and customs professional before using them."
         ]
       ],
-      "previewCaption": "Illustrative workflow for a supported U.S. quartz entry.",
       "copyApprovedAt": "2026-10-05",
-      "ctaLabel": "View TariffShield on Shopify",
-      "pricingChecked": "December 21, 2026",
+      "pricingChecked": "December 26, 2026",
       "heroScreenshot": {
         "caption": "A fictional quartz slab in the released catalog interface.",
         "link": "#walkthrough",
         "linkText": "See which filing facts are missing"
       },
       "pricingHeading": "TariffShield is free.",
-      "pricingDescription": "All supported features are included, regardless of catalog size.",
+      "pricingDescription": "Compare quotes, review coverage and check prices without a subscription or a variant limit.",
       "termsLabel": "terms of service",
-      "pricingNavLabel": "Pricing"
+      "pricingNavLabel": "Pricing",
+      "pageTitle": "TariffShield | Import costs and margins for Shopify",
+      "metaDescription": "Compare supplier rates and broker quotes against your Shopify margins. Review the limits of automatic duty estimates for supported U.S. quartz imports.",
+      "outcome": "Protect margins",
+      "scenario": "Your supplier’s quote changed. Should your price?",
+      "nextTitle": "Put a quote to the test."
     },
     {
       "slug": "shelflife",
@@ -364,17 +366,17 @@
       "listingName": "ShelfLife: Expiry Date Tracker",
       "icon": "/assets/icons/shelflife-suite.png",
       "iconAlt": "ShelfLife app icon showing product shelves inside a countdown ring",
-      "headline": "Track batch expiry dates in Shopify and see which lot to pick first.",
-      "description": "Keep expiry dates, batches, suppliers, and locations together. Review stock at risk, plan what to pick first, and keep traceability records close at hand.",
-      "summary": "Track batches and expiry risk, with picking guidance and supplier records.",
+      "headline": "Know which lot to pick first.",
+      "description": "Track expiry dates by batch in Shopify. Check what’s at risk, pick the earliest eligible lot at each location and choose when to get an alert.",
+      "summary": "Track expiry dates by lot, find at-risk stock and pick the right batch at each location.",
       "homeFeatures": [
         "Batch, lot, and expiry tracking",
         "Opt-in alerts and weekly digests",
         "FEFO picking guidance and CSV tools"
       ],
       "priceSummary": "Free to use · Unlimited batches",
-      "trialSummary": "All supported features included",
-      "workflowTitle": "From batch records to the next stock decision.",
+      "trialSummary": "Your team keeps batch quantities up to date.",
+      "workflowTitle": "From the receiving dock to the picking list.",
       "features": [
         [
           "Keep batch details together",
@@ -411,8 +413,8 @@
           "After saving your batches, open the FEFO picking view. For lots at the same location, pick the eligible lot with the earliest expiry date. Update lot quantities as stock moves or is sold."
         ],
         [
-          "Choose the tools you need",
-          "Turn on optional alerts and explore FEFO guidance, CSV tools, and supplier reporting."
+          "Set an alert window",
+          "Opt in to alerts or a weekly digest. Choose timing that leaves your team enough time to act on a short-dated batch."
         ]
       ],
       "plans": [
@@ -453,11 +455,11 @@
         ],
         [
           "Can I use ShelfLife during a recall?",
-          "Batch, supplier, and traceability records can help you investigate affected stock. Their usefulness depends on the records you maintain; you remain responsible for recall decisions and execution."
+          "Batch, supplier, and traceability records can help you investigate affected stock. Their usefulness depends on the records you maintain. You remain responsible for recall decisions and execution."
         ],
         [
           "What happens to my data when I uninstall?",
-          "Uninstall starts cleanup of your batch, settings, alert, session, and measurement records. Limited protected identifiers can remain to prevent delayed work from recreating erased data. Use available cleanup controls for Shopify-hosted copies while the app is still installed; after uninstall it no longer has Shopify Admin access. Our privacy policy explains these boundaries."
+          "Uninstall starts cleanup of your batch, settings, alert, session, and measurement records. Limited protected identifiers can remain to prevent delayed work from recreating erased data. Use available cleanup controls for Shopify-hosted copies while the app is still installed. After uninstall it no longer has Shopify Admin access. Our privacy policy explains these boundaries."
         ]
       ],
       "guide": "/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example",
@@ -488,11 +490,37 @@
           "source": "https://cdn.shopify.com/app-store/listing_images/9f075409fec94fc71617d972198910b1/desktop_screenshot/CK3z_YfQnZYDEAE=.png?height=720&width=1280"
         }
       ],
-      "pricingHeading": "All supported features are free.",
-      "pricingDescription": "Use the available tools without a subscription charge.",
-      "pricingChecked": "September 30, 2026",
-      "homeHeadline": "Know what expires next.",
-      "screenshotNotice": "The published ShelfLife listing illustrates CSV validation and picking guidance. The worked guide uses a separate two-lot sample you can download."
+      "pricingHeading": "Unlimited batches, free.",
+      "pricingDescription": "Keep batch records, check expiry dates and choose your alerts with no subscription charge.",
+      "pricingChecked": "December 26, 2026",
+      "homeHeadline": "Keep dated inventory moving.",
+      "screenshotNotice": "The published ShelfLife listing illustrates CSV validation and picking guidance. The worked guide uses a separate two-lot sample you can download.",
+      "pageTitle": "ShelfLife | Expiry dates and batch tracking for Shopify",
+      "metaDescription": "Track expiry dates by lot, import batches from CSV and see which stock to pick first at each location. ShelfLife is free for unlimited batches on Shopify.",
+      "walkthroughTitle": "See an expiry date put to work.",
+      "walkthroughDescription": "Follow a batch from the first CSV import to the picking queue and risk report.",
+      "demo": [
+        [
+          "Check the import",
+          "Match one row to each batch. Fix quantity or SKU errors before you save."
+        ],
+        [
+          "Find the next lot",
+          "The first-expiry, first-out (FEFO) queue puts the eligible lot with the earliest expiry first."
+        ],
+        [
+          "Review the risk",
+          "Check what’s approaching expiry and decide which stock needs attention."
+        ],
+        [
+          "Look up a batch",
+          "Review the lot, quantity and dates behind an inventory record."
+        ]
+      ],
+      "outcome": "Track expiry dates",
+      "scenario": "Two lots share a shelf. One expires sooner.",
+      "nextTitle": "Start with the next delivery.",
+      "setupDescription": ""
     },
     {
       "slug": "storechronicle",
@@ -501,10 +529,10 @@
       "listing": "https://apps.shopify.com/storechangelog",
       "icon": "/assets/icons/storechronicle-suite.png",
       "iconAlt": "StoreChronicle logo",
-      "headline": "See when a Shopify product price changed and what it was before.",
-      "description": "Review supported Shopify store changes, retained before-and-after values, and the evidence available for selective restoration. All available features are free; additional access, configuration, and confirmation still apply.",
-      "summary": "Keep supported store change history, review retained values, and assess selective restoration.",
-      "homeHeadline": "Keep the context.",
+      "headline": "A price changed. What happened?",
+      "description": "Search your Shopify change history. Compare recorded values, flag updates that need review and preview a previous price when the evidence is available.",
+      "summary": "Trace price and product edits, compare recorded values and preview eligible restorations.",
+      "homeHeadline": "Investigate store changes.",
       "homeFeatures": [
         "Supported store change history",
         "Review rules and selective restoration",
@@ -512,58 +540,58 @@
       ],
       "priceSummary": "Free — all available features included",
       "trialSummary": "No app subscription charge",
-      "workflowTitle": "Every change has a story.",
+      "workflowTitle": "Give your team a record to check.",
       "features": [
         [
           "Find the change",
-          "Search and filter supported product, price, collection, and other configured store records. Tracking starts after setup and cannot recreate missing earlier history."
+          "Search recorded product, price, inventory and collection updates. Filter history to the affected item and time."
         ],
         [
-          "Understand the context",
-          "Inspect retained before-and-after values and flag matching changes with review rules. Optional Shopify-reported activity labels are not verified staff identities."
+          "Compare captured values",
+          "Review the before and after values when both are available. If the actor is unknown, the record says so."
         ],
         [
-          "Assess selective restoration",
-          "Review the retained evidence and eligibility before explicitly confirming supported field restoration. Not every change can be reversed."
+          "Flag important edits",
+          "Set review rules and opt in to alerts. Additional observations depend on the Shopify access you grant and what you connect."
         ],
         [
-          "Configure wider coverage",
-          "Inventory, order summaries, pages, and themes require the relevant Shopify access, privacy admission, or configured observations. Delays and gaps remain visible."
+          "Preview a previous value",
+          "Check an eligible field against retained evidence. Verify the live value first because a newer edit may have changed it again."
         ],
         [
-          "Export retained history",
-          "Use formula-safe CSV exports or the read-only API. The API shares a limit of 100 requests per hour per installation."
+          "See where history has gaps",
+          "Tracking starts after setup. Permissions, delays and missed observations can leave gaps in the record."
         ],
         [
-          "Choose optional notifications",
-          "Configure supported monitoring, review rules, email, Slack, Discord, and summaries where available. Notifications require service setup and merchant opt-in."
+          "Share the evidence",
+          "Export filtered records as CSV or use the read-only API for up to 100 requests per hour per installation."
         ]
       ],
       "steps": [
         [
-          "Install from Shopify",
-          "Install StoreChronicle from its Shopify App Store listing. All available features are included with no app subscription charge."
+          "Choose what to track",
+          "Review Shopify permissions and privacy settings, then connect the resources you need."
         ],
         [
-          "Configure your coverage",
-          "Review Shopify permissions and privacy settings, then enable the supported tracking and observations your store needs."
+          "Set a review rule",
+          "Choose the edits that warrant a closer look. Decide if you’d like optional alerts."
         ],
         [
-          "Review and decide",
-          "Inspect recorded changes and gaps. Confirm any eligible restoration separately, and deliberately opt in to optional notifications."
+          "Investigate a change",
+          "Compare the retained values with your current store. Check the time against promotions or imports before taking action."
         ]
       ],
       "demo": [
         [
-          "Find the recorded price change",
-          "The medium Canvas Tee moved from USD 48 to USD 36 at 10:15 UTC. The event is labeled as a product update. The person responsible is unknown."
+          "Find the price change",
+          "At 10:15 UTC, the medium Canvas Tee went from USD 48 to USD 36. Shopify recorded a product update. The actor is unknown."
         ],
         [
-          "Review an eligible restoration",
-          "The preview compares the current USD 36 with the retained USD 48. Check for later edits and review the proposed value before confirming any price change."
+          "Preview the previous price",
+          "Check whether the variant still costs USD 36. In this example USD 48 is available for a read-only preview."
         ]
       ],
-      "walkthroughDescription": "Follow a recorded variant price change from event details to a read-only restoration preview. Both screens use fictional store data in the released StoreChronicle interface.",
+      "walkthroughDescription": "See what the event tells you and what you still need to verify.",
       "plans": [
         {
           "name": "Free",
@@ -572,19 +600,16 @@
           "alternate": null,
           "trialDays": 0,
           "features": [
-            "All available supported features included",
-            "Store history and review rules",
-            "Selective restoration with retained evidence",
-            "Configured content monitoring and optional notifications",
-            "CSV export and read-only API: 100 requests/hour",
-            "Ordinary history has no automatic age expiry while installed",
-            "Activity and restoration evidence: up to 120 days"
+            "Searchable change history and review rules",
+            "Optional monitoring and alerts",
+            "Eligible field restoration previews",
+            "CSV export and read-only API"
           ]
         }
       ],
       "pricingHeading": "All available features, free.",
-      "pricingDescription": "No app subscription charge. Shopify access, privacy settings, service configuration, merchant opt-in, and explicit restoration confirmations still apply.",
-      "pricingChecked": "October 13, 2026",
+      "pricingDescription": "Search history, set review rules and export records. What you can see depends on permissions and the evidence your store has retained.",
+      "pricingChecked": "December 26, 2026",
       "faqs": [
         [
           "Is StoreChronicle available on the Shopify App Store?",
@@ -592,7 +617,7 @@
         ],
         [
           "What does Free include?",
-          "All available supported features, including store history, review rules, CSV export, a read-only API, selective restoration, configured content monitoring, and optional notifications. Required access, privacy setup, service configuration, opt-in, and staff confirmations still apply."
+          "Searchable history, review rules, CSV export, a read-only API, supported field previews, configured monitoring and optional notifications. Access depends on permissions, privacy settings and configuration."
         ],
         [
           "Does StoreChronicle identify exactly who made a change?",
@@ -600,19 +625,19 @@
         ],
         [
           "Can I roll back my entire Shopify store?",
-          "No. StoreChronicle is not a whole-store backup or disaster-recovery service. Selective restoration is limited to eligible retained fields, requires Shopify permissions and explicit confirmation, and cannot reverse every downstream effect. Order and theme restoration are not offered."
+          "No. StoreChronicle can preview selected fields when retained evidence supports it. Any available restoration requires the appropriate permissions and confirmation. Orders, themes and downstream effects cannot be rolled back as a group."
         ],
         [
           "Does it record every change in real time?",
-          "No. Supported Shopify events and configured observations provide evidence, but delays, outages, access restrictions, and observation intervals can leave gaps. Tracking starts after setup; missing history is not presented as complete."
+          "No. Supported Shopify events and configured observations provide evidence, but delays, outages, access restrictions, and observation intervals can leave gaps. Tracking starts after setup. Missing history is not presented as complete."
         ],
         [
           "How long is history retained?",
-          "Ordinary history has no automatic age-based expiry while installed. Activity and restoration evidence are retained for up to 120 days. Shorter store settings, uninstall cleanup, and privacy erasure take precedence; expired evidence cannot be restored."
+          "Ordinary history has no automatic age-based expiry while installed. Activity and restoration evidence are retained for up to 120 days. Shorter store settings, uninstall cleanup, and privacy erasure take precedence. Expired evidence cannot be restored."
         ],
         [
           "Can I export my history?",
-          "Free includes formula-safe CSV export and a read-only API with a shared limit of 100 requests per hour per installation. Exports cover available retained records; a multi-part export is not an atomic whole-store snapshot."
+          "Free includes formula-safe CSV export and a read-only API with a shared limit of 100 requests per hour per installation. Exports cover available retained records. A multi-part export is not an atomic whole-store snapshot."
         ],
         [
           "What happens when I uninstall?",
@@ -621,9 +646,6 @@
       ],
       "guide": "/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/#price-investigation",
       "guideLabel": "Investigate an example Shopify price change",
-      "previewTitle": "Store change history",
-      "previewCaption": "Illustrative overview · Example data.",
-      "homePreview": "<strong>Store change history</strong><div><span>Product price</span><b>Review values</b></div><div><span>Collections</span><b>View changes</b></div><div><span>Recovery</span><b>Check eligibility</b></div>",
       "termsLabel": "app terms",
       "detailsFile": "data/storechronicle-details.inc",
       "screenshotNotice": "These screens show the released StoreChronicle interface running offline with fictional store data. The variant identifier is masked in the event details.",
@@ -651,7 +673,14 @@
         "caption": "Event details from the released interface with fictional prices.",
         "link": "#price-restoration-preview",
         "linkText": "Review the restoration preview"
-      }
+      },
+      "pageTitle": "StoreChronicle | Shopify change history and price tracking",
+      "metaDescription": "Investigate Shopify price, product, inventory and collection changes. Compare recorded values, flag important updates and preview eligible field restorations.",
+      "walkthroughTitle": "Follow a price change from $48 to $36.",
+      "outcome": "Investigate changes",
+      "scenario": "A price dropped overnight. Where did it start?",
+      "nextTitle": "Start recording changes.",
+      "setupDescription": ""
     }
   ],
   "unlistedApps": [

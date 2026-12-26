@@ -1,0 +1,159 @@
+.worksheet {
+  padding: clamp(16px, 3.3vw, 40px);
+  margin: 2em 0 2.4em;
+  background: #fffaf1;
+  border: 1px solid #c9cebc;
+  border-radius: var(--radius);
+  box-shadow: 0 9px 20px #1e2d1907;
+  color: #163a40;
+  font-size: 1.03rem;
+  line-height: 1.58;
+  container-type: inline-size;
+}
+body[data-view] .worksheet h2 {
+  margin: 0.6em 0 0.5em;
+  font-size: clamp(1.53rem, 4.2cqi, 1.96rem);
+  scroll-margin-block-start: calc(var(--bar-height) + 72px);
+}
+body[data-view] .worksheet p {
+  margin: 0.65em 0 1.35em;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--sea);
+  font-size: 0.92rem;
+  font-weight: 780;
+}
+.sheet-head span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.sheet-head span::before {
+  content: '';
+  display: inline-block;
+  width: 23px;
+  height: 2px;
+  background: currentColor;
+}
+.sheet-head button {
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.sheet-head button:hover {
+  color: var(--ink);
+}
+.sheet-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+.sheet-fields > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: end;
+}
+.sheet-fields label {
+  font-size: 1rem;
+  font-weight: 710;
+  line-height: 1.45;
+}
+.sheet-fields input {
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.14rem;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  border-radius: 8px;
+  background: white;
+  padding: 10px 14px;
+  margin-top: 6px;
+  border: 1px solid #698078;
+}
+.sheet-fields input[aria-invalid] {
+  border-color: #ae4124;
+  box-shadow: 0 0 0 1px #ae4124;
+}
+.sheet-full {
+  grid-column: 1/-1;
+}
+.sheet-fields span {
+  margin-top: 6px;
+  font-size: 0.94rem;
+}
+.sheet-result {
+  background: #043239;
+  color: #f6f8f0;
+  border-radius: 12px;
+  padding: clamp(18px, 4cqi, 26px);
+  margin-top: 24px;
+}
+.sheet-result.is-error {
+  background: #f8dfcd;
+  color: #713012;
+}
+.sheet-result span {
+  display: block;
+  font-size: 1rem;
+}
+.sheet-result span:first-child {
+  font-weight: 715;
+  margin-bottom: 6px;
+}
+.sheet-result b {
+  display: block;
+  color: #81f1cf;
+  font-size: clamp(1.67rem, 6cqi, 2.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  font-weight: 735;
+  margin-bottom: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-result b:empty {
+  display: none;
+}
+body[data-view] .worksheet .sheet-note {
+  margin: 18px 0 0;
+  font-size: 0.94rem;
+}
+@container (max-width:420px) {
+  .sheet-fields {
+    gap: 13px;
+  }
+  .sheet-fields input {
+    padding: 8px 10px;
+  }
+}
+@container (max-width:265px) {
+  .sheet-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@media print {
+  .worksheet {
+    break-inside: avoid;
+  }
+  .sheet-result,
+  .sheet-result b {
+    background: white;
+    color: #111;
+  }
+  .sheet-head button {
+    display: none;
+  }
+}

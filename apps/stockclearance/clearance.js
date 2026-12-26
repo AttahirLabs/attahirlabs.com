@@ -1,5 +1,24 @@
 // Sample prices and arithmetic only. No persistence or store access.
 (() => {
+  // The tour can pass one of three fictional variants into the first example.
+  // Keep the merchant's store, browser storage and free text out of the demo.
+  const requested = new URLSearchParams(location.search).getAll('size');
+  if (requested.length === 1 && ['S','L'].includes(requested[0])) {
+    const size = requested[0];
+    const panel = document.getElementById('demo-panel-0');
+    panel.querySelector('.sample-knit strong').textContent = size;
+    panel.querySelector('.sub').textContent = size==='L' ? 'Only large is slow to sell' : 'Only small is slow to sell';
+    panel.querySelector('.info').textContent = 'Only '+size+' goes on sale. The other two sizes stay at $48.';
+    for (const row of panel.querySelectorAll('tbody tr')) {
+      const selected = row.cells[0].textContent === size;
+      if (selected) row.dataset.original = '48';
+      else delete row.dataset.original;
+      row.cells[2].textContent = selected ? '$36' : '$48';
+      row.cells[3].textContent = selected ? '25%' : 'None';
+      row.cells[3].toggleAttribute('data-percent', selected);
+    }
+  }
+
   for (const group of document.querySelectorAll('.sc .values')) {
     const panel = group.closest('[data-panel]');
     group.addEventListener('click', event => {
@@ -9,7 +28,8 @@
       for (const option of group.children) option.setAttribute('aria-pressed', String(option === button));
       for (const row of panel.querySelectorAll('tr[data-original]')) {
         const cells = row.cells;
-        cells[2].textContent = '$' + Number(row.dataset.original) * (100 - percent) / 100;
+        const price = Number(row.dataset.original) * (100 - percent) / 100;
+        cells[2].textContent = '$' + (Number.isInteger(price) ? price : price.toFixed(2));
         if (cells[0].hasAttribute('data-age')) cells[0].textContent = button.textContent;
         if (cells[3].hasAttribute('data-percent')) cells[3].textContent = percent + '%';
       }
@@ -42,6 +62,6 @@
   }
   calc.addEventListener('input',update);
   update();
-  calc.hidden = false;
+  calc.querySelector('.calc-fields').hidden = false;
   document.querySelector('a[href="#calculator"]').hidden = false;
 })();

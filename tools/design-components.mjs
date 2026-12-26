@@ -1,15 +1,50 @@
-// Shared, server-rendered design elements. No client framework required.
-export const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const productNav = p => `<nav class="product-nav" aria-label="Primary"><div class="nav-inner"><a class="product-brand" href="/apps/${p.slug}/"><img src="${p.icon}" alt="" width="42" height="42"><span>${p.name}<small>by Attahir Labs</small></span></a><ul class="nav-links"><li><a href="#features">Product</a></li><li><a href="#setup">How it works</a></li><li><a class="product-nav-action" href="#${p.listing?'pricing':'notify'}">${p.listing?escapeHTML(p.pricingNavLabel || 'Plans'):'Get notified'}</a></li><li><a href="/contact.html">Support</a></li><li><a href="/apps/">All apps ↗</a></li></ul></div></nav>`;
-export const productFooter = p => `<footer class="product-footer"><div class="footer-inner"><a class="product-brand" href="/apps/${p.slug}/"><img src="${p.icon}" alt="" width="42" height="42"><span>${p.name}<small>by Attahir Labs</small></span></a><ul class="footer-links"><li><a href="/">Attahir Labs</a></li><li><a href="/apps/">Apps</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html#${p.listing?p.slug:'release-notifications'}">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div></footer>`;
-export const scenes = {stockclearance:'stockclearance',tariffshield:'tariffshield',shelflife:'shelflife',accessshield:'accessshield',storechronicle:'storechronicle',warrantytracker:'warrantytracker'};
-export const scene = (p, content) => `<div class="product-stage" data-depth-scene><img class="stage-backdrop" data-depth="0.055" src="/assets/studio/${p.slug==='shelflife'?'shelflife-stage':'commerce-stage'}.webp" alt="" width="1400" height="933" fetchpriority="high"><div class="stage-interface" data-depth="-0.025">${content}</div></div>`;
+// Static product components. Each step and its explanation remain available without JS.
+export const escapeHTML = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
 function examplePanel(step) {
-  const code = step.code ? `<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${escapeHTML(step.code)}</code></pre>` : '';
-  const reply = step.reply ? `<p><strong>What support can say</strong><br>“${escapeHTML(step.reply)}”</p>` : '';
+  const code = step.code ? `<pre><code>${escapeHTML(step.code)}</code></pre>` : '';
+  const reply = step.reply
+    ? `<p><strong>What support can say</strong><br>“${escapeHTML(step.reply)}”</p>`
+    : '';
   return `<div class="concept-step"><h3>${escapeHTML(step.title)}</h3><p>${escapeHTML(step.text)}</p>${code}${reply}</div>`;
 }
+export function productHeading(p) {
+  return `<div class="product-brand"><img class="${p.slug === 'shelflife' ? 'shelflife-hero-icon' : 'product-icon'}" src="${p.icon}" alt="${escapeHTML(p.iconAlt || '')}" width="48" height="48"><span>${escapeHTML(p.name)}</span></div>`;
+}
 export function walkthrough(p) {
- const items=p.demo || p.steps;
- return `<section class="walkthrough" id="walkthrough"><div class="container"><div class="section-head"><div class="section-kicker">A clearer way to work</div><h2>${escapeHTML(p.walkthroughTitle || (p.availabilityNotice?'Historical workflow preview':'One decision at a time.'))}</h2><p class="section-copy">${escapeHTML(p.walkthroughDescription || (p.availabilityNotice?'These screenshots show a historical interface. Current calculations and price actions are paused.':`Explore the workflow. ${p.listing?'Screenshots show example data.':'Illustrative workflow for an app in development.'}`))}</p></div><div class="demo" data-demo><div class="demo-controls" role="group" aria-label="Explore ${p.name} workflow">${items.map(([h,t],i)=>`<button type="button" data-step="${i}" aria-pressed="${i===0}" aria-controls="demo-panel-${i}"><span class="demo-number">0${i+1}</span><span><strong>${escapeHTML(h)}</strong><span>${escapeHTML(t)}</span></span><span aria-hidden="true">↗</span></button>`).join('')}</div><div class="demo-panels">${items.map(([h,t],i)=>`<figure id="demo-panel-${i}" class="demo-panel" data-panel="${i}">${p.screenshots?`<img src="${p.screenshots[p.walkthroughScreenshotIndices?.[i] ?? i].src}" alt="${escapeHTML(p.screenshots[p.walkthroughScreenshotIndices?.[i] ?? i].alt)}" width="${p.screenshots[p.walkthroughScreenshotIndices?.[i] ?? i].width || 1280}" height="${p.screenshots[p.walkthroughScreenshotIndices?.[i] ?? i].height || 720}" loading="lazy">`:p.exampleSteps ? examplePanel(p.exampleSteps[i]) : `<div class="concept-step"><span class="concept-icon" aria-hidden="true">${['◎','⌕','✓'][i]}</span><p class="section-kicker">${p.name} · Step ${i+1}</p><h3>${escapeHTML(h)}</h3><p>${escapeHTML(t)}</p><div class="concept-track" aria-hidden="true"><i></i><i></i><i></i></div></div>`}<figcaption>${p.screenshots?escapeHTML(p.screenshots[p.walkthroughScreenshotIndices?.[i] ?? i].alt):'Illustrative example · App in development'}</figcaption></figure>`).join('')}</div></div>${p.notifyLabel ? `<p class="button-row"><a class="btn btn-primary" href="#notify">${escapeHTML(p.notifyLabel)}</a></p>` : ''}</div></section>`;
+  const items = p.demo || p.steps;
+  const panels = items
+    .map(([heading, body], i) => {
+      const screen = p.screenshots?.[i];
+      const view = screen
+        ? `<a href="${screen.src}" target="_blank" rel="noopener"><img src="${screen.src}" alt="${escapeHTML(screen.alt)}" width="${screen.width || 1280}" height="${screen.height || 720}" loading="lazy"></a>`
+        : examplePanel(p.exampleSteps[i]);
+      const context = screen
+        ? i === 0 && p.heroScreenshot
+          ? p.heroScreenshot.caption
+          : screen.alt
+        : 'Illustrative example · App in development';
+      return `<figure id="demo-panel-${i}" class="demo-panel${i === 0 ? ' product-shot' : ''}" data-panel="${i}">
+      <p class="step-copy"><strong>${escapeHTML(heading)}</strong> ${escapeHTML(body)}</p>
+      ${view}<figcaption>${escapeHTML(context)}</figcaption>
+    </figure>`;
+    })
+    .join('\n');
+  return `<section class="walkthrough" id="walkthrough"><div class="container"${p.screenshots ? ' id="screenshots"' : ''}>
+    <div class="section-head"><div class="al-kicker">${p.listing ? 'Inside the app' : 'Worked example'}</div>
+      <h2>${escapeHTML(p.walkthroughTitle)}</h2>
+      <p class="section-copy">${escapeHTML(p.walkthroughDescription)}</p>
+    </div>
+    <div class="demo" data-demo>
+      <div class="demo-controls" role="group" aria-label="Explore ${p.name} workflow">
+        ${items.map(([h, t], i) => `<button type="button" data-step="${i}" aria-pressed="${i === 0}" aria-controls="demo-panel-${i}"><span class="demo-number">0${i + 1}</span><span><strong>${escapeHTML(h)}</strong><span>${escapeHTML(t)}</span></span></button>`).join('\n')}
+      </div>
+      <div class="demo-panels">${panels}</div>
+    </div>
+    ${p.screenshots ? `<p class="image-note">${escapeHTML(p.screenshotNotice || 'Screenshots show example data from the Shopify listing.')} Select an image to enlarge it.</p>` : ''}
+    ${p.notifyLabel ? `<p class="button-row"><a class="al-link" href="#notify">${escapeHTML(p.notifyLabel)}</a></p>` : ''}
+  </div></section>`;
 }

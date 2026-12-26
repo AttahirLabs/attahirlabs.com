@@ -60,12 +60,23 @@
     return Math.round((value + Number.EPSILON) * 100) / 100;
   }
 
+  function factor(id, units) {
+    return units === 'metric' ? (id === 'weight' ? .45359237 : 2.54) : 1;
+  }
+  function toImperial(id, value, units) {
+    // Do not charge a whole extra pound for floating point rounding at a boundary.
+    return Number((value / factor(id, units)).toPrecision(14));
+  }
+  function fromImperial(id, value, units) {
+    return value * factor(id, units);
+  }
+
   function dimensionalWeight({ length, width, height }) {
     const l = Math.max(0, toNumber(length));
     const w = Math.max(0, toNumber(width));
     const h = Math.max(0, toNumber(height));
     if (!l || !w || !h) return 0;
-    return Math.ceil((l * w * h) / DIMENSIONAL_DIVISOR);
+    return Math.ceil(Number(((l * w * h) / DIMENSIONAL_DIVISOR).toPrecision(14)));
   }
 
   function billableWeight(input) {
@@ -121,6 +132,8 @@
     HANDLING_BUFFER,
     ZONES,
     SPEED_PREFERENCES,
+    toImperial,
+    fromImperial,
     dimensionalWeight,
     billableWeight,
     selectZone,

@@ -1,166 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#041824">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://duty-calc-api-production.up.railway.app https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
-    <script src="/assets/analytics.js"></script>
-    <title>Free US Import Duty Calculator: Signed HTSUS &amp; Chapter 99 Estimate | Attahir Labs</title>
-    <meta name="description" content="Calculate a supported US import-duty estimate from exact caller-supplied HTSUS, MFN, customs-value, and Chapter 99 inputs using signed reviewed tariff authority.">
+    <script src="/assets/analytics.js" defer></script>
+    <title>US Import Duty Calculator &amp; Quartz Checklist | Attahir Labs</title>
+    <meta name="description" content="Estimates are paused. Use the printable checklist to gather the product, classification and entry details for a U.S. quartz import review with your broker.">
     <link rel="canonical" href="https://attahirlabs.com/duty/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"US Import Duty Calculator","url":"https://attahirlabs.com/duty/","description":"Supported US import-duty planning estimates from exact caller-supplied HTSUS, MFN, customs-value, and Chapter 99 inputs under signed reviewed authority.","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Attahir Labs","url":"https://attahirlabs.com"}}</script>
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
-            --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8;
-            --green: #10b981; --red: #ef4444; --amber: #f59e0b;
-            --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0;
-            --gray-500: #64748b; --gray-700: #334155; --radius: 12px;
-        }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #102a36; line-height: 1.6; background: #f7f8f4; }
-
-        /* NAV — matches attahirlabs.com exactly */
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; transition: color 0.15s; }
-        .nav-links a:hover { color: var(--white); }
-
-        /* HERO */
-        .hero { text-align: center; padding: 4rem 1.5rem 2rem; }
-        .hero-badge { display: inline-block; background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.4); color: #303c87; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.3rem 0.9rem; border-radius: 999px; margin-bottom: 1rem; }
-        .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
-        .hero h1 em { font-style: normal; background: linear-gradient(135deg, #303c87, #075c67); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { font-size: 1.05rem; color: #526570; max-width: 550px; margin: 0 auto; }
-
-        /* CALCULATOR */
-        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
-        .accuracy-panel { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.45); border-radius: var(--radius); padding: 1.15rem 1.25rem; margin-bottom: 1.5rem; }
-        .accuracy-panel h2 { color: #704000; font-size: 1rem; margin-bottom: 0.45rem; }
-        .accuracy-panel p { color: #523b1c; font-size: 0.88rem; margin-top: 0.35rem; }
-        .accuracy-panel strong { color: #432b14; }
-        .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-        .card { min-width: 0; overflow-wrap: anywhere; background: #ffffff; border: 1px solid #d5e2e3; border-radius: var(--radius); padding: 1.5rem; }
-        .card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
-        label { display: block; font-size: 0.85rem; color: #526570; margin-bottom: 0.3rem; }
-        select, input[type="number"], input[type="text"] { min-width: 0; width: 100%; background: #ffffff; border: 1px solid #b5c6cc; border-radius: 8px; padding: 0.65rem 0.75rem; color: #102a36; font-size: 0.95rem; margin-bottom: 0.75rem; outline: none; }
-        input::placeholder { color: #526570; opacity: 1; }
-        select:focus, input:focus { border-color: var(--indigo); }
-        .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-        .input-note { color: #526570; font-size: 0.78rem; margin: -0.2rem 0 0.9rem; }
-        .error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #9f1c1c; font-size: 0.85rem; border-radius: 8px; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; display: none; }
-        .btn { width: 100%; background: #075c67; color: var(--white); font-weight: 600; font-size: 1rem; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
-        .btn:hover { background: #102a36; }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        /* RESULTS */
-        .placeholder { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 300px; color: #526570; text-align: center; }
-        .placeholder .icon { font-size: 3rem; margin-bottom: 0.5rem; }
-        .results { display: none; }
-        .result-status { background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.35); border-radius: 8px; color: #303c87; font-size: 0.85rem; font-weight: 700; padding: 0.65rem 0.75rem; margin-bottom: 0.75rem; }
-        .result-status.unavailable { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.4); color: #704000; }
-        .response-metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.75rem; background: #edf5f4; border-radius: 8px; padding: 0.7rem 0.75rem; margin-bottom: 1rem; }
-        .response-metadata span { color: #526570; font-size: 0.72rem; overflow-wrap: anywhere; }
-        .response-metadata strong { color: #102a36; }
-        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
-        .stat { min-width: 0; background: #edf5f4; border-radius: 8px; padding: 0.75rem; text-align: center; }
-        .stat .num { font-size: 1.5rem; font-weight: 800; }
-        .stat .label { font-size: 0.7rem; color: #526570; margin-top: 0.15rem; }
-        .indigo { color: #303c87; }
-        .red { color: #9f1c1c; }
-        .green { color: #075c67; }
-        .breakdown { font-size: 0.9rem; }
-        .breakdown .row-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content); column-gap: 0.75rem; align-items: start; padding: 0.5rem 0; border-bottom: 1px solid #d5e2e3; }
-        .breakdown .row-item > span { min-width: 0; overflow-wrap: anywhere; }
-        .breakdown .row-item > span:last-child { text-align: right; }
-        .breakdown .row-item.provenance { grid-template-columns: minmax(0, 1fr); row-gap: 0.25rem; }
-        .breakdown .row-item.provenance > span:last-child { text-align: left; }
-        .breakdown .row-item.duty { color: #9f1c1c; }
-        .breakdown .row-item.total { font-weight: 700; font-size: 1.05rem; border-bottom: none; padding-top: 0.75rem; }
-        .breakdown .total .green { color: #075c67; }
-        .margin-box { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 8px; padding: 0.75rem; margin-top: 1rem; }
-        .margin-box .title { font-size: 0.85rem; font-weight: 600; color: #704000; }
-        .margin-box .desc { font-size: 0.85rem; color: #523b1c; margin-top: 0.25rem; }
-        .cta-link { display: block; text-align: center; background: #075c67; color: var(--white); padding: 0.65rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-top: 1rem; }
-        .cta-link:hover { background: #102a36; }
-        .disclaimer { font-size: 0.7rem; color: #526570; text-align: center; margin-top: 0.5rem; }
-
-        /* SEO CONTENT */
-        .seo { max-width: 700px; margin: 3rem auto 0; padding: 0 1.5rem; }
-        .seo h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
-        .seo h3 { font-size: 1.1rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        .seo p { color: #526570; font-size: 0.95rem; margin-bottom: 0.75rem; }
-        .seo a { color: #075c67; }
-        .seo strong { color: #102a36; }
-
-        /* FOOTER */
-        footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 2rem 1.5rem; margin-top: 4rem; text-align: center; }
-        footer p { font-size: 0.8rem; color: #d9e8e8; }
-        footer a { color: #d9e8e8; text-decoration: none; }
-
-        @media (max-width: 768px) {
-            .calc-grid { grid-template-columns: 1fr; }
-            .response-metadata { grid-template-columns: 1fr; }
-            .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; }
-            .hero h1 { font-size: 1.8rem; }
-        }
-
-        @media (max-width: 480px) {
-            .stat-grid { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-        }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-</style>
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:title" content="Free US Import Duty Calculator: Signed HTSUS &amp; Chapter 99 Estimate | Attahir Labs">
-    <meta property="og:description" content="Calculate a supported US import-duty estimate from exact caller-supplied HTSUS, MFN, customs-value, and Chapter 99 inputs using signed reviewed tariff authority.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://attahirlabs.com/duty/">
-    <meta property="og:image" content="https://attahirlabs.com/icon-512.png">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "US import duty calculator and quartz checklist", "url": "https://attahirlabs.com/duty/", "description": "Estimates are paused. Use the printable checklist to gather the product, classification and entry details for a U.S. quartz import review with your broker."}</script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/calculators.css?v=20261226">
+<script defer src="/assets/district/site.js?v=20261226"></script>
+<!-- search-metadata -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Attahir Labs">
+<meta property="og:title" content="US Import Duty Calculator &amp; Quartz Checklist | Attahir Labs">
+<meta property="og:description" content="Estimates are paused. Use the printable checklist to gather the product, classification and entry details for a U.S. quartz import review with your broker.">
+<meta property="og:url" content="https://attahirlabs.com/duty/">
+<meta property="og:image" content="https://attahirlabs.com/assets/blog/quartz-countertop-tariffs-2026/read.webp">
+<meta property="og:image:alt" content="Quartz surface samples laid out for review.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US Import Duty Calculator &amp; Quartz Checklist | Attahir Labs">
+<meta name="twitter:description" content="Estimates are paused. Use the printable checklist to gather the product, classification and entry details for a U.S. quartz import review with your broker.">
+<meta name="twitter:image" content="https://attahirlabs.com/assets/blog/quartz-countertop-tariffs-2026/read.webp">
+<meta name="twitter:image:alt" content="Quartz surface samples laid out for review.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://attahirlabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Duty checklist","item":"https://attahirlabs.com/duty/"}]}</script>
+<!-- /search-metadata -->
 </head>
-<body data-page="utility" data-cinematic-site data-cinematic-route="duty">
+<body data-page="utility" data-view="duty">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/" data-analytics-event="tool_to_app_referral" data-analytics-surface="duty_calculator" data-analytics-placement="nav" data-analytics-tool-name="duty_calculator" data-analytics-app-name="tariffshield"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
 
-<div class="hero">
-    <div class="hero-badge">🆓 Free Tool — No Account Needed</div>
-    <h1 data-cinematic-reveal>US Import Duty <em>Calculator</em></h1>
-    <p>Calculate a supported planning estimate using exact caller-supplied HTSUS, MFN, customs-value, and Chapter 99 inputs.</p>
-</div>
-
-<div class="container" data-tariff-authority-state="release-4-active" data-duty-input-contract="us-qsp-ordinary-general-rev20/v3" id="main" role="main">
-    <aside class="accuracy-panel" id="dutyAccuracyNotice" aria-labelledby="dutyAccuracyTitle">
-        <h2 id="dutyAccuracyTitle">Signed authority, narrow scope</h2>
-        <p class="tariff-authority-warning"><strong>Release 4 exact-QSP calculation. Rev20 ordinary General scope.</strong> A number is returned only when the signed reviewed authority matches every required input. Unsupported or incomplete cases remain number-free.</p>
-        <p>You supply the HTSUS classification, base MFN rate, U.S. customs value, and applicable Chapter 99 headings. The tool does not choose or validate those filing facts for you.</p>
-        <p>This is a planning estimate, not a customs classification, liquidation, or legal determination. The <a href="/duty/rates/">legacy country-level table</a> remains historical and contained.</p>
+<main class="calculator-page" id="main" data-tariff-authority-state="review-required" data-duty-input-contract="us-qsp-ordinary-general-rev20/v3">
+  <div class="calculator-heading al-dark">
+    <div class="al-width">
+      <a class="tool-back" href="/tools/">← Free tools</a>
+      <h1 class="al-title">US import duty calculator</h1>
+      <p class="al-lead">Planning a U.S. quartz surface import? Organize your documents for a conversation with your customs broker.</p>
+    </div>
+  </div>
+  <div class="al-width duty-grid">
+    <aside class="card accuracy-panel" id="dutyAccuracyNotice" aria-labelledby="dutyAccuracyTitle">
+      <h2 id="dutyAccuracyTitle">Estimates unavailable</h2>
+      <p class="tariff-authority-warning"><strong>The approved data expired on October 8, 2026.</strong> We’ve paused calculations until a replacement has been reviewed. This page can’t give you a current duty rate or subtotal.</p>
+      <p>Use the <a href="https://hts.usitc.gov/">U.S. Harmonized Tariff Schedule</a> and <a href="https://www.usitc.gov/faq/question/how_do_i_find_harmonized_tariff_schedule_hts.htm">USITC classification guidance</a> as starting points. Confirm the requirements for your entry with a qualified customs professional.</p>
+      <p>The Release 4 exact-QSP calculation required a signed reviewed authority matching the HTSUS classification, base MFN rate, U.S. customs value and Chapter 99 headings. Unsupported or incomplete cases remain number-free.</p>
+      <p>The checklist is a planning aid. It is not a customs classification, liquidation, or legal determination.</p>
     </aside>
+    <!-- Historical contract preserved for offline regression fixtures. No runtime, requests or visitor input. -->
+    <template id="expired-duty-contract">
     <div class="calc-grid">
         <!-- FORM -->
-        <div class="card" data-cinematic-reveal>
+        <div class="card">
             <h2>Enter exact US entry inputs</h2>
             <p class="input-note">Supported scope: ordinary General entry for 6810990020, 6810990040, or 7020006000. Every legal and product fact below is your reviewed declaration.</p>
             <label for="calculationBasis">Calculation basis *</label>
@@ -234,7 +139,7 @@
         </div>
 
         <!-- RESULTS -->
-        <div class="card" data-cinematic-reveal>
+        <div class="card">
             <div class="placeholder" id="placeholder">
                 <div><div class="icon">📦</div><p>Enter the exact filing inputs to check whether Release 4 has active matching coverage.</p></div>
             </div>
@@ -265,28 +170,75 @@
             </div>
         </div>
     </div>
-</div>
+    </template>
+    <section class="card document-list" aria-labelledby="checklist-title">
+      <h2 id="checklist-title">Quartz entry checklist</h2>
+      <p>Tick off the records you have. You don’t need to enter or upload anything. Your selections stay on this page.</p>
+      <div id="progress-row" hidden><progress id="duty-progress" value="0" max="5" aria-label="Documents ready"></progress><span role="status" id="duty-count">0 of 5</span></div>
+      <div class="checks">
+        <label><input type="checkbox" autocomplete="off"><span><strong>Product details</strong>Material composition, product specifications and the supplier’s description.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Manufacturing history</strong>Where the original slab was made and any finishing or processing in other countries.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Entry and value</strong>Entry date, destination, commercial invoice and U.S. customs value. Keep freight and insurance records handy.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Classification</strong>Reviewed HTSUS classification, base MFN rate and any applicable Chapter 99 headings.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Special measures</strong>Your broker’s review of quota treatment, safeguards and any antidumping or countervailing duties.</span></label>
+      </div>
+      <a class="worksheet" href="/assets/apps/tariffshield/quartz-filing-worksheet.txt" download>Download a blank worksheet (TXT)</a>
+      <div class="submit-row" id="checklist-controls" hidden>
+        <button class="al-action dark" id="print-checks" type="button">Print checklist</button>
+        <button class="reset" id="clear-checks" type="button">Clear selections</button>
+      </div>
+    </section>
+  </div>
+  <section class="al-width methods seo" aria-labelledby="scope-title">
+    <div>
+      <p class="al-kicker">Previous coverage</p><h2 class="al-heading" id="scope-title">What did the calculator cover?</h2>
+      <p class="al-lead">The last version covered only a limited set of U.S. quartz surface products (QSP).</p>
+    </div>
+    <div>
+      <h3>Which entries were in scope?</h3>
+      <p>Our previous model covered ordinary General entries under HTSUS 6810990020, 6810990040 and 7020006000. Its Rev20 evidence window ran from October 1 to October 8, 2026. Unsupported or incomplete cases remain number-free.</p>
+      <h3>What did it include?</h3>
+      <p>The model required exact caller-supplied HTSUS, MFN, customs-value and Chapter 99 inputs. The estimated subtotal included customs value, optional freight and insurance, and estimated duty. Shipping and insurance remain outside the customs value in this model. It excluded taxes, brokerage, carrier and processing fees and unsupported tariff programs.</p>
+      <h3>Where can I learn more?</h3>
+      <p><a href="/blog/quartz-countertop-tariffs-2026/#filing-facts">Review the quartz filing checklist</a> or <a href="/blog/how-to-calculate-landed-cost/" data-analytics-event="cta_clicked" data-analytics-surface="duty_calculator" data-analytics-placement="result_cta" data-analytics-destination-type="blog">build a landed cost worksheet</a>. Our <a href="/duty/rates/">historical country table</a> is for reference only.</p>
+      <p>For a Shopify store, <a href="/apps/tariffshield/" data-analytics-event="tool_to_app_referral" data-analytics-surface="duty_calculator" data-analytics-placement="result_cta" data-analytics-app-name="tariffshield">see TariffShield’s scope and limits</a> before reviewing margins.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const fields = Array.from(document.querySelectorAll('.checks input'));
+  const progress = document.getElementById('duty-progress');
+  const count = document.getElementById('duty-count');
+  const clear = document.getElementById('clear-checks');
+  function update() {
+    progress.max = fields.length;
+    progress.value = fields.filter(input => input.checked).length;
+    count.textContent = progress.value + ' of ' + progress.max;
+    clear.disabled = !progress.value;
+  }
+  fields.forEach(input => { input.addEventListener('change', update); });
+  clear.addEventListener('click', () => {
+    fields.forEach(input => { input.checked = false; });
+    update();
+    fields[0].focus();
+  });
+  document.getElementById('print-checks').addEventListener('click', () => window.print());
+  document.getElementById('checklist-controls').hidden = false;
+  document.getElementById('progress-row').hidden = false;
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
 
-<div class="seo">
-    <h2>What this US import duty calculator does</h2>
-    <p>This calculator evaluates exact caller-supplied HTSUS, MFN, customs-value, and Chapter 99 inputs against signed, reviewed Release 4 authority. It returns a supported total rate, estimated duty, line-item authority evidence, and an estimated subtotal only when every required fact matches active QSP coverage.</p>
-    <p>The estimated subtotal is customs value plus optional shipping and insurance plus estimated duty. Shipping and insurance remain outside the customs value in this model. Taxes, brokerage, carrier and processing fees, and unsupported tariff programs are excluded.</p>
-    <h3>Quick answer</h3>
-    <p>Use it only when you already have the entry’s exact U.S. filing inputs. It does not classify goods, select Chapter 99 headings, establish customs value, apply unsupported programs, or make a legal filing determination.</p>
-    <h3>Fail-closed coverage</h3>
-    <p>Incomplete, unsupported, expired, or non-matching inputs return an indeterminate response with no rate, duty, or subtotal. Canada, UAS, and unsupported product or tariff programs are intentionally outside this Release 4 coverage.</p>
-    <h3>Signed reviewed authority</h3>
-    <p>Rev20 source evidence was verified as of October 1, 2026 at 13:05 UTC and expires October 8, 2026 at 13:05 UTC. Exact results require ordinary General entry, reviewed subject-QSP scope, original slab provenance, AD/CVD review and quota evidence when applicable. These are caller declarations, not an independent legal verification by this tool.</p>
-    <p>Every calculated response identifies its ruleset, signed release record, evidence window, active coverage slices, and source-backed line items so the result can be traced to the exact authority used.</p>
-    <p><a href="/duty/rates/">Browse the historical planning table →</a><br><a href="/blog/quartz-countertop-tariffs-2026/">Read the quartz safeguard guide →</a><br><a href="/blog/us-drone-tariffs-2026/">Read the UAS Section 232 guide →</a><br><a href="/blog/de-minimis-threshold-2026/">Read the US de minimis guide →</a></p>
-</div>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 
-<footer>
-    <p>&copy; 2026 Attahir Labs. Planning estimates only — verify classification, valuation, headings, and the final entry with authoritative sources and a qualified customs professional.</p>
-    <p style="margin-top:0.5rem"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@attahirlabs.com">Contact</a></p>
-<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
-
-<script src="/duty/rev22-quote.js?v=rev22-unbound-preparation"></script>
-<script src="/duty/calculator.js?v=20261031-rev22-preparation"></script>
 </body>
 </html>

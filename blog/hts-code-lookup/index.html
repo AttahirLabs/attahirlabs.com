@@ -1,183 +1,147 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;" http-equiv="Content-Security-Policy"/>
-    <script src="/assets/analytics.js"></script>
-<title>HTS Code Lookup in 2026: Base Classification Plus Chapter 99 Checks | Attahir Labs</title>
-<meta name="description" content="Use the current HTS and CBP rulings, then evaluate each event-specific Chapter 99 measure and exception.">
-<meta property="og:title" content="HTS Code Lookup in 2026: Base Classification Plus Chapter 99 Checks">
-<meta property="og:description" content="Use the current HTS and CBP rulings, then evaluate each event-specific Chapter 99 measure and exception.">
-<meta content="article" property="og:type"/>
-<meta property="og:url" content="https://attahirlabs.com/blog/hts-code-lookup/">
-<meta content="https://attahirlabs.com/assets/blog/hts-code-lookup/hero.jpg" property="og:image"/>
-<meta content="1536" property="og:image:width"/>
-<meta content="864" property="og:image:height"/>
-<meta property="og:image:alt" content="Use the current HTS and CBP rulings, then evaluate each event-specific Chapter 99 measure and exception.">
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://attahirlabs.com/assets/blog/hts-code-lookup/hero.jpg" name="twitter:image"/>
-<meta content="2026-04-01" property="article:published_time"/>
-<meta property="article:modified_time" content="2026-07-25">
-<style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-500: #64748b; --gray-700: #334155; --green: #10b981; --red: #ef4444; --amber: #f59e0b; --radius: 12px; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--navy); line-height: 1.8; background: var(--white); }
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; }
-        .nav-links a:hover { color: var(--white); }
-        article { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; }
-        .breadcrumb { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1.5rem; }
-        .breadcrumb a { color: var(--indigo); text-decoration: none; }
-        .meta { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 2rem; }
-        .tag { display: inline-block; background: rgba(99,102,241,0.1); color: var(--indigo); font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.3rem; }
-        h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
-        h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--gray-200); }
-        h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        p { margin-bottom: 1rem; color: var(--gray-700); font-size: 1.05rem; }
-        .lead { font-size: 1.15rem; color: var(--gray-500); margin-bottom: 2rem; line-height: 1.8; }
-        strong { color: var(--navy); }
-        a { color: var(--indigo); }
-        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
-        th { text-align: left; padding: 0.75rem; background: var(--gray-50); border-bottom: 2px solid var(--gray-200); font-weight: 600; color: var(--navy); }
-        td { padding: 0.75rem; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); }
-        tr:hover td { background: var(--gray-50); }
-        .rate-high { color: var(--red); font-weight: 700; }
-        .rate-mid { color: var(--amber); font-weight: 700; }
-        .rate-low { color: var(--green); font-weight: 700; }
-        .callout { background: var(--gray-50); border-left: 4px solid var(--indigo); padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
-        .callout-warn { border-left-color: var(--amber); background: #fffbeb; }
-        .callout-green { border-left-color: var(--green); background: #f0fdf4; }
-        .callout p { margin: 0; font-size: 0.95rem; }
-        .callout strong { color: var(--navy); }
-        .step-box { background: var(--gray-50); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1rem 0; border: 1px solid var(--gray-200); }
-        .step-num { display: inline-block; background: var(--indigo); color: white; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.8rem; font-weight: 700; margin-right: 0.5rem; }
-        .cta-box { background: linear-gradient(135deg, var(--navy) 0%, #1e1b4b 100%); color: white; padding: 2rem; border-radius: var(--radius); margin: 2rem 0; text-align: center; }
-        .cta-box h3 { color: white; margin-top: 0; }
-        .cta-box p { color: rgba(255,255,255,0.8); }
-        .cta-box a { display: inline-block; background: var(--indigo); color: white; padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 0.5rem; }
-        .cta-box a:hover { background: #4f46e5; }
-        ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
-        li { margin-bottom: 0.5rem; color: var(--gray-700); }
-        .source { font-size: 0.8rem; color: var(--gray-500); font-style: italic; }
-        .toc { background: var(--gray-50); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
-        .toc h3 { margin-top: 0; font-size: 0.95rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
-        .toc ul { list-style: none; padding: 0; margin: 0; }
-        .toc li { margin-bottom: 0.3rem; }
-        .toc a { color: var(--indigo); text-decoration: none; font-size: 0.9rem; }
-        .toc a:hover { text-decoration: underline; }
-        .faq { margin-top: 2rem; }
-        .faq-item { margin-bottom: 1.5rem; }
-        .faq-q { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin-bottom: 0.3rem; }
-        .faq-a { color: var(--gray-700); }
-        .code-example { background: #1e293b; color: #e2e8f0; padding: 1rem 1.25rem; border-radius: 8px; font-family: monospace; font-size: 0.9rem; margin: 1rem 0; line-height: 1.6; }
-        .code-example .dim { color: #64748b; }
-        footer { background: var(--navy); color: var(--white); padding: 2rem 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 4rem; }
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            article { padding: 2rem 1rem; }
-            h1 { font-size: 1.7rem; }
-            h2 { font-size: 1.35rem; }
-            p, li { font-size: 1rem; }
-            .meta, .breadcrumb { line-height: 1.6; }
-            .callout, .toc, .cta-box { padding: 1rem; }
-            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.85rem; white-space: nowrap; }
-            th, td { padding: 0.5rem; }
-        }
-
-        .post-figure { margin: 2rem 0; }
-        .post-figure picture, .post-figure img { display: block; width: 100%; }
-        .post-figure img { height: auto; border-radius: var(--radius, 12px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
-        .post-figure figcaption { margin-top: 0.65rem; color: var(--gray-500, #64748b); font-size: 0.88rem; line-height: 1.5; }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-</style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<link rel="canonical" href="https://attahirlabs.com/blog/hts-code-lookup/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"HTS Code Lookup in 2026: Base Classification Plus Chapter 99 Checks","description":"Use the current HTS and CBP rulings, then evaluate each event-specific Chapter 99 measure and exception.","mainEntityOfPage":"https://attahirlabs.com/blog/hts-code-lookup/","datePublished":"2026-04-01","dateModified":"2026-07-25","author":{"@type":"Organization","name":"Attahir Labs"},"publisher":{"@type":"Organization","name":"Attahir Labs"}}</script>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta name="theme-color" content="#041824">
+    <title>How to look up a U.S. HTS code | Attahir Labs</title>
+    <meta name="description" content="Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.">
+    <link rel="canonical" href="https://attahirlabs.com/blog/hts-code-lookup/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to look up a U.S. HTS code">
+    <meta property="og:description" content="Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.">
+    <meta property="og:url" content="https://attahirlabs.com/blog/hts-code-lookup/">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/hts-code-lookup/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Footwear samples and product specifications.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to look up a U.S. HTS code">
+    <meta name="twitter:description" content="Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/hts-code-lookup/read.webp">
+    <meta name="twitter:image:alt" content="Footwear samples and product specifications.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"How to look up a U.S. HTS code","item":"https://attahirlabs.com/blog/hts-code-lookup/"}]}</script>
+    <meta property="article:published_time" content="2026-04-01">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/hts-code-lookup/#article","headline":"How to look up a U.S. HTS code","description":"Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.","url":"https://attahirlabs.com/blog/hts-code-lookup/","mainEntityOfPage":"https://attahirlabs.com/blog/hts-code-lookup/","image":"https://attahirlabs.com/assets/blog/hts-code-lookup/read.webp","datePublished":"2026-04-01","dateModified":"2026-12-26","articleSection":"Shipping & duties","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-<article class="post-content" data-tariff-authority-state="review-required" id="main">
-<a class="back-link" href="/blog/">← Back to Blog</a>
-<p class="post-meta">Authority status update · July 25, 2026</p>
-<h1 data-cinematic-reveal>HTS Code Lookup in 2026: Base Classification Plus Chapter 99 Checks</h1>
-<p class="lead">Use the current HTS and CBP rulings, then evaluate each event-specific Chapter 99 measure and exception.</p>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="guide-page" data-tariff-authority-state="review-required">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+        <h1>How to look up a U.S. HTS code</h1>
+        <p class="al-lead" id="quick-answer">Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-04-01">April 1, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/hts-code-lookup/read.webp" srcset="/assets/blog/hts-code-lookup/thumb.webp 640w, /assets/blog/hts-code-lookup/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Footwear samples and product specifications." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#turn-the-listing-into-a-product-description">Turn the listing into a product description</a></li>
+<li><a href="#read-down-the-tariff-schedule">Read down the tariff schedule</a></li>
+<li><a href="#keep-a-record-you-can-repeat">Keep a record you can repeat</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
 <div class="callout">
-<p><strong>No universal current U.S. tariff rate is available from country of origin alone.</strong></p>
-<p>Classification, product scope, origin, entry time, MFN treatment, Section 232 status, and exemptions can change the result. When any required selector is missing, the safe output is <strong>indeterminate / review required</strong>.</p>
-</div>
-<h2>What the reviewed sources support</h2>
-<ul>
-<li>The USITC lookup provides the base classification framework. It does not by itself resolve every Chapter 99 overlay or exception.</li>
-<li>The former Section 122 surcharge reached its stated endpoint. Brazil, forced-labor, and Canada actions each have their own product schedules and exceptions.</li>
-<li>Return indeterminate whenever the full HTS, product scope, entry time, or exemption state is missing.</li>
-</ul>
-<h2>What to do before pricing or filing</h2>
+<p><strong>No universal current U.S. tariff rate is available from country of origin alone.</strong> Confirm the classification, product scope, origin, entry date and exceptions against the applicable schedule with your customs broker. Leave an unresolved amount blank.</p></div>
+<h2 id="turn-the-listing-into-a-product-description">Turn the listing into a product description</h2>
+<p>“Everyday carry” might sell a bag. It tells a classifier very little. Start with a photograph, the outer material, the construction, dimensions, main use and what ships in the box. Ask the supplier for missing facts before searching.</p>
+<h2 id="read-down-the-tariff-schedule">Read down the tariff schedule</h2>
 <ol>
-<li>Confirm the complete HTS classification and the product description used for entry.</li>
-<li>Check the current HTSUS and controlling Chapter 99 notes for the entry date.</li>
-<li>Evaluate product schedules, transition rules, Section 232 interaction, and exclusions.</li>
-<li>Keep the result in review-required state until every selector and source is resolved.</li>
-</ol>
-<p>The Attahir Labs rate table and TariffShield use fail-closed containment while the legacy country snapshots lack current row-level provenance. They must not supply a current numeric customs result.</p>
-<aside class="blog-app-cta" data-app-cta="tariffshield">
-<p class="blog-cta-eyebrow">For supported U.S. duty scenarios</p>
-<h2>Check exact U.S. duty inputs inside Shopify</h2>
-<p>TariffShield gives authenticated Shopify merchants a read-only Exact Duty workflow for the exact HTSUS number, origin, MFN rate, Chapter 99 facts, customs value, and entry time they supply. It does not classify goods, infer origin or program eligibility, or return a number for unsupported coverage. Verify filing facts with official sources or a qualified customs professional.</p>
-<a data-app-store-cta href="https://apps.shopify.com/tariffshield?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=tariffshield&amp;utm_content=blog_cta" rel="noopener" target="_blank">View TariffShield on the Shopify App Store →</a>
+<li>Open the <a href="https://hts.usitc.gov/">USITC Harmonized Tariff Schedule</a> and choose the edition in force for the intended entry date. Keep a copy of the revision number.</li>
+<li>Look for candidate headings, then read the section and chapter notes. Check the terms of the headings and apply the rules of interpretation. A keyword match is a starting point.</li>
+<li>Follow the indentation down to the U.S. reporting number. Record the full classification and units. A supplier’s six-digit HS code only covers the international portion.</li>
+<li>Check <a href="https://rulings.cbp.gov/">CBP’s rulings database</a> for comparable articles. Document differences and ask about a binding ruling if the classification remains uncertain.</li>
+<li>Check Chapter 99 and any separate measures after reviewing the ordinary classification.</li></ol>
+<h2 id="keep-a-record-you-can-repeat">Keep a record you can repeat</h2>
+<p>For a zippered bag, save the material specification, photos, lining, intended use and the ruling or note that distinguishes it from the other candidate. Assign a reviewer and a next review date. Reopen the file if a new supplier changes the outer surface.</p>
+<p><a href="/blog/hts-code-reclassification-tariff-margin/">See what a classification change can do to a margin decision.</a></p>
+      <!-- /guide-body -->
+      <aside class="blog-resource-cta" data-resource-cta="sources" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow">Source notes</p>
+<h2 id="next-action">Check the original documents</h2>
+<p>Start with the dated notices, then check for amendments or replacement instructions before acting on a new shipment.</p>
+<a data-resource-link href="#sources">Review the sources<span aria-hidden="true"></span></a>
 </aside>
+      <!-- guide-sources -->
 <section class="references" id="sources">
-<h2>Reviewed official sources</h2>
+<h2 id="references">Sources and further reading</h2>
 <ol>
-<li><a href="https://federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems" rel="noopener" target="_blank">Federal Register 2026-03824 — Proclamation 11012</a></li>
-<li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-section-301-action-brazils-unreasonable-acts-policies-and-practices" rel="noopener" target="_blank">USTR — final Brazil Section 301 action</a></li>
-<li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations" rel="noopener" target="_blank">USTR — final forced-labor Section 301 action</a></li>
-<li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-president-trump-imposing-section-338-tariffs-canada" rel="noopener" target="_blank">USTR — Section 338 actions on Canadian products</a></li>
-<li><a href="https://hts.usitc.gov/" rel="noopener" target="_blank">USITC — current Harmonized Tariff Schedule</a></li>
-<li><a href="https://www.cbp.gov/trade/programs-administration/determining-duty-rates" rel="noopener" target="_blank">CBP — determining duty rates</a></li>
+<li><a href="https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems">Federal Register 2026-03824 — Proclamation 11012</a></li>
+<li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-section-301-action-brazils-unreasonable-acts-policies-and-practices">USTR — final Brazil Section 301 action</a></li>
+<li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations">USTR — final forced-labor Section 301 action</a></li>
+<li><a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-president-trump-imposing-section-338-tariffs-canada">USTR — Section 338 actions on Canadian products</a></li>
+<li><a href="https://hts.usitc.gov/">U.S. International Trade Commission · Harmonized Tariff Schedule and archives</a></li>
+<li><a href="https://www.cbp.gov/trade/programs-administration/determining-duty-rates">CBP — determining duty rates</a></li>
+<li><a href="https://www.usitc.gov/faq/question/how_do_i_find_harmonized_tariff_schedule_hts.htm">USITC · How to find a classification</a></li>
 </ol>
-<p><strong>Checked through:</strong> July 25, 2026 at 22:30 UTC. Re-review required no later than July 28, 2026 at 04:01 UTC or sooner if an official source changes.</p>
 </section>
-<p><strong>Disclaimer:</strong> Informational content only. Verify the current HTSUS and CBP instructions or use a licensed customs broker for an entry-specific decision.</p>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
 </article>
-<footer>© 2026 Attahir Labs. All rights reserved.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/hts-code-reclassification-tariff-margin/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/hts-code-reclassification-tariff-margin/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h3>How an HTS change can affect your margin</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h3>How to check HS codes and origin in Shopify</h3>
+
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
+</main>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

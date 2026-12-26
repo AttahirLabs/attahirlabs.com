@@ -1,926 +1,669 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;" http-equiv="Content-Security-Policy"/>
-    <script src="/assets/analytics.js"></script>
-<meta content="nosniff" http-equiv="X-Content-Type-Options"/>
-<meta content="strict-origin-when-cross-origin" name="referrer"/>
-<title>Shopify Merchant Guides: Inventory, Imports &amp; Operations | Attahir Labs</title>
-<meta content="Practical Shopify guides on inventory, product expiry, import duties, landed costs, accessibility, and store operations from Attahir Labs." name="description"/>
-<link href="https://attahirlabs.com/blog/" rel="canonical"/>
-<style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-500: #64748b; --gray-700: #334155; --radius: 12px; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--navy); line-height: 1.6; background: var(--white); }
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; transition: color 0.15s; }
-        .nav-links a:hover { color: var(--white); }
-        .container { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
-        h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
-        .subtitle { color: var(--gray-500); font-size: 1.1rem; margin-bottom: 3rem; }
-        .post-card { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.5rem; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
-        .post-card:hover { transform: translateY(-2px); border-color: var(--indigo); box-shadow: 0 8px 30px rgba(99,102,241,0.08); }
-        .post-card > a { display: block; text-decoration: none; color: inherit; }
-        .post-meta { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 0.5rem; }
-        .post-tag { display: inline-block; background: rgba(99,102,241,0.1); color: var(--indigo); font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.5rem; }
-        .post-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--navy); }
-        .post-excerpt { color: var(--gray-700); font-size: 0.95rem; line-height: 1.7; }
-        .read-more { color: var(--indigo); font-weight: 600; font-size: 0.9rem; margin-top: 0.75rem; display: inline-block; }
-        .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 2rem; }
-        .featured-link { display: block; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.1rem; text-decoration: none; color: inherit; background: var(--gray-50); }
-        .featured-link:hover { border-color: var(--indigo); }
-        .featured-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--indigo); margin-bottom: 0.35rem; }
-        .featured-title { font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
-        .featured-copy { font-size: 0.9rem; color: var(--gray-700); line-height: 1.6; }
-
-        .tag-filter { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 0.75rem 0.85rem; margin: -1rem 0 1.5rem; background: var(--gray-50); display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px); gap: 0.75rem; align-items: center; }
-        .tag-filter-title { font-size: 0.8rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
-        .tag-filter-count { font-size: 0.8rem; color: var(--gray-500); }
-        .tag-filter-select { width: 100%; appearance: none; border: 1px solid var(--gray-200); border-radius: 9px; background: var(--white); color: var(--navy); cursor: pointer; font: inherit; font-size: 0.9rem; padding: 0.58rem 2.2rem 0.58rem 0.75rem; box-shadow: 0 6px 18px rgba(15,23,42,0.04); background-image: linear-gradient(45deg, transparent 50%, var(--gray-500) 50%), linear-gradient(135deg, var(--gray-500) 50%, transparent 50%); background-position: calc(100% - 1rem) 52%, calc(100% - 0.7rem) 52%; background-size: 0.3rem 0.3rem, 0.3rem 0.3rem; background-repeat: no-repeat; }
-        .tag-filter-select:focus { outline: 3px solid rgba(99,102,241,0.18); border-color: var(--indigo); }
-        .post-card.is-hidden-by-tag { display: none; }
-        .empty-filter-state { display: none; border: 1px dashed var(--gray-200); border-radius: var(--radius); padding: 1.5rem; text-align: center; color: var(--gray-500); background: var(--gray-50); margin-bottom: 1.5rem; }
-        .empty-filter-state.is-visible { display: block; }
-        footer { background: var(--navy); color: var(--white); padding: 2rem 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 4rem; }
-        @media (max-width: 900px) { .featured-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .container { padding: 2rem 1rem; }
-            h1 { font-size: 1.8rem; }
-            .subtitle { font-size: 1rem; margin-bottom: 2rem; }
-            .post-card { padding: 1.25rem; }
-
-            .tag-filter { grid-template-columns: 1fr; margin-top: -0.75rem; padding: 0.75rem; gap: 0.55rem; }
-        }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-
-        .post-card-image { display: block; width: calc(100% + 4rem); max-width: none; height: clamp(150px, 24vw, 220px); object-fit: cover; object-position: center; margin: -2rem -2rem 1.25rem; border-radius: var(--radius) var(--radius) 0 0; background: var(--gray-100); }
-        .post-card.has-image { overflow: hidden; }
-
-        @media (max-width: 768px) { .post-card-image { width: calc(100% + 2.5rem); height: 140px; margin: -1.25rem -1.25rem 1rem; } }
-        @media (max-width: 520px) {
-            .container { width: calc(100% - 2rem); max-width: 358px; margin-left: 1rem; margin-right: 1rem; padding-left: 0; padding-right: 0; }
-            .post-card-image { width: calc(100% + 2.5rem); }
-        }
-</style>
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:title" content="Shopify Merchant Guides: Inventory, Imports &amp; Operations | Attahir Labs">
-    <meta property="og:description" content="Practical Shopify guides on inventory, product expiry, import duties, landed costs, accessibility, and store operations from Attahir Labs.">
+    <meta name="theme-color" content="#041824">
+    <title>Shopify guides for store owners | Attahir Labs</title>
+    <meta name="description" content="Find a practical Shopify guide on slow inventory, expiry dates, shipping costs, store changes or accessibility. Search by topic or browse the full library.">
+    <link rel="canonical" href="https://attahirlabs.com/blog/">
     <meta property="og:type" content="website">
+    <meta property="og:title" content="Shopify guides for store owners">
+    <meta property="og:description" content="Find a practical Shopify guide on slow inventory, expiry dates, shipping costs, store changes or accessibility. Search by topic or browse the full library.">
     <meta property="og:url" content="https://attahirlabs.com/blog/">
-    <meta property="og:image" content="https://attahirlabs.com/icon-512.png">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/post-holiday-overstock-shopify/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Folded scarves sorted by color on a shop counter.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shopify guides for store owners">
+    <meta name="twitter:description" content="Find a practical Shopify guide on slow inventory, expiry dates, shipping costs, store changes or accessibility. Search by topic or browse the full library.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/post-holiday-overstock-shopify/read.webp">
+    <meta name="twitter:image:alt" content="Folded scarves sorted by color on a shop counter.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"}]}</script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/journal.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
+    <script src="/assets/analytics.js" defer fetchpriority="low"></script>
+<script defer src="/assets/district/journal.js?v=20261226"></script>
 </head>
-<body data-page="blog-index" data-cinematic-site data-cinematic-route="journal">
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-<div class="container" data-tariff-authority-state="review-required" id="main" role="main">
-<header class="studio-journal-head" data-cinematic-reveal><div class="section-kicker">The field notes</div><h1 data-cinematic-reveal>Shopify guides for better store decisions.</h1>
-<p class="subtitle">Explore practical guides on inventory, import costs, accessibility, and day-to-day store operations. Each guide aims to give merchants a clear next step.</p></header>
-<p class="tariff-authority-warning" role="status"><strong>Tariff-rate notice:</strong> No universal current U.S. tariff rate is available from country of origin alone.</p>
-<div class="featured-grid">
-<a class="featured-link" href="/blog/de-minimis-threshold-2026/"><div class="featured-label">Breaking ruling</div><div class="featured-title">The $800 Exemption Stays Suspended</div><div class="featured-copy">The trade court upheld the de minimis suspension. Here’s what changed, what didn’t, and why low value still isn’t a tariff rate.</div></a>
-<a class="featured-link" href="/blog/import-duty-from-vietnam-to-us/">
-<div class="featured-label">Most actionable</div>
-<div class="featured-title">Vietnam Apparel Tariff 2026</div>
-<div class="featured-copy">Vietnam apparel duty now requires the garment HTS, current Chapter 99 scope, entry timing, and exception checks.</div>
+<body data-page="blog" data-tariff-authority-state="review-required" data-view="journal">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" aria-current="page">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="al-dark journal-intro">
+    <div class="al-width">
+      <div class="journal-heading"><p class="al-kicker">Field guides</p>
+        <h1 class="al-title">The shopkeeper’s<br> reading room.</h1>
+        <p class="al-lead">Practical Shopify guides for the decisions you make on the shop floor, in the stockroom and at your desk.</p>
+      </div>
+      <a href="/blog/post-holiday-overstock-shopify/" class="journal-pick" data-description="Count returns and incoming stock first. Compare each color with normal weekly demand, then choose a price floor and a review date for the variants that need a sale." data-label="Inventory" data-time="5" data-format="Guide" data-topic="stock" data-terms="Christmas overstock sale red scarves StockClearance">
+        <div class="tile-photo"><img src="/assets/blog/post-holiday-overstock-shopify/read.webp" srcset="/assets/district/scarves-352.webp 352w, /assets/blog/post-holiday-overstock-shopify/thumb.webp 640w, /assets/district/scarves-840.webp 840w, /assets/blog/post-holiday-overstock-shopify/read.webp 1280w" sizes="(max-width:620px) 32vw, (max-width:840px) 39vw, (max-width:1500px) 44vw, 650px" width="1280" height="720" alt="Folded scarves sorted by color on a shop counter." fetchpriority="high" decoding="async"></div>
+        <div class="pick-note"><span>Editor’s pick</span><h2>How to clear post-holiday overstock on Shopify</h2><span aria-hidden="true">↗</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="al-width">
+    <div class="journal-controls" hidden>
+      <div class="query-field" role="search">
+        <label for="guide-search">Search guides</label>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="guide-search" autocomplete="off" placeholder="Try “markdowns” or “expiry dates”" maxlength="100">
+        </div>
+      </div>
+      <fieldset class="topics"><legend>Browse by topic</legend>
+        <div><button data-filter="all" aria-pressed="true" type="button">All</button><button data-filter="stock" aria-pressed="false" type="button">Inventory</button><button data-filter="batches" aria-pressed="false" type="button">Expiry &amp; recalls</button><button data-filter="ops" aria-pressed="false" type="button">Store operations</button><button data-filter="costs" aria-pressed="false" type="button">Shipping &amp; duties</button><button data-filter="access" aria-pressed="false" type="button">Accessibility</button></div>
+      </fieldset>
+    </div>
+    <div class="journal-summary"><p id="result-count" role="status">73 guides</p><button type="button" class="clear" hidden>Clear filters</button></div>
+    <div id="guide-list"><a href="/blog/product-batch-tracking-and-fefo-for-shopify/" class="guide-tile" data-topic="batches" data-terms="first expired first out ShelfLife batch CSV" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/product-batch-tracking-and-fefo-for-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">3 min read</span></div>
+    <h2>Product batch tracking and FEFO for Shopify</h2>
+    <p>Record lots when stock arrives. Pick the earliest eligible expiry first, then save which lot actually shipped so you can trace it back to an order.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-<a class="featured-link" href="/blog/us-china-tariff-rates-2026/">
-<div class="featured-label">Core explainer</div>
-<div class="featured-title">China Tariffs 2026</div>
-<div class="featured-copy">China duties remain product-specific; the temporary Section 122 layer is historical and July Section 301 scope requires review.</div>
+<a href="/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/" class="guide-tile" data-topic="ops" data-terms="StoreChronicle activity log changed variant price restore rollback" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">3 min read</span></div>
+    <h2>How to see who changed a product in Shopify</h2>
+    <p>Find the actor, time and changed fields in Shopify’s store activity log. See a variant price example and how to investigate a missing previous value.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<section class="tag-filter" aria-labelledby="tag-filter-title">
-<div>
-<div class="tag-filter-title" id="tag-filter-title">Filter by topic</div>
-<div class="tag-filter-count" id="tag-filter-count">Showing all posts</div>
-</div>
-<div>
-<select class="tag-filter-select" id="tag-filter-select" aria-label="Filter blog posts by topic"></select>
-</div>
-</section>
-<div class="empty-filter-state" id="empty-filter-state">No posts match that topic yet.</div>
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/post-holiday-overstock-shopify/">
-                <img class="post-card-image" src="/assets/blog/post-holiday-overstock-shopify/hero.jpg" alt="Red and green scarves on a boutique returns counter" loading="lazy" decoding="async" width="3840" height="2160">
-                <div class="post-meta"><span class="post-tag">Inventory</span> <time datetime="2026-12-05">December 5, 2026</time></div>
-                <h2>How to clear post-holiday overstock on Shopify</h2>
-                <p class="post-excerpt">Choose which items to hold, bundle, or mark down using a four-week scarf inventory example.</p>
-            </a>
-        </div>
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/">
-                <img class="post-card-image" src="/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/hero.jpg" alt="Three stacks of indigo shirts with one size piled higher" loading="lazy" decoding="async" width="3840" height="2160">
-                <div class="post-meta"><span class="post-tag">Markdowns</span> <time datetime="2026-12-05">December 5, 2026</time></div>
-                <h2>How to schedule Shopify markdowns without going below your minimum price</h2>
-                <p class="post-excerpt">Follow one shirt size from $40 to $34 to a $32 floor, then decide when to pause or restore its price.</p>
-            </a>
-        </div>
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/best-shopify-dead-stock-apps/">
-                <img class="post-card-image" src="/assets/blog/best-shopify-dead-stock-apps/hero.jpg" alt="Four groups of merchandise sorted in a stockroom" loading="lazy" decoding="async" width="3840" height="2160">
-                <div class="post-meta"><span class="post-tag">Shopify Apps</span> <time datetime="2026-12-05">December 5, 2026</time></div>
-                <h2>Best Shopify dead stock apps for four clearance jobs</h2>
-                <p class="post-excerpt">Compare four apps on price floors, shopper-facing offers, clearance reporting, and finding stale variants.</p>
-            </a>
-        </div>
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-payments-payout-currency-bank-accounts-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-payments-payout-currency-bank-accounts-2026/hero.jpg" alt="Editorial photo of a merchant reviewing payout records and currency folders at a desk" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Payments: Payout Bank Accounts by Currency</h2>
-                <p class="post-meta">August 1, 2026</p>
-                <p class="post-excerpt">What Shopify’s multi-currency payout-account change means for merchant operations, fees, and reconciliation.</p>
-            </a>
-        </div>
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/guitar-center-turnaround-dead-stock-lessons-shopify-2026/">
-                <img class="post-card-image" src="/assets/blog/guitar-center-turnaround-dead-stock-lessons-shopify-2026/hero.jpg" alt="Editorial hero image for Guitar Center’s Turnaround: The Dead-Stock Lesson Shopify Merchants Should Use Now" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Guitar Center’s Turnaround: The Dead-Stock Lesson Shopify Merchants Should Use Now</h2>
-                <p class="post-meta">July 20, 2026</p>
-                <p class="post-excerpt">A practical assortment and clearance-decision loop for Shopify merchants.</p>
-            </a>
-        </div>
-        <!-- tariff-authority-cards:start -->
-<!-- 20260817-tariff-activity:start -->
-<div class="post-card has-image" data-cinematic-reveal><a href="/blog/quartz-countertop-tariffs-2026/"><img alt="Editorial photo of quartz countertop samples, a measuring tape, and a warehouse inspection table with no readable labels." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/quartz-countertop-tariffs-2026/hero.jpg" width="3840"/><div class="post-meta"><span class="post-tag">Tariffs</span><span class="post-tag">Worksheet</span> December 5, 2026</div><div class="post-title">U.S. Quartz Surface Imports: A Filing-Facts Worksheet</div><p class="post-excerpt">Gather the reviewed classification, origin, entry and quota facts for a U.S. quartz surface shipment. Includes a downloadable worksheet and a dated August 2026 source note.</p><span class="read-more">Read the guide →</span></a></div>
-<div class="post-card has-image" data-cinematic-reveal><a href="/blog/us-drone-tariffs-2026/"><img alt="Editorial photo of commercial drone components, propellers, batteries, and thermal camera hardware on an industrial workbench." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/us-drone-tariffs-2026/hero.jpg" width="3840"/><div class="post-meta"><span class="post-tag">Tariffs</span><span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">New</span> August 17, 2026 · 8 min read</div><div class="post-title">U.S. Drone Tariffs 2026: 25% and 100% Start September 3</div><p class="post-excerpt">New Section 232 tariffs on drones and UAS components begin September 3, 2026, with exact Chapter 99 rates, partner conditions, and a February 2027 component phase.</p><span class="read-more">Read the guide →</span></a></div>
-<div class="post-card has-image" data-cinematic-reveal><a href="/blog/solar-polysilicon-tariffs-2026/"><img alt="Editorial photo of solar wafers, cell samples, a polysilicon chunk, and a precision scale on a clean manufacturing inspection bench." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/solar-polysilicon-tariffs-2026/hero.jpg" width="3840"/><div class="post-meta"><span class="post-tag">Tariffs</span><span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">New</span> August 17, 2026 · 8 min read</div><div class="post-title">Solar and Polysilicon Tariffs 2026: New Prices Start December 4</div><p class="post-excerpt">The U.S. polysilicon proclamation starts a minimum-import-price program and additional solar-chain tariffs on December 4, 2026. Here are the exact thresholds and open implementation facts.</p><span class="read-more">Read the guide →</span></a></div>
-<!-- 20260817-tariff-activity:end -->
-<div class="post-card" data-cinematic-reveal>
-            <a href="/blog/us-brazil-section-301-tariff-2026/">
-                <div class="post-meta"><span class="post-tag">Tariffs</span> July 25, 2026</div>
-                <h2>U.S. Brazil Section 301 Action: 25% Applies Only to Covered Products</h2>
-                <p class="post-excerpt">Covered-product action with HTS, transition, entry-time, exception, and Section 232 checks—not a flat Brazil rate.</p>
-            </a>
-        </div>
-        <div class="post-card" data-cinematic-reveal>
-            <a href="/blog/us-section-338-canada-tariffs-2026/">
-                <div class="post-meta"><span class="post-tag">Tariffs</span> July 25, 2026</div>
-                <h2>U.S. Section 338 Actions on Canadian Alcohol, Dairy, and Motor Products</h2>
-                <p class="post-excerpt">Future listed-product actions beginning August 19—not a current tariff on all Canadian goods and not the end of USMCA.</p>
-            </a>
-        </div>
-        <!-- tariff-authority-cards:end -->
-<div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-recall-batch-tracking-moringa-pepperoni-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-recall-batch-tracking-moringa-pepperoni-2026/hero.jpg" alt="Editorial hero image for Shopify Recall Batch Tracking After Moringa Salmonella and Pepperoni Roll Alerts" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Recall Batch Tracking After Moringa Salmonella and Pepperoni Roll Alerts</h2>
-                <p class="post-meta">July 14, 2026</p>
-                <p class="post-excerpt">Shopify Recall Batch Tracking After Moringa Salmonella and Pepperoni Roll Alerts — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/">
-                <img class="post-card-image" src="/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/hero.jpg" alt="" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>How do I avoid dead stock on my Shopify store?</h2>
-                <p class="post-meta">July 10, 2026</p>
-                <p class="post-excerpt">Compare sales by size, check recent deliveries and decide when to keep, move or mark down a variant.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-changelog-best-practices/">
-                <img class="post-card-image" src="/assets/blog/shopify-changelog-best-practices/hero.jpg" alt="Editorial hero image for Shopify Changelog Best Practices: Build a Change Log That Helps During Incidents" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Changelog Best Practices: Build a Change Log That Helps During Incidents</h2>
-                <p class="post-meta">July 06, 2026</p>
-                <p class="post-excerpt">Shopify Changelog Best Practices: Build a Change Log That Helps During Incidents — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-recall-batch-tracking-boichik-sesame-allergen-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-recall-batch-tracking-boichik-sesame-allergen-2026/hero.jpg" alt="Editorial hero image for Shopify Recall Batch Tracking After Boichik Bagels Sesame Allergen Alert" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Recall Batch Tracking After Boichik Bagels Sesame Allergen Alert</h2>
-                <p class="post-meta">July 06, 2026</p>
-                <p class="post-excerpt">Shopify Recall Batch Tracking After Boichik Bagels Sesame Allergen Alert — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/product-batch-tracking-and-fefo-for-shopify/">
-                <img class="post-card-image" src="/assets/blog/product-batch-tracking-and-fefo-for-shopify/hero.jpg" alt="Editorial hero image for Product batch tracking and FEFO for Shopify" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Product batch tracking and FEFO for Shopify</h2>
-                <p class="post-meta">July 01, 2026</p>
-                <p class="post-excerpt">Product batch tracking and FEFO for Shopify — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/usmca-not-renewed-2026-shopify-tariff-risk/">
-                <img class="post-card-image" src="/assets/blog/usmca-not-renewed-2026-shopify-tariff-risk/hero.jpg" alt="Editorial hero image for USMCA Was Not Renewed in 2026. It Did Not End." loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>USMCA Was Not Renewed in 2026. It Did Not End.</h2>
-                <p class="post-meta">July 01, 2026</p>
-                <p class="post-excerpt">USMCA Was Not Renewed in 2026. It Did Not End. — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026/hero.jpg" alt="Editorial hero image for Shopify Recall Batch Tracking After Halawa Pistachio Salmonella Alert" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Recall Batch Tracking After Halawa Pistachio Salmonella Alert</h2>
-                <p class="post-meta">June 30, 2026</p>
-                <p class="post-excerpt">Shopify Recall Batch Tracking After Halawa Pistachio Salmonella Alert — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/">
-                <img class="post-card-image" src="/assets/apps/storechronicle/before-after-illustration.png" alt="StoreChronicle illustration of product values before and after a change" loading="lazy" decoding="async" width="1600" height="900">
-                <h2>How to See Who Changed a Product in Shopify</h2>
-                <p class="post-meta">June 26, 2026</p>
-                <p class="post-excerpt">Find a product’s recorded actor in Shopify’s activity log, then follow a variant price change from USD 48 to USD 36.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-recall-batch-tracking-moringa-salmonella-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-recall-batch-tracking-moringa-salmonella-2026/hero.jpg" alt="Editorial hero image for Shopify Recall Batch Tracking After Moringa Salmonella Alerts" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Recall Batch Tracking After Moringa Salmonella Alerts</h2>
-                <p class="post-meta">June 23, 2026</p>
-                <p class="post-excerpt">Shopify Recall Batch Tracking After Moringa Salmonella Alerts — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/how-to-handle-product-recalls-on-shopify/">
-                <img class="post-card-image" src="/assets/blog/how-to-handle-product-recalls-on-shopify/hero.jpg" alt="Editorial hero image for How to Handle Product Recalls on Shopify" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>How to Handle Product Recalls on Shopify</h2>
-                <p class="post-meta">June 22, 2026</p>
-                <p class="post-excerpt">How to Handle Product Recalls on Shopify — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know/">
-                <img class="post-card-image" src="/assets/blog/ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know/hero.jpg" alt="Editorial hero image for ADA Accessibility Lawsuits 2026: What Shopify Merchants Need to Know" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>ADA Accessibility Lawsuits 2026: What Shopify Merchants Need to Know</h2>
-                <p class="post-meta">June 20, 2026</p>
-                <p class="post-excerpt">ADA Accessibility Lawsuits 2026: What Shopify Merchants Need to Know — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/canada-canned-vegetable-safeguard-tariff-2026/">
-                <img class="post-card-image" src="/assets/blog/canada-canned-vegetable-safeguard-tariff-2026/hero.jpg" alt="Editorial hero image for Canada's canned-vegetable safeguard tariff and Shopify landed-cost review" loading="lazy" decoding="async" width="3840" height="2160">
-                <div class="post-meta">
-                    <span class="post-tag">Tariffs</span>
-                    <span class="post-tag">Canada</span>
-                    June 19, 2026
-                </div>
-                <h2>Canada's Canned-Vegetable Safeguard Tariff: What Shopify Merchants Should Notice</h2>
-                <p class="post-excerpt">Canada's 10% provisional safeguard surtax shows how narrow, temporary, country-specific tariff changes can still hit landed cost and margin.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/">
-                <img class="post-card-image" src="/assets/blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/hero.jpg" alt="Editorial hero image for Section 232 Full-Value Tariffs After Proclamation 11032" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Section 232 Full-Value Tariffs After Proclamation 11032</h2>
-                <p class="post-meta">Updated June 20, 2026</p>
-                <p class="post-excerpt">Proclamation 11032 changed the June 8 Section 232 treatment for metal goods, including Annex I-C rates, 85% U.S.-metal rules, and Canada/Mexico calculations.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/customs-broker-due-diligence-checklist-for-shopify-merchants/">
-                <img class="post-card-image" src="/assets/blog/customs-broker-due-diligence-checklist-for-shopify-merchants/hero.jpg" alt="Editorial hero image for Customs Broker Due-Diligence Checklist for Shopify Merchants" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Customs Broker Due-Diligence Checklist for Shopify Merchants</h2>
-                <p class="post-meta">June 16, 2026</p>
-                <p class="post-excerpt">Customs Broker Due-Diligence Checklist for Shopify Merchants — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026/hero.jpg" alt="Editorial hero image for Shopify Recall Batch Tracking After White Cheddar Salmonella Alert" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Recall Batch Tracking After White Cheddar Salmonella Alert</h2>
-                <p class="post-meta">June 15, 2026</p>
-                <p class="post-excerpt">Jonco's Class I White Cheddar Seasoning recall shows why Shopify food merchants need lot-level batch tracking across suppliers, kits, bundles, and orders.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/sleep-number-bankruptcy-shopify-inventory-lessons-2026/">
-                <img class="post-card-image" src="/assets/blog/sleep-number-bankruptcy-shopify-inventory-lessons-2026/hero.jpg" alt="Editorial hero image for Sleep Number Bankruptcy: Shopify Inventory Lessons for Slow-Moving Stock" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Sleep Number Bankruptcy: Shopify Inventory Lessons for Slow-Moving Stock</h2>
-                <p class="post-meta">June 13, 2026</p>
-                <p class="post-excerpt">Sleep Number Bankruptcy: Shopify Inventory Lessons for Slow-Moving Stock — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/hero.jpg" alt="Editorial hero image for Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts</h2>
-                <p class="post-meta">June 13, 2026</p>
-                <p class="post-excerpt">Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/section-232-pharma-tariffs-2026/">
-                <img class="post-card-image" src="/assets/blog/section-232-pharma-tariffs-2026/hero.jpg" alt="Editorial hero image for Section 232 Pharma in 2026: Keep July Section 301 Changes Separate" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Section 232 Pharma in 2026: Keep July Section 301 Changes Separate</h2>
-                <p class="post-meta">June 04, 2026</p>
-                <p class="post-excerpt">Section 232 Pharma in 2026: Keep July Section 301 Changes Separate — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/proposed-section-301-forced-labor-tariffs-2026/">
-                <img class="post-card-image" src="/assets/blog/proposed-section-301-forced-labor-tariffs-2026/hero.jpg" alt="Editorial hero image for Final Forced-Labor Section 301 Action: Product Scope Comes First" loading="lazy" decoding="async" width="3840" height="2160">
-                <div class="post-meta">
-                    <span class="post-tag">Tariffs</span>
-                    <span class="post-tag">Shopify</span>
-                    June 03, 2026
-                </div>
-                <h2>Final Forced-Labor Section 301 Action: Product Scope Comes First</h2>
-                <p class="post-excerpt">USTR took final action effective July 24. Economy, product, MFN, entry, and exception selectors still control every product result.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/hero.jpg" alt="Editorial hero image for Shopify Recall Batch Tracking After a Class I Salmonella Recall" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Recall Batch Tracking After a Class I Salmonella Recall</h2>
-                <p class="post-meta">June 01, 2026</p>
-                <p class="post-excerpt">A Shopify food recall playbook after the Solina Class I Salmonella seasoning recall: isolate lots, stop sales, map orders, and preserve batch records.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/saks-global-inventory-forecast-shopify-dead-stock-2026/">
-                <img class="post-card-image" src="/assets/blog/saks-global-inventory-forecast-shopify-dead-stock-2026/hero.jpg" alt="Editorial hero image for Saks Global Inventory Forecast: Shopify Dead Stock Lessons" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Saks Global Inventory Forecast: Shopify Dead Stock Lessons</h2>
-                <p class="post-meta">May 26, 2026</p>
-                <p class="post-excerpt">Saks Global Inventory Forecast: Shopify Dead Stock Lessons — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/eu-low-value-import-duty-changes-2026/">
-                <img class="post-card-image" src="/assets/blog/eu-low-value-import-duty-changes-2026/hero.jpg" alt="Editorial hero image for EU Low-Value Import Duty 2026: EUR 3 Rule from July 1" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>EU Low-Value Import Duty 2026: EUR 3 Rule from July 1</h2>
-                <p class="post-meta">Jun 15, 2026</p>
-                <p class="post-excerpt">EU low-value import duty rules now include a temporary EUR 3 per-item duty from July 1, 2026.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-food-recall-batch-tracking-undeclared-allergens-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-food-recall-batch-tracking-undeclared-allergens-2026/hero.jpg" alt="Editorial hero image for Shopify Food Recall Batch Tracking After Undeclared Allergen Alerts" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Food Recall Batch Tracking After Undeclared Allergen Alerts</h2>
-                <p class="post-meta">May 25, 2026</p>
-                <p class="post-excerpt">Shopify Food Recall Batch Tracking After Undeclared Allergen Alerts — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges/">
-                <img class="post-card-image" src="/assets/blog/ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges/hero.jpg" alt="Editorial hero image for DDP vs Duties at Checkout for Shopify: How Merchants Actually Handle Import Charges" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>DDP vs Duties at Checkout for Shopify: How Merchants Actually Handle Import Charges</h2>
-                <p class="post-meta">May 23, 2026</p>
-                <p class="post-excerpt">DDP vs Duties at Checkout for Shopify: How Merchants Actually Handle Import Charges — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/">
-                <img class="post-card-image" src="/assets/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/hero.jpg" alt="Editorial hero image for Shopify HS Codes and Country of Origin: Setup Checklist for Duties at Checkout" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify HS Codes and Country of Origin: Setup Checklist for Duties at Checkout</h2>
-                <p class="post-meta">May 21, 2026</p>
-                <p class="post-excerpt">Shopify HS Codes and Country of Origin: Setup Checklist for Duties at Checkout — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/at-home-ceo-transition-dead-stock-lessons-shopify-2026/">
-                <img class="post-card-image" src="/assets/blog/at-home-ceo-transition-dead-stock-lessons-shopify-2026/hero.jpg" alt="Editorial hero image for At Home Is Changing CEOs After Bankruptcy. Shopify Merchants Should Treat It as a Dead-Stock Warning" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>At Home Is Changing CEOs After Bankruptcy. Shopify Merchants Should Treat It as a Dead-Stock Warning</h2>
-                <p class="post-meta">May 19, 2026</p>
-                <p class="post-excerpt">At Home Is Changing CEOs After Bankruptcy. Shopify Merchants Should Treat It as a Dead-Stock Warning — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-warranty-management-what-merchants-need-to-track/">
-                <img class="post-card-image" src="/assets/blog/shopify-warranty-management-what-merchants-need-to-track/hero.jpg" alt="Editorial hero image for Shopify Warranty Management: What Merchants Need to Track" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Warranty Management: What Merchants Need to Track</h2>
-                <p class="post-meta">May 14, 2026</p>
-                <p class="post-excerpt">Shopify Warranty Management: What Merchants Need to Track — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-product-recall-batch-tracking-undeclared-allergen-2026/">
-                <img class="post-card-image" src="/assets/blog/shopify-product-recall-batch-tracking-undeclared-allergen-2026/hero.jpg" alt="Editorial hero image for Shopify Product Recall Checklist: Batch Tracking After an Undeclared Allergen Alert" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Product Recall Checklist: Batch Tracking After an Undeclared Allergen Alert</h2>
-                <p class="post-meta">May 12, 2026</p>
-                <p class="post-excerpt">Shopify Product Recall Checklist: Batch Tracking After an Undeclared Allergen Alert — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/saks-simon-rent-settlement-inventory-lessons-shopify-2026/">
-                <img class="post-card-image" src="/assets/blog/saks-simon-rent-settlement-inventory-lessons-shopify-2026/hero.jpg" alt="Editorial hero image for Saks and Simon Settled Their Rent Fight. Shopify Merchants Should Read It as an Inventory Warning" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Saks and Simon Settled Their Rent Fight. Shopify Merchants Should Read It as an Inventory Warning</h2>
-                <p class="post-meta">May 11, 2026</p>
-                <p class="post-excerpt">Saks and Simon Settled Their Rent Fight. Shopify Merchants Should Read It as an Inventory Warning — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/tariff-engineering-legal-ways-to-reduce-import-duties-2026/">
-                <img class="post-card-image" src="/assets/blog/tariff-engineering-legal-ways-to-reduce-import-duties-2026/hero.jpg" alt="Editorial hero image for Tariff Engineering: Legal Ways to Reduce Import Duties in 2026" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Tariff Engineering: Legal Ways to Reduce Import Duties in 2026</h2>
-                <p class="post-meta">May 11, 2026 · Updated Jun 02, 2026</p>
-                <p class="post-excerpt">Legal tariff engineering starts with SKU-level classification, product facts, valuation support, and a current duty-stack check before goods ship.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/is-shopify-ada-compliant-2026/">
-                <img class="post-card-image" src="/assets/blog/is-shopify-ada-compliant-2026/hero.jpg" alt="Editorial hero image for Is Shopify ADA Compliant? What Merchants Still Need to Fix in 2026" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Is Shopify ADA Compliant? What Merchants Still Need to Fix in 2026</h2>
-                <p class="post-meta">May 09, 2026</p>
-                <p class="post-excerpt">Is Shopify ADA Compliant? What Merchants Still Need to Fix in 2026 — a detailed guide for Shopify merchants.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/shopify-benchmark-comparisons-removed-may-19/">
-                <img class="post-card-image" src="/assets/blog/shopify-benchmark-comparisons-removed-may-19/hero.jpg" alt="Editorial hero image for Shopify Benchmark Comparisons Are Going Away. Save This Data Now." loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Shopify Benchmark Comparisons Are Going Away. Save This Data Now.</h2>
-                <p class="post-meta">May 07, 2026</p>
-                <p class="post-excerpt">Shopify is removing Benchmark Comparisons in Analytics on May 19. Save useful views now, then replace peer benchmarks with targets and store-owned baselines.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/section-301-vs-section-232-vs-section-122/">
-                <img class="post-card-image" src="/assets/blog/section-301-vs-section-232-vs-section-122/hero.jpg" alt="Editorial hero image for Section 301 vs. Section 232 vs. Section 122: July 2026 Status" loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Section 301 vs. Section 232 vs. Section 122: July 2026 Status</h2>
-                <p class="post-meta">May 04, 2026 · Updated June 06, 2026</p>
-                <p class="post-excerpt">July status: Section 122 is historical after its endpoint; Section 301 and Section 232 remain event- and product-specific.</p>
-            </a>
-        </div>
-
-        <div class="post-card has-image" data-cinematic-reveal>
-            <a href="/blog/import-duty-from-japan-to-us-2026/">
-                <img class="post-card-image" src="/assets/blog/import-duty-from-japan-to-us-2026/hero.jpg" alt="Editorial photo of a customs classification inspection table with Japanese-origin product samples, broker paperwork, a shipping scale, and HTS review materials for US import-duty planning." loading="lazy" decoding="async" width="3840" height="2160">
-                <h2>Import Duty from Japan to the U.S. in 2026: MFN Formula Required</h2>
-                <p class="post-meta">April 29, 2026</p>
-                <p class="post-excerpt">Japan's July Section 301 treatment uses a product- and MFN-dependent formula, not one country rate.</p>
-            </a>
-        </div>
-
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/saks-global-inventory-lessons-shopify-2026/"><img alt="Editorial photo of a boutique retail stockroom with partially empty clothing racks, garment bags, folded apparel, and purchase-order paperwork, representing vendor-payment pressure and inventory risk." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/saks-global-inventory-lessons-shopify-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">StockClearance</span>
-<span class="post-tag">Inventory</span>
-<span class="post-tag">Vendor Risk</span>
-                    Updated May 4, 2026 · 10 min read
-                </div>
-<div class="post-title">Saks Global’s Bankruptcy Exit Plan: The Inventory Lesson for Shopify Merchants</div>
-<p class="post-excerpt">Saks Global expects to exit bankruptcy with $1.2B in debt. Shopify merchants should treat the update as an inventory, vendor-trust, and dead-stock warning.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/how-to-calculate-landed-cost/" class="guide-tile" data-topic="costs" data-terms="shipping customs freight worksheet unit economics" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/how-to-calculate-landed-cost/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to calculate landed cost per unit</h2>
+    <p>Add the costs of getting a shipment to its destination and divide by the sellable units. Leave unconfirmed duty open and label the amount you know as a subtotal.</p>
+    <div class="tile-end"><span>Worksheet</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/import-duty-from-mexico-to-us-2026/"><img alt="Editorial photo of ecommerce import paperwork, product cartons, and origin documents for US import duty from Mexico and USMCA landed-cost planning." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/import-duty-from-mexico-to-us-2026/hero.jpg" width="3840"/>
-<h2>Import Duty from Mexico to the U.S. in 2026: USMCA Plus Product Checks</h2>
-<p class="post-meta">April 28, 2026</p>
-<p class="post-excerpt">USMCA can keep Mexico-origin goods duty-free, but non-qualifying SKUs can face current Mexico tariff layers and Section 232 product risks.</p>
+<a href="/blog/is-shopify-ada-compliant-2026/" class="guide-tile" data-topic="access" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/is-shopify-ada-compliant-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">2 min read</span></div>
+    <h2>Is a Shopify store accessible by default?</h2>
+    <p>Your theme, content and apps shape what customers can use. Test the actual path from selecting a variant to submitting an order, including errors and pop-ups.</p>
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/gamestop-retro-inventory-playbook-2026/"><img alt="Editorial photo of retro gaming inventory, barcode labels, bins, and a blurred inventory screen representing long-tail stock management." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/gamestop-retro-inventory-playbook-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">StockClearance</span>
-<span class="post-tag">Inventory</span>
-<span class="post-tag">Merchandising</span>
-<span class="post-tag">Dead Stock</span>
-                    Updated June 1, 2026 · 12 min read
-                </div>
-<div class="post-title">Dead Stock vs Collectible Inventory: GameStop’s Retro Playbook for Shopify</div>
-<p class="post-excerpt">Use GameStop’s retro and pre-owned surfaces as a Shopify inventory lesson: split collectible long-tail demand from true dead stock, then pick the right exit path.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/" class="guide-tile" data-topic="stock" data-terms="StockClearance clearance schedule price floor discount" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">3 min read</span></div>
+    <h2>How to set a minimum price for Shopify markdowns</h2>
+    <p>Preview a Shopify markdown with a price floor. Follow a $40 shirt through two scheduled reductions and check what happens when the campaign ends.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/shopifyql-matches-shopify-reports-2026/"><img alt="Editorial photo of an ecommerce analytics desk with blurred dashboards and order notes, representing ShopifyQL MATCHES customer behavior reporting." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/shopifyql-matches-shopify-reports-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">StoreChronicle</span>
-<span class="post-tag">Analytics</span>
-<span class="post-tag">Shopify</span>
-                    April 24, 2026 · Updated June 06, 2026 · 14 min read
-                </div>
-<div class="post-title">ShopifyQL MATCHES: Keep Shopify Segments and Reports Aligned in 2026</div>
-<p class="post-excerpt">Use ShopifyQL MATCHES to align customer-behavior filters across reports and segments, document query logic, and validate results before teams act on them.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/quartz-countertop-tariffs-2026/" class="guide-tile" data-topic="costs" data-terms="TariffShield QSP countertop duties worksheet" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/quartz-countertop-tariffs-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>U.S. quartz surface imports and filing facts</h2>
+    <p>Download a U.S. quartz surface import worksheet. Track product scope, manufacturing history, classification, value and quota evidence for a broker review.</p>
+    <div class="tile-end"><span>Worksheet</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/product-expiry-date-management-shopify/"><img alt="Editorial photo of packaged goods, lot labels, barcodes, and a warehouse checklist representing expiry date and batch management for Shopify." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/product-expiry-date-management-shopify/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">ShelfLife</span>
-<span class="post-tag">Inventory</span>
-<span class="post-tag">Operations</span>
-                    April 22, 2026 · 12 min read
-                </div>
-<div class="post-title">Product Expiry Date Management for Shopify</div>
-<p class="post-excerpt">A practical guide to expiry tracking, batch control, FEFO workflows, and markdown timing for Shopify merchants selling products with shelf-life risk.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/" class="guide-tile" data-topic="stock" data-terms="StockClearance slow movers inventory spreadsheet overstock variant CSV" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">5 min read</span></div>
+    <h2>How do I avoid dead stock on my Shopify store?</h2>
+    <p>Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/uk-import-duty-post-brexit/"><img alt="Editorial photo of UK import duty paperwork, product cartons, customs documents, and a blurred landed-cost spreadsheet after Brexit." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/uk-import-duty-post-brexit/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">UK</span>
-<span class="post-tag">Brexit</span>
-                    April 20, 2026 · Updated June 22, 2026 · 14 min read
-                </div>
-<div class="post-title">Preferential Duties UK &amp; EU: Reduce Import Costs in 2026</div>
-<p class="post-excerpt">How UK and EU traders can use TCA preferential duty rules without missing origin proof, import VAT, Northern Ireland routing, or landed-cost checks.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-warranty-management-what-merchants-need-to-track/" class="guide-tile" data-topic="ops" data-terms="WarrantyTracker claims refunds support" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-warranty-management-what-merchants-need-to-track/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h2>What to track in a Shopify warranty claim</h2>
+    <p>Start with the order, covered item and terms in effect at purchase. Record each decision, the evidence you used and the date you’ll update the customer.</p>
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/retail-bankruptcies-dead-stock-warning-2026/"><img alt="Editorial photo of unsold boxed inventory and a markdown planning sheet in a small retail stockroom, representing dead stock risk." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/retail-bankruptcies-dead-stock-warning-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Inventory</span>
-<span class="post-tag">Liquidation</span>
-<span class="post-tag">StockClearance</span>
-                    April 21, 2026 · 9 min read
-                </div>
-<div class="post-title">Retail Bankruptcies Are a Warning Sign: How Shopify Merchants Should Handle Dead Stock in 2026</div>
-<p class="post-excerpt">David’s Bridal’s comeback push and the Saks Global bankruptcy fight point to the same merchant lesson: move weak inventory earlier, protect margin, and do not wait for dead stock to become a crisis.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-changelog-best-practices/" class="guide-tile" data-topic="ops" data-terms="StoreChronicle store history changes audit exports rollback" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/store-change-log/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h2>How to keep a useful Shopify change log</h2>
+    <p>For each important edit, record the item, previous value, new value, time and reason. Save a reference to the approval so the next person can check what happened.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/doj-ada-website-accessibility-deadline-2026/"><img alt="Editorial photo of an ecommerce accessibility audit workspace with a blurred storefront screen, keyboard, checklist, and assistive-technology cues." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/doj-ada-website-accessibility-deadline-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Accessibility</span>
-<span class="post-tag">Legal</span>
-                    June 20, 2026 · 9 min read
-                </div>
-<div class="post-title">ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know</div>
-<p class="post-excerpt">The DOJ moved Title II government accessibility deadlines, but Shopify stores still need to fix customer-blocking accessibility issues. Here is what changed and what to prioritize now.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/product-expiry-date-management-shopify/" class="guide-tile" data-topic="batches" data-terms="ShelfLife expiry alerts expiration FEFO" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/product-expiry-date-management-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>How to track product expiry dates in Shopify</h2>
+    <p>Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/cbp-tariff-refund-portal-live/"><img alt="Editorial photo of customs refund paperwork, a blurred secure portal screen, and importer entry documents for CBP tariff refund claims." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/cbp-tariff-refund-portal-live/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">CBP</span>
-<span class="post-tag">Compliance</span>
-                    April 20, 2026 · 10 min read
-                </div>
-<div class="post-title">CBP Tariff Refund Portal: Who Qualifies, What Phase 1 Covers, and What Importers Should Do Next</div>
-<p class="post-excerpt">Review the documented CAPE refund workflow, Phase 1 scope, exclusions, and the entry data needed before preparing a claim.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges/" class="guide-tile" data-topic="costs" data-terms="delivered duty paid carrier shipping" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>DDP and collecting duties at Shopify checkout</h2>
+    <p>Collecting duties at checkout is only one step. Check that the label, carrier service and delivery terms agree about who pays import charges at the border.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/qvc-bankruptcy-stock-clearance-2026/"><img alt="Editorial photo of unsold retail inventory, boxed home goods, markdown planning, and a blurred inventory tablet in a stockroom." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/qvc-bankruptcy-stock-clearance-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Inventory</span>
-<span class="post-tag">Liquidation</span>
-<span class="post-tag">StockClearance</span>
-                    April 16, 2026 · 14 min read
-                </div>
-<div class="post-title">QVC Bankruptcy Filing: What Shopify Merchants Should Learn About Dead Stock and Liquidation in 2026</div>
-<p class="post-excerpt">Use the reported restructuring as a prompt to review aging SKUs, markdown options, and cash exposure without assuming every inventory problem calls for liquidation.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/best-shopify-dead-stock-apps/" class="guide-tile" data-topic="stock" data-terms="StockClearance Soldio StockSweep Dead Stock Radar" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/best-shopify-dead-stock-apps/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">3 min read</span></div>
+    <h2>Four Shopify apps for clearing dead stock</h2>
+    <p>A scheduled discount, a storefront countdown and a cash recovery report solve different problems. Compare four apps by the decision you need to make this week.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/eu-tariff-rates-importing-to-europe-2026/"><img alt="Editorial photo of European import operations with product cartons, classification paperwork, and a blurred tariff lookup screen." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/eu-tariff-rates-importing-to-europe-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">EU</span>
-<span class="post-tag">Importing</span>
-                    April 16, 2026 · 11 min read
-                </div>
-<div class="post-title">EU Tariff Rates: Importing to Europe in 2026</div>
-<p class="post-excerpt">EU import duty depends on product classification, customs value, origin, destination, and current TARIC measures. Check those inputs before quoting landed cost.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/solar-polysilicon-tariffs-2026/" class="guide-tile" data-topic="costs" data-terms="polysilicon minimum price wafer" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/solar-polysilicon-tariffs-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Solar imports and the 2026 minimum price rules</h2>
+    <p>A minimum price per watt or kilogram needs different inputs from a percentage duty. Collect the product form, quantity, value and contract records for review.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/home-retail-dead-stock-2026/"><img alt="Editorial photo of a home-goods stockroom with boxed decor, seasonal products, shelves, and markdown planning for dead stock triage." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/home-retail-dead-stock-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Inventory</span>
-<span class="post-tag">Home Retail</span>
-                    April 15, 2026 · 14 min read
-                </div>
-<div class="post-title">Home Retailers Are Under Pressure in 2026: A Dead Stock Playbook for Shopify Merchants</div>
-<p class="post-excerpt">Housing softness and slower demand are squeezing home-category merchants. Here is how to spot dead stock early, protect margin, and free trapped cash before inventory gets uglier.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/us-drone-tariffs-2026/" class="guide-tile" data-topic="costs" data-terms="UAS unmanned aircraft duty" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/us-drone-tariffs-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Drone imports and the 2026 Section 232 schedules</h2>
+    <p>Check the specifications for complete drones, thermal imaging models and spare parts. Review the August 2026 source notes before checking current rules.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/canada-surtax-on-chinese-goods-2026/"><img alt="Editorial photo of import paperwork, product cartons, metal samples, and a blurred surtax spreadsheet for Canada-China import planning." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/canada-surtax-on-chinese-goods-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">Canada</span>
-<span class="post-tag">China</span>
-                    April 14, 2026 · Updated Jul 15 · 12 min read
-                </div>
-<div class="post-title">Canada Tariffs on Chinese Goods 2026: Surtax Rates &amp; Import Rules</div>
-<p class="post-excerpt">Check the current 25% steel and aluminum surtaxes, EV quota and permit rules, steel TRQ framework, origin tests, and landed-cost steps before pricing shipments.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-payments-payout-currency-bank-accounts-2026/" class="guide-tile" data-topic="ops" data-terms="multi currency bank accounts fees international finance" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-payments-payout-currency-bank-accounts-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h2>Shopify Payments payouts in multiple currencies</h2>
+    <p>Check your store’s eligibility and bank requirements before adding a payout currency. Compare fees and decide who will reconcile deposits, refunds and conversions.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/customs-broker-shopify/"><img alt="Editorial photo of customs paperwork, product cartons, a broker contact card, and blurred port logistics context for Shopify importing." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/customs-broker-shopify/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Customs</span>
-<span class="post-tag">Shopify</span>
-<span class="post-tag">Importing</span>
-                    April 13, 2026 · 14 min read
-                </div>
-<div class="post-title">How to Find a Customs Broker for Your Shopify Store</div>
-<p class="post-excerpt">A practical 2026 guide to finding, verifying, and working with a licensed customs broker for your Shopify store, including what to ask, what red flags to avoid, and how to protect margin before inventory ships.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/us-brazil-section-301-tariff-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/how-to-find-a-customs-broker/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Brazilian imports and the July Section 301 action</h2>
+    <p>Match the exact product to the published schedules and exclusions. Keep the production country, entry date and supporting classification on the same review sheet.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/amazon-fba-landed-cost-guide/"><img alt="Editorial photo of an ecommerce packing table with product units, fulfillment cartons, a scale, customs paperwork, and a blurred landed-cost spreadsheet." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/amazon-fba-landed-cost-guide/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Amazon FBA</span>
-<span class="post-tag">Margins</span>
-<span class="post-tag">Importing</span>
-                    April 6, 2026 · 12 min read
-                </div>
-<div class="post-title">Amazon FBA Landed Cost: Complete Guide for 2026</div>
-<p class="post-excerpt">Your supplier quote is not your cost. Here's the actual Amazon FBA landed-cost math for 2026: freight, duty, MPF, HMF, broker fees, prep, inbound shipping, referral fees, FBA fees, and the per-unit margin mistakes that quietly wreck good products.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/us-section-338-canada-tariffs-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-changelog-best-practices/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Canadian goods and U.S. Section 338 actions</h2>
+    <p>The July actions listed specific goods in three sectors. Check the product schedules and later changes separately from any USMCA preference claim.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/shopify-import-duties/"><img alt="Editorial photo of ecommerce international parcels, customs forms, product cartons, and a blurred checkout shipping-cost table for Shopify import duties." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/shopify-import-duties/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Cross-Border</span>
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">Guide</span>
-                    April 3, 2026 · Updated June 9, 2026 · 14 min read
-                </div>
-<div class="post-title">Shopify Import Duties in 2026: Use a Source-and-Status Workflow</div>
-<p class="post-excerpt">Cross-border duty treatment depends on classification, origin, destination, customs value, entry timing, and current measures. Use a source-and-status workflow before showing an estimate.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/guitar-center-turnaround-dead-stock-lessons-shopify-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/guitar-center-turnaround-dead-stock-lessons-shopify-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>Guitar Center and the cost of too much choice</h2>
+    <p>Group similar items by the customer need they serve. Check which models sell at full price and which keep absorbing cash every time you reorder.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/hts-code-lookup/"><img alt="Editorial photo of product samples, customs classification paperwork, a magnifying glass, cartons, and a blurred tariff schedule for HTS code lookup." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/hts-code-lookup/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Customs</span>
-<span class="post-tag">Classification</span>
-                    April 1, 2026 · 11 min read
-                </div>
-<div class="post-title">HTS Code Lookup in 2026: Base Classification Plus Chapter 99 Checks</div>
-<p class="post-excerpt">A wrong classification can change ordinary and special-duty treatment. Verify the current HTS, legal notes, rulings, and any applicable Chapter 99 measures before quoting landed cost.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-recall-batch-tracking-moringa-pepperoni-2026/" class="guide-tile" data-topic="batches" data-terms="MOGO pepperoni roll allergen" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-recall-batch-tracking-moringa-pepperoni-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>Two recall records, two different product searches</h2>
+    <p>A moringa capsule and a pepperoni roll need different identifiers. Compare how a team would search by lot and expiry in one case and by pack and label in the other.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/hts-code-reclassification-tariff-margin/"><img alt="Editorial photo of product samples, customs paperwork, a calculator, and a blurred margin spreadsheet marked for an HTS duty-rate change." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/hts-code-reclassification-tariff-margin/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">HTS Codes</span>
-                    March 31, 2026 · 10 min read
-                </div>
-<div class="post-title">HTS Reclassification and Margin Risk: Rebuild the Duty Stack</div>
-<p class="post-excerpt">A classification change can alter the duty stack even when the product appears unchanged. Recheck the base HTS line, legal notes, rulings, Chapter 99 measures, and margin model.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-recall-batch-tracking-boichik-sesame-allergen-2026/" class="guide-tile" data-topic="batches" data-terms="Boichik bagels sesame" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-recall-batch-tracking-boichik-sesame-allergen-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>A sesame recall and the problem of changing labels</h2>
+    <p>See how a label version and production batch help trace a sesame allergen notice to individual packages and orders in an online store.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/warranty-policy-reduce-refunds/"><img alt="Editorial photo of an ecommerce support desk with a boxed product, warranty card, return label shapes, and a blurred self-service claim portal." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/warranty-policy-reduce-refunds/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Operations</span>
-<span class="post-tag">Customer Experience</span>
-                    March 31, 2026 · Updated August 29, 2026 · 11 min read
-                </div>
-<div class="post-title">How a Clear Warranty Policy Can Reduce Avoidable Refunds</div>
-<p class="post-excerpt">A practical playbook for defining coverage, collecting evidence, choosing repair, replacement, credit, or refund paths, and tracking claim outcomes.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/usmca-not-renewed-2026-shopify-tariff-risk/" class="guide-tile" data-topic="costs" data-terms="CUSMA preference tariffs" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/usmca-not-renewed-2026-shopify-tariff-risk/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">1 min read</span></div>
+    <h2>What the 2026 USMCA review meant for importers</h2>
+    <p>The joint review and a product’s eligibility for preference are different questions. Keep origin evidence up to date and check for changes that affect your product.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/import-duty-from-india-to-us/"><img alt="Editorial photo of imported goods, customs documents, and a product-specific U.S. duty review for goods from India." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/import-duty-from-india-to-us/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">India</span>
-<span class="post-tag">Importing</span>
-                    March 27, 2026 · Updated July 25, 2026
-                </div>
-<div class="post-title">Import Duty from India to the U.S. in 2026: Product-Specific Verification</div>
-<p class="post-excerpt">India origin alone does not determine one current U.S. duty result. Review the exact HTSUS classification, entry time, Chapter 99 measures, origin facts, customs value, and applicable exceptions.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026/" class="guide-tile" data-topic="batches" data-terms="Al Yaman pistachio Salmonella" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">1 min read</span></div>
+    <h2>Tracing a pistachio halawa lot across locations</h2>
+    <p>Use the supplier’s lot code to reconcile receipts, transfers and shipments. A storewide inventory count can hide where the last jars of a particular lot went.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/dead-stock-clearance-q2-2026/"><img alt="Editorial photo of an ecommerce stockroom with unsold goods, inventory bins, markdown stickers, a packing table, and a Q2 clearance planning sheet." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/dead-stock-clearance-q2-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Inventory</span>
-                    March 26, 2026 · 8 min read
-                </div>
-<div class="post-title">March Sales Slump? How to Clear Dead Stock Before Q2</div>
-<p class="post-excerpt">Review aging stock by category, margin, season, and cash needs; diagnose why each SKU is slow, test a measured intervention, and set a documented exit path.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-recall-batch-tracking-moringa-salmonella-2026/" class="guide-tile" data-topic="batches" data-terms="Salmonella expiry lots" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-recall-batch-tracking-moringa-salmonella-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>Tracing moringa products by lot and expiry</h2>
+    <p>Trace a moringa product by lot and expiry date. Compare receipts, shipments and on-hand quantities, then flag the orders that still need evidence.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/shopify-account-takeover-protection/"><img alt="Editorial photo of an ecommerce security desk with a blurred admin alert dashboard, phone notification flood shapes, authenticator cues, and recovery-code storage." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/shopify-account-takeover-protection/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Security</span>
-                    March 25, 2026 · 11 min read
-                </div>
-<div class="post-title">How to Protect Your Shopify Store From Account Takeover in 2026</div>
-<p class="post-excerpt">Use stronger sign-in controls, protect recovery paths, review staff and app access, verify financial changes out of band, and keep a documented response plan.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/how-to-handle-product-recalls-on-shopify/" class="guide-tile" data-topic="batches" data-terms="ShelfLife lot codes product recall inventory" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/how-to-handle-product-recalls-on-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>How to handle a product recall on Shopify</h2>
+    <p>Trace products from a recall notice to lots, bundles, stock and Shopify orders. Keep a record of affected units, open questions and follow-up actions.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/wcag-accessibility-guide/"><img alt="Editorial photo of an ecommerce accessibility audit desk with a blurred product page, checklist, contrast swatches, keyboard keys, and headphones." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/wcag-accessibility-guide/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Accessibility</span>
-<span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">Legal</span>
-                    March 25, 2026 · 11 min read
-                </div>
-<div class="post-title">WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does</div>
-<p class="post-excerpt">Use WCAG as a practical framework for keyboard access, semantics, forms, contrast, and media. Automated scans can help triage issues, but manual testing and remediation still matter.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know/" class="guide-tile" data-topic="access" data-terms="ADA lawsuit complaint disability accessibility demand letter" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">2 min read</span></div>
+    <h2>ADA website lawsuits and Shopify stores</h2>
+    <p>Test product selection, the cart and checkout for accessibility barriers on Shopify. See how to document issues and follow up on an ADA complaint.</p>
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/import-duty-from-vietnam-to-us/"><img alt="Editorial photo of Vietnam-to-US import planning with apparel samples, consumer goods, customs paperwork, cartons, and a blurred landed-cost comparison table." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/import-duty-from-vietnam-to-us/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">Vietnam</span>
-                    Updated May 23, 2026 · 10 min read
-                </div>
-<div class="post-title">U.S. Import Duty on Vietnam Apparel in 2026: HTS and Scope Required</div>
-<p class="post-excerpt">Vietnam apparel duty requires the garment HTS, product scope, entry timing, and exception state; no flat country result is published.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/doj-ada-website-accessibility-deadline-2026/" class="guide-tile" data-topic="access" data-terms="DOJ Title II web accessibility government deadline 2027" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/doj-ada-website-accessibility-deadline-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">2 min read</span></div>
+    <h2>Which ADA web deadlines apply to Shopify stores?</h2>
+    <p>The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.</p>
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/de-minimis-threshold-2026/"><img alt="Editorial photo of small ecommerce parcels, customs forms, blurred barcode labels, a calculator, and a landed-cost table for low-value imports." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/de-minimis-threshold-2026/hero.jpg" width="3840"/>
-<div class="post-meta"><span class="post-tag">Tariffs</span><span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">Court ruling</span> Updated August 17, 2026 · 8 min read</div><div class="post-title">De Minimis Court Ruling 2026: The $800 Exemption Stays Suspended</div><p class="post-excerpt">The August 13 trade-court ruling leaves the U.S. de minimis suspension in place. Here’s what changed, what didn’t, and how low-value imports are entered now.</p><span class="read-more">Read the full guide →</span>
+<a href="/blog/canada-canned-vegetable-safeguard-tariff-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/canada-canned-vegetable-safeguard-tariff-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Canada’s safeguard on canned vegetables</h2>
+    <p>Canada’s canned vegetable safeguard changed in December 2026. Review product coverage, origin and quota records with your broker before pricing an order.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/section-232-tariffs-explained/"><img alt="Editorial photo of steel, aluminum, copper, and auto-component samples with customs documents and a blurred tariff-stacking spreadsheet." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/section-232-tariffs-explained/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">Manufacturing</span>
-                    March 24, 2026 · 8 min read
-                </div>
-<div class="post-title">Section 232 Tariffs Explained: Verify Scope and Non-Stacking Rules</div>
-<p class="post-excerpt">Section 232 is product-specific and must be reconciled with each event's exclusion and same-portion rules before calculating.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to review Section 232 metal duties</h2>
+    <p>Review the duty base for a metal shipment. Gather product specifications, content records and classification before a Section 232 review.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/us-china-tariff-rates-2026/"><img alt="Editorial photo of China import planning with consumer product samples, customs paperwork, cartons, a calculator, and a blurred stacked tariff model." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/us-china-tariff-rates-2026/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">Guide</span>
-                    March 24, 2026 · Updated April 19, 2026 · 9 min read
-                </div>
-<div class="post-title">U.S.-China Tariffs in 2026: No Single Current All-Product Rate</div>
-<p class="post-excerpt">A source-first guide: the temporary Section 122 layer is historical, while current Section 301 and Section 232 treatment requires product facts.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/customs-broker-due-diligence-checklist-for-shopify-merchants/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/customs-broker-due-diligence-checklist-for-shopify-merchants/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to vet a customs broker for your Shopify store</h2>
+    <p>Vet a customs broker with a sample shipment. Compare quotes, classification review, service boundaries and who follows up on a correction.</p>
+    <div class="tile-end"><span>Worksheet</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/how-to-calculate-landed-cost/"><img alt="Editorial photo of an ecommerce importer table with product units, freight invoice, customs forms, measuring tape, scale, calculator, and blurred landed-cost spreadsheet." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/how-to-calculate-landed-cost/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Guide</span>
-<span class="post-tag">Calculator</span>
-                    March 24, 2026 · 6 min read
-                </div>
-<div class="post-title">How to Calculate Landed Cost in 2026 Without Guessing the Duty</div>
-<p class="post-excerpt">Build landed cost from documented product, freight, insurance, customs, tax, brokerage, and handling inputs; keep unsupported duty scenarios number-free until the facts are verified.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026/" class="guide-tile" data-topic="batches" data-terms="Jonco Salmonella seasoning" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>Tracing white cheddar seasoning through gift boxes</h2>
+    <p>See how a white cheddar seasoning recall can affect both jars and gift boxes. Connect a supplier lot to repacked units, bundles and Shopify orders.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-<div class="post-card has-image" data-cinematic-reveal>
-<a href="/blog/cusma-usmca-guide/"><img alt="Editorial photo of CUSMA/USMCA origin documentation, product samples, customs paperwork, cartons, and a blurred origin-qualification checklist." class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/cusma-usmca-guide/hero.jpg" width="3840"/>
-<div class="post-meta">
-<span class="post-tag">Tariffs</span>
-<span class="post-tag">Canada</span>
-                    March 24, 2026 · 5 min read
-                </div>
-<div class="post-title">CUSMA/USMCA in 2026: Qualification Is Not the Whole Duty Answer</div>
-<p class="post-excerpt">CUSMA/USMCA preference can reduce ordinary duty when a product qualifies and the documentation supports the claim; separate product-targeted measures can still apply.</p>
-<span class="read-more">Read the full guide →</span>
+<a href="/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/" class="guide-tile" data-topic="batches" data-terms="Honeyville banana smoothie Salmonella" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>Tracing a bulk ingredient into finished products</h2>
+    <p>Follow a bulk ingredient from supplier lot to finished food, including repacked units, production runs and the Shopify orders they reached.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
 </a>
-</div>
-</div>
-<footer>© 2026 Attahir Labs. All rights reserved.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
-
-<script>
-(function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.post-card'));
-  var select = document.getElementById('tag-filter-select');
-  var count = document.getElementById('tag-filter-count');
-  var emptyState = document.getElementById('empty-filter-state');
-  if (!cards.length || !select || !count) return;
-
-  function normalizeTag(tag) {
-    return tag.trim().replace(/\s+/g, ' ');
-  }
-
-  var tagMap = new Map();
-  cards.forEach(function (card) {
-    var tags = Array.prototype.slice.call(card.querySelectorAll('.post-tag'))
-      .map(function (tag) { return normalizeTag(tag.textContent || ''); })
-      .filter(Boolean);
-    var uniqueTags = Array.from(new Set(tags));
-    card.dataset.tags = uniqueTags.map(function (tag) { return tag.toLowerCase(); }).join('|');
-    uniqueTags.forEach(function (tag) {
-      var key = tag.toLowerCase();
-      if (!tagMap.has(key)) tagMap.set(key, { label: tag, count: 0 });
-      tagMap.get(key).count += 1;
-    });
-  });
-
-  var tags = Array.from(tagMap.entries()).sort(function (a, b) {
-    if (b[1].count !== a[1].count) return b[1].count - a[1].count;
-    return a[1].label.localeCompare(b[1].label);
-  });
-
-  function makeOption(label, value, total) {
-    var option = document.createElement('option');
-    option.value = value;
-    option.textContent = total === null ? label : label + ' (' + total + ')';
-    return option;
-  }
-
-  select.appendChild(makeOption('All topics', 'all', cards.length));
-  tags.forEach(function (_ref) {
-    var key = _ref[0];
-    var tag = _ref[1];
-    select.appendChild(makeOption(tag.label, key, tag.count));
-  });
-
-  function applyFilter(filter) {
-    var shown = 0;
-    cards.forEach(function (card) {
-      var visible = filter === 'all' || (card.dataset.tags || '').split('|').indexOf(filter) !== -1;
-      card.classList.toggle('is-hidden-by-tag', !visible);
-      if (visible) shown += 1;
-    });
-    select.value = filter;
-    var activeLabel = filter === 'all' ? 'all posts' : tagMap.get(filter).label;
-    count.textContent = filter === 'all'
-      ? 'Showing all ' + shown + ' posts'
-      : 'Showing ' + shown + ' post' + (shown === 1 ? '' : 's') + ' tagged “' + activeLabel + '”';
-    if (emptyState) emptyState.classList.toggle('is-visible', shown === 0);
-  }
-
-  select.addEventListener('change', function () {
-    applyFilter(select.value || 'all');
-  });
-
-  applyFilter('all');
-})();
-</script>
+<a href="/blog/sleep-number-bankruptcy-shopify-inventory-lessons-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/sleep-number-bankruptcy-shopify-inventory-lessons-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>Sleep Number and the cash tied up in slow stock</h2>
+    <p>Review slow items by cash tied up, storage space and time to sell. For bulky products, compare the cost of waiting with the margin you would give up in a sale.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/section-232-pharma-tariffs-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/section-232-pharma-tariffs-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>U.S. pharmaceutical imports and Section 232</h2>
+    <p>Separate the product classification from the legal measure. A change to a pharmaceutical schedule under one trade program doesn’t establish the duty under another.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/proposed-section-301-forced-labor-tariffs-2026/" class="guide-tile" data-topic="costs" data-terms="USTR forced labor tariffs" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/proposed-section-301-forced-labor-tariffs-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Section 301 forced-labor measures in July 2026</h2>
+    <p>Check the product schedule, origin and entry timing together. The July source record explains why a country name alone can’t settle a duty question.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/" class="guide-tile" data-topic="batches" data-terms="Solina ranch Salmonella" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>How to trace a seasoning lot through a recipe</h2>
+    <p>Start with the supplier’s lot on the seasoning bag. Follow each batch sheet to the finished products that used it, including products sold in another size.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/eu-low-value-import-duty-changes-2026/" class="guide-tile" data-topic="costs" data-terms="EUR EU VAT IOSS tariff" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/eu-low-value-import-duty-changes-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>The EU’s €3 duty on low-value imports</h2>
+    <p>For a covered parcel, the number of tariff categories matters. Check how the goods are classified and keep the duty separate from VAT and carrier charges.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/saks-global-inventory-forecast-shopify-dead-stock-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/saks-global-inventory-forecast-shopify-dead-stock-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>How to test an inventory forecast against sales</h2>
+    <p>Use the Saks Global case to separate a sales forecast from a buying commitment. Test what happens if the next delivery arrives before the last one sells.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-food-recall-batch-tracking-undeclared-allergens-2026/" class="guide-tile" data-topic="batches" data-terms="chocolate bridge mix allergen" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-food-recall-batch-tracking-undeclared-allergens-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>How to trace an undeclared allergen by label</h2>
+    <p>Match the product, lot and label that shipped. The chocolate mix case shows why a pack size and a copy of the label can matter as much as a SKU.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/at-home-ceo-transition-dead-stock-lessons-shopify-2026/" class="guide-tile" data-topic="stock" data-terms="At Home CEO bankruptcy" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/at-home-ceo-transition-dead-stock-lessons-shopify-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>At Home’s reset and the risk of dead stock</h2>
+    <p>If a supplier needs a long lead time, set the review date before the next order becomes binding. Check open orders alongside the stock already on your shelves.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/" class="guide-tile" data-topic="costs" data-terms="harmonized tariff classification checkout international shipping" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to check HS codes and origin in Shopify</h2>
+    <p>Check HS codes and country of origin by Shopify variant. Trace the information from supplier documents to checkout and international shipping labels.</p>
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-product-recall-batch-tracking-undeclared-allergen-2026/" class="guide-tile" data-topic="batches" data-terms="Schreiber almond allergen" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-product-recall-batch-tracking-undeclared-allergen-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h2>How to trace an allergen notice to Shopify orders</h2>
+    <p>Match the exact pack in the notice to receiving and fulfillment records. A shared product name can cover several sizes or recipes that need separate checks.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/saks-simon-rent-settlement-inventory-lessons-shopify-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/saks-simon-rent-settlement-inventory-lessons-shopify-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>What a rent dispute reveals about inventory risk</h2>
+    <p>List stock commitments beside the bills due this month. Compare the time it takes to sell each variant with the date its supplier needs to be paid.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/tariff-engineering-legal-ways-to-reduce-import-duties-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/tariff-engineering-legal-ways-to-reduce-import-duties-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Tariff engineering and product design decisions</h2>
+    <p>Document a proposed change to materials, sourcing or construction. See what to ask a customs professional before counting on any duty savings.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-benchmark-comparisons-removed-may-19/" class="guide-tile" data-topic="ops" data-terms="analytics targets reporting conversion" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-benchmark-comparisons-removed-may-19/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h2>Replacing Shopify Benchmark Comparisons</h2>
+    <p>Use a comparable period from your own store, record what changed and set a target you can act on. Shopify retired Benchmark Comparisons in May 2026.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/saks-global-inventory-lessons-shopify-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/saks-global-inventory-lessons-shopify-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>Saks Global and the cost of a missed delivery</h2>
+    <p>When a key supplier delays a shipment, check whether the original selling window still holds. Revisit the order quantity and the price you expect customers to pay.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/section-301-vs-section-232-vs-section-122/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/section-301-vs-section-232-vs-section-122/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Section 301, Section 232 and Section 122 compared</h2>
+    <p>For each measure, record its legal basis, product list and effective dates. An old example that adds the percentages together can misprice a new shipment.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/import-duty-from-japan-to-us-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/import-duty-from-japan-to-us-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to check U.S. duty on imports from Japan</h2>
+    <p>Get the tariff classification and ordinary duty treatment first. Ask the broker how any additional measure applies to that exact entry and what evidence supports it.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/import-duty-from-mexico-to-us-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/import-duty-from-mexico-to-us-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>U.S. duty on imports from Mexico</h2>
+    <p>Check a Mexican supplier’s documentation, USMCA origin rules and separate product measures before budgeting duty for a U.S. shipment.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/gamestop-retro-inventory-playbook-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/gamestop-retro-inventory-playbook-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>Collectible or dead stock? A lesson from GameStop</h2>
+    <p>Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopifyql-matches-shopify-reports-2026/" class="guide-tile" data-topic="ops" data-terms="reports customer segments analytics" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopifyql-matches-shopify-reports-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h2>Using ShopifyQL MATCHES in Shopify reports</h2>
+    <p>Define the customer behavior once, then compare a segment and a report using the same dates and conditions. Investigate differences before acting on a count.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/retail-bankruptcies-dead-stock-warning-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/retail-bankruptcies-dead-stock-warning-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>Retail bankruptcies and the warning signs in stock</h2>
+    <p>Look for rising stock cover, deeper discounts and orders that keep arriving after demand slows. Put the next purchase order on the same sheet as the remaining units.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/cbp-tariff-refund-portal-live/" class="guide-tile" data-topic="costs" data-terms="IEEPA ACE CAPE refund portal" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/cbp-tariff-refund-portal-live/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>CBP tariff refunds and the CAPE process</h2>
+    <p>Start with the entry number, duty paid and filing status. Check the latest CBP instructions with your broker before using the Phase 1 notes in this guide.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/uk-import-duty-post-brexit/" class="guide-tile" data-topic="costs" data-terms="Brexit TCA VAT trade agreement" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/uk-import-duty-post-brexit/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to check UK and EU preference claims</h2>
+    <p>Compare the commodity code, production steps and proof of origin with the agreement for the route. Confirm duty and import VAT separately before quoting a customer.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/eu-tariff-rates-importing-to-europe-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/eu-tariff-rates-importing-to-europe-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to look up EU import duties</h2>
+    <p>Find EU import duties by commodity code, origin, value and entry date. Learn where to check preference documents, taxes and additional measures.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/qvc-bankruptcy-stock-clearance-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/qvc-bankruptcy-stock-clearance-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>QVC and the difference between sales and cash</h2>
+    <p>Compare cash released by different clearance options. Learn from the QVC case and account for fees, returns, storage and delivery in your next decision.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/home-retail-dead-stock-2026/" class="guide-tile" data-topic="stock" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/home-retail-dead-stock-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>How to review slow-moving home goods</h2>
+    <p>A sofa and a cushion can tie up the same amount of cash and very different amounts of space. Rank slow sellers by storage cost and the margin left after delivery.</p>
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/canada-surtax-on-chinese-goods-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/canada-surtax-on-chinese-goods-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Canadian surtaxes on goods from China</h2>
+    <p>A July 2026 source review of Canada’s China surtaxes on vehicles, steel and aluminum, with documents to check before using any rate.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/customs-broker-shopify/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/customs-broker-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to find a customs broker for a Shopify store</h2>
+    <p>List the countries, products and shipment types you handle. Use that list to find a licensed broker and ask for an itemized quote before the first shipment leaves.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/amazon-fba-landed-cost-guide/" class="guide-tile" data-topic="costs" data-terms="Fulfillment by Amazon FBA cost per unit freight" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/amazon-fba-landed-cost-guide/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">3 min read</span></div>
+    <h2>How to calculate landed cost for Amazon FBA</h2>
+    <p>Work through an Amazon FBA shipment from supplier cost to landed cost per unit. Keep referral fees, fulfillment and storage separate from the import budget.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-import-duties/" class="guide-tile" data-topic="costs" data-terms="TariffShield supplier customs HTS" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-import-duties/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Shopify import duties and the records behind them</h2>
+    <p>Build a customs record for each Shopify variant. Track sources, classification, origin and the facts to revisit when an item or supplier changes.</p>
+    <div class="tile-end"><span>Worksheet</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/hts-code-lookup/" class="guide-tile" data-topic="costs" data-terms="HS codes HTSUS CBP" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/hts-code-lookup/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to look up a U.S. HTS code</h2>
+    <p>Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/hts-code-reclassification-tariff-margin/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/hts-code-reclassification-tariff-margin/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How an HTS change can affect your margin</h2>
+    <p>Compare the old and proposed HTS classification, review changes to duty treatment and test the effect on margin before updating your store.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/warranty-policy-reduce-refunds/" class="guide-tile" data-topic="ops" data-terms="WarrantyTracker claims returns refunds" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/warranty-policy-reduce-refunds/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h2>How to write a clear warranty policy</h2>
+    <p>Tell a customer what’s covered, what evidence to send and when to expect a reply. Use a real support question to check whether the policy gives a clear next step.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/import-duty-from-india-to-us/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/import-duty-from-india-to-us/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>Importing from India to the U.S.</h2>
+    <p>Collect specifications, manufacturing records and entry details for a shipment from India. Find the U.S. tariff sources to check before quoting.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/dead-stock-clearance-q2-2026/" class="guide-tile" data-topic="stock" data-terms="dead stock clearance sale Q2 March" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/dead-stock-clearance-q2-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h2>How to clear dead stock after a slow quarter</h2>
+    <p>Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/import-duty-from-vietnam-to-us/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/import-duty-from-vietnam-to-us/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>U.S. duty checks for apparel from Vietnam</h2>
+    <p>Ask for fiber percentages, garment construction and production records by style. A broad label such as “cotton top” leaves too much open for an entry review.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/shopify-account-takeover-protection/" class="guide-tile" data-topic="ops" data-terms="phishing MFA two step security 2FA" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-account-takeover-protection/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h2>Protect a Shopify store from account takeover</h2>
+    <p>Review staff permissions, two-step authentication and email recovery. Learn what to check if someone may have gained access to your Shopify store.</p>
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/wcag-accessibility-guide/" class="guide-tile" data-topic="access" data-terms="WCAG accessibility checker audit overlay" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/wcag-accessibility-guide/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">3 min read</span></div>
+    <h2>WCAG testing for an online store</h2>
+    <p>Use keyboard, zoom and screen reader checks to test an online purchase. See where automated WCAG tests help and how to verify your storefront fixes.</p>
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/cusma-usmca-guide/" class="guide-tile" data-topic="costs" data-terms="CUSMA ACEUM North America origin Canada Mexico" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/cusma-usmca-guide/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">3 min read</span></div>
+    <h2>CUSMA and USMCA origin checks for merchants</h2>
+    <p>A preference claim needs evidence for the specific product. Keep the origin certification, supporting production records and any separate duty review together.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/de-minimis-threshold-2026/" class="guide-tile" data-topic="costs" data-terms="de minimis $800 low value parcels" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/de-minimis-threshold-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>What the 2026 U.S. de minimis ruling addressed</h2>
+    <p>The August ruling addressed a low-value shipment exemption. For a new parcel, check the rules for its entry date, shipping method, origin and product.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/section-232-tariffs-explained/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/section-232-tariffs-explained/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to check Section 232 product coverage</h2>
+    <p>Read the product description and tariff schedule together. Ask which goods or components fall within scope and whether another measure excludes the same portion.</p>
+    <div class="tile-end"><span>Source notes</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/us-china-tariff-rates-2026/" class="guide-tile" data-topic="costs" data-terms="" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/us-china-tariff-rates-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Shipping &amp; duties</span><span class="guide-time">2 min read</span></div>
+    <h2>How to check U.S. tariffs on goods from China</h2>
+    <p>Review the classification, entry date, product exclusions and tariff schedules behind U.S. duties on Chinese goods before relying on an old invoice.</p>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+    <div class="no-results" hidden><h2>No matching guides</h2><p>Try a shorter search or choose a different topic.</p><button type="button" class="al-action dark">Show all topics</button></div>
+    <div class="more-guides" hidden>
+      <button class="al-action dark" type="button">Show more guides</button>
+      <button class="show-all" type="button">Show all</button>
+    </div>
+    <p class="journal-notice"><strong>Importing to the U.S.?</strong> No universal current U.S. tariff rate is available from country of origin alone. Consult the official sources in each guide before pricing a shipment.</p>
+    <div class="journal-end"><h2>Ready to try the numbers?</h2><a class="al-link" href="/tools/">Explore free tools</a></div>
+  </div>
+</main>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://attahirlabs.com/blog/#guides","name":"Shopify guides for store owners","url":"https://attahirlabs.com/blog/","publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"mainEntity":{"@type":"ItemList","numberOfItems":73,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://attahirlabs.com/blog/post-holiday-overstock-shopify/","name":"How to clear post-holiday overstock on Shopify"},{"@type":"ListItem","position":2,"url":"https://attahirlabs.com/blog/product-batch-tracking-and-fefo-for-shopify/","name":"Product batch tracking and FEFO for Shopify"},{"@type":"ListItem","position":3,"url":"https://attahirlabs.com/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/","name":"How to see who changed a product in Shopify"},{"@type":"ListItem","position":4,"url":"https://attahirlabs.com/blog/how-to-calculate-landed-cost/","name":"How to calculate landed cost per unit"},{"@type":"ListItem","position":5,"url":"https://attahirlabs.com/blog/is-shopify-ada-compliant-2026/","name":"Is a Shopify store accessible by default?"},{"@type":"ListItem","position":6,"url":"https://attahirlabs.com/blog/schedule-shopify-markdowns-with-a-minimum-price/","name":"How to set a minimum price for Shopify markdowns"},{"@type":"ListItem","position":7,"url":"https://attahirlabs.com/blog/quartz-countertop-tariffs-2026/","name":"U.S. quartz surface imports and filing facts"},{"@type":"ListItem","position":8,"url":"https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/","name":"How do I avoid dead stock on my Shopify store?"},{"@type":"ListItem","position":9,"url":"https://attahirlabs.com/blog/shopify-warranty-management-what-merchants-need-to-track/","name":"What to track in a Shopify warranty claim"},{"@type":"ListItem","position":10,"url":"https://attahirlabs.com/blog/shopify-changelog-best-practices/","name":"How to keep a useful Shopify change log"},{"@type":"ListItem","position":11,"url":"https://attahirlabs.com/blog/product-expiry-date-management-shopify/","name":"How to track product expiry dates in Shopify"},{"@type":"ListItem","position":12,"url":"https://attahirlabs.com/blog/ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges/","name":"DDP and collecting duties at Shopify checkout"},{"@type":"ListItem","position":13,"url":"https://attahirlabs.com/blog/best-shopify-dead-stock-apps/","name":"Four Shopify apps for clearing dead stock"},{"@type":"ListItem","position":14,"url":"https://attahirlabs.com/blog/solar-polysilicon-tariffs-2026/","name":"Solar imports and the 2026 minimum price rules"},{"@type":"ListItem","position":15,"url":"https://attahirlabs.com/blog/us-drone-tariffs-2026/","name":"Drone imports and the 2026 Section 232 schedules"},{"@type":"ListItem","position":16,"url":"https://attahirlabs.com/blog/shopify-payments-payout-currency-bank-accounts-2026/","name":"Shopify Payments payouts in multiple currencies"},{"@type":"ListItem","position":17,"url":"https://attahirlabs.com/blog/us-brazil-section-301-tariff-2026/","name":"Brazilian imports and the July Section 301 action"},{"@type":"ListItem","position":18,"url":"https://attahirlabs.com/blog/us-section-338-canada-tariffs-2026/","name":"Canadian goods and U.S. Section 338 actions"},{"@type":"ListItem","position":19,"url":"https://attahirlabs.com/blog/guitar-center-turnaround-dead-stock-lessons-shopify-2026/","name":"Guitar Center and the cost of too much choice"},{"@type":"ListItem","position":20,"url":"https://attahirlabs.com/blog/shopify-recall-batch-tracking-moringa-pepperoni-2026/","name":"Two recall records, two different product searches"},{"@type":"ListItem","position":21,"url":"https://attahirlabs.com/blog/shopify-recall-batch-tracking-boichik-sesame-allergen-2026/","name":"A sesame recall and the problem of changing labels"},{"@type":"ListItem","position":22,"url":"https://attahirlabs.com/blog/usmca-not-renewed-2026-shopify-tariff-risk/","name":"What the 2026 USMCA review meant for importers"},{"@type":"ListItem","position":23,"url":"https://attahirlabs.com/blog/shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026/","name":"Tracing a pistachio halawa lot across locations"},{"@type":"ListItem","position":24,"url":"https://attahirlabs.com/blog/shopify-recall-batch-tracking-moringa-salmonella-2026/","name":"Tracing moringa products by lot and expiry"},{"@type":"ListItem","position":25,"url":"https://attahirlabs.com/blog/how-to-handle-product-recalls-on-shopify/","name":"How to handle a product recall on Shopify"},{"@type":"ListItem","position":26,"url":"https://attahirlabs.com/blog/ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know/","name":"ADA website lawsuits and Shopify stores"},{"@type":"ListItem","position":27,"url":"https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/","name":"Which ADA web deadlines apply to Shopify stores?"},{"@type":"ListItem","position":28,"url":"https://attahirlabs.com/blog/canada-canned-vegetable-safeguard-tariff-2026/","name":"Canada’s safeguard on canned vegetables"},{"@type":"ListItem","position":29,"url":"https://attahirlabs.com/blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/","name":"How to review Section 232 metal duties"},{"@type":"ListItem","position":30,"url":"https://attahirlabs.com/blog/customs-broker-due-diligence-checklist-for-shopify-merchants/","name":"How to vet a customs broker for your Shopify store"},{"@type":"ListItem","position":31,"url":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026/","name":"Tracing white cheddar seasoning through gift boxes"},{"@type":"ListItem","position":32,"url":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/","name":"Tracing a bulk ingredient into finished products"},{"@type":"ListItem","position":33,"url":"https://attahirlabs.com/blog/sleep-number-bankruptcy-shopify-inventory-lessons-2026/","name":"Sleep Number and the cash tied up in slow stock"},{"@type":"ListItem","position":34,"url":"https://attahirlabs.com/blog/section-232-pharma-tariffs-2026/","name":"U.S. pharmaceutical imports and Section 232"},{"@type":"ListItem","position":35,"url":"https://attahirlabs.com/blog/proposed-section-301-forced-labor-tariffs-2026/","name":"Section 301 forced-labor measures in July 2026"},{"@type":"ListItem","position":36,"url":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/","name":"How to trace a seasoning lot through a recipe"},{"@type":"ListItem","position":37,"url":"https://attahirlabs.com/blog/eu-low-value-import-duty-changes-2026/","name":"The EU’s €3 duty on low-value imports"},{"@type":"ListItem","position":38,"url":"https://attahirlabs.com/blog/saks-global-inventory-forecast-shopify-dead-stock-2026/","name":"How to test an inventory forecast against sales"},{"@type":"ListItem","position":39,"url":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-undeclared-allergens-2026/","name":"How to trace an undeclared allergen by label"},{"@type":"ListItem","position":40,"url":"https://attahirlabs.com/blog/at-home-ceo-transition-dead-stock-lessons-shopify-2026/","name":"At Home’s reset and the risk of dead stock"},{"@type":"ListItem","position":41,"url":"https://attahirlabs.com/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/","name":"How to check HS codes and origin in Shopify"},{"@type":"ListItem","position":42,"url":"https://attahirlabs.com/blog/shopify-product-recall-batch-tracking-undeclared-allergen-2026/","name":"How to trace an allergen notice to Shopify orders"},{"@type":"ListItem","position":43,"url":"https://attahirlabs.com/blog/saks-simon-rent-settlement-inventory-lessons-shopify-2026/","name":"What a rent dispute reveals about inventory risk"},{"@type":"ListItem","position":44,"url":"https://attahirlabs.com/blog/tariff-engineering-legal-ways-to-reduce-import-duties-2026/","name":"Tariff engineering and product design decisions"},{"@type":"ListItem","position":45,"url":"https://attahirlabs.com/blog/shopify-benchmark-comparisons-removed-may-19/","name":"Replacing Shopify Benchmark Comparisons"},{"@type":"ListItem","position":46,"url":"https://attahirlabs.com/blog/saks-global-inventory-lessons-shopify-2026/","name":"Saks Global and the cost of a missed delivery"},{"@type":"ListItem","position":47,"url":"https://attahirlabs.com/blog/section-301-vs-section-232-vs-section-122/","name":"Section 301, Section 232 and Section 122 compared"},{"@type":"ListItem","position":48,"url":"https://attahirlabs.com/blog/import-duty-from-japan-to-us-2026/","name":"How to check U.S. duty on imports from Japan"},{"@type":"ListItem","position":49,"url":"https://attahirlabs.com/blog/import-duty-from-mexico-to-us-2026/","name":"U.S. duty on imports from Mexico"},{"@type":"ListItem","position":50,"url":"https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/","name":"Collectible or dead stock? A lesson from GameStop"},{"@type":"ListItem","position":51,"url":"https://attahirlabs.com/blog/shopifyql-matches-shopify-reports-2026/","name":"Using ShopifyQL MATCHES in Shopify reports"},{"@type":"ListItem","position":52,"url":"https://attahirlabs.com/blog/retail-bankruptcies-dead-stock-warning-2026/","name":"Retail bankruptcies and the warning signs in stock"},{"@type":"ListItem","position":53,"url":"https://attahirlabs.com/blog/cbp-tariff-refund-portal-live/","name":"CBP tariff refunds and the CAPE process"},{"@type":"ListItem","position":54,"url":"https://attahirlabs.com/blog/uk-import-duty-post-brexit/","name":"How to check UK and EU preference claims"},{"@type":"ListItem","position":55,"url":"https://attahirlabs.com/blog/eu-tariff-rates-importing-to-europe-2026/","name":"How to look up EU import duties"},{"@type":"ListItem","position":56,"url":"https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/","name":"QVC and the difference between sales and cash"},{"@type":"ListItem","position":57,"url":"https://attahirlabs.com/blog/home-retail-dead-stock-2026/","name":"How to review slow-moving home goods"},{"@type":"ListItem","position":58,"url":"https://attahirlabs.com/blog/canada-surtax-on-chinese-goods-2026/","name":"Canadian surtaxes on goods from China"},{"@type":"ListItem","position":59,"url":"https://attahirlabs.com/blog/customs-broker-shopify/","name":"How to find a customs broker for a Shopify store"},{"@type":"ListItem","position":60,"url":"https://attahirlabs.com/blog/amazon-fba-landed-cost-guide/","name":"How to calculate landed cost for Amazon FBA"},{"@type":"ListItem","position":61,"url":"https://attahirlabs.com/blog/shopify-import-duties/","name":"Shopify import duties and the records behind them"},{"@type":"ListItem","position":62,"url":"https://attahirlabs.com/blog/hts-code-lookup/","name":"How to look up a U.S. HTS code"},{"@type":"ListItem","position":63,"url":"https://attahirlabs.com/blog/hts-code-reclassification-tariff-margin/","name":"How an HTS change can affect your margin"},{"@type":"ListItem","position":64,"url":"https://attahirlabs.com/blog/warranty-policy-reduce-refunds/","name":"How to write a clear warranty policy"},{"@type":"ListItem","position":65,"url":"https://attahirlabs.com/blog/import-duty-from-india-to-us/","name":"Importing from India to the U.S."},{"@type":"ListItem","position":66,"url":"https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/","name":"How to clear dead stock after a slow quarter"},{"@type":"ListItem","position":67,"url":"https://attahirlabs.com/blog/import-duty-from-vietnam-to-us/","name":"U.S. duty checks for apparel from Vietnam"},{"@type":"ListItem","position":68,"url":"https://attahirlabs.com/blog/shopify-account-takeover-protection/","name":"Protect a Shopify store from account takeover"},{"@type":"ListItem","position":69,"url":"https://attahirlabs.com/blog/wcag-accessibility-guide/","name":"WCAG testing for an online store"},{"@type":"ListItem","position":70,"url":"https://attahirlabs.com/blog/cusma-usmca-guide/","name":"CUSMA and USMCA origin checks for merchants"},{"@type":"ListItem","position":71,"url":"https://attahirlabs.com/blog/de-minimis-threshold-2026/","name":"What the 2026 U.S. de minimis ruling addressed"},{"@type":"ListItem","position":72,"url":"https://attahirlabs.com/blog/section-232-tariffs-explained/","name":"How to check Section 232 product coverage"},{"@type":"ListItem","position":73,"url":"https://attahirlabs.com/blog/us-china-tariff-rates-2026/","name":"How to check U.S. tariffs on goods from China"}]}}</script>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

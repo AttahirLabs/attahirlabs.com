@@ -4,7 +4,7 @@
   "reviewAfter": "2026-08-24T13:00:00Z",
   "authorityRegistry": {
     "fr_2026_03824": {
-      "url": "https://federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems",
+      "url": "https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems",
       "label": "Federal Register 2026-03824 — Proclamation 11012"
     },
     "ustr_brazil_final_2026_07": {
@@ -24,15 +24,15 @@
       "label": "USTR — Section 338 actions on Canadian products"
     },
     "fr_2026_14991": {
-      "url": "https://federalregister.gov/documents/2026/07/23/2026-14991/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+      "url": "https://www.federalregister.gov/documents/2026/07/23/2026-14991/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
       "label": "Federal Register 2026-14991 — listed Canadian alcohol products"
     },
     "fr_2026_14992": {
-      "url": "https://federalregister.gov/documents/2026/07/23/2026-14992/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+      "url": "https://www.federalregister.gov/documents/2026/07/23/2026-14992/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
       "label": "Federal Register 2026-14992 — listed Canadian dairy products"
     },
     "fr_2026_14997": {
-      "url": "https://federalregister.gov/documents/2026/07/23/2026-14997/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+      "url": "https://www.federalregister.gov/documents/2026/07/23/2026-14997/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
       "label": "Federal Register 2026-14997 — listed Canadian motor products"
     },
     "usitc_current_hts": {
@@ -96,7 +96,7 @@
     {
       "schemaVersion": 1,
       "path": "/duty/",
-      "title": "Signed US Import-Duty Planning Calculator",
+      "title": "US import duty calculator and quartz checklist",
       "contentRole": "tool",
       "eventIds": [
         "tariff_authority_release4_rev20_2026_10_01"
@@ -111,10 +111,10 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/duty/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-10-03",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-10-01T13:05:00Z",
       "reviewAfter": "2026-10-08T13:05:00Z",
-      "authorityState": "release4_active_exact_qsp_ordinary_general_rev20",
+      "authorityState": "review_required_expired_rev20",
       "failClosedWording": "Unsupported or incomplete cases remain number-free.",
       "inputContract": "us-qsp-ordinary-general-rev20/v3",
       "rulesetVersion": "2026.10.01+release4.5",
@@ -147,7 +147,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/duty/rates/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -155,7 +155,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/cusma-usmca-guide/",
-      "title": "CUSMA/USMCA in 2026: Qualification Is Not the Whole Duty Answer",
+      "title": "CUSMA and USMCA origin checks for merchants",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section301_forced_labor_2026",
@@ -178,7 +178,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/cusma-usmca-guide/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -186,7 +186,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/de-minimis-threshold-2026/",
-      "title": "De Minimis Court Ruling 2026: The $800 Exemption Stays Suspended",
+      "title": "What the 2026 U.S. de minimis ruling addressed",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_de_minimis_cit_26_94"
@@ -201,16 +201,16 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/de-minimis-threshold-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-08-17",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone.",
-      "calculatorSupport": "supported_exact_inputs_only"
+      "calculatorSupport": "unavailable_pending_review"
     },
     {
       "schemaVersion": 1,
       "path": "/blog/how-to-calculate-landed-cost/",
-      "title": "How to Calculate Landed Cost in 2026 Without Guessing the Duty",
+      "title": "How to calculate landed cost per unit",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -225,7 +225,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/how-to-calculate-landed-cost/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -233,7 +233,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/hts-code-lookup/",
-      "title": "HTS Code Lookup in 2026: Base Classification Plus Chapter 99 Checks",
+      "title": "How to look up a U.S. HTS code",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -252,7 +252,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/hts-code-lookup/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -260,7 +260,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/hts-code-reclassification-tariff-margin/",
-      "title": "HTS Reclassification and Margin Risk: Rebuild the Duty Stack",
+      "title": "How an HTS change can affect your margin",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -275,7 +275,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/hts-code-reclassification-tariff-margin/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -283,7 +283,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/import-duty-from-india-to-us/",
-      "title": "Import Duty from India to the U.S. in 2026: Product-Specific Verification",
+      "title": "Importing from India to the U.S.",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -299,7 +299,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/import-duty-from-india-to-us/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -307,7 +307,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/import-duty-from-japan-to-us-2026/",
-      "title": "Import Duty from Japan to the U.S. in 2026: MFN Formula Required",
+      "title": "How to check U.S. duty on imports from Japan",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -323,7 +323,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/import-duty-from-japan-to-us-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -331,7 +331,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/import-duty-from-mexico-to-us-2026/",
-      "title": "Import Duty from Mexico to the U.S. in 2026: USMCA Plus Product Checks",
+      "title": "U.S. duty on imports from Mexico",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section301_forced_labor_2026"
@@ -346,7 +346,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/import-duty-from-mexico-to-us-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -354,7 +354,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/import-duty-from-vietnam-to-us/",
-      "title": "U.S. Import Duty on Vietnam Apparel in 2026: HTS and Scope Required",
+      "title": "U.S. duty checks for apparel from Vietnam",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -370,7 +370,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/import-duty-from-vietnam-to-us/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -378,7 +378,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/section-232-tariffs-explained/",
-      "title": "Section 232 Tariffs Explained: Verify Scope and Non-Stacking Rules",
+      "title": "How to check Section 232 product coverage",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -397,7 +397,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/section-232-tariffs-explained/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -405,7 +405,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/section-232-pharma-tariffs-2026/",
-      "title": "Section 232 Pharma in 2026: Keep July Section 301 Changes Separate",
+      "title": "U.S. pharmaceutical imports and Section 232",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section301_brazil_2026",
@@ -421,7 +421,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/section-232-pharma-tariffs-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -429,7 +429,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/section-301-vs-section-232-vs-section-122/",
-      "title": "Section 301 vs. Section 232 vs. Section 122: July 2026 Status",
+      "title": "Section 301, Section 232 and Section 122 compared",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -447,7 +447,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/section-301-vs-section-232-vs-section-122/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -455,7 +455,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/shopify-import-duties/",
-      "title": "Shopify Import Duties in 2026: Use a Source-and-Status Workflow",
+      "title": "Shopify import duties and the records behind them",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -473,7 +473,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/shopify-import-duties/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-12-05",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -481,7 +481,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/us-china-tariff-rates-2026/",
-      "title": "U.S.-China Tariffs in 2026: No Single Current All-Product Rate",
+      "title": "How to check U.S. tariffs on goods from China",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section122_temporary_surcharge_2026",
@@ -497,7 +497,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/us-china-tariff-rates-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -505,7 +505,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/usmca-not-renewed-2026-shopify-tariff-risk/",
-      "title": "USMCA Was Not Renewed in 2026. It Did Not End.",
+      "title": "What the 2026 USMCA review meant for importers",
       "contentRole": "dependent_guide",
       "eventIds": [
         "us_section301_forced_labor_2026",
@@ -524,7 +524,7 @@
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/usmca-not-renewed-2026-shopify-tariff-risk/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -532,7 +532,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/proposed-section-301-forced-labor-tariffs-2026/",
-      "title": "Final Forced-Labor Section 301 Action: Product Scope Comes First",
+      "title": "Section 301 forced-labor measures in July 2026",
       "contentRole": "event_canonical",
       "eventIds": [
         "us_section301_forced_labor_2026"
@@ -548,18 +548,18 @@
           "claimId": "forced-labor-named-economies-tier",
           "value": 10,
           "unit": "percent",
-          "status": "supported_scope_limited"
+          "status": "historical_review"
         },
         {
           "claimId": "forced-labor-general-tier",
           "value": 12.5,
           "unit": "percent",
-          "status": "supported_scope_limited"
+          "status": "historical_review"
         }
       ],
       "canonicalUrl": "https://attahirlabs.com/blog/proposed-section-301-forced-labor-tariffs-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -567,7 +567,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/us-brazil-section-301-tariff-2026/",
-      "title": "U.S. Brazil Section 301 Action: 25% Applies Only to Covered Products",
+      "title": "Brazilian imports and the July Section 301 action",
       "contentRole": "event_canonical",
       "eventIds": [
         "us_section301_brazil_2026"
@@ -582,12 +582,12 @@
           "claimId": "brazil-covered-products-additional-rate",
           "value": 25,
           "unit": "percent",
-          "status": "supported_scope_limited"
+          "status": "historical_review"
         }
       ],
       "canonicalUrl": "https://attahirlabs.com/blog/us-brazil-section-301-tariff-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -595,7 +595,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/us-section-338-canada-tariffs-2026/",
-      "title": "U.S. Section 338 Actions on Canadian Alcohol, Dairy, and Motor Products",
+      "title": "Canadian goods and U.S. Section 338 actions",
       "contentRole": "event_canonical",
       "eventIds": [
         "us_section338_canada_alcohol_2026",
@@ -616,12 +616,12 @@
           "claimId": "canada-section338-listed-products-rate",
           "value": 50,
           "unit": "percent",
-          "status": "supported_future_scope_limited"
+          "status": "historical_review"
         }
       ],
       "canonicalUrl": "https://attahirlabs.com/blog/us-section-338-canada-tariffs-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -629,14 +629,14 @@
     {
       "schemaVersion": 1,
       "path": "/blog/",
-      "title": "Blog",
+      "title": "Shopify guides for store owners",
       "contentRole": "index",
       "eventIds": [],
       "authorityIds": [],
       "numericClaims": [],
       "canonicalUrl": "https://attahirlabs.com/blog/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-07-25",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone."
@@ -644,7 +644,7 @@
     {
       "schemaVersion": 1,
       "path": "/blog/quartz-countertop-tariffs-2026/",
-      "title": "U.S. Quartz Surface Imports: A Filing-Facts Worksheet",
+      "title": "U.S. quartz surface imports and filing facts",
       "contentRole": "event_canonical",
       "eventIds": [
         "us_qsp_safeguard_2026"
@@ -669,16 +669,16 @@
       ],
       "canonicalUrl": "https://attahirlabs.com/blog/quartz-countertop-tariffs-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-12-05",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone.",
-      "calculatorSupport": "supported_exact_inputs_only"
+      "calculatorSupport": "unavailable_pending_review"
     },
     {
       "schemaVersion": 1,
       "path": "/blog/us-drone-tariffs-2026/",
-      "title": "U.S. Drone Tariffs 2026: 25% and 100% Start September 3",
+      "title": "Drone imports and the 2026 Section 232 schedules",
       "contentRole": "event_canonical",
       "eventIds": [
         "us_section232_uas_2026"
@@ -692,39 +692,39 @@
           "claimId": "uas-annex-one-rate",
           "value": 100,
           "unit": "percent",
-          "status": "supported_future_scope_limited"
+          "status": "historical_review"
         },
         {
           "claimId": "uas-annex-two-rate",
           "value": 25,
           "unit": "percent",
-          "status": "supported_future_scope_limited"
+          "status": "historical_review"
         },
         {
           "claimId": "uas-uk-rate",
           "value": 10,
           "unit": "percent",
-          "status": "supported_future_scope_limited"
+          "status": "historical_review"
         },
         {
           "claimId": "uas-partner-total-rate",
           "value": 15,
           "unit": "percent",
-          "status": "supported_future_scope_limited"
+          "status": "historical_review"
         }
       ],
       "canonicalUrl": "https://attahirlabs.com/blog/us-drone-tariffs-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-08-17",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone.",
-      "calculatorSupport": "supported_exact_inputs_only"
+      "calculatorSupport": "unavailable_pending_review"
     },
     {
       "schemaVersion": 1,
       "path": "/blog/solar-polysilicon-tariffs-2026/",
-      "title": "Solar and Polysilicon Tariffs 2026: New Prices Start December 4",
+      "title": "Solar imports and the 2026 minimum price rules",
       "contentRole": "event_canonical",
       "eventIds": [
         "us_section232_polysilicon_2026"
@@ -738,18 +738,18 @@
           "claimId": "polysilicon-derivative-rate",
           "value": 15,
           "unit": "percent",
-          "status": "supported_future_scope_limited"
+          "status": "historical_review"
         },
         {
           "claimId": "polysilicon-uk-rate",
           "value": 10,
           "unit": "percent",
-          "status": "supported_future_scope_limited"
+          "status": "historical_review"
         }
       ],
       "canonicalUrl": "https://attahirlabs.com/blog/solar-polysilicon-tariffs-2026/",
       "publicationStatus": "published",
-      "modifiedDate": "2026-08-17",
+      "modifiedDate": "2026-12-26",
       "verifiedThrough": "2026-08-17T13:00:00Z",
       "reviewAfter": "2026-08-24T13:00:00Z",
       "failClosedWording": "No universal current U.S. tariff rate is available from country of origin alone.",

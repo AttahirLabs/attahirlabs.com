@@ -1,378 +1,158 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;" http-equiv="Content-Security-Policy"/>
-    <script src="/assets/analytics.js"></script>
-<title>How to Protect Your Shopify Store From Account Takeover in 2026 | Attahir Labs</title>
-<meta content="A practical Shopify account-security checklist covering credentials, multifactor authentication, email alerts, staff access, recovery codes, session review, and incident response." name="description"/>
-<meta content="shopify account takeover, shopify store hacked, shopify credit fraud, protect shopify store, shopify security, ecommerce account security, 2FA bypass, email bombing" name="keywords"/>
-<link href="https://attahirlabs.com/blog/shopify-account-takeover-protection/" rel="canonical"/>
-<meta content="How to Protect Your Shopify Store From Account Takeover in 2026" property="og:title"/>
-<meta content="A practical Shopify account-security checklist covering credentials, multifactor authentication, email alerts, staff access, recovery codes, session review, and incident response." property="og:description"/>
-<meta content="article" property="og:type"/>
-<meta content="https://attahirlabs.com/blog/shopify-account-takeover-protection/" property="og:url"/>
-<meta content="https://attahirlabs.com/assets/blog/shopify-account-takeover-protection/hero.jpg" property="og:image"/>
-<meta content="1536" property="og:image:width"/>
-<meta content="864" property="og:image:height"/>
-<meta content="Shopify account takeover defense visual for How to Protect Your Shopify Store From Account Takeover in 2026, showing access controls, suspicious login alerts, change review, and containment steps" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://attahirlabs.com/assets/blog/shopify-account-takeover-protection/hero.jpg" name="twitter:image"/>
-<meta content="2026-03-25" property="article:published_time"/>
-<meta content="2026-04-20" property="article:modified_time"/>
-<script type="application/ld+json">
-
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "How to Protect Your Shopify Store From Account Takeover in 2026",
-      "datePublished": "2026-03-25",
-      "dateModified": "2026-04-20",
-      "author": {
-        "@type": "Organization",
-        "name": "Attahir Labs",
-        "url": "https://attahirlabs.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Attahir Labs",
-        "url": "https://attahirlabs.com"
-      },
-      "description": "A practical Shopify account-security checklist covering credentials, multifactor authentication, email alerts, staff access, recovery codes, session review, and incident response.",
-      "mainEntityOfPage": "https://attahirlabs.com/blog/shopify-account-takeover-protection/",
-      "image": "https://attahirlabs.com/assets/blog/shopify-account-takeover-protection/hero.jpg"
-    }
-    </script>
-<style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-500: #64748b; --gray-700: #334155; --green: #10b981; --red: #ef4444; --amber: #f59e0b; --radius: 12px; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--navy); line-height: 1.8; background: var(--white); }
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; }
-        .nav-links a:hover { color: var(--white); }
-        article { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; }
-        .breadcrumb { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1.5rem; }
-        .breadcrumb a { color: var(--indigo); text-decoration: none; }
-        .meta { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 2rem; }
-        .tag { display: inline-block; background: rgba(99,102,241,0.1); color: var(--indigo); font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.3rem; }
-        h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
-        h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--gray-200); }
-        h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        p { margin-bottom: 1rem; color: var(--gray-700); font-size: 1.05rem; }
-        .lead { font-size: 1.15rem; color: var(--gray-500); margin-bottom: 2rem; line-height: 1.8; }
-        strong { color: var(--navy); }
-        a { color: var(--indigo); }
-        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
-        th { text-align: left; padding: 0.75rem; background: var(--gray-50); border-bottom: 2px solid var(--gray-200); font-weight: 600; color: var(--navy); }
-        td { padding: 0.75rem; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); }
-        tr:hover td { background: var(--gray-50); }
-        .rate-high { color: var(--red); font-weight: 700; }
-        .rate-mid { color: var(--amber); font-weight: 700; }
-        .rate-low { color: var(--green); font-weight: 700; }
-        .callout { background: var(--gray-50); border-left: 4px solid var(--indigo); padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
-        .callout-warn { border-left-color: var(--red); background: #fef2f2; }
-        .callout-critical { border-left-color: var(--red); background: #fef2f2; }
-        .callout p { margin: 0; font-size: 0.95rem; }
-        .callout strong { color: var(--navy); }
-        .cta-box { background: linear-gradient(135deg, var(--navy) 0%, #1e1b4b 100%); color: white; padding: 2rem; border-radius: var(--radius); margin: 2rem 0; text-align: center; }
-        .cta-box h3 { color: white; margin-top: 0; }
-        .cta-box p { color: rgba(255,255,255,0.8); }
-        .cta-box a { display: inline-block; background: var(--indigo); color: white; padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 0.5rem; }
-        .cta-box a:hover { background: #4f46e5; }
-        ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
-        li { margin-bottom: 0.5rem; color: var(--gray-700); }
-        .source { font-size: 0.8rem; color: var(--gray-500); font-style: italic; }
-        .toc { background: var(--gray-50); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
-        .toc h3 { margin-top: 0; font-size: 0.95rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
-        .toc ul { list-style: none; padding: 0; margin: 0; }
-        .toc li { margin-bottom: 0.3rem; }
-        .toc a { color: var(--indigo); text-decoration: none; font-size: 0.9rem; }
-        .toc a:hover { text-decoration: underline; }
-        .faq { margin-top: 2rem; }
-        .faq-item { margin-bottom: 1.5rem; }
-        .faq-q { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin-bottom: 0.3rem; }
-        .faq-a { color: var(--gray-700); }
-        .step-box { background: var(--gray-50); padding: 1.25rem 1.5rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--indigo); }
-        .step-box h4 { color: var(--navy); margin-top: 0; margin-bottom: 0.5rem; }
-        .step-box p { margin: 0; font-size: 0.95rem; }
-        footer { background: var(--navy); color: var(--white); padding: 2rem 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 4rem; }
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            article { padding: 2rem 1rem; }
-            h1 { font-size: 1.7rem; }
-            h2 { font-size: 1.35rem; }
-            p, li { font-size: 1rem; }
-            .meta, .breadcrumb { line-height: 1.6; }
-            .callout, .toc, .cta-box { padding: 1rem; }
-            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.85rem; white-space: nowrap; }
-            th, td { padding: 0.5rem; }
-        }
-
-        .post-figure { margin: 2rem 0; }
-        .post-figure picture, .post-figure img { display: block; width: 100%; }
-        .post-figure img { height: auto; border-radius: var(--radius, 12px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
-        .post-figure figcaption { margin-top: 0.65rem; color: var(--gray-500, #64748b); font-size: 0.88rem; line-height: 1.5; }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-</style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is every Shopify store at the same level of risk?","acceptedAnswer":{"@type":"Answer","text":"No. Risk depends on the accounts, permissions, connected apps, email security, recovery methods, devices, financial surfaces, and operating controls involved. Every store should still review the basics."}},{"@type":"Question","name":"How should I assess a community incident report?","acceptedAnswer":{"@type":"Answer","text":"Treat it as a lead, not proof of scale or cause. Preserve the exact post, compare it with official documentation and your own logs, and avoid repeating amounts, timelines, or victim counts that cannot be independently verified."}},{"@type":"Question","name":"Does changing one financial setting prevent account takeover?","acceptedAnswer":{"@type":"Answer","text":"No. Financial controls can limit one consequence, but account takeover can also affect data, products, apps, staff access, orders, payouts, and customer communication. Use layered controls."}},{"@type":"Question","name":"What is email bombing exactly?","acceptedAnswer":{"@type":"Answer","text":"It is a flood of messages intended to make important mail harder to identify. If it happens, protect the email account, inspect security alerts through trusted channels, and look for related account or financial changes."}},{"@type":"Question","name":"Can I get my money back if I've been hacked?","acceptedAnswer":{"@type":"Answer","text":"Recovery depends on the transaction, provider, evidence, timing, contracts, insurance, and applicable law. Report unauthorized activity through the relevant official channels and preserve the case record; do not promise a refund or reversal before the provider decides."}},{"@type":"Question","name":"Do I really need a hardware security key? Is an authenticator app not enough?","acceptedAnswer":{"@type":"Answer","text":"A FIDO2 security key provides phishing-resistant authentication where supported [6] . It is one layer, not a substitute for protecting recovery codes, email, sessions, staff access, and administrator devices."}},{"@type":"Question","name":"Should I be worried about email bombing my own email address?","acceptedAnswer":{"@type":"Answer","text":"Any known address can be targeted. A separate administrator address can reduce exposure, but secure credentials, strong multifactor authentication, monitored alerts, recovery controls, and a response plan matter more than secrecy alone."}},{"@type":"Question","name":"Can an app prevent account takeover?","acceptedAnswer":{"@type":"Answer","text":"An app may help with order review, logging, or alerts, but authentication, email, recovery, device, and staff-access controls remain separate. Verify permissions and current capabilities before installing a security or fraud tool."}},{"@type":"Question","name":"Is Shopify's official security documentation up to date on this threat?","acceptedAnswer":{"@type":"Answer","text":"Platform documentation changes. Use Shopify's current security and two-step-authentication pages [5] [7] , then compare them with the options shown in your own account."}}]}</script>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta name="theme-color" content="#041824">
+    <title>Protect a Shopify store from account takeover | Attahir Labs</title>
+    <meta name="description" content="Review staff permissions, two-step authentication and email recovery. Learn what to check if someone may have gained access to your Shopify store.">
+    <link rel="canonical" href="https://attahirlabs.com/blog/shopify-account-takeover-protection/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Protect a Shopify store from account takeover">
+    <meta property="og:description" content="Review staff permissions, two-step authentication and email recovery. Learn what to check if someone may have gained access to your Shopify store.">
+    <meta property="og:url" content="https://attahirlabs.com/blog/shopify-account-takeover-protection/">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/shopify-account-takeover-protection/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Security key and phone at a store workstation.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Protect a Shopify store from account takeover">
+    <meta name="twitter:description" content="Review staff permissions, two-step authentication and email recovery. Learn what to check if someone may have gained access to your Shopify store.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/shopify-account-takeover-protection/read.webp">
+    <meta name="twitter:image:alt" content="Security key and phone at a store workstation.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"Protect a Shopify store from account takeover","item":"https://attahirlabs.com/blog/shopify-account-takeover-protection/"}]}</script>
+    <meta property="article:published_time" content="2026-03-25">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/shopify-account-takeover-protection/#article","headline":"Protect a Shopify store from account takeover","description":"Review staff permissions, two-step authentication and email recovery. Learn what to check if someone may have gained access to your Shopify store.","url":"https://attahirlabs.com/blog/shopify-account-takeover-protection/","mainEntityOfPage":"https://attahirlabs.com/blog/shopify-account-takeover-protection/","image":"https://attahirlabs.com/assets/blog/shopify-account-takeover-protection/read.webp","datePublished":"2026-03-25","dateModified":"2026-12-26","articleSection":"Store operations","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A message says my store will close today. How do I check?","acceptedAnswer":{"@type":"Answer","text":"Close the message. Open Shopify using a saved address or the official app and check the store there. Contact Shopify Support through its official channels if the warning is unclear. Never send a password or one-time code in reply."}},{"@type":"Question","name":"How do I prepare for a handover?","acceptedAnswer":{"@type":"Answer","text":"List the account owner, recovery contacts and people with privileged roles. Confirm the successor can access their own account and escalation contacts. Revoke obsolete access promptly and record who checked it."}}]}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-<article id="main">
-<div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Shopify Account Takeover Protection</div>
-<div class="meta">
-<span class="tag">Security</span>
-            Published March 25, 2026 · Updated April 20, 2026 · 10 min read
-        </div>
-<h1 data-cinematic-reveal>How to Protect Your Shopify Store From Account Takeover in 2026</h1><figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-<img alt="Editorial photo of an ecommerce security desk with a blurred admin alert dashboard, phone notification flood shapes, authenticator cues, and recovery-code storage." decoding="async" fetchpriority="high" height="2160" src="/assets/blog/shopify-account-takeover-protection/hero.jpg" width="3840"/>
-<figcaption>Account-takeover defense is strongest before the alert storm: access controls, authenticator 2FA, email security, and recovery-code discipline all matter.</figcaption>
-</figure>
-<p class="lead">Account takeover can involve stolen credentials, compromised email, phishing, reused sessions, exposed recovery codes, or malicious access through a staff account. A Shopify store needs layered controls and a response plan before an alert appears.</p>
-
-<div class="callout">
-<p><strong>Quick answer:</strong> use unique passwords, enable a strong supported multifactor method on every staff account, protect the connected email account, restrict access to what each person needs, store recovery codes securely, and verify unexpected alerts directly in Shopify.</p>
-</div>
-<div class="toc">
-<h3>In this guide</h3>
-<ul>
-<li><a href="#what-happening">Recognize an Account-Takeover Pattern</a></li>
-<li><a href="#how-attack-works">How Notification Flooding Can Hide an Incident</a></li>
-<li><a href="#why-2fa-fails">Why 2FA Alone Isn't Enough</a></li>
-<li><a href="#7-steps">7 Account-Security Checks</a></li>
-<li><a href="#been-compromised">What to Do If You've Been Compromised</a></li>
-<li><a href="#shopify-responsibility">Platform and Process Controls to Review</a></li>
-<li><a href="#faq">Frequently Asked Questions</a></li>
-</ul>
-</div>
-<h2 id="what-happening">Recognize an Account-Takeover Pattern</h2>
-<p>Email flooding can be used to hide legitimate security alerts during an account compromise. The flood is not proof that Shopify itself has been breached, but it is a reason to check the store, email account, payment activity, staff access, and active sessions through trusted channels.</p>
-<p>A defensive review should look for several signals:</p>
-<ul>
-<li><strong>Notification flood:</strong> an unusual volume of messages makes important alerts harder to spot.</li>
-<li><strong>Unexpected security event:</strong> a login, password reset, recovery-code event, staff change, or app installation you did not initiate.</li>
-<li><strong>Unexpected financial or order activity:</strong> new charges, payouts, financing activity, orders, refunds, or settings changes that do not match normal operations.</li>
-<li><strong>Access disruption:</strong> a legitimate administrator loses access or sees sessions and users they do not recognize.</li>
-</ul>
-<div class="callout callout-critical">
-<p><strong>If an alert looks suspicious:</strong> do not use links in the unexpected message. Open Shopify and your email provider through a saved bookmark or known address, review security activity, and contact official support if you cannot account for the event.</p>
-</div>
-<p>Multifactor authentication remains important, but it does not replace email security, session review, least-privilege access, phishing resistance, or safe recovery-code storage.</p>
-<h2 id="how-attack-works">How Notification Flooding Can Hide an Incident</h2>
-<h3>Stage 1: Create Noise</h3>
-<p>An attacker can submit a known email address to many public forms and services, creating a burst of legitimate-looking confirmation and marketing messages:</p>
-<ul>
-<li>Newsletter signup sites (craft fairs, local events, luxury brands)</li>
-<li>Coupon aggregators and deal websites</li>
-<li>Free trial signups (SaaS, apps, services)</li>
-<li>Forum registrations and community alerts</li>
-<li>Abandoned cart recovery services</li>
-<li>Auto-generated confirmation emails and bounces</li>
-</ul>
-<p>The exact volume and duration vary. The defensive point is simple: an unexpected burst of email can conceal a message that deserves immediate review.</p>
-<h3>Stage 2: Bury a Security Alert</h3>
-<p>Important messages may be harder to see during the flood, including:</p>
-<ul>
-<li>a password or recovery change;</li>
-<li>a login from an unfamiliar device;</li>
-<li>a staff, app, payment, payout, or financing change;</li>
-<li>unexpected orders, refunds, or fulfillment activity.</li>
-</ul>
-<p>Mail filters and inbox tabs can add more routing complexity. Use provider security alerts, saved bookmarks, and direct admin review rather than relying on inbox position alone.</p>
-<h3>Stage 3: Abuse Existing Access</h3>
-<p>If an attacker has already compromised credentials, a session, email access, or a valid recovery code, the notification flood can buy time. Recovery codes should be treated like credentials: keep them out of email, chat, cloud notes, and ordinary photo libraries, and regenerate them after suspected exposure.</p>
-<h3>Stage 4: Change the Store or Its Finances</h3>
-<p>What an attacker can do depends on the compromised account's permissions and the services enabled for the business. Review staff roles, apps, payment and payout settings, orders, refunds, financing surfaces, and recent configuration changes.</p>
-<h3>Stage 5: Contain and Recover</h3>
-<p>Containment can interrupt normal operations while the merchant and platform verify ownership and reverse unauthorized changes. Preserve evidence and coordinate through official support channels.</p>
-<ul>
-<li>Record unfamiliar users, sessions, apps, settings, orders, and messages.</li>
-<li>Do not delete evidence before support, counsel, an insurer, or law enforcement has what it needs.</li>
-<li>Separate confirmed facts from assumptions when communicating with customers or staff.</li>
-</ul>
-<h2 id="why-2fa-fails">Why 2FA Alone Isn't Enough</h2>
-<p>Multifactor authentication reduces risk, but no single control covers every path. A valid session may persist, a phishing site may capture a one-time code, a device may be compromised, or a recovery method may be exposed.</p>
-<h3>Recovery Codes Are Credentials</h3>
-<p>A valid recovery code can be used when the ordinary authenticator is unavailable. Store codes offline or in an appropriately protected credential vault, limit who can reach them, and regenerate them after suspected exposure.</p>
-<h3>Protect the Alert Channel</h3>
-<p>The connected email account deserves its own unique password and strong multifactor authentication. Treat unexpected security mail as a prompt to inspect the account directly, not as a link to follow.</p>
-<h3>Plan for Other Failure Modes</h3>
-<ul>
-<li><strong>Session theft:</strong> revoke unfamiliar or unnecessary sessions.</li>
-<li><strong>Phishing:</strong> prefer phishing-resistant methods such as FIDO2 security keys where supported.</li>
-<li><strong>Device compromise:</strong> keep administrator devices updated and investigate suspicious behavior before entering credentials.</li>
-<li><strong>Excess privilege:</strong> give staff and apps only the access required for their work.</li>
-</ul>
-<h2 id="7-steps">7 Account-Security Checks</h2>
-<p>Verify each control against Shopify's current security documentation and the options shown in your own admin.</p>
-<div class="step-box">
-<h4>Step 1: Use a Strong Supported Multifactor Method</h4>
-<p>Enable multifactor authentication on every account with store access. A FIDO2 security key is phishing-resistant because it verifies the site origin before authenticating<sup class="citation"><a href="#ref-6">[6]</a></sup>. If a security key is not practical or supported for a user, use a current authenticator method and protect all recovery options.</p>
-</div>
-<div class="step-box">
-<h4>Step 2: Protect the Connected Email Account</h4>
-<p>Use a unique password, strong multifactor authentication, reviewed forwarding rules, and a small recovery group. A dedicated administrator address can reduce exposure, but it still needs monitoring and secure recovery controls.</p>
-</div>
-<div class="step-box">
-<h4>Step 3: Review Available Security Notifications</h4>
-<p>Enable the security notifications available for the account and make sure a named person monitors them. Verify alerts through a known Shopify address or saved bookmark; never treat an unexpected email link as proof that the message is genuine.</p>
-</div>
-<div class="step-box">
-<h4>Step 4: Review Active Sessions</h4>
-<p>Use Shopify's current account-security controls to review sessions and devices. Revoke anything you cannot explain, then inspect passwords, recovery methods, staff users, apps, and the connected email account for related changes.</p>
-</div>
-<div class="step-box">
-<h4>Step 5: Separate and Monitor Security Mail</h4>
-<p>Use carefully tested mail rules or provider features to make expected security messages easier to review. Do not automatically trust a sender label, and avoid rules that hide messages from normal monitoring.</p>
-</div>
-<div class="step-box">
-<h4>Step 6: Review Staff and App Access</h4>
-<p>Remove access that is no longer needed and review the permissions retained by each staff member and app. Before uninstalling a business-critical integration, confirm ownership, data-retention, billing, and operational consequences.</p>
-</div>
-<div class="step-box">
-<h4>Step 7: Review Financial and Order Controls</h4>
-<p>Document who may change payment, payout, financing, refund, fulfillment, and order-risk settings. Review the controls available for the store's plan and region, and require a second person to verify high-impact changes when the business can support that process.</p>
-</div>
-<h2 id="been-compromised">What to Do If You've Been Compromised: Step-by-Step Recovery</h2>
-<p>If you see suspicious activity, use a known device and trusted channel to start containment. The exact order may change if Shopify, counsel, law enforcement, an insurer, or an incident-response professional gives case-specific instructions.</p>
-<h3>Contain Access</h3>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+        <h1>Protect a Shopify store from account takeover</h1>
+        <p class="al-lead" id="quick-answer">Secure the email accounts that control recovery, turn on two-step authentication and check staff permissions. If access looks wrong, use Shopify’s official support channels.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-03-25">March 25, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/shopify-account-takeover-protection/read.webp" srcset="/assets/blog/shopify-account-takeover-protection/thumb.webp 640w, /assets/blog/shopify-account-takeover-protection/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Security key and phone at a store workstation." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#if-you-suspect-unauthorized-access">If you suspect unauthorized access</a></li>
+<li><a href="#check-the-accounts-that-can-recover-the-store">Check the accounts that can recover the store</a></li>
+<li><a href="#treat-a-flood-of-notifications-as-a-reason-to-check">Treat a flood of notifications as a reason to check</a></li>
+<li><a href="#make-access-easier-to-review">Make access easier to review</a></li>
+<li><a href="#faq">Common questions</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="if-you-suspect-unauthorized-access">If you suspect unauthorized access</h2>
+<p>Use a trusted device to go directly to Shopify and your email provider. If you can’t sign in, use the official account recovery and support channels. Contact the store owner promptly. For suspected payout changes, alert Shopify Support and your financial institution through independently verified channels.</p>
+<h2 id="check-the-accounts-that-can-recover-the-store">Check the accounts that can recover the store</h2>
 <ol>
-<li><strong>Contact official Shopify Support.</strong> Use Shopify's current help surface and state that you suspect unauthorized account access.</li>
-<li><strong>Secure the connected email and administrator credentials.</strong> Use a trusted device, change exposed credentials, and review recovery methods and forwarding rules.</li>
-<li><strong>Review and revoke unfamiliar sessions.</strong> Follow Shopify's current security documentation<sup class="citation"><a href="#ref-5">[5]</a></sup>.</li>
-<li><strong>Replace exposed recovery codes.</strong> Store the new codes outside ordinary email, chat, notes, and photo storage.</li>
-<li><strong>Review staff and apps.</strong> Remove unexplained access without destroying evidence needed for the investigation.</li>
-</ol>
-<h3>Preserve Evidence and Report Fraud</h3>
-<ol>
-<li><strong>Report unauthorized financial activity.</strong> Contact the relevant platform, bank, card issuer, or financing provider through its official fraud channel.</li>
-<li><strong>File an IC3 complaint with the FBI.</strong> Go to ic3.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>. File a complaint for account takeover and fraud. Include order numbers, dates, and dollar amounts. You'll get a case number — you'll need it for insurance and any legal process that follows.</li>
-<li><strong>Document everything.</strong> Screenshots of all fraudulent orders, stolen funds, login history, Shopify's responses. Save it all to a folder somewhere safe. This is your evidence for insurance claims and potential legal action.</li>
-</ol>
-<h3>Review Connected Accounts and Notifications</h3>
-<ol>
-<li><strong>Check known breach exposure.</strong> Have I Been Pwned can show whether an address appears in a known breach dataset<sup class="citation"><a href="#ref-3">[3]</a></sup>; it does not prove how a current incident began.</li>
-<li><strong>Change passwords on every account linked to your email.</strong> Gmail, PayPal, your bank, other email accounts. If your email is accessible, attackers can use password reset flows to take over everything downstream.</li>
-<li><strong>Enable a hardware security key on your email account too.</strong> Google Account Security → 2-step verification → Add security key. This protects the inbox that protects everything else.</li>
-<li><strong>Assess notification duties.</strong> If personal data may have been exposed, preserve the facts and obtain qualified privacy or legal guidance before deciding what notices are required.</li>
-</ol>
-<h3>Continue Monitoring</h3>
-<ol>
-<li><strong>Monitor your account.</strong> Check active sessions, review orders, look at email forwarding rules. Watch for anything that shouldn't be there.</li>
-<li><strong>Monitor relevant credit records.</strong> U.S. consumers can use AnnualCreditReport.com<sup class="citation"><a href="#ref-4">[4]</a></sup>; business and non-U.S. monitoring options differ.</li>
-<li><strong>Follow up on open cases.</strong> Keep case identifiers, requested evidence, decisions, and next-review dates in the incident record.</li>
-</ol>
-<div class="callout">
-<p><strong>Insurance varies:</strong> Review the actual cyber, crime, or fraud policy and contact the insurer through its official claims channel. Coverage, exclusions, notice deadlines, deductibles, and evidence requirements depend on the policy.</p>
-</div>
-<h2 id="shopify-responsibility">Platform and Process Controls to Review</h2>
-<p>Merchants cannot control every platform safeguard, but they can document which high-impact actions need extra review and provide concrete feedback through official support channels.</p>
-<h3>Recovery and Authentication Events</h3>
-<p>Review who can generate or use recovery methods, where those credentials are stored, which alerts are available, and how the team verifies a recovery event. Do not assume an authenticator protects a separately exposed recovery credential.</p>
-<h3>High-Impact Financial Changes</h3>
-<p>Where the platform and business process allow it, high-impact changes should receive stronger verification. Useful controls can include:</p>
-<ul>
-<li>Password re-entry</li>
-<li>fresh multifactor verification;</li>
-<li>role restrictions and a second-person review;</li>
-<li>out-of-band notification to a monitored contact.</li>
-</ul>
-<h3>Multiple Alert Surfaces</h3>
-<p>A merchant should review the security events available in the admin and the notification channels supported for the account. Useful platform safeguards may include:</p>
-<ul>
-<li>in-admin security history;</li>
-<li>verified email, push, or other out-of-band alerts;</li>
-<li>exportable logs for incident review.</li>
-</ul>
-<p>Capabilities change. Verify the controls currently documented by Shopify and visible for the store instead of relying on screenshots or menu paths from an older guide.</p>
-<h2 id="faq">Frequently Asked Questions</h2>
+<li>Protect your email first. Review recovery options, unfamiliar sessions and unexpected forwarding rules. Use a unique password and a strong second factor.</li>
+<li>Use a unique password for Shopify and enable a supported secure sign-in method such as a passkey or two-step authentication. Store recovery material securely, separate from your everyday device.</li>
+<li>Review logged-in devices and end sessions you don’t recognize. Verify any new staff, collaborator and app access with the owner.</li>
+<li>Check payout details, store contact information and recent activity. Preserve relevant times, alerts and support references without copying secrets into shared notes.</li></ol>
+<h2 id="treat-a-flood-of-notifications-as-a-reason-to-check">Treat a flood of notifications as a reason to check</h2>
+<p>A burst of unrelated mail can bury an important account notice. Open the service directly, look for a security or payout change and compare it with the store’s activity. Never send a password, one-time code or recovery code in response to a message.</p>
+<h2 id="make-access-easier-to-review">Make access easier to review</h2>
+<p>Give each person an individual account and the permissions needed for their work. Use collaborator access where appropriate. Set a review date when a contractor finishes and remove access you no longer need. Keep an up-to-date list of who can handle recovery.</p>
+<p>If an incident may have exposed customer information, use the incident response process for your business and get appropriate help with reporting and notification obligations.</p>
+<h2 id="faq">Common questions</h2>
 <div class="faq">
 <div class="faq-item">
-<div class="faq-q">Q: Is every Shopify store at the same level of risk?</div>
-<div class="faq-a">No. Risk depends on the accounts, permissions, connected apps, email security, recovery methods, devices, financial surfaces, and operating controls involved. Every store should still review the basics.</div>
+<div class="faq-q">A message says my store will close today. How do I check?</div>
+<div class="faq-a">Close the message. Open Shopify using a saved address or the official app and check the store there. Contact Shopify Support through its official channels if the warning is unclear. Never send a password or one-time code in reply.</div>
 </div>
 <div class="faq-item">
-<div class="faq-q">Q: How should I assess a community incident report?</div>
-<div class="faq-a">Treat it as a lead, not proof of scale or cause. Preserve the exact post, compare it with official documentation and your own logs, and avoid repeating amounts, timelines, or victim counts that cannot be independently verified.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Does changing one financial setting prevent account takeover?</div>
-<div class="faq-a">No. Financial controls can limit one consequence, but account takeover can also affect data, products, apps, staff access, orders, payouts, and customer communication. Use layered controls.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: What is email bombing exactly?</div>
-<div class="faq-a">It is a flood of messages intended to make important mail harder to identify. If it happens, protect the email account, inspect security alerts through trusted channels, and look for related account or financial changes.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Can I get my money back if I've been hacked?</div>
-<div class="faq-a">Recovery depends on the transaction, provider, evidence, timing, contracts, insurance, and applicable law. Report unauthorized activity through the relevant official channels and preserve the case record; do not promise a refund or reversal before the provider decides.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Do I really need a hardware security key? Is an authenticator app not enough?</div>
-<div class="faq-a">A FIDO2 security key provides phishing-resistant authentication where supported<sup class="citation"><a href="#ref-6">[6]</a></sup>. It is one layer, not a substitute for protecting recovery codes, email, sessions, staff access, and administrator devices.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Should I be worried about email bombing my own email address?</div>
-<div class="faq-a">Any known address can be targeted. A separate administrator address can reduce exposure, but secure credentials, strong multifactor authentication, monitored alerts, recovery controls, and a response plan matter more than secrecy alone.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Can an app prevent account takeover?</div>
-<div class="faq-a">An app may help with order review, logging, or alerts, but authentication, email, recovery, device, and staff-access controls remain separate. Verify permissions and current capabilities before installing a security or fraud tool.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Is Shopify's official security documentation up to date on this threat?</div>
-<div class="faq-a">Platform documentation changes. Use Shopify's current security and two-step-authentication pages<sup class="citation"><a href="#ref-5">[5]</a></sup><sup class="citation"><a href="#ref-7">[7]</a></sup>, then compare them with the options shown in your own account.</div>
+<div class="faq-q">How do I prepare for a handover?</div>
+<div class="faq-a">List the account owner, recovery contacts and people with privileged roles. Confirm the successor can access their own account and escalation contacts. Revoke obsolete access promptly and record who checked it.</div>
 </div>
 </div>
-<div class="cta-box" style="margin-top: 3rem;">
-<h3>Verify the current security controls</h3>
-<p>Use Shopify's current security and two-step-authentication documentation, then compare it with the settings and permissions visible in your own account.</p>
-<a href="#sources">Review the security sources →</a>
-</div>
-<p style="margin-top: 2rem; font-size: 0.85rem; color: var(--gray-500); font-style: italic;">
-<strong>Disclaimer:</strong> This article provides general security information, not a claim about the scale or status of a specific incident and not professional security, legal, insurance, or incident-response advice. Platform controls change. Verify current Shopify documentation and use qualified professionals for a suspected compromise.
-        </p>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://www.reddit.com/r/shopify/" rel="noopener" target="_blank">r/shopify (March 2026)</a></li><li id="ref-2"><a href="https://ic3.gov" rel="noopener" target="_blank">ic3.gov</a></li><li id="ref-3"><a href="https://haveibeenpwned.com" rel="noopener" target="_blank">haveibeenpwned.com</a></li><li id="ref-4"><a href="https://www.annualcreditreport.com" rel="noopener" target="_blank">annualcreditreport.com</a></li><li id="ref-5"><a href="https://help.shopify.com/en/manual/security" rel="noopener" target="_blank">Shopify: Security Best Practices Documentation</a></li><li id="ref-6"><a href="https://fidoalliance.org/fido2/" rel="noopener" target="_blank">FIDO Alliance: FIDO2 &amp; WebAuthn Standards (Hardware Security Keys)</a></li><li id="ref-7"><a href="https://help.shopify.com/en/manual/security/two-factor-authentication" rel="noopener" target="_blank">Shopify: Two-Factor Authentication Setup</a></li><li id="ref-8"><a href="https://support.google.com/accounts/answer/6103523" rel="noopener" target="_blank">Google Account Help: Use a Security Key for 2-Step Verification</a></li></ol></section></article>
-<footer>© 2026 Attahir Labs. All rights reserved.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+      <!-- /guide-body -->
+      <aside class="blog-resource-cta" data-resource-cta="security" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow">Shopify Help Center</p>
+<h2 id="next-action">Review your account security</h2>
+<p>Check Shopify’s instructions for securing your account, protecting access and recognizing suspicious messages.</p>
+<a data-resource-link href="https://help.shopify.com/en/manual/privacy-and-security/account-security" rel="noopener" target="_blank">Read Shopify’s security guidance<span aria-hidden="true"></span></a>
+</aside>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-8"><a href="https://support.google.com/accounts/answer/6103523">Google Account Help: Use a Security Key for 2-Step Verification</a></li>
+<li><a href="https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in-methods">Shopify · Secure sign-in methods</a></li>
+<li><a href="https://help.shopify.com/en/manual/privacy-and-security/account-security/phishing">Shopify · Phishing and suspicious messages</a></li>
+<li><a href="https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts">Shopify · Collaborator access</a></li>
+<li><a href="https://help.shopify.com/en/manual/your-account/users/security/user-management-activity-log">Shopify · Login history and activity</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/shopify-changelog-best-practices/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/store-change-log/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
+    <h3>How to keep a useful Shopify change log</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">3 min read</span></div>
+    <h3>How to see who changed a product in Shopify</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
+</main>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

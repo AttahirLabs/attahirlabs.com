@@ -1,350 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
-    <script src="/assets/analytics.js"></script>
-    <title>QVC Bankruptcy Filing: What Shopify Merchants Should Learn About Dead Stock and Liquidation in 2026 | Attahir Labs</title>
-    <meta name="description" content="QVC Group says it is preparing a Chapter 11 filing. Here is what Shopify merchants should learn from the QVC bankruptcy story about dead stock, excess inventory, liquidation strategy, and cash recovery in 2026.">
-    <meta name="keywords" content="QVC bankruptcy filing, QVC bankruptcy 2026, dead stock clearance, liquidation strategy Shopify, excess inventory management, inventory liquidation retail, StockClearance">
+    <meta name="theme-color" content="#041824">
+    <title>QVC and the difference between sales and cash | Attahir Labs</title>
+    <meta name="description" content="Compare cash released by different clearance options. Learn from the QVC case and account for fees, returns, storage and delivery in your next decision.">
     <link rel="canonical" href="https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/">
-    <meta property="og:title" content="QVC Bankruptcy Filing: What Shopify Merchants Should Learn About Dead Stock and Liquidation in 2026">
-    <meta property="og:description" content="QVC Group's planned Chapter 11 filing is a useful warning for Shopify merchants. Here is the dead-stock, liquidation, and inventory-risk playbook that matters now.">
     <meta property="og:type" content="article">
+    <meta property="og:title" content="QVC and the difference between sales and cash">
+    <meta property="og:description" content="Compare cash released by different clearance options. Learn from the QVC case and account for fees, returns, storage and delivery in your next decision.">
     <meta property="og:url" content="https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/qvc-bankruptcy-stock-clearance-2026/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="A shop owner reviews a list of slow-moving goods.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="QVC and the difference between sales and cash">
+    <meta name="twitter:description" content="Compare cash released by different clearance options. Learn from the QVC case and account for fees, returns, storage and delivery in your next decision.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/qvc-bankruptcy-stock-clearance-2026/read.webp">
+    <meta name="twitter:image:alt" content="A shop owner reviews a list of slow-moving goods.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"QVC and the difference between sales and cash","item":"https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/"}]}</script>
     <meta property="article:published_time" content="2026-04-16">
-    <meta property="article:modified_time" content="2026-04-16">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "QVC Bankruptcy Filing: What Shopify Merchants Should Learn About Dead Stock and Liquidation in 2026",
-      "datePublished": "2026-04-16",
-      "dateModified": "2026-04-16",
-      "author": { "@type": "Organization", "name": "Attahir Labs", "url": "https://attahirlabs.com" },
-      "publisher": { "@type": "Organization", "name": "Attahir Labs", "url": "https://attahirlabs.com" },
-      "description": "QVC Group says it is preparing a Chapter 11 filing. Here is what Shopify merchants should learn from the QVC bankruptcy story about dead stock, excess inventory, liquidation strategy, and cash recovery in 2026.",
-      "mainEntityOfPage": "https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/"
-    }
-    </script>
-
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-500: #64748b; --gray-700: #334155; --green: #10b981; --red: #ef4444; --amber: #f59e0b; --radius: 12px; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--navy); line-height: 1.8; background: var(--white); }
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; }
-        .nav-links a:hover { color: var(--white); }
-        article { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; }
-        .breadcrumb { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1.5rem; }
-        .breadcrumb a { color: var(--indigo); text-decoration: none; }
-        .meta { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 2rem; }
-        .tag { display: inline-block; background: rgba(99,102,241,0.1); color: var(--indigo); font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.3rem; }
-        h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
-        h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--gray-200); }
-        h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        p { margin-bottom: 1rem; color: var(--gray-700); font-size: 1.05rem; }
-        .lead { font-size: 1.15rem; color: var(--gray-500); margin-bottom: 2rem; line-height: 1.8; }
-        strong { color: var(--navy); }
-        a { color: var(--indigo); }
-        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
-        th { text-align: left; padding: 0.75rem; background: var(--gray-50); border-bottom: 2px solid var(--gray-200); font-weight: 600; color: var(--navy); }
-        td { padding: 0.75rem; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); vertical-align: top; }
-        tr:hover td { background: var(--gray-50); }
-        .callout { background: var(--gray-50); border-left: 4px solid var(--indigo); padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
-        .callout-warn { border-left-color: var(--amber); background: #fffbeb; }
-        .callout-success { border-left-color: var(--green); background: #f0fdf4; }
-        .callout p { margin: 0; font-size: 0.95rem; }
-        .cta-box { background: linear-gradient(135deg, var(--navy) 0%, #1e1b4b 100%); color: white; padding: 2rem; border-radius: var(--radius); margin: 2rem 0; text-align: center; }
-        .cta-box h3 { color: white; margin-top: 0; }
-        .cta-box p { color: rgba(255,255,255,0.82); }
-        .cta-box a { display: inline-block; background: var(--indigo); color: white; padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 0.5rem; }
-        .cta-box a:hover { background: #4f46e5; }
-        ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
-        li { margin-bottom: 0.5rem; color: var(--gray-700); }
-        .source { font-size: 0.9rem; color: var(--gray-500); }
-        .toc { background: var(--gray-50); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
-        .toc h3 { margin-top: 0; font-size: 0.95rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
-        .toc ul { list-style: none; padding: 0; margin: 0; }
-        .toc li { margin-bottom: 0.3rem; }
-        .toc a { color: var(--indigo); text-decoration: none; font-size: 0.9rem; }
-        .toc a:hover { text-decoration: underline; }
-        .faq { margin-top: 2rem; }
-        .faq-item { margin-bottom: 1.5rem; }
-        .faq-q { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin-bottom: 0.3rem; }
-        .faq-a { color: var(--gray-700); }
-        footer { background: var(--navy); color: var(--white); padding: 2rem 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 4rem; }
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            article { padding: 2rem 1rem; }
-            h1 { font-size: 1.7rem; }
-            h2 { font-size: 1.35rem; }
-            p, li { font-size: 1rem; }
-            .meta, .breadcrumb { line-height: 1.6; }
-            .callout, .toc, .cta-box { padding: 1rem; }
-            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.85rem; white-space: nowrap; }
-            th, td { padding: 0.5rem; }
-        }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-
-        .post-figure { margin: 2rem 0; }
-        .post-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius, 12px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
-        .post-figure figcaption { margin-top: 0.65rem; color: var(--gray-500, #64748b); font-size: 0.88rem; line-height: 1.5; }
-
-        .stockclearance-cta { border: 1px solid #99f6e4; border-top: 5px solid #0f766e; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); color: #0f172a; text-align: left; }
-        .stockclearance-cta h2, .stockclearance-cta h3, .stockclearance-cta strong { color: #0f172a; }
-        .stockclearance-cta p { color: #334155; }
-        .stockclearance-cta .cta-button { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 430px); margin-top: 1rem; padding: 0.85rem 1.05rem; border-radius: 10px; background: #0f766e; color: #ffffff; font-weight: 800; text-decoration: none; line-height: 1.25; }
-        .stockclearance-cta .cta-button:hover { background: #115e59; text-decoration: none; }
-</style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:image" content="https://attahirlabs.com/assets/blog/qvc-bankruptcy-stock-clearance-2026/hero.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is the QVC bankruptcy filing relevant to Shopify merchants?","acceptedAnswer":{"@type":"Answer","text":"Because it is a public example of what happens when weak demand, stale inventory, markdown pressure, and financial strain collide. Smaller merchants may not share QVC’s scale, but they absolutely share the risk of letting slow-moving inventory become a cash trap."}},{"@type":"Question","name":"Does this mean there will definitely be liquidation inventory everywhere?","acceptedAnswer":{"@type":"Answer","text":"Not definitely. But distress increases the likelihood of harder clearance decisions, assortment cuts, and pricing pressure. The safest response is to tighten your own inventory process now rather than wait for more market noise."}},{"@type":"Question","name":"What is the first thing I should check in my store?","acceptedAnswer":{"@type":"Answer","text":"Check aging inventory by SKU. Then identify which products have weak sell-through, weak recovery odds, and disproportionate capital drag. Most merchants do not need more theory first. They need a clean list of weak SKUs."}},{"@type":"Question","name":"How do I know if a product is slow stock or dead stock?","acceptedAnswer":{"@type":"Answer","text":"Slow stock still has a credible recovery path through seasonality, bundling, pricing, or better merchandising. Dead stock has already lost that case and is now costing more to hold than it is worth to wait on."}},{"@type":"Question","name":"Should I mark everything down right away?","acceptedAnswer":{"@type":"Answer","text":"No. Diagnose first and use staged markdown logic. Panic discounting can damage healthy products. The better approach is to identify the truly weak SKUs and move them through a structured watch, action, and exit workflow."}},{"@type":"Question","name":"What does a good inventory-clearance workflow look like in Shopify?","acceptedAnswer":{"@type":"Answer","text":"It should identify aging inventory early, quantify capital at risk, segment products by urgency, trigger markdown or bundle actions automatically, and make liquidation decisions fast once rescue attempts fail."}}]}</script>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/#article","headline":"QVC and the difference between sales and cash","description":"Compare cash released by different clearance options. Learn from the QVC case and account for fees, returns, storage and delivery in your next decision.","url":"https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/","mainEntityOfPage":"https://attahirlabs.com/blog/qvc-bankruptcy-stock-clearance-2026/","image":"https://attahirlabs.com/assets/blog/qvc-bankruptcy-stock-clearance-2026/read.webp","datePublished":"2026-04-16","dateModified":"2026-12-26","articleSection":"Inventory","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can the higher-priced option miss a cash deadline?","acceptedAnswer":{"@type":"Answer","text":"Payment fees, time to sell and the payout date all matter. Mark each sale on the date its proceeds should reach your bank. Hold back a realistic amount for refunds before comparing it with a firm collection offer."}},{"@type":"Question","name":"What if my supplier invoice is still unpaid?","acceptedAnswer":{"@type":"Answer","text":"Enter its due date and balance in the same calendar. A sale can bring in cash while leaving an outstanding bill. Keep the original product cost in your profitability calculation either way."}}]}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-
-    <article id="main">
-<div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / QVC Bankruptcy and Stock Clearance</div>
-<div class="meta">
-<span class="tag">Inventory</span>
-<span class="tag">Liquidation</span>
-<span class="tag">StockClearance</span>
-            Published April 16, 2026 · Updated April 16, 2026 · 14 min read
-        </div>
-<h1 data-cinematic-reveal>QVC Bankruptcy Filing: What Shopify Merchants Should Learn About Dead Stock and Liquidation in 2026</h1>
-<figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-<img alt="Editorial photo of unsold retail inventory, boxed home goods, markdown planning, and a blurred inventory tablet in a stockroom." decoding="async" fetchpriority="high" height="2160" src="/assets/blog/qvc-bankruptcy-stock-clearance-2026/hero.jpg" width="3840"/>
-<figcaption>Retail distress turns inventory discipline into a cash question: weak SKUs need an exit plan before pressure compounds.</figcaption>
-</figure>
-<p class="lead">QVC Group says it is preparing a Chapter 11 filing. For most Shopify merchants, that is not relevant because QVC is a direct competitor. It is relevant because it is a loud example of what retail distress looks like when slow demand, too much inventory, margin pressure, and debt all collide.</p>
-<p class="lead">The useful question is not, “Am I the next QVC?” The useful question is, “What inventory signals am I ignoring right now that become much more expensive if I wait?” That is where dead stock, liquidation strategy, and cash recovery become practical, not theoretical.</p>
-<div class="toc">
-<h3>In this guide</h3>
-<ul>
-<li><a href="#what-happened">What happened at QVC</a></li>
-<li><a href="#why-relevant">Why this matters to Shopify merchants</a></li>
-<li><a href="#warning-signs">The warning signs merchants should actually watch</a></li>
-<li><a href="#playbook">A dead-stock and liquidation playbook</a></li>
-<li><a href="#action-plan">A 14-day action plan</a></li>
-<li><a href="#faq">FAQ</a></li>
-<li><a href="#sources">Sources</a></li>
-</ul>
-</div>
-<h2 id="what-happened">What happened at QVC</h2>
-<p>According to Retail Dive’s report and QVC Group’s own April 15, 2026 filing, the company is preparing for a Chapter 11 bankruptcy process supported by lenders and expects to emerge within about 90 days. The filing also indicates the company expects to be delisted from Nasdaq. Retail Dive reports that QVC Group is carrying more than $5 billion in debt, that 2025 net revenue fell nearly 8 percent year over year to about $8.3 billion, and that net loss more than doubled to over $2.1 billion.</p>
-<p>Those are enterprise-scale numbers, but the underlying story is familiar. When demand softens, inventory becomes harder to move cleanly. When inventory becomes harder to move, markdown pressure rises. When markdown pressure rises, margin shrinks. When margin shrinks in a business already carrying operational and financing burdens, the room to absorb mistakes disappears fast.</p>
-<p>That is why this is relevant to inventory-heavy Shopify merchants. It is not because your business has QVC’s debt stack or its cost structure. It is because the operational lesson scales down. Once the market stops forgiving stale inventory, every weak SKU gets more dangerous.</p>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+        <h1>QVC and the difference between sales and cash</h1>
+        <p class="al-lead" id="quick-answer">Compare the cash each clearance option could release after returns, fees and fulfillment. A big sales number alone won’t tell you whether a promotion helps the next buying cycle.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-04-16">April 16, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/qvc-bankruptcy-stock-clearance-2026/read.webp" srcset="/assets/blog/qvc-bankruptcy-stock-clearance-2026/thumb.webp 640w, /assets/blog/qvc-bankruptcy-stock-clearance-2026/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="A shop owner reviews a list of slow-moving goods." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#sales-and-cash-arrive-on-different-days">Sales and cash arrive on different days</a></li>
+<li><a href="#compare-two-ways-to-clear-the-same-stock">Compare two ways to clear the same stock</a></li>
+<li><a href="#keep-the-profit-calculation-separate">Keep the profit calculation separate</a></li>
+<li><a href="#faq">Common questions</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="sales-and-cash-arrive-on-different-days">Sales and cash arrive on different days</h2>
+<p>QVC Group’s April 2026 filing and reporting on its restructuring put liquidity in the headlines. A smaller store can use a simple question at its next clearance meeting. How much money will be available by the day your supplier needs paying?</p>
+<h2 id="compare-two-ways-to-clear-the-same-stock">Compare two ways to clear the same stock</h2>
+<p>A shop has 30 bags already paid for. A reseller offers $16 each for all 30 with local pickup. Selling individually at $25 sounds better, but the next invoice is due in a week.</p>
+<div class="table-scroll" role="region" aria-label="Compare two ways to clear the same stock table" tabindex="0">
 <table>
 <thead>
-<tr>
-<th>Signal</th>
-<th>Reported detail</th>
-<th>Merchant takeaway</th>
-</tr>
-</thead>
+<tr><th scope="col">By the due date</th><th scope="col">Reseller pickup</th><th scope="col">Store sale</th></tr></thead>
 <tbody>
-<tr>
-<td>Chapter 11 preparation</td>
-<td>QVC Group says it is preparing for a lender-supported restructuring.</td>
-<td>Retail distress is no longer abstract in home and discretionary retail.</td>
-</tr>
-<tr>
-<td>Debt burden</td>
-<td>Retail Dive reports more than $5 billion in debt.</td>
-<td>Debt amplifies operating mistakes, but inventory drag hurts even before debt does.</td>
-</tr>
-<tr>
-<td>Revenue decline</td>
-<td>2025 net revenue reportedly fell nearly 8% year over year to about $8.3 billion.</td>
-<td>Top-line softness makes stale inventory much more expensive to carry.</td>
-</tr>
-<tr>
-<td>Loss expansion</td>
-<td>Retail Dive says net loss more than doubled to over $2.1 billion.</td>
-<td>Once margin pressure and weak sell-through combine, the damage compounds quickly.</td>
-</tr>
-<tr>
-<td>Clearance pressure</td>
-<td>Distress usually forces harder assortment and inventory decisions.</td>
-<td>Merchants should expect more urgency around markdowns, exits, and cash recovery.</td>
-</tr>
-</tbody>
+<tr><td>Units paid out</td><td>30</td><td>15</td></tr>
+<tr><td>Gross receipts</td><td>$480</td><td>$375</td></tr>
+<tr><td>Selling and delivery costs in this example</td><td>$0</td><td>$75</td></tr>
+<tr><td>Cash received after those costs</td><td>$480</td><td>$300</td></tr>
+<tr><td>Units still available</td><td>0</td><td>15</td></tr></tbody>
 </table>
-<h2 id="why-relevant">Why this matters to Shopify merchants</h2>
-<p>The simplest answer is this: large retail distress is often the visible edge of the same inventory economics smaller merchants are already feeling. If a major operator is struggling to keep product moving without destroying margin, smaller sellers should treat that as a cue to get stricter about aging inventory now.</p>
-<p>For inventory-heavy merchants, the practical themes are liquidation, excess inventory, and cash recovery. A useful response is to identify aging stock early, separate products that need a modest nudge from products that need an exit, and choose the least damaging path while there is still time to test it.</p>
-<p>It is also relevant because distressed retailers can change the market around you even if you never touch their inventory. They can intensify discounting, flood categories with promotional noise, and train shoppers to wait for deeper deals. That changes how aggressively independent merchants need to evaluate weak SKUs, especially in discretionary categories.</p>
-<div class="callout callout-warn">
-<p><strong>The wrong read:</strong> “QVC is huge, so this has nothing to do with me.” <strong>The better read:</strong> “If a major merchant is under this much pressure, I should assume my dead-stock mistakes will become more expensive, not less.”</p>
 </div>
-<p>The headline also raises practical follow-up questions: what happens to inventory during a restructuring, when liquidation becomes likely, and how a smaller merchant should respond when demand weakens. The sections below answer those questions without assuming that every bankruptcy follows the same path.</p>
-<h2>What usually happens to inventory in a retail bankruptcy?</h2>
-<p>The short answer is that inventory decisions get much less sentimental. A distressed retailer has fewer reasons to carry slow-moving products for image, assortment breadth, or future optionality. It needs cash, cleaner operations, and a narrower path to survival. That usually means some mix of harder markdowns, tighter purchasing, SKU cuts, vendor renegotiation, accelerated sell-through efforts, and in some cases true liquidation behavior.</p>
-<p>That does not mean every bankruptcy headline produces an immediate fire-sale flood. The exact outcome depends on financing, restructuring terms, category mix, and whether the company is trying to preserve the operating business or wind down assets more aggressively. But from a merchant-operator point of view, the lesson is the same: once a business gets pushed into distress, inventory is no longer a merchandising trophy. It becomes a balance-sheet problem that needs a faster answer.</p>
-<p>That is a useful mental model for smaller Shopify merchants too. You do not need to be anywhere near bankruptcy to borrow the discipline. Ask the same question a distressed operator would ask: if I were forced to defend liquidity today, which SKUs would I still want to own, and which ones would I move out of the business as fast as possible?</p>
-<h2 id="warning-signs">The warning signs merchants should actually watch</h2>
-<p>Most merchants do not get surprised by dead stock because the signs were invisible. They get surprised because the signs were visible but emotionally inconvenient. A fresh retail-distress story is useful when it forces you to look at your own catalog with less optimism and more discipline.</p>
-<h3>1. SKU age keeps rising while the story stays the same</h3>
-<p>If a product has been weak for 60 to 90 days and the only defense is “we just need the right push,” that is not a plan. That is delay. Slow stock can recover. Dead stock usually just gets more expensive while you wait.</p>
-<h3>2. You are defending gross margin instead of protecting cash</h3>
-<p>This is one of the biggest inventory mistakes. The merchant remembers the supplier minimum, the freight bill, the photo shoot, and the original margin target, so they keep trying to hold the price architecture together. But once a SKU becomes true dead stock, the priority should usually shift from preserving the original narrative to recovering useful cash fast.</p>
-<h3>3. Catalog breadth is hiding catalog weakness</h3>
-<p>A bloated catalog can feel safer because it looks diversified. In practice, it often spreads attention and capital across too many almost-working products. Distress periods expose this hard. The merchants who survive soft demand best usually know which 20 percent of the catalog deserves protection and which 20 percent needs an exit.</p>
-<h3>4. Clearance is being improvised instead of systematized</h3>
-<p>If every markdown decision feels emotional, late, or inconsistent, your exit process is underbuilt. Healthy merchants make boring rules for aging inventory before they are desperate. Struggling merchants keep renegotiating reality SKU by SKU.</p>
-<h3>5. You keep buying around a weak thesis</h3>
-<p>One underperforming product is manageable. What gets dangerous is when a merchant keeps buying adjacent variants, complementary accessories, or seasonal spin-offs because they do not want to admit the original bet was wrong. That is how a weak product becomes a weak cluster.</p>
-<div class="callout callout-success">
-<p><strong>Useful framing:</strong> a retail-distress headline is a mirror, not just a news item. Use it to test whether your inventory process is disciplined enough to survive a softer market without forced markdown chaos.</p>
-</div>
-<h2 id="playbook">A dead-stock and liquidation playbook for Shopify merchants</h2>
-<p>If this headline makes you uneasy, that is probably healthy. The answer is not panic. The answer is triage.</p>
-<h3>Step 1: Separate watch, action, and exit SKUs</h3>
-<p>Do not treat every slow product like a liquidation candidate. Build three buckets:</p>
-<ul>
-<li><strong>Watch:</strong> weak but still has a believable seasonal, pricing, or merchandising recovery path.</li>
-<li><strong>Action:</strong> underperforming enough to justify immediate markdown, bundle, placement, or email treatment.</li>
-<li><strong>Exit:</strong> aging inventory with no credible recovery case at target margin.</li>
-</ul>
-<p>The value of this framework is that it stops merchants from living in one useless middle state where everything is “kind of fine” and nothing gets resolved.</p>
-<h3>Step 2: Quantify capital at risk, not just units on hand</h3>
-<p>Too many inventory reviews stop at unit counts. The better question is how much cash is trapped, how much space it consumes, and how much working capital it blocks from being used on healthier SKUs. A product can look harmless in unit terms and still be a serious drag in capital terms.</p>
-<h3>Step 3: Use staged markdown logic</h3>
-<p>Do not jump from full price to desperation all at once. Run a structured sequence. First test a controlled markdown. Then create bundles or threshold offers. Then move the product into a dedicated clearance collection. If it still does not move, stop pretending and exit more aggressively.</p>
-<p>The key is speed between stages. A lot of merchants are not too rational about clearance. They are too slow.</p>
-<h3>Step 4: Clean up merchandising before you assume demand is dead</h3>
-<p>Some slow products are not truly dead. They are badly presented, badly grouped, or buried under stronger items. Before you move a SKU into final-exit mode, check whether the product page, collection placement, bundle context, and email visibility have actually given it a fair shot. But be strict with the deadline. Merchandising tests should have a time box.</p>
-<h3>Step 5: Define liquidation rules before you need them</h3>
-<p>Retail distress becomes catastrophic when every exit decision is invented under pressure. Define rules now. For example: if a SKU reaches a certain age and still misses a sell-through threshold after a markdown test, it moves to an exit collection. If it fails there too, it gets bundled, liquidated through alternate channels, donated, or retired. The precise rule can vary. The important thing is that you have one.</p>
-<h3>Step 6: Rewrite buying logic after the cleanup</h3>
-<p>This is where many merchants fail. They clean up dead stock, feel temporary relief, and then reorder with the same optimism that caused the problem. If a bankruptcy headline teaches anything useful, it is that demand assumptions deserve constant revision. Cleanup without post-mortem is just a future repeat.</p>
-<h2>Common inventory mistakes merchants make when distress signals appear</h2>
-<p>There are a few predictable mistakes merchants make as soon as a high-profile retail-distress story breaks.</p>
-<h3>Mistake 1: treating the story like content only</h3>
-<p>Yes, it is a content opportunity. But it is also an operating prompt. If you publish a post about distressed retail without auditing your own aging inventory, you are only doing half the job.</p>
-<h3>Mistake 2: waiting for more confirmation</h3>
-<p>Merchants often tell themselves they will act after one more slow week, one more email campaign, one more payday cycle, or one more seasonal moment. That delay is expensive. Good inventory systems are built around earlier action, not better excuses.</p>
-<h3>Mistake 3: discounting healthy products to hide weak ones</h3>
-<p>When merchants panic, they often spread promotions too broadly. That can drag strong products into unnecessary markdown territory and train customers to shop the whole store more defensively. The better approach is to target the actual problem SKUs with more precision.</p>
-<h3>Mistake 4: forgetting the buy-side lesson</h3>
-<p>The real value of a clearance decision is not just the cash recovered. It is the buying discipline it teaches. If the post-mortem does not change future reorder logic, supplier negotiation, or assortment breadth, then the merchant has only cleaned up the last mistake, not reduced the next one.</p>
-<h2 id="action-plan">A practical 14-day action plan</h2>
-<p>If you want to turn this headline into action instead of anxiety, use the next two weeks well.</p>
-<h3>Days 1 to 2: get the truth</h3>
-<ul>
-<li>Pull SKU age by days on hand.</li>
-<li>Sort by gross margin, storage burden, and recent sell-through.</li>
-<li>Highlight products with no meaningful movement in the last 30 to 60 days.</li>
-<li>Identify which weak products are tying up the most cash, not just the most units.</li>
-</ul>
-<h3>Days 3 to 5: build your buckets</h3>
-<ul>
-<li>Assign every weak SKU to watch, action, or exit.</li>
-<li>Document the reason each SKU still deserves rescue, if it does.</li>
-<li>Cancel or shrink pending replenishment where the thesis has clearly weakened.</li>
-</ul>
-<h3>Days 6 to 9: run the first clearance wave</h3>
-<ul>
-<li>Launch controlled markdowns on the action bucket.</li>
-<li>Create a clean clearance collection instead of random scattered discounts.</li>
-<li>Test bundles that pair weaker items with proven sellers.</li>
-<li>Use email and onsite placement to accelerate visibility.</li>
-</ul>
-<h3>Days 10 to 12: move the laggards to exit mode</h3>
-<ul>
-<li>Review what moved and what did not.</li>
-<li>Push failed action SKUs into stronger clearance or liquidation logic.</li>
-<li>Stop funding ads or collection space that continue to defend weak inventory without proof.</li>
-</ul>
-<h3>Days 13 to 14: change the buying system</h3>
-<ul>
-<li>Lower confidence thresholds for reorders on marginal products.</li>
-<li>Trim assortment breadth where the market no longer supports it.</li>
-<li>Carry forward what the current demand environment has validated, not what last year made emotionally sense.</li>
-</ul>
-<p>That last step is the real point. Retail distress is useful only if it makes you stricter before your own inventory forces the lesson on you.</p>
-<h2 id="faq">FAQ</h2>
+<p>The reseller brings in $180 more this week. Individual sales leave 15 bags that could still earn money later. Factor in refunds, payment processing time and whether the reseller will pay by the deadline.</p>
+<h2 id="keep-the-profit-calculation-separate">Keep the profit calculation separate</h2>
+<p>If each bag cost $19, selling to the reseller gives up $3 on each unit before overhead. Record that loss. Compare it with the cost of missing the payment or finding cash elsewhere. The right decision depends on the actual deadline and alternatives.</p>
+<p><a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/">Set a minimum price for individual sales.</a></p>
+<h2 id="faq">Common questions</h2>
 <div class="faq">
 <div class="faq-item">
-<div class="faq-q">Why is the QVC bankruptcy filing relevant to Shopify merchants?</div>
-<div class="faq-a">Because it is a public example of what happens when weak demand, stale inventory, markdown pressure, and financial strain collide. Smaller merchants may not share QVC’s scale, but they absolutely share the risk of letting slow-moving inventory become a cash trap.</div>
+<div class="faq-q">Why can the higher-priced option miss a cash deadline?</div>
+<div class="faq-a">Payment fees, time to sell and the payout date all matter. Mark each sale on the date its proceeds should reach your bank. Hold back a realistic amount for refunds before comparing it with a firm collection offer.</div>
 </div>
 <div class="faq-item">
-<div class="faq-q">Does this mean there will definitely be liquidation inventory everywhere?</div>
-<div class="faq-a">Not definitely. But distress increases the likelihood of harder clearance decisions, assortment cuts, and pricing pressure. The safest response is to tighten your own inventory process now rather than wait for more market noise.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">What is the first thing I should check in my store?</div>
-<div class="faq-a">Check aging inventory by SKU. Then identify which products have weak sell-through, weak recovery odds, and disproportionate capital drag. Most merchants do not need more theory first. They need a clean list of weak SKUs.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">How do I know if a product is slow stock or dead stock?</div>
-<div class="faq-a">Slow stock still has a credible recovery path through seasonality, bundling, pricing, or better merchandising. Dead stock has already lost that case and is now costing more to hold than it is worth to wait on.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Should I mark everything down right away?</div>
-<div class="faq-a">No. Diagnose first and use staged markdown logic. Panic discounting can damage healthy products. The better approach is to identify the truly weak SKUs and move them through a structured watch, action, and exit workflow.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">What does a good inventory-clearance workflow look like in Shopify?</div>
-<div class="faq-a">It should identify aging inventory early, quantify capital at risk, segment products by urgency, trigger markdown or bundle actions automatically, and make liquidation decisions fast once rescue attempts fail.</div>
+<div class="faq-q">What if my supplier invoice is still unpaid?</div>
+<div class="faq-a">Enter its due date and balance in the same calendar. A sale can bring in cash while leaving an outstanding bill. Keep the original product cost in your profitability calculation either way.</div>
 </div>
 </div>
-<ul>
-<li>Retail Dive, QVC Group preps bankruptcy filing<sup class="citation"><a href="#ref-1">[1]</a></sup></li>
-<li>QVC Group filing, April 15, 2026<sup class="citation"><a href="#ref-2">[2]</a></sup></li>
-</ul>
-<h2>Disclaimer</h2>
-<p>This article is for informational purposes only and does not constitute legal, financial, bankruptcy, inventory accounting, or business advisory advice. Merchants should review their own unit economics, supplier terms, storage costs, and pricing constraints before making liquidation or markdown decisions.</p>
-<aside class="blog-app-cta" data-app-cta="stockclearance">
-<p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
-<h2>Which size should go on sale?</h2>
-<p>The free StockClearance plan lets you compare sales by variant and preview staged markdowns. Choose a slow-selling size and set a minimum price while other sizes stay at full price.</p>
-<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=blog_cta" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
+      <!-- /guide-body -->
+      <aside class="blog-app-cta" data-app-cta="stockclearance" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow"><img src="/assets/icons/stockclearance-suite.png" srcset="/assets/icons/stockclearance-144.webp 1x" width="44" height="44" alt="" loading="lazy">StockClearance for Shopify</p>
+<h2 id="next-action">Which size should go on sale?</h2>
+<p>Scan inventory and find slow sellers with the free plan. Preview a markdown for just one size and check the minimum price before approving a campaign. Check campaign access in the app.</p>
+<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install StockClearance<span aria-hidden="true"></span></a>
 </aside>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://www.retaildive.com/news/qvc-preps-chapter-11-bankruptcy-filing/817686/" rel="noopener" target="_blank">Retail Dive, QVC Group preps bankruptcy filing</a></li><li id="ref-2"><a href="https://investors.qvcgrp.com/investors/sec-filings/post-split-liberty-interactive/content/0001355096-26-000010/0001355096-26-000010.pdf" rel="noopener" target="_blank">QVC Group filing, April 15, 2026</a></li></ol></section></article>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://www.retaildive.com/news/qvc-preps-chapter-11-bankruptcy-filing/817686/">Retail Dive, QVC Group preps bankruptcy filing</a></li>
+<li id="ref-2"><a href="https://investors.qvcgrp.com/investors/sec-filings/post-split-liberty-interactive/content/0001355096-26-000010/0001355096-26-000010.pdf">QVC Group filing, April 15, 2026</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/dead-stock-clearance-q2-2026/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/dead-stock-clearance-q2-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h3>How to clear dead stock after a slow quarter</h3>
 
-    <footer>
-        © 2026 Attahir Labs. Practical tools for merchants navigating margins, operations, and cross-border complexity.
-    <div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/home-retail-dead-stock-2026/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/home-retail-dead-stock-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+    <h3>How to review slow-moving home goods</h3>
+
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
+</main>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

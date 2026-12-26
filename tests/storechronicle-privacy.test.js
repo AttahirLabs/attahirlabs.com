@@ -7,7 +7,7 @@ const product = fs.readFileSync(path.join(root, 'apps/storechronicle/index.html'
 const section = privacy.match(/<section aria-labelledby="storechronicle">([\s\S]*?)<\/section>/)?.[1];
 assert.ok(section, 'StoreChronicle must have its own scoped privacy disclosure');
 assert.match(privacy, /href="#storechronicle"/);
-assert.match(product, /href="\/privacy\.html#storechronicle"/);
+assert.match(product, /href="\/privacy#storechronicle"/);
 for (const phrase of ['Free', 'free-text', 'no automatic age-based expiry', '120 days',
   'up to 30 days', '6 days', '27 days', 'manual recovery points', 'explicit opt-in',
   'provider and recipient copies', 'not proof that an entire privacy request is complete']) {
@@ -22,7 +22,7 @@ for (const phrase of ['resend.com/security/gdpr', 'United States', 'Free, Pro an
   'Slack or Discord workspace', 'not automatically removed']) {
   assert.ok(section.includes(phrase), `Missing operational disclosure: ${phrase}`);
 }
-assert.match(privacy, /<script src="\/assets\/analytics\.js"><\/script>/);
+assert.match(privacy, /<script src="\/assets\/analytics\.js" defer><\/script>/);
 assert.match(privacy, /href="\/analytics-preferences\/"/);
 assert.doesNotMatch(privacy, /Only your alert email address/);
 for (const id of ['stockclearance', 'tariffshield', 'shelflife', 'retention', 'analytics']) {

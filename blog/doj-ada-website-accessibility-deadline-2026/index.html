@@ -1,299 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
-    <script src="/assets/analytics.js"></script>
-    <title>ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know | Attahir Labs</title>
-    <meta name="description" content="The DOJ delayed Title II ADA web deadlines, but Shopify merchants still face accessibility risk. Learn what changed and what to fix first.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#041824">
+    <title>Which ADA web deadlines apply to Shopify stores? | Attahir Labs</title>
+    <meta name="description" content="The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.">
     <link rel="canonical" href="https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/">
-    <meta property="og:image" content="https://attahirlabs.com/assets/blog/doj-ada-website-accessibility-deadline-2026/hero.jpg">
-    <meta property="og:image:width" content="3840">
-    <meta property="og:image:height" content="2160">
-    <meta property="og:image:alt" content="Editorial photo for ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know, showing ecommerce accessibility testing, checklist review, and shopper-blocker investigation">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/doj-ada-website-accessibility-deadline-2026/hero.jpg">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know",
-      "description": "The DOJ delayed Title II ADA web deadlines, but Shopify merchants still face accessibility risk. Learn what changed and what to fix first.",
-      "datePublished": "2026-06-20",
-      "dateModified": "2026-06-20",
-      "author": {
-        "@type": "Organization",
-        "name": "Attahir Labs"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Attahir Labs"
-      },
-      "mainEntityOfPage": "https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/",
-      "image": "https://attahirlabs.com/assets/blog/doj-ada-website-accessibility-deadline-2026/hero.jpg"
-    }
-    </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this DOJ extension apply to Shopify merchants?","acceptedAnswer":{"@type":"Answer","text":"No, not directly. The April 2026 DOJ update extends Title II accessibility deadlines for state and local government entities, not a general compliance deadline for all private ecommerce stores. (Federal Register [1] )"}},{"@type":"Question","name":"So can private stores relax for a year?","acceptedAnswer":{"@type":"Answer","text":"No. That would be a bad read of the situation. The DOJ did not say accessibility requirements stopped mattering, and the notice specifically says litigation risk remains during the extension period. (Federal Register [1] )"}},{"@type":"Question","name":"What standard should merchants still use?","acceptedAnswer":{"@type":"Answer","text":"WCAG 2.1 Level AA is still the practical benchmark most teams use for web accessibility remediation and review. The DOJ's 2024 Title II materials explicitly point to WCAG 2.1 Level AA as the technical standard in that rule. (ADA.gov [2] , ADA.gov first steps [3] )"}},{"@type":"Question","name":"Why did the DOJ move the deadlines?","acceptedAnswer":{"@type":"Answer","text":"The DOJ said it had overestimated technological readiness and institutional capacity, and it discussed staffing, budget, technical, and compliance-clarity issues affecting public entities. (Federal Register [1] )"}},{"@type":"Question","name":"Are overlay widgets enough?","acceptedAnswer":{"@type":"Answer","text":"No. They don't fix the underlying code and content failures that make stores inaccessible in the first place."}},{"@type":"Question","name":"What's the smartest next step for a merchant?","acceptedAnswer":{"@type":"Answer","text":"Audit the real shopping flows, fix the obvious failures first, and keep a remediation log. Fancy promises are cheap. Verified fixes are what matter."}}]}</script>
-
-    <style>
-        :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#0f766e; --bg:#ffffff; }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
-        /* Shared article nav: keep all primary links visible and readable. */
-        .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .site-nav .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
-        .site-nav .nav-logo { color: #ffffff; font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
-        .site-nav .nav-logo span { color: #818cf8; }
-        .site-nav .nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; flex-wrap: nowrap; }
-        .site-nav .nav-links li { margin: 0; }
-        .site-nav .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
-        .site-nav .nav-links a:hover { color: #ffffff; text-decoration: none; }
-        @media (max-width: 768px) {
-            .site-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .site-nav .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .site-nav .nav-logo { flex: 0 0 auto; }
-            .site-nav .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; scrollbar-width: none; }
-            .site-nav .nav-links::-webkit-scrollbar { display: none; }
-            .site-nav .nav-links li { flex: 0 0 auto; }
-            .site-nav .nav-links a { display: block; font-size: 0.85rem; }
-        }
-        main { width: min(900px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 4rem; }
-        article { width: min(760px, 100%); margin: 0 auto; }
-        h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; margin: 1.5rem 0 1rem; letter-spacing:-0.035em; }
-        h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height:1.2; margin: 2.5rem 0 0.9rem; }
-        h3 { font-size: 1.2rem; margin: 1.7rem 0 0.6rem; }
-        p, li { font-size: 1.05rem; }
-        a { color: var(--brand); }
-        .post-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-        .lead { font-size: 1.2rem; color: #334155; }
-        article img { display: block; max-width: 100%; height: auto; }
-        .post-figure { width: 100%; margin: 2rem 0; }
-        .post-figure img { width: 100%; border-radius: 18px; object-fit: cover; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12); }
-        .post-figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-        ul, ol { padding-left: 1.4rem; }
-        blockquote { border-left: 4px solid var(--brand); padding-left: 1rem; color:#334155; margin-left:0; }
-        table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.95rem; }
-        th, td { border:1px solid var(--line); padding:0.65rem; text-align:left; vertical-align:top; }
-        th { background:#f8fafc; }
-        .cta-box { position: relative; margin: 2.25rem 0; padding: 1.45rem; border: 1px solid #5eead4; border-top: 5px solid var(--brand); border-radius: 16px; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); box-shadow: 0 18px 45px rgba(15, 118, 110, 0.12); }
-        .cta-box strong { display: block; margin: 0.35rem 0 0.45rem; color: var(--ink); font-size: 1.22rem; line-height: 1.25; }
-        .cta-box p { margin-bottom: 0; }
-        .cta-box a[data-app-store-cta] { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 410px); margin-top: 1.1rem; padding: 0.9rem 1.08rem; border-radius: 11px; background: var(--brand); color: #ffffff; font-weight: 800; text-decoration: none; box-shadow: 0 12px 24px rgba(15, 118, 110, 0.22); }
-        .cta-box a[data-app-store-cta]:hover { background: #115e59; text-decoration: none; }
-        footer { border-top:1px solid var(--line); color:var(--muted); padding:2rem 1.5rem; text-align:center; }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-    </style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:title" content="ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know">
-    <meta property="og:description" content="The DOJ delayed Title II ADA web deadlines, but Shopify merchants still face accessibility risk. Learn what changed and what to fix first.">
     <meta property="og:type" content="article">
+    <meta property="og:title" content="Which ADA web deadlines apply to Shopify stores?">
+    <meta property="og:description" content="The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.">
     <meta property="og:url" content="https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/doj-ada-website-accessibility-deadline-2026/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Keyboard and laptop set up to test a storefront.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Which ADA web deadlines apply to Shopify stores?">
+    <meta name="twitter:description" content="The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/doj-ada-website-accessibility-deadline-2026/read.webp">
+    <meta name="twitter:image:alt" content="Keyboard and laptop set up to test a storefront.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"Which ADA web deadlines apply to Shopify stores?","item":"https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/"}]}</script>
+    <meta property="article:published_time" content="2026-06-20">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/#article","headline":"Which ADA web deadlines apply to Shopify stores?","description":"The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.","url":"https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/","mainEntityOfPage":"https://attahirlabs.com/blog/doj-ada-website-accessibility-deadline-2026/","image":"https://attahirlabs.com/assets/blog/doj-ada-website-accessibility-deadline-2026/read.webp","datePublished":"2026-06-20","dateModified":"2026-12-26","articleSection":"Accessibility","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
 <main id="main">
-<article class="post-content">
-<p class="post-meta">June 20, 2026</p>
-<h1 data-cinematic-reveal>ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know</h1>
-
-        <figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-            <picture>
-                <img src="/assets/blog/doj-ada-website-accessibility-deadline-2026/hero.jpg" width="3840" height="2160" alt="Editorial photo for ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know, showing ecommerce accessibility testing, checklist review, and shopper-blocker investigation" fetchpriority="high" decoding="async">
-            </picture>
-            <figcaption>A delayed ADA deadline is not the same as reduced merchant risk: shopper blockers, complaints, and legal exposure still depend on what the storefront actually does today.</figcaption>
-        </figure>
-
-<p>The DOJ pushed back the <strong>Title II ADA website accessibility deadline for 2026</strong>, but that delay is not a free pass for Shopify merchants. A lot of people are going to read the headline and think, "Great, accessibility got delayed again." That's the wrong takeaway.</p>
-<p>If you run a Shopify store, this update does <strong>not</strong> mean ecommerce accessibility risk disappeared. It means the federal government acknowledged that many public entities were not ready to hit the original deadlines, while also saying the underlying accessibility standard still stands and litigation risk did not magically go away. That's straight from the Interim Final Rule and DOJ guidance, not a hot take from LinkedIn. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>, ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>)</p>
-<p>For Shopify merchants, the real lesson is pretty simple: <strong>don't confuse a government deadline extension under Title II with a free pass for private ecommerce sites under Title III or with a general pause in accessibility enforcement.</strong> If your theme still has keyboard traps, missing alt text, unlabeled buttons, broken focus order, and overlay-widget shortcuts, you still have a problem.</p>
-<h2>Quick answer</h2>
-<p>If you just need the fast version for the ADA website accessibility deadline in 2026:</p>
-<ul>
-<li><strong>What changed:</strong> the DOJ extended Title II website and app accessibility deadlines for covered state and local governments. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</li>
-<li><strong>Who it applies to:</strong> public entities, not private Shopify merchants directly. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</li>
-<li><strong>What did not change:</strong> WCAG-style accessibility work still matters, and litigation risk did not vanish. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>, ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>)</li>
-<li><strong>What merchants should do now:</strong> audit the core shopping flow, fix obvious barriers first, and stop relying on overlays as the accessibility strategy.</li>
-</ul>
-<p>If you want the short version, here it is:</p>
-<ul>
-<li>The DOJ extended <strong>government</strong> web accessibility deadlines under <strong>Title II</strong>. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</li>
-<li>The new dates are <strong>April 26, 2027</strong> for public entities serving populations of 50,000 or more, and <strong>April 26, 2028</strong> for smaller public entities and special district governments. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</li>
-<li>The DOJ did <strong>not</strong> say accessibility no longer matters. It explicitly said the substantive rule remains in place and litigation risk remains. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</li>
-<li>If you sell online, the smart move is still to fix your site.</li>
-</ul>
-<div class="callout callout-warn">
-<p><strong>The part most merchants will miss:</strong> this was a delay for public entities, not a change to private ecommerce obligations. An inaccessible store can still create customer, business, and legal risk.</p>
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">2 min read</span></div>
+        <h1>Which ADA web deadlines apply to Shopify stores?</h1>
+        <p class="al-lead" id="quick-answer">The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-06-20">June 20, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/doj-ada-website-accessibility-deadline-2026/read.webp" srcset="/assets/blog/doj-ada-website-accessibility-deadline-2026/thumb.webp 640w, /assets/blog/doj-ada-website-accessibility-deadline-2026/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Keyboard and laptop set up to test a storefront." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#who-operates-the-store">Who operates the store?</a></li>
+<li><a href="#what-the-u-s-department-of-justice-changed">What the U.S. Department of Justice changed</a></li>
+<li><a href="#what-a-shop-owner-should-do">What a shop owner should do</a></li>
+<li><a href="#make-a-useful-test-record">Make a useful test record</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="who-operates-the-store">Who operates the store?</h2>
+<p>A private clothing shop, a city recreation department selling swim passes and a contractor running a transit authority’s portal might all use the same platform. Different legal and contract requirements can apply. Identify the service and the entity responsible for it before using an online deadline.</p>
+<h2 id="what-the-u-s-department-of-justice-changed">What the U.S. Department of Justice changed</h2>
+<p>The April 2026 interim final rule revised the dates for the Title II web and mobile accessibility requirements for state and local governments. The technical standard in that rule is WCAG 2.1 Level AA, subject to its scope and exceptions.</p>
+<div class="table-scroll" role="region" aria-label="What the U.S. Department of Justice changed table" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Entity in the rule</th><th scope="col">Revised compliance date</th></tr></thead>
+<tbody>
+<tr><td>State or local government with a population of 50,000 or more</td><td>April 26, 2027</td></tr>
+<tr><td>State or local government with a population under 50,000, or a special district government</td><td>April 26, 2028</td></tr></tbody>
+</table>
 </div>
-<h2>What exactly changed</h2>
-<p>The official rule is an <strong>Interim Final Rule</strong> from the DOJ's Civil Rights Division. It revises the compliance dates for the 2024 Title II web and mobile accessibility rule. The original rule adopted <strong>WCAG 2.1 Level AA</strong> as the technical standard for covered state and local government websites and apps. The April 2026 update did not throw that standard out. It just moved the deadlines. (ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>, Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<p>Here are the new deadline buckets:</p>
-<table>
-<thead><tr><th>Covered entity</th><th>Old deadline</th><th>New deadline</th></tr></thead>
-<tbody>
-<tr><td>State and local governments with population 50,000+</td><td>April 24, 2026</td><td>April 26, 2027</td></tr>
-<tr><td>Public entities with population under 50,000 and special district governments</td><td>April 26, 2027</td><td>April 26, 2028</td></tr>
-</tbody>
-</table>
-
-<table>
-<thead><tr><th>Question</th><th>Public entities under Title II</th><th>Private Shopify merchants</th></tr></thead>
-<tbody>
-<tr><td>Did the DOJ extend the deadline?</td><td>Yes</td><td>No direct deadline extension announced here</td></tr>
-<tr><td>Is WCAG-style remediation still relevant?</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Did litigation risk disappear?</td><td>No</td><td>No</td></tr>
-<tr><td>Should teams keep fixing accessibility issues now?</td><td>Yes</td><td>Yes</td></tr>
-</tbody>
-</table>
-<p>The DOJ's reasoning matters. It said it had overestimated technological readiness and institutional capacity. It flagged staffing shortages, budget limits, technical complexity, and uncertainty around evolving WCAG-linked materials. That's a pretty blunt admission that accessibility work is real engineering and content work, not a checkbox you slap on four days before a deadline. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<p>And honestly, that part tracks. Anyone who has actually cleaned up a real theme knows the ugly truth. Accessibility is not one ticket. It's navigation, semantics, forms, contrast, modals, filters, product media, app embeds, PDFs, and all the weird edge cases merchants forget until a customer hits them first.</p>
-<p>The ADA.gov planning materials say public entities should inventory their web content, understand their deadline bucket, learn the rule, and start with concrete remediation steps instead of waiting until the last minute. That's written for governments, but the operational lesson applies just as cleanly to ecommerce teams: you need ownership, a plan, and a running fix list. If you leave accessibility as a vague someday project, it turns into expensive chaos. (ADA.gov first steps<sup class="citation"><a href="#ref-3">[3]</a></sup>, ADA.gov fact sheet<sup class="citation"><a href="#ref-2">[2]</a></sup>)</p>
-<h2>Why Shopify merchants should still care</h2>
-<p>Because this is where people get lazy and hurt themselves.</p>
-<p>The DOJ extension is about <strong>Title II public entities</strong>. Shopify merchants usually care about <strong>private-site risk</strong>, customer usability, and broader accessibility obligations. The federal government did not announce, "Private companies can chill for a year." It said public deadlines moved while the rule itself still points to WCAG 2.1 Level AA and while litigation risk still exists. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>, ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>)</p>
-<p>That matters for ecommerce for three reasons.</p>
-<h3>1. Risk did not disappear</h3>
-<p>The Federal Register notice goes out of its way to say the extension does <strong>not</strong> eliminate litigation risk during the extension period. That sentence was written for governments, but the bigger signal is obvious: accessibility claims remain alive while deadlines move around. If even the government's own notice is still warning about litigation risk, private merchants should not be reading this as permission to ignore accessibility. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<h3>2. WCAG 2.1 AA is still the practical benchmark</h3>
-<p>The 2024 DOJ materials are very clear that the Title II rule uses <strong>WCAG 2.1 Level AA</strong> as the technical standard. That's also the benchmark most accessibility professionals, demand letters, audits, and remediation projects keep circling back to. If your store materially fails WCAG basics, nobody is going to be impressed that a separate government deadline moved. (ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>, ADA.gov first steps<sup class="citation"><a href="#ref-3">[3]</a></sup>)</p>
-<h3>3. Bad accessibility is still bad business</h3>
-<p>Even if you ignore the legal side entirely, inaccessible ecommerce UX still kills conversions. If a keyboard user can't open your mobile menu, if a screen reader user can't understand your product options, or if your low-contrast checkout form is miserable to read on a phone in sunlight, you are making it harder for people to buy from you. That's not a compliance theory problem. That's a money problem.</p>
-<h2>The biggest mistake merchants will make after this news</h2>
-<p>They'll buy another widget.</p>
-<p>Seriously. Every time accessibility makes headlines, the overlay crowd starts circling again with the same pitch: install our toolbar, add some AI magic, and now you're protected. Most guides are too polite about this. I won't be.</p>
-<p><strong>That pitch is wishful thinking.</strong></p>
-<p>The DOJ delay does not make overlay widgets smarter. It does not fix your product image alt text. It does not repair broken focus states inside your cart drawer. It does not relabel your variant selectors. It does not make your app embeds readable by assistive tech. It does not clean up the semantic mess inside a heavily customized theme.</p>
-<p>What the April 2026 update actually reinforces is the opposite: accessibility work got delayed for many governments because the work is hard, operationally heavy, and impossible to fake at scale with a superficial patch. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<p>If you want a deeper breakdown of why overlays don't solve the underlying problem, read our earlier guide: <a href="/blog/wcag-accessibility-guide/">WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does</a>.</p>
-<h2>What merchants should do now</h2>
-<p>Don't wait for another scary headline. Use this moment properly.</p>
-<h3>Audit your store against the stuff that actually breaks shopping</h3>
-<p>Start with the places where customers get blocked:</p>
+<h2 id="what-a-shop-owner-should-do">What a shop owner should do</h2>
+<p>A private merchant cannot treat those dates as a grace period. Review relevant public-accommodation obligations and local requirements with counsel. If a public entity uses your storefront to deliver a service, ask about the contract, technical requirements and who handles fixes across the theme, apps and checkout.</p>
+<h2 id="make-a-useful-test-record">Make a useful test record</h2>
 <ul>
-<li>home page hero and navigation</li>
-<li>collection filters and sort controls</li>
-<li>product media gallery</li>
-<li>variant selectors and subscription options</li>
-<li>add-to-cart button states</li>
-<li>cart drawer or cart page</li>
-<li>checkout-adjacent content you control</li>
-<li>account login, returns, and contact forms</li>
-</ul>
-<p>If those flows are a mess for keyboard users or screen readers, you already know enough to start fixing them.</p>
-<h3>Use the DOJ materials the right way</h3>
-<p>Even though the DOJ resources target state and local governments, they are still useful because they explain the underlying accessibility obligations in plain English and point back to the actual standard. The DOJ fact sheet and first-steps guide are good sanity checks for what "real accessibility work" looks like: planning, inventorying content, finding barriers, fixing templates, and maintaining accessibility over time. Not buying a badge and calling it done. (ADA.gov fact sheet<sup class="citation"><a href="#ref-2">[2]</a></sup>, ADA.gov first steps<sup class="citation"><a href="#ref-3">[3]</a></sup>)</p>
-<h3>Fix the obvious failures first</h3>
-<p>You do not need a six-month committee before you touch anything. Start with the recurring failures that break real usage:</p>
-<ol>
-<li><strong>Missing or junk alt text</strong> on product and content images</li>
-<li><strong>Buttons and inputs without labels</strong></li>
-<li><strong>Poor keyboard navigation</strong> in menus, drawers, popups, and filters</li>
-<li><strong>Low color contrast</strong> in text, buttons, and form errors</li>
-<li><strong>Broken focus order</strong> after interactive components open or close</li>
-<li><strong>Non-semantic clickable div soup</strong> in custom theme components</li>
-</ol>
-<p>That list is not glamorous. It's also where a huge amount of real risk lives.</p>
-<h3>Treat app blocks and theme customizations as part of the problem</h3>
-<p>A lot of Shopify merchants assume accessibility is a theme issue only. It isn't. Apps, app embeds, injected widgets, promotional bars, review sections, and custom sections can all break accessibility.</p>
-<p>This is where teams usually get caught. The base theme might be decent. Then six months of customizations turn it into a haunted house.</p>
-<h3>Document what you fixed</h3>
-<p>If you ever have to defend your process, vague statements like "we care about accessibility" are weak. A dated remediation log is much stronger.</p>
-<p>Track:</p>
-<ul>
-<li>issue found</li>
-<li>affected template or component</li>
-<li>severity</li>
-<li>fix shipped</li>
-<li>date verified</li>
-<li>any remaining limitation</li>
-</ul>
-<p>That discipline helps for legal posture, yes. But it also helps you not reintroduce the same dumb bug three weeks later.</p>
-<h2>What this deadline extension really tells you</h2>
-<p>The most interesting part of the DOJ notice is not the date change. It's the admission underneath it.</p>
-<p>The government effectively said: this work is complicated, some entities do not have the staff or technical capability to finish it on the original timeline, and ambiguity around dynamic WCAG-linked guidance created extra confusion. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<p>That should tell private merchants two things.</p>
-<p>First, you should stop pretending accessibility can be solved with a banner, a plugin, or one frantic sprint after you get a complaint.</p>
-<p>Second, the stores that start early will be in much better shape than the ones waiting for a demand letter or a support ticket from a customer who can't use their site.</p>
-<p>And that's the part everyone skips. Accessibility has compounding benefits. Better structure helps SEO. Better focus states help usability. Better labels help everyone, not just assistive tech users. Cleaner forms reduce abandonment. Real accessibility work usually improves the store for a much larger slice of customers than people expect.</p>
-<h2>The practical workflow merchants actually need</h2>
-<p>The real merchant problem is not, "I need a hotter take on DOJ news." It's, "I don't know where my storefront is broken, and I don't want to guess wrong."</p>
-<p>A useful workflow looks like this:</p>
-<ul>
-<li>scan the store's main templates and interactions</li>
-<li>surface the highest-risk issues first</li>
-<li>separate theme-code problems from content problems and app-embed problems</li>
-<li>fix the underlying issue instead of masking it</li>
-<li>verify the fix with real testing</li>
-<li>keep checking after theme edits and app changes</li>
-</ul>
-<p>That's a lot more honest than the overlay sales pitch. And it maps much better to what the DOJ's own materials imply: accessibility requires ongoing operational work, not a fake finish line. (ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>, Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<h2>My practical advice if you run a Shopify store</h2>
-<p>If you read this headline and felt relief, fine. But use that relief productively.</p>
-<p>Do this over the next two weeks:</p>
-<ul>
-<li>Run an accessibility pass on your top-traffic templates</li>
-<li>Review all cart, drawer, modal, and filter interactions with a keyboard</li>
-<li>Check product image alt text for your top sellers</li>
-<li>Test forms and error states with labels and visible focus</li>
-<li>Review third-party embeds and promo widgets</li>
-<li>Put one person in charge of accessibility ownership</li>
-</ul>
-<h3>A practical merchant checklist</h3>
-<p>If you want this translated into an actual working list, check these in order:</p>
-<ol>
-<li>Can a keyboard-only user open the navigation, reach collections, open a product page, add to cart, and recover from mistakes?</li>
-<li>Do product pages expose variant choices, price, stock messaging, and buttons clearly to assistive technology?</li>
-<li>Do your forms show labels, helpful errors, and visible focus states?</li>
-<li>Do cart drawers, popups, and filters trap focus or lose focus when they close?</li>
-<li>Are third-party widgets, review tools, and promotional bars introducing inaccessible controls?</li>
-<li>After every theme edit, did someone verify the main buying flow again?</li>
-</ol>
-<p>And make one brutally practical decision: stop shipping new front-end changes without an accessibility check. A store that fixes accessibility once and then breaks it again with every theme tweak is not actually getting safer. You want accessibility folded into normal release discipline, not treated like a one-off cleanup project you brag about for a week and then forget.</p>
-<p>Not because the DOJ told governments they get more time.</p>
-<p>Because if your site is broken, your customers still hit the broken parts today.</p>
-<p>And because the stores that keep postponing accessibility always seem to discover it at the worst possible moment: after an angry customer, after a legal threat, after a rebrand, after a theme migration, after a conversion dip nobody can explain.</p>
-<p>That's a terrible way to learn the lesson. Unfortunately, it is still the path a lot of teams take.</p>
-<h2>FAQ</h2>
-<h3>Does this DOJ extension apply to Shopify merchants?</h3>
-<p>No, not directly. The April 2026 DOJ update extends <strong>Title II</strong> accessibility deadlines for state and local government entities, not a general compliance deadline for all private ecommerce stores. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<h3>So can private stores relax for a year?</h3>
-<p>No.</p>
-<p>That would be a bad read of the situation. The DOJ did not say accessibility requirements stopped mattering, and the notice specifically says litigation risk remains during the extension period. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<h3>What standard should merchants still use?</h3>
-<p><strong>WCAG 2.1 Level AA</strong> is still the practical benchmark most teams use for web accessibility remediation and review. The DOJ's 2024 Title II materials explicitly point to WCAG 2.1 Level AA as the technical standard in that rule. (ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>, ADA.gov first steps<sup class="citation"><a href="#ref-3">[3]</a></sup>)</p>
-<h3>Why did the DOJ move the deadlines?</h3>
-<p>The DOJ said it had overestimated technological readiness and institutional capacity, and it discussed staffing, budget, technical, and compliance-clarity issues affecting public entities. (Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>)</p>
-<h3>Are overlay widgets enough?</h3>
-<p>No. They don't fix the underlying code and content failures that make stores inaccessible in the first place.</p>
-<h3>What's the smartest next step for a merchant?</h3>
-<p>Audit the real shopping flows, fix the obvious failures first, and keep a remediation log. Fancy promises are cheap. Verified fixes are what matter.</p>
-<h2>Disclaimer</h2>
-<p>This article is for informational purposes only and does not constitute legal advice or accessibility compliance advice. Accessibility obligations depend on your jurisdiction, business model, and the specific functionality of your site. For legal interpretation, talk to qualified counsel. For technical remediation, validate issues against official sources and real testing workflows such as the DOJ materials and rule text. (ADA.gov<sup class="citation"><a href="#ref-2">[2]</a></sup>, Federal Register<sup class="citation"><a href="#ref-1">[1]</a></sup>) Information is current as of June 20, 2026.</p>
-<aside class="blog-resource-cta" data-resource-cta="access-checker">
+<li>Pick an actual task such as purchasing a class pass or selecting a shirt size.</li>
+<li>Record the interface, steps, expected behavior and barrier. Assign a fix and retest date.</li>
+<li>Keep the result with the release. If a third party owns the control, give them a reproducible example and track their response.</li></ul>
+<p><a href="/blog/is-shopify-ada-compliant-2026/">See which storefront components to check first.</a></p>
+      <!-- /guide-body -->
+      <aside class="blog-resource-cta" data-resource-cta="access-checker" aria-labelledby="next-action">
 <p class="blog-cta-eyebrow">Free storefront check</p>
-<h2>Scan the storefront customers actually use</h2>
-<p>Use the free Attahir Labs accessibility checker to find common automated WCAG signals on a public storefront. An automated scan is a starting point, not legal certification or a substitute for manual keyboard, screen-reader, and user testing.</p>
-<a data-resource-link href="/tools/access-checker/">Run the free accessibility checker →</a>
+<h2 id="next-action">Test a page on your store</h2>
+<p>Start with a product or cart page. Check automated findings with a keyboard and screen reader. A scan alone can’t certify compliance.</p>
+<a data-resource-link href="/tools/access-checker/">Open the accessibility checker<span aria-hidden="true"></span></a>
 </aside>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" rel="noopener" target="_blank">Federal Register</a></li><li id="ref-2"><a href="https://www.ada.gov/resources/2024-03-08-web-rule/" rel="noopener" target="_blank">ADA.gov</a></li><li id="ref-3"><a href="https://www.ada.gov/resources/web-rule-first-steps/" rel="noopener" target="_blank">ADA.gov first steps</a></li></ol></section></article>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web">Federal Register</a></li>
+<li id="ref-2"><a href="https://www.ada.gov/resources/2024-03-08-web-rule/">ada.gov · 2024 03 08 web rule</a></li>
+<li id="ref-3"><a href="https://www.ada.gov/resources/web-rule-first-steps/">ADA.gov first steps</a></li>
+<li><a href="https://www.ada.gov/assets/pdfs/2026-ifr.pdf#page=1">DOJ · 2026 interim rule extending the Title II dates</a></li>
+<li><a href="https://www.ada.gov/resources/web-guidance/">DOJ · Web guidance for businesses and government</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/is-shopify-ada-compliant-2026/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/is-shopify-ada-compliant-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">2 min read</span></div>
+    <h3>Is a Shopify store accessible by default?</h3>
+
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/wcag-accessibility-guide/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/wcag-accessibility-guide/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">3 min read</span></div>
+    <h3>WCAG testing for an online store</h3>
+
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
 </main>
-<footer>© 2026 Attahir Labs. Informational content only; verify duties with official sources.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

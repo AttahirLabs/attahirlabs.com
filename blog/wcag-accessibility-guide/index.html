@@ -1,452 +1,177 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;" http-equiv="Content-Security-Policy"/>
-    <script src="/assets/analytics.js"></script>
-<title>WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does | Attahir Labs</title>
-<meta content="A practical guide to common ecommerce accessibility barriers, the limits of overlay widgets, automated testing, manual testing, and code-level remediation." name="description"/>
-<meta content="WCAG compliance shopify, ADA compliance ecommerce, accessibility overlay alternative, web accessibility audit, WCAG 2.1 AA, ecommerce accessibility, ADA lawsuit" name="keywords"/>
-<link href="https://attahirlabs.com/blog/wcag-accessibility-guide/" rel="canonical"/>
-<meta content="WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does" property="og:title"/>
-<meta content="Common ecommerce accessibility barriers, the limits of overlay widgets, and a practical workflow combining automated checks, manual testing, and code-level remediation." property="og:description"/>
-<meta content="article" property="og:type"/>
-<meta content="https://attahirlabs.com/blog/wcag-accessibility-guide/" property="og:url"/>
-<meta content="https://attahirlabs.com/assets/blog/wcag-accessibility-guide/hero.jpg" property="og:image"/>
-<meta content="1536" property="og:image:width"/>
-<meta content="864" property="og:image:height"/>
-<meta content="WCAG ecommerce blocker map for WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does, showing navigation, image, form, and checkout issues that need real fixes instead of overlay shortcuts" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://attahirlabs.com/assets/blog/wcag-accessibility-guide/hero.jpg" name="twitter:image"/>
-<meta content="2026-03-25" property="article:published_time"/>
-<meta content="2026-03-25" property="article:modified_time"/>
-<script type="application/ld+json">
-
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does",
-      "datePublished": "2026-03-25",
-      "dateModified": "2026-03-25",
-      "author": {
-        "@type": "Organization",
-        "name": "Attahir Labs",
-        "url": "https://attahirlabs.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Attahir Labs",
-        "url": "https://attahirlabs.com"
-      },
-      "description": "A practical guide to common ecommerce accessibility barriers, the limits of overlay widgets, automated testing, manual testing, and code-level remediation.",
-      "mainEntityOfPage": "https://attahirlabs.com/blog/wcag-accessibility-guide/",
-      "image": "https://attahirlabs.com/assets/blog/wcag-accessibility-guide/hero.jpg"
-    }
-    </script>
-<style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-500: #64748b; --gray-700: #334155; --green: #10b981; --red: #ef4444; --amber: #f59e0b; --radius: 12px; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--navy); line-height: 1.8; background: var(--white); }
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; }
-        .nav-links a:hover { color: var(--white); }
-        article { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; }
-        .breadcrumb { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1.5rem; }
-        .breadcrumb a { color: var(--indigo); text-decoration: none; }
-        .meta { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 2rem; }
-        .tag { display: inline-block; background: rgba(99,102,241,0.1); color: var(--indigo); font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.3rem; }
-        h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
-        h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--gray-200); }
-        h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        p { margin-bottom: 1rem; color: var(--gray-700); font-size: 1.05rem; }
-        .lead { font-size: 1.15rem; color: var(--gray-500); margin-bottom: 2rem; line-height: 1.8; }
-        strong { color: var(--navy); }
-        a { color: var(--indigo); }
-        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
-        th { text-align: left; padding: 0.75rem; background: var(--gray-50); border-bottom: 2px solid var(--gray-200); font-weight: 600; color: var(--navy); }
-        td { padding: 0.75rem; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); }
-        tr:hover td { background: var(--gray-50); }
-        .rate-high { color: var(--red); font-weight: 700; }
-        .rate-mid { color: var(--amber); font-weight: 700; }
-        .rate-low { color: var(--green); font-weight: 700; }
-        .callout { background: var(--gray-50); border-left: 4px solid var(--indigo); padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
-        .callout-warn { border-left-color: var(--amber); background: #fffbeb; }
-        .callout p { margin: 0; font-size: 0.95rem; }
-        .callout strong { color: var(--navy); }
-        .cta-box { background: linear-gradient(135deg, var(--navy) 0%, #1e1b4b 100%); color: white; padding: 2rem; border-radius: var(--radius); margin: 2rem 0; text-align: center; }
-        .cta-box h3 { color: white; margin-top: 0; }
-        .cta-box p { color: rgba(255,255,255,0.8); }
-        .cta-box a { display: inline-block; background: var(--indigo); color: white; padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 0.5rem; }
-        .cta-box a:hover { background: #4f46e5; }
-        ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
-        li { margin-bottom: 0.5rem; color: var(--gray-700); }
-        .source { font-size: 0.8rem; color: var(--gray-500); font-style: italic; }
-        .toc { background: var(--gray-50); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
-        .toc h3 { margin-top: 0; font-size: 0.95rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
-        .toc ul { list-style: none; padding: 0; margin: 0; }
-        .toc li { margin-bottom: 0.3rem; }
-        .toc a { color: var(--indigo); text-decoration: none; font-size: 0.9rem; }
-        .toc a:hover { text-decoration: underline; }
-        .faq { margin-top: 2rem; }
-        .faq-item { margin-bottom: 1.5rem; }
-        .faq-q { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin-bottom: 0.3rem; }
-        .faq-a { color: var(--gray-700); }
-        footer { background: var(--navy); color: var(--white); padding: 2rem 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 4rem; }
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            article { padding: 2rem 1rem; }
-            h1 { font-size: 1.7rem; }
-            h2 { font-size: 1.35rem; }
-            p, li { font-size: 1rem; }
-            .meta, .breadcrumb { line-height: 1.6; }
-            .callout, .toc, .cta-box { padding: 1rem; }
-            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.85rem; white-space: nowrap; }
-            th, td { padding: 0.5rem; }
-        }
-
-        .post-figure { margin: 2rem 0; }
-        .post-figure picture, .post-figure img { display: block; width: 100%; }
-        .post-figure img { height: auto; border-radius: var(--radius, 12px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
-        .post-figure figcaption { margin-top: 0.65rem; color: var(--gray-500, #64748b); font-size: 0.88rem; line-height: 1.5; }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-</style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need to be 100% compliant with WCAG 2.1 AA?","acceptedAnswer":{"@type":"Answer","text":"Do not use an automated score as a legal threshold. Evaluate the applicable success criteria, combine automated and manual testing, document remediation, and obtain qualified legal advice for the jurisdictions and facts involved."}},{"@type":"Question","name":"Are accessibility overlay widgets ever useful?","acceptedAnswer":{"@type":"Answer","text":"A preference widget may offer controls such as font or color adjustments, but it does not repair the underlying HTML, keyboard path, labels, errors, or checkout behavior. Treat compliance as a separate legal question and fix the source experience."}},{"@type":"Question","name":"Can I use an accessibility service to fix my site?","acceptedAnswer":{"@type":"Answer","text":"Yes. Look for a documented scope, code- and content-level findings, manual testing, prioritized remediation, evidence, and a re-test plan. Cost varies with storefront size, templates, custom code, integrations, testing depth, and legal scope."}},{"@type":"Question","name":"I'm on Shopify. Do I need to fix my theme?","acceptedAnswer":{"@type":"Answer","text":"Most modern Shopify themes are reasonably accessible out of the box. Focus on: (1) adding alt text to product images, (2) checking color contrast in your custom CSS, (3) testing keyboard navigation. If you've written a lot of custom code, have it audited. Default Shopify stuff is usually fine."}},{"@type":"Question","name":"What happens if I get sued for accessibility violations?","acceptedAnswer":{"@type":"Answer","text":"Remedies, costs, defenses, and procedure depend on the law, jurisdiction, claimant, and facts. Preserve the complaint and relevant site evidence, avoid guessing at outcomes, and contact qualified counsel."}},{"@type":"Question","name":"Does the EAA actually apply to me if I'm in North America?","acceptedAnswer":{"@type":"Answer","text":"Location alone does not answer the question. Review whether the business offers a covered product or service into the EU, plus applicable definitions, transition rules, and exemptions. Traffic alone does not establish scope; verify current official guidance and consult qualified counsel."}},{"@type":"Question","name":"I've hired an accessibility firm — what should I look for in a report?","acceptedAnswer":{"@type":"Answer","text":"Good reports include: (1) specific violations with examples, (2) how each violation affects users, (3) prioritized fix roadmap with quick wins first, (4) estimated effort per fix, (5) re-audit timeline. If a report just says \"you're not compliant\" without actionable steps, get a second opinion."}},{"@type":"Question","name":"Can I use AI to write alt text for all my product images?","acceptedAnswer":{"@type":"Answer","text":"Yes, with review. Tools like GPT-4 Vision or Google image analysis can generate decent alt text — just review them. AI gets details wrong sometimes, or hallucinates. For key product images, write or edit the alt yourself. For decorative images, AI is fine. Mix both approaches, save time, keep quality high."}}]}</script>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta name="theme-color" content="#041824">
+    <title>WCAG testing for an online store | Attahir Labs</title>
+    <meta name="description" content="Use keyboard, zoom and screen reader checks to test an online purchase. See where automated WCAG tests help and how to verify your storefront fixes.">
+    <link rel="canonical" href="https://attahirlabs.com/blog/wcag-accessibility-guide/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="WCAG testing for an online store">
+    <meta property="og:description" content="Use keyboard, zoom and screen reader checks to test an online purchase. See where automated WCAG tests help and how to verify your storefront fixes.">
+    <meta property="og:url" content="https://attahirlabs.com/blog/wcag-accessibility-guide/">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/wcag-accessibility-guide/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="A shopper uses a keyboard to navigate a product grid.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WCAG testing for an online store">
+    <meta name="twitter:description" content="Use keyboard, zoom and screen reader checks to test an online purchase. See where automated WCAG tests help and how to verify your storefront fixes.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/wcag-accessibility-guide/read.webp">
+    <meta name="twitter:image:alt" content="A shopper uses a keyboard to navigate a product grid.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"WCAG testing for an online store","item":"https://attahirlabs.com/blog/wcag-accessibility-guide/"}]}</script>
+    <meta property="article:published_time" content="2026-03-25">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/wcag-accessibility-guide/#article","headline":"WCAG testing for an online store","description":"Use keyboard, zoom and screen reader checks to test an online purchase. See where automated WCAG tests help and how to verify your storefront fixes.","url":"https://attahirlabs.com/blog/wcag-accessibility-guide/","mainEntityOfPage":"https://attahirlabs.com/blog/wcag-accessibility-guide/","image":"https://attahirlabs.com/assets/blog/wcag-accessibility-guide/read.webp","datePublished":"2026-03-25","dateModified":"2026-12-26","articleSection":"Accessibility","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a clean automated scan establish conformance?","acceptedAnswer":{"@type":"Answer","text":"No. A scanner can find certain markup and contrast issues. Someone still needs to check whether the keyboard sequence makes sense, error messages are useful and a customer can complete the purchase with assistive technology."}},{"@type":"Question","name":"Will an accessibility widget fix the underlying theme?","acceptedAnswer":{"@type":"Answer","text":"Test the store with and without the widget. If the variant selector still lacks a usable name or the cart traps keyboard focus, fix the responsible theme or app component and repeat the task."}},{"@type":"Question","name":"How do I report a sticky menu covering the next control?","acceptedAnswer":{"@type":"Answer","text":"Include the page, zoom level, viewport width and the last visible control. List the exact keys that moved focus under the menu. Ask the developer to repeat those steps in both directions after the change."}}]}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-<article id="main">
-<div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / WCAG Accessibility Guide</div>
-<div class="meta">
-<span class="tag">Accessibility</span>
-<span class="tag">Compliance</span>
-            Published March 25, 2026 · Updated March 25, 2026 · 12 min read
-        </div>
-<h1 data-cinematic-reveal>WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does</h1><figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-<img alt="Editorial photo of an ecommerce accessibility audit desk with a blurred product page, checklist, contrast swatches, keyboard keys, and headphones." decoding="async" fetchpriority="high" height="2160" src="/assets/blog/wcag-accessibility-guide/hero.jpg" width="3840"/>
-<figcaption>Real accessibility comes from fixing product pages, contrast, alt text, keyboard paths, and HTML structure — not hiding problems behind overlays.</figcaption>
-</figure>
-<p class="lead">You've probably seen the ads: "Add our widget and you're ADA compliant." If you run a Shopify store or any ecommerce site, that pitch is everywhere. It's also wrong — and courts have started spelling that out explicitly. Here's what actually matters for WCAG compliance, why overlays are a waste of money, and what genuinely reduces your legal exposure.</p>
-
-<div class="toc">
-<h3>In this guide</h3>
-<ul>
-<li><a href="#why-now">Why Accessibility Matters NOW (2026)</a></li>
-<li><a href="#wcag-basics">What is WCAG 2.1 Level AA?</a></li>
-<li><a href="#top-violations">Top 5 Accessibility Violations on Ecommerce Sites</a></li>
-<li><a href="#why-overlays-fail">Why Overlay Widgets Fail (And What Courts Say)</a></li>
-<li><a href="#what-works">What Actually Works: Real Accessibility Fixes</a></li>
-<li><a href="#audit">How to Audit Your Site for Free</a></li>
-<li><a href="#business-case">The Business Case for Accessibility</a></li>
-<li><a href="#faq">Frequently Asked Questions</a></li>
-</ul>
-</div>
-<h2 id="why-now">Why Accessibility Matters NOW (2026)</h2>
-<p>Three things happened in 2025-2026 that pushed this issue past the point of "we should probably deal with this someday":</p>
-<h3>1. Accessibility Litigation Remains Active</h3>
-<p>Website accessibility remains an active litigation and compliance area. Exact annual counts should be taken from a current, accessible source before publication; the report previously linked here is no longer available at its cited URL.</p>
-<p>An overlay does not repair inaccessible HTML, missing labels, blocked keyboard paths, or broken checkout behavior. Evaluate the underlying experience instead of treating a widget as proof of compliance.</p>
-<h3>2. The European Accessibility Act (EAA) Deadline</h3>
-<p>The European Accessibility Act began applying on June 28, 2025, but scope, covered services, transition rules, and exemptions depend on the organization and offering. A North American merchant should not infer coverage from traffic alone; verify applicability against current EU guidance and qualified counsel.</p>
-<p>WCAG is an important technical reference, but legal obligations are jurisdiction- and fact-specific.</p>
-<h3>3. Ontario Has Its Own Accessibility Rules</h3>
-<p>The <strong>Accessibility for Ontarians with Disabilities Act (AODA)</strong> and its standards apply differently based on organization type, size, and activity. Ontario merchants should review the current provincial requirements rather than relying on a blanket statement about every business.</p>
-<p>Independent of legal scope, accessible storefronts help people browse products, understand content, use forms, and complete checkout with different devices and assistive technologies.</p>
-<h2 id="wcag-basics">What is WCAG 2.1 Level AA?</h2>
-<p>WCAG stands for Web Content Accessibility Guidelines. Level AA is the middle tier — and it's the one regulators actually enforce. Here's the structure:</p>
-<h3>The 4 Principles (POUR)</h3>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">3 min read</span></div>
+        <h1>WCAG testing for an online store</h1>
+        <p class="al-lead" id="quick-answer">Test a purchase with a keyboard, zoom and a screen reader. Use automated findings to locate issues, then repeat the task after each fix to check what customers can do.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-03-25">March 25, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/wcag-accessibility-guide/read.webp" srcset="/assets/blog/wcag-accessibility-guide/thumb.webp 640w, /assets/blog/wcag-accessibility-guide/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="A shopper uses a keyboard to navigate a product grid." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#audit">Pick a customer task</a></li>
+<li><a href="#top-violations">Five checks against WCAG 2.2</a></li>
+<li><a href="#check-motion-and-focus-together">Check motion and focus together</a></li>
+<li><a href="#what-works">Write a test the developer can repeat</a></li>
+<li><a href="#wcag-basics">Know what a scan can tell you</a></li>
+<li><a href="#faq">Common questions</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="audit">Pick a customer task</h2>
+<p>For a first pass, ask someone to find a green shirt in medium, add it to the cart, change the quantity and fix a missing checkout field. Try a narrow screen and a desktop keyboard. Save the product, theme version, browser and steps so you can repeat the same task.</p>
+<h2 id="top-violations">Five checks against WCAG 2.2</h2>
+<div class="table-scroll" role="region" aria-label="Five checks against WCAG 2.2 table" tabindex="0">
 <table>
 <thead>
-<tr><th>Principle</th><th>What It Means</th><th>Example</th></tr>
-</thead>
+<tr><th scope="col">Test</th><th scope="col">What to look for</th><th scope="col">WCAG criteria</th></tr></thead>
 <tbody>
-<tr><td><strong>Perceivable</strong></td><td>Content must be visible/hearable for all users</td><td>Alt text on images; captions on videos; sufficient color contrast</td></tr>
-<tr><td><strong>Operable</strong></td><td>Users must be able to navigate and use all features</td><td>Full keyboard navigation; buttons that work without a mouse</td></tr>
-<tr><td><strong>Understandable</strong></td><td>Information and instructions must be clear</td><td>Plain language; consistent navigation; labeled form fields</td></tr>
-<tr><td><strong>Robust</strong></td><td>Code must work with assistive technologies</td><td>Proper HTML semantics; ARIA labels where needed</td></tr>
-</tbody>
+<tr><td>Tab through filters and variants</td><td>All actions work by keyboard. Focus stays visible and a sticky banner never hides it completely.</td><td>2.1.1, 2.4.7, 2.4.11</td></tr>
+<tr><td>Read text over photos</td><td>For AA, aim for at least 4.5 to 1 contrast for normal text and 3 to 1 for qualifying large text. Check the lightest and darkest frames.</td><td>1.4.3</td></tr>
+<tr><td>Zoom and narrow the page</td><td>At 320 CSS pixels wide, most content should reflow without horizontal scrolling. Check exceptions such as wide data tables separately.</td><td>1.4.10</td></tr>
+<tr><td>Use a screen reader on swatches</td><td>Each color has a name and announces selection and availability. Decorative images stay silent.</td><td>1.1.1, 4.1.2</td></tr>
+<tr><td>Submit a form with a missing field</td><td>The error identifies the field in text and explains how to fix it when possible. The correction can be made without guessing.</td><td>3.3.1, 3.3.3</td></tr></tbody>
 </table>
-<p>WCAG conformance requires evaluating the applicable Level A and Level AA success criteria. Automated tools cover only part of that work, so pair them with keyboard, screen-reader, zoom, content, form, and checkout-path testing.</p>
-<h2 id="top-violations">Top 5 Accessibility Violations on Ecommerce Sites</h2>
-<p>Per WebAIM's annual analysis and WCAG compliance reports, these five violations show up on nearly every non-compliant ecommerce site:</p>
-<h3>1. Missing Alt Text on Product Images (The #1 Violation)</h3>
-<p><strong>What it is:</strong> Images with no alt text. A blind user's screen reader reads nothing — they have no idea what the product looks like or why they should care.</p>
-<p><strong>How to fix it:</strong></p>
-<ul>
-<li>Write descriptive alt text for every product image: <code>&lt;img src="shoe.jpg" alt="Red Nike Air Force 1 Low, size 10, leather"&gt;</code></li>
-<li>"Shoe" or "product image" doesn't cut it — describe the details a buyer would actually want to know</li>
-<li>Shopify provides an alt-text field for product media; write for the image's purpose and context rather than stuffing keywords.</li>
-<li>Descriptive alt text can also help search engines understand an image, but its primary purpose is to provide an equivalent description for users.</li>
-</ul>
-<p><strong>What to measure:</strong> Each meaningful image needs an appropriate text alternative, while decorative images generally need an empty alt attribute. Re-scan after fixes, but do not translate a tool-score change into a compliance claim.</p>
-<h3>2. Low Color Contrast (Text Hard to Read)</h3>
-<p><strong>What it is:</strong> Light gray on white. Dark gray on black. Hard to read for anyone with low vision, and it fails WCAG AA.</p>
-<p><strong>How to fix it:</strong></p>
-<ul>
-<li>Test your colors: free TPGI Contrast Checker<sup class="citation"><a href="#ref-1">[1]</a></sup></li>
-<li>Minimum ratios: <strong>4.5:1 for normal text, 3:1 for large text</strong></li>
-<li>Dark on light (or vice versa) is almost always fine</li>
-<li>The one to avoid: light gray (#aaa or lighter) for body text. Very common, very often a violation.</li>
-</ul>
-<p><strong>Bonus:</strong> Better contrast can also make a site easier to read on a phone in bright sunlight. Accessibility improvements frequently support broader usability.</p>
-<h3>3. Missing Form Labels and ARIA</h3>
-<p><strong>What it is:</strong> Form fields with no labels, or labels that aren't properly connected to the input. Screen reader users don't know what they're supposed to type where.</p>
-<p><strong>How to fix it:</strong></p>
-<ul>
-<li>Every input needs a <code>&lt;label&gt;</code>: <code>&lt;label for="email"&gt;Email Address&lt;/label&gt;&lt;input id="email" type="email"&gt;</code></li>
-<li>For buttons without visible text, use ARIA: <code>&lt;button aria-label="Close menu"&gt;✕&lt;/button&gt;</code></li>
-<li>Shopify's built-in forms are mostly fine. Custom forms need checking.</li>
-</ul>
-<h3>4. Non-Semantic HTML (Wrong HTML Tags)</h3>
-<p><strong>What it is:</strong> Using <code>&lt;div&gt;</code> for buttons, <code>&lt;span&gt;</code> for headings, <code>&lt;div&gt;</code> for links. Screen readers don't know what any of these things are — they just see a block of content with no meaning.</p>
-<p><strong>How to fix it:</strong></p>
-<ul>
-<li><code>&lt;button&gt;</code> for buttons. Not <code>&lt;div onclick&gt;</code>. Not <code>&lt;span onclick&gt;</code>. An actual button.</li>
-<li><code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code> where appropriate</li>
-<li>Real <code>&lt;a href&gt;</code> links, not <code>&lt;span&gt;</code> with click handlers bolted on</li>
-<li>Proper heading hierarchy: one <code>&lt;h1&gt;</code> per page, then <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, in order</li>
-</ul>
-<h3>5. No Keyboard Navigation (Mouse-Only)</h3>
-<p><strong>What it is:</strong> Features that only work with a mouse. Keyboard-only users and screen reader users can't get to them at all.</p>
-<p><strong>How to test it right now:</strong></p>
-<ul>
-<li>Open your site. Put the mouse away. Use Tab, Shift+Tab, Enter, and arrow keys only.</li>
-<li>Can you add items to cart? Get through checkout? Fill out a form?</li>
-<li>If you get stuck somewhere, that's a violation.</li>
-<li>All interactive elements need visible focus styles — don't remove the blue outline</li>
-<li>Most Shopify themes handle this. Custom code frequently breaks it.</li>
-</ul>
-<h2 id="why-overlays-fail">Why Overlay Widgets Fail (And What Courts Say)</h2>
-<p>Accessibility overlay companies have raised hundreds of millions in venture capital. The pitch is always the same: <strong>"Add our widget, become ADA compliant instantly."</strong> It sounds great. It doesn't work.</p>
-<h3>How Overlays Actually Work</h3>
-<p>An overlay injects JavaScript into your page at runtime and tries to:</p>
-<ul>
-<li>Bump text size automatically</li>
-<li>Adjust color contrast</li>
-<li>Add "missing" alt text to images</li>
-<li>Simulate keyboard navigation</li>
-</ul>
-<p>Here's the fundamental problem: <strong>Overlays can't fix broken HTML.</strong> A non-semantic <code>&lt;div&gt;</code> button still doesn't work for screen readers after the overlay runs. Form labels still aren't properly connected. And the "alt text" overlays inject? It goes in visually — not into the actual DOM where screen readers look. It's theater.</p>
-<h3>What Courts Are Saying</h3>
-<p><strong>The landmark case:</strong> In <em>Lainey v. Uber</em> (Northern District of California, 2024), a blind user sued Uber because its overlay failed to make the site usable. The court found that <strong>the overlay wasn't a substitute for accessible code</strong>.</p>
-<p>Multiple court filings now describe overlays as "band-aids on fundamental accessibility problems." Install an overlay, leave your HTML broken, you're still liable. That's where things stand.</p>
-<p>The National Federation of the Blind — the largest disability rights organization in the US — has issued formal statements opposing overlays. Their position: overlays <strong>don't meaningfully improve access for screen reader users</strong>. These are the people the overlays supposedly help.</p>
-<div class="callout callout-warn">
-<p><strong>⚠ The real risk:</strong> If you have an overlay installed, a plaintiff's attorney reads it as: "They knew they had accessibility problems — otherwise why buy a widget — and chose not to fix them." That makes your legal position <em>worse</em>. Overlays can become evidence of negligence, not compliance.</p>
 </div>
-<h2 id="what-works">What Actually Works: Real Accessibility Fixes</h2>
-<p>Courts, regulators, and disability organizations are all pointing at the same answer: fix the actual code. Here's what that looks like in practice:</p>
-<h3>1. Add Alt Text to All Images</h3>
-<p>Highest impact, fastest win. Most ecommerce sites have 500+ images with zero alt text.</p>
-<ul>
-<li><strong>Shopify:</strong> Edit product → Image → Alt text field. About 2 minutes per product if you're thorough.</li>
-<li><strong>AI shortcut:</strong> Alt Text Generator<sup class="citation"><a href="#ref-2">[2]</a></sup> or Siteimprove<sup class="citation"><a href="#ref-3">[3]</a></sup> can auto-generate — just review them. AI gets it right most of the time, not all the time.</li>
-<li><strong>What to write:</strong> Describe the product as if you're explaining it to someone over the phone. Color, material, key features — the things a buyer would actually want to know.</li>
-</ul>
-<h3>2. Use Proper HTML Semantics</h3>
-<p>Standard Shopify themes handle most of this for you. If you've written custom code:</p>
-<ul>
-<li><code>&lt;button&gt;</code> for buttons. Not <code>&lt;div&gt;</code>.</li>
-<li><code>&lt;a href=""&gt;</code> for links</li>
-<li><code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code> where they make sense</li>
-<li><code>&lt;label&gt;</code> for form fields, always</li>
-</ul>
-<h3>3. Add ARIA Labels Where Needed</h3>
-<p>ARIA (Accessible Rich Internet Applications) is a set of HTML attributes that give screen readers context they can't get from the HTML alone.</p>
-<ul>
-<li><code>aria-label</code>: Labels an element with no visible text. Example: <code>&lt;button aria-label="Close menu"&gt;✕&lt;/button&gt;</code></li>
-<li><code>aria-labelledby</code>: Links an element to another element that labels it</li>
-<li><code>role</code>: Tells screen readers what something does. <code>&lt;div role="button" tabindex="0"&gt;</code> works — but honestly, just use <code>&lt;button&gt;</code> and skip the ARIA</li>
-</ul>
-<h3>4. Ensure Full Keyboard Navigation</h3>
-<p>Every interactive element must work with Tab, Enter, Escape, and arrow keys — no exceptions:</p>
-<ul>
-<li>Buttons, links, and form fields must be reachable via Tab</li>
-<li>Focus styles must be visible — don't remove the blue outline, it's there for a reason</li>
-<li>Dropdown menus need to work with arrow keys</li>
-<li>Modals must trap focus and close on Escape</li>
-</ul>
-<h3>5. Fix Color Contrast</h3>
-<ul>
-<li>TPGI Contrast Checker<sup class="citation"><a href="#ref-1">[1]</a></sup> is free and takes 30 seconds</li>
-<li>Minimum 4.5:1 for normal text, 3:1 for large text (18pt+ or 14pt+ bold)</li>
-<li>Light gray body text is the most common failure point</li>
-</ul>
-<h3>6. Captions and Transcripts for Videos</h3>
-<ul>
-<li>Product demo videos: add captions. YouTube auto-generates them — review for accuracy before publishing.</li>
-<li>Any video with spoken content needs a transcript for deaf users</li>
-</ul>
-<h2 id="audit">How to Audit Your Site for Free</h2>
-<p>You don't need to hire anyone. Start with these free tools:</p>
-<h3>1. Google Lighthouse (Built Into Chrome)</h3>
-<p><strong>How to use:</strong></p>
-<ol>
-<li>Open your store in Chrome</li>
-<li>Right-click → Inspect (or Cmd+Option+I on Mac)</li>
-<li>Click the "Lighthouse" tab</li>
-<li>Select "Accessibility" and hit "Analyze page load"</li>
-<li>Wait about 30 seconds — you get a score (0-100) and a list of violations</li>
-</ol>
-<p>It's free, built-in, and gives you specific fixes to make. Use it as your first pass — don't rely on it as your only test, but it catches the obvious stuff.</p>
-<h3>2. WAVE by WebAIM</h3>
-<p><strong>How to use:</strong></p>
-<ol>
-<li>Go to wave.webaim.org<sup class="citation"><a href="#ref-4">[4]</a></sup></li>
-<li>Paste your site URL</li>
-<li>It highlights accessibility errors directly on your page in red</li>
-</ol>
-<p>Good if you learn visually. Shows errors, warnings, and passing features highlighted on the actual page.</p>
-<h3>3. axe DevTools (Chrome Extension)</h3>
-<p><strong>How to use:</strong></p>
-<ol>
-<li>Install the free axe DevTools extension<sup class="citation"><a href="#ref-5">[5]</a></sup></li>
-<li>Right-click → Inspect</li>
-<li>Go to the "axe DevTools" tab</li>
-<li>Click "Scan ALL of my page" — it finds violations and explains how to fix them</li>
-</ol>
-<p>axe is used by accessibility professionals. It's thorough and has helpful explanations.</p>
-<h3>4. Manual Screen Reader Testing</h3>
-<p>Tools are helpful. Real screen reader testing is the gold standard:</p>
-<ul>
-<li><strong>Mac:</strong> Cmd+F5 enables VoiceOver (built-in)</li>
-<li><strong>Windows:</strong> NVDA is free — nvaccess.org<sup class="citation"><a href="#ref-6">[6]</a></sup></li>
-<li>Navigate your site with it: Add to cart? Checkout? Fill a contact form?</li>
-<li>If you get stuck, your users will too</li>
-</ul>
-<p><strong>Beyond screen readers:</strong> Accessibility isn't just a screen reader thing. Test with:</p>
-<ul>
-<li>Keyboard only (mouse unplugged)</li>
-<li>Browser zoom at 200%</li>
-<li>Text size bumped to 125–150%</li>
-<li>Color contrast filters (simulate color blindness)</li>
-</ul>
-<h2 id="business-case">The Business Case for Accessibility</h2>
-<p>This isn't just a legal box to tick. It's business sense:</p>
-<h3>1. Risk Reduction and Better Documentation</h3>
-<ul>
-<li>Identify barriers before they block a customer or become part of a complaint.</li>
-<li>Keep an issue log, named owner, remediation evidence, and re-test date.</li>
-<li>Verify ADA, EAA, AODA, and other obligations for the business's actual jurisdictions and facts.</li>
-<li>Fix underlying code and content instead of treating an overlay as proof of compliance.</li>
-</ul>
-<h3>2. Clearer Content and Structure</h3>
-<ul>
-<li><strong>Alt text:</strong> Gives users an equivalent description when an image carries meaning.</li>
-<li><strong>Semantic HTML:</strong> Gives browsers and assistive technologies a clearer content structure.</li>
-<li><strong>Keyboard navigation:</strong> Helps people operate the store without a pointer.</li>
-<li><strong>Clear labels and errors:</strong> Make forms and checkout easier to understand.</li>
-</ul>
-<h3>3. Expanded Customer Base</h3>
-<ul>
-<li>Accessibility helps: blind users, low-vision users, deaf users, motor-disabled users, cognitively disabled users</li>
-<li>It also helps: elderly users, people on slow connections, people using mobile in bright sunlight</li>
-<li>Better access removes avoidable barriers, but it does not guarantee a conversion or revenue outcome</li>
-</ul>
-<h3>4. Brand Reputation</h3>
-<ul>
-<li>People notice accessibility. Or the lack of it.</li>
-<li>Accessibility signals modern values and good design</li>
-<li>Lawsuits are public and damage trust</li>
-</ul>
-<h2 id="faq">Frequently Asked Questions</h2>
+<h2 id="check-motion-and-focus-together">Check motion and focus together</h2>
+<p>Open the menu during a promotion. Pause any moving content that runs alongside the page for more than five seconds and check whether the pause remains in effect. Switch on the operating system’s reduced-motion preference and repeat. Close the overlay and confirm that focus returns to its trigger.</p>
+<h2 id="what-works">Write a test the developer can repeat</h2>
+<p>“Add to cart is inaccessible” leaves too much to guess. Try “On the green shirt, press Tab after size. Focus moves behind the sticky bar. At 200% zoom the next button is fully covered. After the fix, Tab should reveal the button and Enter should add medium exactly once.”</p>
+<h2 id="wcag-basics">Know what a scan can tell you</h2>
+<p>A scanner can find missing labels and some contrast failures. A person still has to check whether the label makes sense and the purchase works. Retest with assistive technology. Use the full standard and applicable requirements for a formal conformance review.</p>
+<p><a href="/blog/is-shopify-ada-compliant-2026/">Assign storefront issues to the right owner.</a></p>
+<h2 id="faq">Common questions</h2>
 <div class="faq">
 <div class="faq-item">
-<div class="faq-q">Q: Do I need to be 100% compliant with WCAG 2.1 AA?</div>
-<div class="faq-a">Do not use an automated score as a legal threshold. Evaluate the applicable success criteria, combine automated and manual testing, document remediation, and obtain qualified legal advice for the jurisdictions and facts involved.</div>
+<div class="faq-q">Can a clean automated scan establish conformance?</div>
+<div class="faq-a">No. A scanner can find certain markup and contrast issues. Someone still needs to check whether the keyboard sequence makes sense, error messages are useful and a customer can complete the purchase with assistive technology.</div>
 </div>
 <div class="faq-item">
-<div class="faq-q">Q: Are accessibility overlay widgets ever useful?</div>
-<div class="faq-a">A preference widget may offer controls such as font or color adjustments, but it does not repair the underlying HTML, keyboard path, labels, errors, or checkout behavior. Treat compliance as a separate legal question and fix the source experience.</div>
+<div class="faq-q">Will an accessibility widget fix the underlying theme?</div>
+<div class="faq-a">Test the store with and without the widget. If the variant selector still lacks a usable name or the cart traps keyboard focus, fix the responsible theme or app component and repeat the task.</div>
 </div>
 <div class="faq-item">
-<div class="faq-q">Q: Can I use an accessibility service to fix my site?</div>
-<div class="faq-a">Yes. Look for a documented scope, code- and content-level findings, manual testing, prioritized remediation, evidence, and a re-test plan. Cost varies with storefront size, templates, custom code, integrations, testing depth, and legal scope.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: I'm on Shopify. Do I need to fix my theme?</div>
-<div class="faq-a">Most modern Shopify themes are reasonably accessible out of the box. Focus on: (1) adding alt text to product images, (2) checking color contrast in your custom CSS, (3) testing keyboard navigation. If you've written a lot of custom code, have it audited. Default Shopify stuff is usually fine.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: What happens if I get sued for accessibility violations?</div>
-<div class="faq-a">Remedies, costs, defenses, and procedure depend on the law, jurisdiction, claimant, and facts. Preserve the complaint and relevant site evidence, avoid guessing at outcomes, and contact qualified counsel.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Does the EAA actually apply to me if I'm in North America?</div>
-<div class="faq-a">Location alone does not answer the question. Review whether the business offers a covered product or service into the EU, plus applicable definitions, transition rules, and exemptions. Traffic alone does not establish scope; verify current official guidance and consult qualified counsel.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: I've hired an accessibility firm — what should I look for in a report?</div>
-<div class="faq-a">Good reports include: (1) specific violations with examples, (2) how each violation affects users, (3) prioritized fix roadmap with quick wins first, (4) estimated effort per fix, (5) re-audit timeline. If a report just says "you're not compliant" without actionable steps, get a second opinion.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q">Q: Can I use AI to write alt text for all my product images?</div>
-<div class="faq-a">Yes, with review. Tools like GPT-4 Vision or Google image analysis can generate decent alt text — just review them. AI gets details wrong sometimes, or hallucinates. For key product images, write or edit the alt yourself. For decorative images, AI is fine. Mix both approaches, save time, keep quality high.</div>
+<div class="faq-q">How do I report a sticky menu covering the next control?</div>
+<div class="faq-a">Include the page, zoom level, viewport width and the last visible control. List the exact keys that moved focus under the menu. Ask the developer to repeat those steps in both directions after the change.</div>
 </div>
 </div>
-<h2>Your Next Steps</h2>
-<p><strong>This week:</strong></p>
-<ol>
-<li>Run representative pages through WAVE<sup class="citation"><a href="#ref-4">[4]</a></sup> or axe DevTools<sup class="citation"><a href="#ref-5">[5]</a></sup>, then review what the automated result can and cannot establish.</li>
-<li>Prioritize customer-blocking issues and assign each one an owner and re-test date.</li>
-<li>Review product-media alternatives and fix meaningful images that lack appropriate text.</li>
-<li>Keyboard-only test: open your site, put the mouse away, use Tab to navigate. Can you complete checkout?</li>
-<li>If the business may offer covered products or services into the EU, verify current EAA scope and obligations with official guidance and qualified counsel.</li>
-</ol>
-<div class="cta-box">
-<h3>Get a scan of your site</h3>
-<p>The free Attahir Labs accessibility checker scans a public storefront for common automated WCAG signals and returns a prioritized starting list. Automated results do not prove compliance and should be followed by manual keyboard, screen-reader, zoom, contrast, and checkout-path testing.</p>
-<a href="/tools/access-checker/">Get Your Free Report →</a>
-</div>
-<p style="margin-top: 2rem; font-size: 0.85rem; color: var(--gray-500); font-style: italic;">
-<strong>Disclaimer:</strong> This article is for informational purposes only and does not constitute legal or accessibility advice. Accessibility requirements vary by jurisdiction and use case. Consult with legal counsel about your specific compliance obligations. Regulatory standards and court precedents evolve — check official sources like the W3C and US Department of Justice for the latest guidance. Information accurate as of March 25, 2026.
-        </p>
-<aside class="blog-resource-cta" data-resource-cta="access-checker">
+      <!-- /guide-body -->
+      <aside class="blog-resource-cta" data-resource-cta="access-checker" aria-labelledby="next-action">
 <p class="blog-cta-eyebrow">Free storefront check</p>
-<h2>Scan the storefront customers actually use</h2>
-<p>Use the free Attahir Labs accessibility checker to find common automated WCAG signals on a public storefront. An automated scan is a starting point, not legal certification or a substitute for manual keyboard, screen-reader, and user testing.</p>
-<a data-resource-link href="/tools/access-checker/">Run the free accessibility checker →</a>
+<h2 id="next-action">Test a page on your store</h2>
+<p>Start with a product or cart page. Check automated findings with a keyboard and screen reader. A scan alone can’t certify compliance.</p>
+<a data-resource-link href="/tools/access-checker/">Open the accessibility checker<span aria-hidden="true"></span></a>
 </aside>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://www.tpgi.com/color-contrast-checker/" rel="noopener" target="_blank">TPGI Contrast Checker</a></li><li id="ref-2"><a href="https://www.alt-text-generator.com/" rel="noopener" target="_blank">Alt Text Generator</a></li><li id="ref-3"><a href="https://www.siteimprove.com/" rel="noopener" target="_blank">Siteimprove</a></li><li id="ref-4"><a href="https://wave.webaim.org/" rel="noopener" target="_blank">wave.webaim.org</a></li><li id="ref-5"><a href="https://www.deque.com/axe/devtools/" rel="noopener" target="_blank">axe DevTools extension</a></li><li id="ref-6"><a href="https://www.nvaccess.org/" rel="noopener" target="_blank">nvaccess.org</a></li><li id="ref-7"><a href="https://www.ada.gov/resources/web-guidance/" rel="noopener" target="_blank">U.S. Department of Justice: Guidance on Web Accessibility and the ADA</a></li><li id="ref-8"><a href="https://www.w3.org/WAI/WCAG21/quickref/" rel="noopener" target="_blank">W3C: WCAG 2.1 Quick Reference</a></li><li id="ref-9"><a href="https://webaim.org/" rel="noopener" target="_blank">WebAIM: Web Accessibility Resources</a></li><li id="ref-10"><a href="https://www.nfb.org/" rel="noopener" target="_blank">National Federation of the Blind: Statement on Accessibility Overlays</a></li><li id="ref-11"><a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en" rel="noopener" target="_blank">European Commission: European Accessibility Act</a></li><li id="ref-12"><a href="https://www.ontario.ca/page/about-accessibility-laws" rel="noopener" target="_blank">Ontario: About Accessibility Laws</a></li><li>Lainey v. Uber Technologies, Inc. (N.D. Cal. 2024), National Federation of the Blind statement on accessibility overlays (2023).</li></ol></section></article>
-<footer>© 2026 Attahir Labs. All rights reserved.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://www.tpgi.com/color-contrast-checker/">Vispero · Colour Contrast Analyser</a></li>
+<li id="ref-4"><a href="https://wave.webaim.org/">wave.webaim.org</a></li>
+<li id="ref-5"><a href="https://www.deque.com/axe/devtools/">axe DevTools extension</a></li>
+<li id="ref-6"><a href="https://www.nvaccess.org/">nvaccess.org</a></li>
+<li id="ref-7"><a href="https://www.ada.gov/resources/web-guidance/">U.S. Department of Justice: Guidance on Web Accessibility and the ADA</a></li>
+<li id="ref-8"><a href="https://www.w3.org/WAI/WCAG21/quickref/">W3C: WCAG 2.1 Quick Reference</a></li>
+<li id="ref-9"><a href="https://webaim.org/">WebAIM: Web Accessibility Resources</a></li>
+<li id="ref-12"><a href="https://www.ontario.ca/page/about-accessibility-laws">Ontario: About Accessibility Laws</a></li>
+<li><a href="https://www.w3.org/TR/WCAG22/">W3C · Web Content Accessibility Guidelines 2.2</a></li>
+<li><a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en">European Commission · European Accessibility Act</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/is-shopify-ada-compliant-2026/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/is-shopify-ada-compliant-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">2 min read</span></div>
+    <h3>Is a Shopify store accessible by default?</h3>
+
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/doj-ada-website-accessibility-deadline-2026/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/doj-ada-website-accessibility-deadline-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Accessibility</span><span class="guide-time">2 min read</span></div>
+    <h3>Which ADA web deadlines apply to Shopify stores?</h3>
+
+    <div class="tile-end"><span>Checklist</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
+</main>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,143 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
-    <script src="/assets/analytics.js"></script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#041824">
     <title>How do I avoid dead stock on my Shopify store? | Attahir Labs</title>
-    <meta name="description" content="Check sales and stock by size or color before you reorder. Learn when to trim an order, improve a listing or mark down just one slow-selling variant.">
+    <meta name="description" content="Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.">
     <link rel="canonical" href="https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/">
-    <meta property="og:image" content="https://attahirlabs.com/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/hero.jpg">
-    <meta property="og:image:width" content="3840">
-    <meta property="og:image:height" content="2160">
-    <meta property="og:image:alt" content="Inventory aging records and planning documents used to decide which slow-moving products need action.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/hero.jpg">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "How do I avoid dead stock on my Shopify store?",
-      "description": "Check sales and stock by size or color before you reorder. Learn when to trim an order, improve a listing or mark down just one slow-selling variant.",
-      "datePublished": "2026-07-10",
-      "dateModified": "2026-12-20",
-      "author": {
-        "@type": "Organization",
-        "name": "Attahir Labs"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Attahir Labs"
-      },
-      "mainEntityOfPage": "https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/",
-      "image": "https://attahirlabs.com/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/hero.jpg"
-    }
-    </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is dead stock in ecommerce?","acceptedAnswer":{"@type":"Answer","text":"Dead stock is inventory that has little or no realistic chance of selling at the current price or through the current channel within a useful timeframe. It is usually identified by no recent sales, low sell-through, high weeks of supply, or poor margin after expected markdowns."}},{"@type":"Question","name":"How long before inventory becomes dead stock?","acceptedAnswer":{"@type":"Answer","text":"There is no universal cutoff. A fashion item may become risky after 30 to 60 days with weak sell-through, while a replacement part or specialty item may deserve a longer window. The best rule depends on product category, seasonality, margin, and supplier lead time."}},{"@type":"Question","name":"Should I discount dead stock immediately?","acceptedAnswer":{"@type":"Answer","text":"Not always. First check whether the issue is exposure, product page quality, collection placement, or variant visibility. If traffic and presentation are adequate but demand is still weak, use a planned markdown ladder rather than a panic discount."}},{"@type":"Question","name":"What is the best KPI for dead stock prevention?","acceptedAnswer":{"@type":"Answer","text":"Use a combination of days since last sale, sell-through rate, weeks of supply, inventory value, and gross margin after markdown. A single KPI can miss important context. For example, a low-unit SKU may not matter financially, while a high-value variant with no recent sales can tie up serious cash."}},{"@type":"Question","name":"How can Shopify merchants find dead stock faster?","acceptedAnswer":{"@type":"Answer","text":"Review inventory at the variant level and sort by risk triggers: no sales, aging stock, low sell-through, high on-hand quantity, and high inventory value. A tool like StockClearance can help surface those products without requiring a manual spreadsheet every week."}},{"@type":"Question","name":"How do tariffs affect dead stock risk?","acceptedAnswer":{"@type":"Answer","text":"Tariffs and duties raise landed cost. Higher landed cost reduces the margin available for discounts, bundles, and promotions. Import-heavy merchants should estimate duties before large buys and recalculate markdown room when tariff rates, sourcing, or freight costs change, using official customs and tariff sources such as CBP importer guidance [1] and the USITC HTS search [2] for U.S. imports."}},{"@type":"Question","name":"Are bundles better than markdowns for slow-moving stock?","acceptedAnswer":{"@type":"Answer","text":"Bundles can be better when the slow-moving product naturally complements a stronger seller and the combined offer still protects margin. They are not a cure for every bad buy. Always calculate bundle economics after discounts, fulfillment costs, payment fees, duties, and likely returns."}},{"@type":"Question","name":"How often should a store review dead stock?","acceptedAnswer":{"@type":"Answer","text":"Start with a weekly check before placing orders. Compare sellable units and incoming deliveries with sales by variant. Check more often during peak season or as a seasonal cutoff approaches."}}]}</script>
-
-    <style>
-        :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#0f766e; --bg:#ffffff; }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; overflow-x: hidden; }
-        /* Shared article nav: keep all primary links visible and readable. */
-        .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .site-nav .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
-        .site-nav .nav-logo { color: #ffffff; font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
-        .site-nav .nav-logo span { color: #818cf8; }
-        .site-nav .nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; flex-wrap: nowrap; }
-        .site-nav .nav-links li { margin: 0; }
-        .site-nav .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
-        .site-nav .nav-links a:hover { color: #ffffff; text-decoration: none; }
-        @media (max-width: 768px) {
-            .site-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .site-nav .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .site-nav .nav-logo { flex: 0 0 auto; }
-            .site-nav .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; scrollbar-width: none; }
-            .site-nav .nav-links::-webkit-scrollbar { display: none; }
-            .site-nav .nav-links li { flex: 0 0 auto; }
-            .site-nav .nav-links a { display: block; font-size: 0.85rem; }
-        }
-        main { width: min(900px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 4rem; }
-        article { width: min(760px, 100%); margin: 0 auto; min-width: 0; }
-        h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; margin: 1.5rem 0 1rem; letter-spacing:-0.035em; overflow-wrap: anywhere; }
-        h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height:1.2; margin: 2.5rem 0 0.9rem; }
-        h3 { font-size: 1.2rem; margin: 1.7rem 0 0.6rem; }
-        p, li { font-size: 1.05rem; overflow-wrap: anywhere; }
-        a { color: var(--brand); }
-        .post-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-        .lead { font-size: 1.2rem; color: #334155; }
-        article img { display: block; max-width: 100%; height: auto; }
-        .post-figure { width: 100%; margin: 2rem 0; }
-        .post-figure img { width: 100%; border-radius: 18px; object-fit: cover; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12); }
-        .post-figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-        ul, ol { padding-left: 1.4rem; }
-        blockquote { border-left: 4px solid var(--brand); padding-left: 1rem; color:#334155; margin-left:0; }
-        table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.95rem; }
-        th, td { border:1px solid var(--line); padding:0.65rem; text-align:left; vertical-align:top; }
-        th { background:#f8fafc; }
-        .cta-box { position: relative; margin: 2.25rem 0; padding: 1.45rem; border: 1px solid #5eead4; border-top: 5px solid var(--brand); border-radius: 16px; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); box-shadow: 0 18px 45px rgba(15, 118, 110, 0.12); }
-        .cta-box strong { display: block; margin: 0.35rem 0 0.45rem; color: var(--ink); font-size: 1.22rem; line-height: 1.25; }
-        .cta-box p { margin-bottom: 0; }
-        .cta-box a[data-app-store-cta] { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 410px); margin-top: 1.1rem; padding: 0.9rem 1.08rem; border-radius: 11px; background: var(--brand); color: #ffffff; font-weight: 800; text-decoration: none; box-shadow: 0 12px 24px rgba(15, 118, 110, 0.22); }
-        .cta-box a[data-app-store-cta]:hover { background: #115e59; text-decoration: none; }
-        footer { border-top:1px solid var(--line); color:var(--muted); padding:2rem 1.5rem; text-align:center; }
-        @media (max-width: 640px) {
-            main { width: calc(100% - 2rem); max-width: 358px; margin-left: 1rem; margin-right: 1rem; }
-            h1 { font-size: 1.7rem; letter-spacing: 0; }
-            h2 { font-size: 1.35rem; }
-            p, li { font-size: 1rem; }
-            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.85rem; white-space: nowrap; }
-        }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-    </style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:title" content="How do I avoid dead stock on my Shopify store?">
-    <meta property="og:description" content="Check sales and stock by size or color before you reorder. Learn when to trim an order, improve a listing or mark down just one slow-selling variant.">
     <meta property="og:type" content="article">
+    <meta property="og:title" content="How do I avoid dead stock on my Shopify store?">
+    <meta property="og:description" content="Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.">
     <meta property="og:url" content="https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Inventory sheets and a calculator on a buyer’s desk.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How do I avoid dead stock on my Shopify store?">
+    <meta name="twitter:description" content="Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/read.webp">
+    <meta name="twitter:image:alt" content="Inventory sheets and a calculator on a buyer’s desk.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"How do I avoid dead stock on my Shopify store?","item":"https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/"}]}</script>
+    <meta property="article:published_time" content="2026-07-10">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/#article","headline":"How do I avoid dead stock on my Shopify store?","description":"Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.","url":"https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/","mainEntityOfPage":"https://attahirlabs.com/blog/dead-stock-prevention-guide-shopify-slow-movers/","image":"https://attahirlabs.com/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/read.webp","datePublished":"2026-07-10","dateModified":"2026-12-26","articleSection":"Inventory","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if a size sold zero units?","acceptedAnswer":{"@type":"Answer","text":"Leave weeks of cover blank. Check how long the size was available, whether the image or variant selector worked and where the stock was held."}},{"@type":"Question","name":"Should I use total product sales?","acceptedAnswer":{"@type":"Answer","text":"Check each size first. Sales of small and large can hide a surplus of medium. Roll the figures up only after deciding which variants need action."}}]}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
+<link rel="stylesheet" href="/assets/district/worksheet.css?v=20261226">
+<script defer src="/assets/district/worksheet.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
 <main id="main">
-<article class="post-content">
-<p class="post-meta">July 10, 2026 · Updated December 20, 2026</p>
-<h1 data-cinematic-reveal>How do I avoid dead stock on my Shopify store?</h1>
-<p>Check each size and color once a week, before you reorder. Divide the units you can sell today by average weekly sales. If you have 12 weeks of medium shirts and your supplier delivers in four, skip medium on the next order. You can keep selling them at full price while you check why that size is moving slowly.</p>
-
-        <figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-            <picture>
-                <img src="/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/hero.jpg" width="3840" height="2160" alt="Inventory aging records and planning documents used to decide which slow-moving products need action." fetchpriority="high" decoding="async">
-            </picture>
-            <figcaption>Inventory records turn aging stock into a decision: keep, bundle, mark down, or clear it before carrying costs grow.</figcaption>
-        </figure>
-
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">5 min read</span></div>
+        <h1>How do I avoid dead stock on my Shopify store?</h1>
+        <p class="al-lead" id="quick-answer">Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-07-10">July 10, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/read.webp" srcset="/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/thumb.webp 640w, /assets/blog/dead-stock-prevention-guide-shopify-slow-movers/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Inventory sheets and a calculator on a buyer’s desk." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#weekly-inventory-check">A weekly inventory check before you reorder</a></li>
+<li><a href="#spreadsheet-dead-stock">How to find dead stock in Shopify with a spreadsheet</a></li>
+<li><a href="#one-size-markdown">How to mark down one size on Shopify</a></li>
+<li><a href="#decide-what-to-reorder">Decide what to reorder</a></li>
+<li><a href="#worksheet">Weeks of stock calculator</a></li>
+<li><a href="#keep-the-review-small">Keep the review small</a></li>
+<li><a href="#faq">Common questions</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
 <section aria-labelledby="weekly-inventory-check">
 <h2 id="weekly-inventory-check">A weekly inventory check before you reorder</h2>
 <ol>
-<li><strong>Count what you can sell.</strong> For each variant, record the units available at the location you’re buying for. Check open purchase orders and expected delivery dates. When a shipment arrives, reduce the incoming count by what arrived and count only sellable units as available.</li>
-<li><strong>Compare stock with demand.</strong> Divide available units by average weekly sales over a representative period. Compare those weeks of cover with the supplier’s lead time and the buffer your store needs. If a variant had no sales, check when it arrived and whether it was available to shoppers before deciding what to do.</li>
-<li><strong>Give the buyer one decision.</strong> If the available units and deliveries due in time will cover demand through the next replenishment, skip or reduce that variant on the new order. If sales have slowed, check its placement and photos, then review it again next week.</li>
+<li>
+<strong>Count what you can sell.</strong> For each variant, record the units available at the location you’re buying for. Check open purchase orders and expected delivery dates. When a shipment arrives, reduce the incoming count by what arrived and count only sellable units as available.</li>
+<li>
+<strong>Compare stock with demand.</strong> Divide available units by average weekly sales over a representative period. Compare those weeks of cover with the supplier’s lead time and the buffer your store needs. If a variant had no sales, check when it arrived and whether it was available to shoppers before deciding what to do.</li>
+<li>
+<strong>Give the buyer one decision.</strong> If the available units and deliveries due in time will cover demand through the next replenishment, skip or reduce that variant on the new order. If sales have slowed, check its placement and photos, then review it again next week.</li>
 </ol>
 <p><strong>Worked example.</strong> You have six medium shirts available and sold two mediums in the last four weeks. At half a shirt a week, that’s about 12 weeks of cover. Your supplier takes four weeks to deliver and you usually keep one extra week on hand. Leave medium off the next order. Check small and large against their own sales before buying either size.</p>
-<p>If medium still lags, <a href="#one-size-markdown">see how to preview a markdown for that size</a>. Use <a href="/apps/stockclearance/">StockClearance</a> to find other variants worth reviewing. For imported stock, the <a href="/duty/">duty calculator</a> can help you review costs before choosing a price.</p>
+<p>If medium still lags, <a href="#one-size-markdown">see how to preview a markdown for that size</a>. Use <a href="/apps/stockclearance/">StockClearance</a> to find other variants worth reviewing.</p>
 </section>
 <section aria-labelledby="spreadsheet-dead-stock">
 <h2 id="spreadsheet-dead-stock">How to find dead stock in Shopify with a spreadsheet</h2>
@@ -148,27 +104,54 @@
 <li>In <strong>Stock!C2</strong>, enter <code>=SUMIF(Sales!A:A,A2,Sales!B:B)</code> and fill it down. This totals all matching sales rows. Format both key columns as text to preserve leading zeroes. Use a stable variant ID in both sheets if your SKUs contain wildcards, are missing, reused, or changed, or differ only by case. If you can’t match a variant reliably, flag it for review.</li>
 <li>Filter for available units greater than zero and units sold equal to zero. Check how long each variant was actually stocked and visible. A new arrival and a shirt that sat unsold for two months can produce the same zero.</li>
 </ol>
+<div class="table-scroll" role="region" aria-label="Example after joining two exports from the same store table" tabindex="0">
 <table>
 <caption>Example after joining two exports from the same store</caption>
-<thead><tr><th scope="col">SKU</th><th scope="col">Available today</th><th scope="col">Units sold in 60 days</th><th scope="col">Decision</th></tr></thead>
+<thead>
+<tr>
+<th scope="col">SKU</th>
+<th scope="col">Available today</th>
+<th scope="col">Units sold in 60 days</th>
+<th scope="col">Decision</th>
+</tr></thead>
 <tbody>
-<tr><th scope="row">TEE-BLU-M</th><td>12</td><td>0</td><td>Available to buy throughout the period. Check the listing, then review a markdown for medium.</td></tr>
-<tr><th scope="row">TEE-BLU-L</th><td>5</td><td>7</td><td>Large is still selling. Keep its price when you review medium.</td></tr>
-<tr><th scope="row">TEE-GRN-M</th><td>8</td><td>0</td><td>Arrived four days ago. Let it trade and check again next week.</td></tr>
-</tbody></table>
+<tr>
+<th scope="row">TEE-BLU-M</th>
+<td>12</td>
+<td>0</td>
+<td>Available to buy throughout the period. Check the listing, then review a markdown for medium.</td>
+</tr>
+<tr>
+<th scope="row">TEE-BLU-L</th>
+<td>5</td>
+<td>7</td>
+<td>Large is still selling. Keep its price when you review medium.</td>
+</tr>
+<tr>
+<th scope="row">TEE-GRN-M</th>
+<td>8</td>
+<td>0</td>
+<td>Arrived four days ago. Let it trade and check again next week.</td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>Once you’ve picked a candidate, <a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/">see how to schedule a markdown with a price floor</a>. For leftover gift stock, use the <a href="/blog/post-holiday-overstock-shopify/">post-holiday overstock guide</a> to decide whether to hold, bundle, or discount it.</p>
 </section>
 <section aria-labelledby="one-size-markdown">
 <h2 id="one-size-markdown">How to mark down one size on Shopify</h2>
 <p>Suppose your $40 shirt is selling through in small and large, but medium has six units left and few recent sales. You can put medium on clearance while keeping the other sizes at $40.</p>
 <ol>
-<li><strong>Select the medium variant.</strong> Open <strong>Inventory</strong> in StockClearance, find the shirt by SKU and select medium. Check that only one variant is selected across all pages, then choose <strong>Review selection</strong>.</li>
-<li><strong>Preview the markdown.</strong> For this example, use a $32 floor and a first stage of 15% off the $40 original. Medium previews at $34. Small and large are outside the selection. Leave product-level tags and collections off if you only want to change that variant’s price.</li>
-<li><strong>Review the schedule and floor.</strong> A later 25% stage would take $40 to $30 before the floor. With the $32 floor, review $32 for medium. Check the actual preview and any exclusions, then confirm only the campaign you intend to run.</li>
+<li>
+<strong>Select the medium variant.</strong> Open <strong>Inventory</strong> in StockClearance, find the shirt by SKU and select medium. Check that only one variant is selected across all pages, then choose <strong>Review selection</strong>.</li>
+<li>
+<strong>Preview the markdown.</strong> For this example, use a $32 floor and a first stage of 15% off the $40 original. Medium previews at $34. Small and large are outside the selection. Leave product-level tags and collections off if you only want to change that variant’s price.</li>
+<li>
+<strong>Review the schedule and floor.</strong> A later 25% stage would take $40 to $30 before the floor. With the $32 floor, review $32 for medium. Check the actual preview and any exclusions, then confirm only the campaign you intend to run.</li>
 </ol>
 <p><a href="/assets/apps/stockclearance/variant-markdown-review.pdf">Fill in the one-page variant markdown review sheet (PDF)</a> with your own sizes, stage prices and minimum price.</p>
 <figure class="post-figure" id="one-size-demo">
-<video controls playsinline preload="none" width="1280" height="720" style="display:block;width:100%;height:auto" aria-label="How to mark down one Shopify size while keeping two at full price" poster="/assets/apps/stockclearance/one-size-markdown.jpg">
+<video controls playsinline preload="none" width="1280" height="720" aria-label="How to mark down one Shopify size while keeping two at full price" poster="/assets/apps/stockclearance/one-size-markdown.jpg">
 <source src="/assets/apps/stockclearance/one-size-markdown.mp4" type="video/mp4">
 <track kind="captions" srclang="en" label="English" src="/assets/apps/stockclearance/one-size-markdown.vtt" default>
 <a href="/assets/apps/stockclearance/one-size-markdown.mp4">Download the one-size markdown video</a>
@@ -177,217 +160,101 @@
 </figure>
 <p><a href="/apps/stockclearance/#price-preview-video">Watch a development-store price review</a> or <a href="/apps/stockclearance/">review a variant markdown in StockClearance</a>.</p>
 </section>
-<h2>What Counts as Dead Stock?</h2>
-<p>Dead stock is inventory with little or no realistic sell-through at the current price, channel, or merchandising position. It is different from ordinary slow stock. Slow stock may still deserve patience if the product has a long buying cycle, high margin, seasonal demand, or a known upcoming campaign. Dead stock has crossed the line where holding it is likely to cost more than acting on it.</p>
-<p>For Shopify stores, useful dead stock definitions usually combine three signals:</p>
-<ol>
-<li><strong>Days without sales:</strong> How long the variant has gone with no units sold.</li>
-<li><strong>Sell-through rate:</strong> How much of the original or available stock has sold over a defined window.</li>
-<li><strong>Gross margin after expected markdowns:</strong> Whether the product can still produce useful margin after discounts, fulfillment, ad spend, duties, and storage.</li>
-</ol>
-<p>A simple rule might be: flag variants with on-hand quantity above a minimum threshold, no sales in 60 or 90 days, and less than 20 percent sell-through over the last season. That rule will not be perfect, but it turns a vague concern into a weekly list the team can act on.</p>
-<p>The important shift is to define dead stock at the variant level, not just the product level. A product can look healthy while one color, size, bundle component, or regional variant is quietly stuck. Shopify merchants often lose money in those pockets.</p>
-<h2>Why Dead Stock Is So Expensive</h2>
-<p>The obvious cost of dead stock is the cash paid to buy it. The less obvious costs compound over time.</p>
-<p>First, dead stock consumes working capital. Every dollar trapped in unsold inventory is a dollar that cannot fund faster-moving stock, product photography, ad testing, creator partnerships, or better supplier terms. In a growing store, this opportunity cost can matter more than the eventual markdown.</p>
-<p>Second, it distorts merchandising decisions. Teams give homepage space, collection placement, and email slots to products that "need help" instead of products customers actually want. That can drag down conversion rate and teach the team the wrong lesson about demand.</p>
-<p>Third, dead stock can hide true margin. A SKU that looks profitable in Shopify may not be profitable after import duties, freight, returns, discounting, and storage are included. U.S. Customs and Border Protection tells importers to understand commodity-specific requirements before importing, and the U.S. International Trade Commission publishes the Harmonized Tariff Schedule used to classify many U.S. imports. If landed cost changes after a buy is placed, the dead stock threshold can arrive faster than expected.</p>
-<p>Fourth, stale inventory creates operational drag. Warehouse teams pick around it. Finance teams reserve against it. Marketers plan campaigns around it. Founders keep checking it. That attention has a cost.</p>
-<h2>The Prevention Mindset: Act Before the Final Markdown</h2>
-<p>Most merchants think about dead stock when they need a clearance sale. Prevention starts earlier. The goal is not to avoid every bad buy. No retailer does that. The goal is to spot inventory risk while there are still multiple profitable actions available.</p>
-<p>Think of inventory risk in stages:</p>
-<p><strong>Watch:</strong> The product is selling slower than forecast, but the trend is still recoverable. Improve placement, add content, test bundles, or adjust ads.</p>
-<p><strong>Intervene:</strong> The product has missed expected velocity for several weeks. Use targeted discounts, merchandising changes, segmented email, or channel expansion.</p>
-<p><strong>Clear:</strong> The product is unlikely to recover at normal price. Move it through markdowns, bundles, wholesale, outlet, donation, or liquidation before it consumes more value.</p>
-<p><strong>Write down or write off:</strong> The product is no longer worth normal recovery effort. This is the stage prevention is trying to avoid.</p>
-<p>StockClearance is most useful in the watch, intervene, and clear stages. A merchant should not need to manually scan every product and variant to find slow movers. A clearance tool should surface candidates, show why they are risky, and help the team take focused action.</p>
-<h2>Build a Dead Stock Dashboard</h2>
-<p>A dead stock dashboard does not need to be complicated. It needs to be consistent. The best version answers five questions every week:</p>
-<ol>
-<li>Which SKUs have not sold recently?</li>
-<li>Which SKUs have too much stock relative to demand?</li>
-<li>Which SKUs are aging past their seasonal window?</li>
-<li>Which SKUs still have enough margin to discount intelligently?</li>
-<li>Which SKUs need a decision this week?</li>
-</ol>
-<p>At minimum, track these fields:</p>
-<ul>
-<li>Product and variant title</li>
-<li>SKU</li>
-<li>Current inventory quantity</li>
-<li>Inventory value at cost</li>
-<li>Last sale date</li>
-<li>Units sold in the last 7, 30, 60, and 90 days</li>
-<li>Days of supply</li>
-<li>Sell-through percentage</li>
-<li>Gross margin before and after planned markdown</li>
-<li>Collection, vendor, product type, and season</li>
-</ul>
-<p>For Shopify teams, the variant-level view is crucial. A parent product can hide the fact that XS and XL are gone while Medium is overstocked, or that one colorway is carrying most of the remaining inventory value.</p>
-<p>Use three risk bands:</p>
-<ul>
-<li><strong>Low risk:</strong> Selling within forecast or recently replenished with expected demand.</li>
-<li><strong>Medium risk:</strong> Sales are slowing, inventory is high, or seasonality is approaching.</li>
-<li><strong>High risk:</strong> No recent sales, low sell-through, aging stock, or markdown needed to recover cash.</li>
-</ul>
-<p>Review this dashboard on a fixed cadence. Weekly is ideal for most direct-to-consumer stores. Daily can be useful during peak season or after large purchase orders land.</p>
-<h2>Set Buying Guardrails Before the Purchase Order</h2>
-<p>The cheapest dead stock is the stock you never overbuy. Prevention starts before inventory arrives.</p>
-<p>Use conservative first buys for new products. If a product has no sales history, treat the first order as a demand test rather than a margin-maximizing buy. Supplier minimums can make this difficult, but overcommitting to unproven inventory is one of the fastest ways to create dead stock.</p>
-<p>Separate reorder logic from launch optimism. A strong launch week can be driven by email, novelty, influencer traffic, or a one-time customer segment. Before reordering, check whether demand continued after the campaign window.</p>
-<p>Track size, color, and variant curves. If the store sells apparel, accessories, parts, or any product with meaningful variant mix, forecast at the variant level. A top-selling product with a bad variant curve can still create dead stock.</p>
-<p>Build a landed-cost buffer into imported goods. Tariffs, freight, brokerage, and customs fees can change the true profitability of a SKU. CBP import guidance and USITC tariff resources are worth checking before major buys, and Canadian merchants should also check CBSA import guidance when bringing goods into Canada. When duties move, the margin available for future markdowns moves too.</p>
-<p>Create a maximum weeks-of-supply rule. For example, a merchant may decide not to buy more than 12 weeks of supply for fashion items, 16 weeks for core replenishment SKUs, and 6 weeks for experimental products. The exact numbers depend on supplier lead time and demand volatility. The point is to make overbuying a decision, not an accident.</p>
-<h2>Use Early Warning Triggers</h2>
-<p>Dead stock prevention works best when the team responds to triggers instead of feelings. Good triggers are simple and visible.</p>
-<p>Useful triggers include:</p>
-<ul>
-<li>No sales in 14 days for a recently launched product</li>
-<li>No sales in 30 days for a replenishment product</li>
-<li>Less than 25 percent sell-through halfway through the planned season</li>
-<li>More than 12 weeks of supply on hand</li>
-<li>Variant inventory imbalance above a set threshold</li>
-<li>Gross margin below target after required markdown</li>
-<li>Product excluded from top collections for more than 30 days</li>
-</ul>
-<p>Each trigger should map to an action. A "no sales in 14 days" trigger might call for product page review and collection placement. A "season halfway complete" trigger might call for a 15 percent discount or bundle test. A "margin below target" trigger might call for a clearance decision instead of more paid traffic.</p>
-<p>This is where StockClearance can become part of the operating rhythm: scan the catalog, surface aging or slow-moving products, and turn the weekly review into a short action list.</p>
-<h2>Fix Merchandising Before Discounting</h2>
-<p>Not every slow mover is a bad product. Sometimes the product is hidden, under-explained, poorly photographed, or mismatched with the audience seeing it.</p>
-<p>Before discounting, check the basics:</p>
-<ul>
-<li>Is the product in the right collection?</li>
-<li>Does the product title match how customers search?</li>
-<li>Are the first images clear and specific?</li>
-<li>Is the variant customers want actually visible?</li>
-<li>Does the product page explain sizing, fit, compatibility, materials, or use cases?</li>
-<li>Are reviews, UGC, or comparison details missing?</li>
-<li>Is the price wrong relative to similar products?</li>
-</ul>
-<p>If traffic is low, the problem may be exposure. If traffic is healthy but conversion is weak, the problem may be price, presentation, trust, or product-market fit. If conversion is acceptable but stock is too high, the buy was too large.</p>
-<p>Merchandising fixes are especially valuable in the watch stage. Once a product needs a deep markdown, better images may help, but they cannot fully undo months of aging.</p>
-<h2>Discount With a Ladder, Not a Panic Button</h2>
-<p>Clearance does not have to mean one huge discount. A markdown ladder protects margin while giving the product a real chance to move.</p>
-<p>A basic ladder might look like this:</p>
-<ul>
-<li>Week 1: 10 percent off, collection placement, email segment</li>
-<li>Week 2: 20 percent off, bundle offer, homepage or sale collection placement</li>
-<li>Week 3: 30 percent off, broader email, retargeting audience</li>
-<li>Week 4: Final clearance, outlet channel, wholesale, or donation decision</li>
-</ul>
-<p>The right ladder depends on seasonality and margin. Perishable seasonal goods may need a faster ladder. Evergreen accessories can move more slowly. Imported products with high duties may need a more careful margin check before discounting.</p>
-<p>The key is to decide the ladder in advance. Panic discounts train customers to wait and can damage brand perception. Planned markdowns are quieter, cleaner, and easier to analyze.</p>
-<h2>Bundle Slow Movers With Products Customers Already Want</h2>
-<p>Bundles can recover value without making a slow SKU look unwanted. The best bundle pairs a slow-moving item with a product that has proven demand and a natural use case.</p>
-<p>Examples:</p>
-<ul>
-<li>A slow phone case bundled with a best-selling screen protector</li>
-<li>An overstocked candle scent bundled with a popular gift set</li>
-<li>A seasonal accessory bundled with a full-price core product</li>
-<li>A single-size apparel item positioned as part of an outfit</li>
-</ul>
-<p>Do not use bundles to hide bad economics. Calculate the bundle margin after discounts, fulfillment, payment fees, duties, and expected returns. If the bundle destroys margin or increases return risk, it may only delay the problem.</p>
-<p>StockClearance can support this process by helping merchants identify the slow-moving candidates that deserve bundle tests. The merchant still needs judgment: bundle products that make sense to customers, not just products that happen to be stuck.</p>
-<h2>Watch Landed Cost and Tariff Exposure</h2>
-<p>For import-heavy Shopify stores, dead stock prevention should include landed-cost awareness. A SKU can become risky even if unit demand looks normal when tariffs, freight, or brokerage fees reduce the margin available for promotions.</p>
-<p>CBP notes that importers should understand CBP policies and commodity-specific requirements before importing (CBP importer tips<sup class="citation"><a href="#ref-1">[1]</a></sup>). USITC maintains tariff information through the Harmonized Tariff Schedule (USITC HTS search<sup class="citation"><a href="#ref-2">[2]</a></sup>). The WTO tracks tariff and trade policy data at a global level (WTO tariff and trade data<sup class="citation"><a href="#ref-3">[3]</a></sup>). CBSA provides Canadian import guidance for merchants bringing goods into Canada (CBSA commercial importing guide<sup class="citation"><a href="#ref-4">[4]</a></sup>). Tax Foundation analysis can also help merchants understand how tariffs function as a tax cost in the broader economy (Tax Foundation tariff tracker<sup class="citation"><a href="#ref-5">[5]</a></sup>), though merchants should verify product-specific rates through official tariff and customs sources.</p>
-<p>In practice, this means:</p>
-<ul>
-<li>Keep HS codes and country of origin data attached to imported SKUs.</li>
-<li>Estimate duty before placing large purchase orders.</li>
-<li>Recalculate margin if tariff rates, sourcing, or freight costs change.</li>
-<li>Avoid buying deep into products where a small cost increase would erase markdown flexibility.</li>
-<li>Use a duty calculator or tariff tool before committing to a large seasonal import buy.</li>
-</ul>
-<h2>Create a Weekly Dead Stock Meeting</h2>
-<p>A weekly dead stock meeting should be short. Thirty minutes is enough for most small and mid-sized Shopify stores if the data is ready before the meeting.</p>
-<p>Use this agenda:</p>
-<ol>
-<li>Review new high-risk SKUs.</li>
-<li>Check prior-week actions and sell-through.</li>
-<li>Approve merchandising fixes.</li>
-<li>Approve markdowns or bundle tests.</li>
-<li>Escalate items that need final clearance.</li>
-<li>Record buying lessons for the next purchase order.</li>
-</ol>
-<p>Do not let the meeting become a debate about every SKU. The purpose is to decide. If a product has hit the trigger and the margin math is clear, assign the action and move on.</p>
-<p>The most important output is a decision log. Capture why the product became risky: overbuy, late delivery, wrong variant mix, weak product page, tariff cost, bad forecast, or campaign miss. Those notes are what prevent the next dead stock cycle.</p>
-<h2>Build a Post-Clearance Learning Loop</h2>
-<p>Clearing stock without learning from it is just a recurring sale. After each clearance cycle, review what happened.</p>
-<p>Ask:</p>
-<ul>
-<li>Was the initial buy too large?</li>
-<li>Did the product miss demand, or did the merchandising miss the product?</li>
-<li>Were variants ordered in the wrong mix?</li>
-<li>Did the product arrive too late for the season?</li>
-<li>Did landed cost or tariffs reduce discount flexibility?</li>
-<li>Which markdown step moved the most units?</li>
-<li>Which channel recovered the most cash?</li>
-<li>What should change in the next purchase order?</li>
-</ul>
-<p>Turn those answers into buying rules. For example:</p>
-<ul>
-<li>Reduce first buys by 30 percent for unproven seasonal products.</li>
-<li>Require variant-level sales history before reordering.</li>
-<li>Cap weeks of supply for trend-driven products.</li>
-<li>Check duty exposure before import-heavy launches.</li>
-<li>Move products to markdown sooner when sell-through misses the midpoint target.</li>
-</ul>
-<p>Dead stock prevention is not a single report. It is a feedback system between buying, merchandising, finance, and marketing.</p>
-<h2>Which sizes should I check first in StockClearance?</h2>
-<p>Open <strong>Inventory</strong> and choose <strong>Slow sizes</strong>. With recent order data available, this view highlights a size with no recorded sales in the last 30 days while another variant of the same product sold. Check <strong>Recent restocks</strong> too. Medium might have been unavailable for most of the month.</p>
-<p>If medium had plenty of time on the shelf, check the size chart, photos and variant selector. Give shoppers a week to respond to any changes before you <a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/">preview a markdown with a minimum price</a>. Review the results in <strong>Reports</strong> before you reorder.</p>
-<p>For one-of-a-kind items that arrive regularly, see <a href="https://attahirlabs.com/apps/stockclearance/#automatic-markdowns">how automatic markdowns work</a>. This option is for eligible products with a single variant and one unit in stock. Use a custom campaign to mark down one size of a shirt that comes in several sizes.</p>
-<h2>Practical Dead Stock Prevention Checklist</h2>
-<p>Use this checklist once a week:</p>
-<ul>
-<li>Review products and variants with no sales in the last 30, 60, and 90 days.</li>
-<li>Sort slow movers by inventory value, not just unit count.</li>
-<li>Compare weeks of supply against product category rules.</li>
-<li>Check sell-through against the planned season timeline.</li>
-<li>Review variant imbalance for size, color, and pack configuration.</li>
-<li>Confirm whether product page or collection placement problems are suppressing sales.</li>
-<li>Calculate markdown margin before approving discounts.</li>
-<li>Check landed cost and duty exposure for imported goods.</li>
-<li>Assign every high-risk SKU one action: improve, discount, bundle, clear, or hold with reason.</li>
-<li>Record the buying lesson for future purchase orders.</li>
-</ul>
-<p>If this list feels too manual, that is the point at which a Shopify clearance tool becomes useful. The goal is to stop discovering dead stock by accident.</p>
-<h2>FAQ</h2>
-<h3>What is dead stock in ecommerce?</h3>
-<p>Dead stock is inventory that has little or no realistic chance of selling at the current price or through the current channel within a useful timeframe. It is usually identified by no recent sales, low sell-through, high weeks of supply, or poor margin after expected markdowns.</p>
-<h3>How long before inventory becomes dead stock?</h3>
-<p>There is no universal cutoff. A fashion item may become risky after 30 to 60 days with weak sell-through, while a replacement part or specialty item may deserve a longer window. The best rule depends on product category, seasonality, margin, and supplier lead time.</p>
-<h3>Should I discount dead stock immediately?</h3>
-<p>Not always. First check whether the issue is exposure, product page quality, collection placement, or variant visibility. If traffic and presentation are adequate but demand is still weak, use a planned markdown ladder rather than a panic discount.</p>
-<h3>What is the best KPI for dead stock prevention?</h3>
-<p>Use a combination of days since last sale, sell-through rate, weeks of supply, inventory value, and gross margin after markdown. A single KPI can miss important context. For example, a low-unit SKU may not matter financially, while a high-value variant with no recent sales can tie up serious cash.</p>
-<h3>How can Shopify merchants find dead stock faster?</h3>
-<p>Review inventory at the variant level and sort by risk triggers: no sales, aging stock, low sell-through, high on-hand quantity, and high inventory value. A tool like StockClearance can help surface those products without requiring a manual spreadsheet every week.</p>
-<h3>How do tariffs affect dead stock risk?</h3>
-<p>Tariffs and duties raise landed cost. Higher landed cost reduces the margin available for discounts, bundles, and promotions. Import-heavy merchants should estimate duties before large buys and recalculate markdown room when tariff rates, sourcing, or freight costs change, using official customs and tariff sources such as CBP importer guidance<sup class="citation"><a href="#ref-1">[1]</a></sup> and the USITC HTS search<sup class="citation"><a href="#ref-2">[2]</a></sup> for U.S. imports.</p>
-<h3>Are bundles better than markdowns for slow-moving stock?</h3>
-<p>Bundles can be better when the slow-moving product naturally complements a stronger seller and the combined offer still protects margin. They are not a cure for every bad buy. Always calculate bundle economics after discounts, fulfillment costs, payment fees, duties, and likely returns.</p>
-<h3>How often should a store review dead stock?</h3>
-<p>Start with a weekly check before placing orders. Compare sellable units and incoming deliveries with sales by variant. Check more often during peak season or as a seasonal cutoff approaches.</p>
-<ul>
-<li>U.S. Customs and Border Protection, "Tips for New Importers and Exporters": https://www.cbp.gov/trade/basic-import-export/importer-exporter-tips</li>
-<li>U.S. International Trade Commission, Harmonized Tariff Schedule search: https://hts.usitc.gov/</li>
-<li>World Trade Organization, tariff and trade data resources: https://www.wto.org/english/res_e/statis_e/statis_e.htm</li>
-<li>Canada Border Services Agency, importing commercial goods into Canada: https://www.cbsa-asfc.gc.ca/import/guide-eng.html</li>
-<li>Tax Foundation, tariff research and tariff tracker: https://taxfoundation.org/research/all/federal/trump-tariffs-trade-war/</li>
-</ul>
-<h2>Disclaimer</h2>
-<p>This article is general educational information for ecommerce operators and is not legal, tax, customs, accounting, or financial advice. Tariff classifications, duty rates, import rules, inventory accounting, and tax treatment depend on product details, country of origin, jurisdiction, and current law. Verify product-specific import questions with official customs resources or a qualified customs broker, and consult your accountant or legal advisor before making accounting, tax, or write-off decisions.</p>
-<section class="related-reading" aria-label="Related guide"><h2>Related guide</h2><p><a href="/blog/dead-stock-clearance-q2-2026/">Compare clearance options</a> — Review markdowns, bundles, and other exit paths once an item is unlikely to recover at full price.</p></section>
-<aside class="blog-app-cta" data-app-cta="stockclearance">
-<p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
-<h2>Which size should go on sale?</h2>
-<p>The free StockClearance plan lets you compare sales by variant and preview staged markdowns. Choose a slow-selling size and set a minimum price while other sizes stay at full price.</p>
-<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=blog_cta" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
+<h2 id="decide-what-to-reorder">Decide what to reorder</h2>
+<p>You have 24 mediums and sold eight over the last four normal weeks. At two per week that’s 12 weeks of cover. A four-week supplier lead time gives you room to skip medium while you replenish a faster size. Allow for committed units, incoming stock and your safety buffer before placing the order.</p>
+<section class="worksheet" data-sheet="cover" aria-labelledby="worksheet">
+    <div class="sheet-head"><span>Try the example</span><button type="button" data-reset hidden>Reset example</button></div>
+    <h2 id="worksheet">Weeks of stock calculator</h2>
+    <p data-instructions hidden>Use your supplier’s lead time for weeks ahead. Compare one variant at a time.</p>
+    <p data-paper>Divide available units by sales per week. For example, 24 units at two sales a week will last 12 weeks.</p>
+    <div class="sheet-fields" hidden>
+      <div>
+        <label for="sheet-available">Available units</label>
+        <input id="sheet-available" data-number="available" data-scale="1" data-min="0" data-max="10000000" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="24" required>
+
+      </div>
+<div>
+        <label for="sheet-sold">Units sold</label>
+        <input id="sheet-sold" data-number="sold" data-scale="1" data-min="0" data-max="10000000" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="8" required>
+
+      </div>
+<div>
+        <label for="sheet-period">Weeks of sales</label>
+        <input id="sheet-period" data-number="period" data-scale="1" data-min="1" data-max="520" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="4" required>
+
+      </div>
+<div>
+        <label for="sheet-ahead">Weeks ahead</label>
+        <input id="sheet-ahead" data-number="ahead" data-scale="1" data-min="1" data-max="520" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="4" required>
+
+      </div>
+    </div>
+    <div class="sheet-result" role="status" aria-atomic="true" hidden></div>
+    <p class="sheet-note">Assumes a steady sales pace with no new deliveries or returns. Projected sales round down to whole units. Zero sales give no reliable selling pace.</p>
+  </section>
+<h2 id="keep-the-review-small">Keep the review small</h2>
+<p>At the next check, record units sold, gross profit and what arrived. A price cut that moves three extra units might cost more than the storage it saved. Before committing to a larger campaign, compare the outcome with keeping the current price.</p>
+<p>See how <a href="/apps/stockclearance/#stock-reviews">StockClearance flags variants for review</a> and how <a href="/blog/how-to-calculate-landed-cost/">landed cost affects the floor</a> for imported products.</p>
+<h2 id="faq">Common questions</h2>
+<div class="faq">
+<div class="faq-item">
+<div class="faq-q">What if a size sold zero units?</div>
+<div class="faq-a">Leave weeks of cover blank. Check how long the size was available, whether the image or variant selector worked and where the stock was held.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Should I use total product sales?</div>
+<div class="faq-a">Check each size first. Sales of small and large can hide a surplus of medium. Roll the figures up only after deciding which variants need action.</div>
+</div>
+</div>
+      <!-- /guide-body -->
+      <aside class="blog-app-cta" data-app-cta="stockclearance" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow"><img src="/assets/icons/stockclearance-suite.png" srcset="/assets/icons/stockclearance-144.webp 1x" width="44" height="44" alt="" loading="lazy">StockClearance for Shopify</p>
+<h2 id="next-action">Which size should go on sale?</h2>
+<p>Scan inventory and find slow sellers with the free plan. Preview a markdown for just one size and check the minimum price before approving a campaign. Check campaign access in the app.</p>
+<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install StockClearance<span aria-hidden="true"></span></a>
 </aside>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://www.cbp.gov/trade/basic-import-export/importer-exporter-tips" rel="noopener" target="_blank">CBP importer tips</a></li><li id="ref-2"><a href="https://hts.usitc.gov/" rel="noopener" target="_blank">USITC HTS search</a></li><li id="ref-3"><a href="https://www.wto.org/english/res_e/statis_e/statis_e.htm" rel="noopener" target="_blank">WTO tariff and trade data</a></li><li id="ref-4"><a href="https://www.cbsa-asfc.gc.ca/import/guide-eng.html" rel="noopener" target="_blank">CBSA commercial importing guide</a></li><li id="ref-5"><a href="https://taxfoundation.org/research/all/federal/trump-tariffs-trade-war/" rel="noopener" target="_blank">Tax Foundation tariff tracker</a></li></ol></section></article>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv">Shopify · Exporting inventory with a CSV file</a></li>
+<li id="ref-2"><a href="https://help.shopify.com/en/manual/products/inventory/fundamentals/inventory-states">Shopify · How inventory states work</a></li>
+<li id="ref-3"><a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports">Shopify · Inventory reports and sell-through</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">3 min read</span></div>
+    <h3>How to set a minimum price for Shopify markdowns</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/best-shopify-dead-stock-apps/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/best-shopify-dead-stock-apps/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">3 min read</span></div>
+    <h3>Four Shopify apps for clearing dead stock</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
 </main>
-<footer>© 2026 Attahir Labs. Informational content only; verify duties with official sources.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

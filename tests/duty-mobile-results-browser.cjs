@@ -23,7 +23,8 @@ const fixtures = {
   ] }
 };
 function populated(fixture, state = "calculated") {
-  let html = source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  // Only local synthetic fixtures expose the archived form. Production never unwraps it.
+  let html = source.replace(/<template id="expired-duty-contract">([\s\S]*?)<\/template>/, '$1').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   html = html.replace('class="results" id="results"', 'class="results" id="results" style="display:block"');
   for (const [id, value] of [['rateDisplay', fixture.rate], ['dutyDisplay', fixture.duty], ['totalDisplay', fixture.total]]) {
     html = html.replace(new RegExp(`(id="${id}">)[^<]*`), (_match, opening) => opening + value);

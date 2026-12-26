@@ -57,7 +57,7 @@ Write like a sharp friend who happens to know this stuff. Not a professor. Not a
 
 **Article first, image last.** Do not make the hero image until the article is finalized enough to know the real angle.
 
-Before generating a public hero, run the art-direction step:
+When working in the separate editorial pipeline checkout, run the art-direction step there. The release repository contains the reviewed assets and website generators.
 
 ```bash
 python3 tools/blog-pipeline/art_director.py --slug {slug} --candidates 4
@@ -75,24 +75,19 @@ Hero images should be:
 - Full-quality on the article page; cropped shorter on `/blog/` cards so mobile cards don't become giant image blocks.
 
 Raw image QA happens before page QA:
-- Build a contact sheet with `python3 tools/blog-pipeline/review_blog_images.py`.
+- Build a contact sheet in the editorial pipeline with `python3 tools/blog-pipeline/review_blog_images.py`. When reviewing the release checkout, use the cards and the original photos.
 - Reject/regenerate anything that has readable fake text, logos, weird hands, malformed products, nonsense documents, generic infographic composition, or a mismatch with the article angle.
 - Check the set as a group for variety. The blog should not become 20 nearly identical laptop-and-boxes shots.
 - Specifically reject repeated “desk + laptop + cardboard boxes” ecommerce stock-photo compositions unless the article is literally about that workspace setup.
 - Only after raw images pass should they be wired into article heroes and `/blog/` cards.
 
-### Blog Surface QA:
+### Guide library and article QA
 
-Before any public blog deploy is called done:
-- Every real article page must have exactly one editorial hero figure with `data-generated-visual="editorial-gpt-image-2"` and a 3840×2160 `/assets/blog/{slug}/hero.jpg`.
-- Every visible `/blog/` card must have a short cropped `post-card-image` using that same hero asset.
-- The primary nav must show **Home · Duty Calculator · Blog · Contact** on every article, including older templates and moved/redirect pages.
-- No stale `hero.webp` references after editorial image replacement.
-- No visible frontmatter or source-callout cruft such as `--- title:` or `Background sources:`.
+Keep the 3840 × 2160 editorial master for each new article. Derive a sharp 1280 × 720 `read.webp` and 640 × 360 `thumb.webp` for the website. Set the photo key and a short visual description in `data/guide-index.json`. Check each `guide-photo` against its `tile-photo`, including the crop and focal point at phone widths. Cards use empty alt text when the adjacent heading already labels the link.
 
-Run `python3 tools/blog-pipeline/audit_blog_surface.py` from the workspace root after local edits and again conceptually/live after deployment checks.
+Edit only the text between the `guide-body` comments and citations between the `guide-sources` comments in a published article. Give each section a stable ID. The library, navigation, summary, byline, dates, related guides, action and structured data are generated. Use the real publication date and update the modification date and sitemap for substantial changes. Never turn the date of an editorial review into a claim about a tariff’s effective period.
 
-For visual/UI-sensitive work, also capture screenshots with `python3 tools/blog-pipeline/capture_blog_screenshots.py` and review both mobile and desktop views before final reporting. HTML checks are necessary, but screenshots catch the real problems: missing-looking nav links, awkward crops, giant mobile cards, weird spacing, and template drift.
+Follow the [site release instructions](docs/content/sitewide-design-2026-12-26.md) for regeneration and checks. Verify the global navigation, direct home link, table of contents, in-page targets, topic filter, Back and related-guide links. Check the guide with scripting disabled. A moved URL should redirect to its canonical article and stay out of the sitemap. Check for stray metadata such as frontmatter, raw template comments on screen or internal source notes.
 
 ### FAQ sections:
 - Write answers conversationally, not like a legal document.
