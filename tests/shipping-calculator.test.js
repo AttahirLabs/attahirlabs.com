@@ -58,7 +58,7 @@ assert.match(html, /property="og:title"/i, 'page should include Open Graph metad
 assert.match(html, /name="twitter:card"/i, 'page should include Twitter metadata');
 assert.match(html, /application\/ld\+json/i, 'page should include JSON-LD');
 assert.match(html, /retail benchmark estimates may differ from Shopify checkout\/carrier account rates/i, 'page should include the required retail benchmark disclaimer');
-for (const label of ['Apps', 'Free tools', 'Blog', 'Contact']) {
+for (const label of ['Apps', 'Free tools', 'Guides', 'Contact']) {
   assert.match(html, new RegExp(`>${label}<`, 'i'), `nav should include ${label}`);
 }
 assert.match(html, /class="nav-item-apps"/, 'shipping page should expose the Apps dropdown wrapper');
@@ -66,13 +66,26 @@ assert.match(html, /class="nav-item-tools"/, 'shipping page should expose the Fr
 assert.match(html, /href="\/apps\/stockclearance\/"/, 'shipping page Apps dropdown should link to StockClearance');
 assert.match(html, /href="\/tools\/access-checker\/"/, 'shipping page Free tools dropdown should link to the accessibility checker');
 assert.doesNotMatch(html.match(/<nav[\s\S]*?<\/nav>/i)?.[0] || '', />Home<\/a>|>Duty Calculator<\/a>|>Shipping Calculator<\/a>/, 'shipping page should not use the old calculator-specific top nav');
-for (const id of ['originCountry', 'originPostal', 'destinationCountry', 'destinationPostal', 'weight', 'length', 'width', 'height', 'orderValue', 'speedPreference']) {
+for (const id of ['originCountry', 'destinationCountry', 'weight', 'length', 'width', 'height', 'orderValue', 'speedPreference']) {
   assert.match(html, new RegExp(`id="${id}"`), `page should include input ${id}`);
 }
 for (const service of ['Economy', 'Standard', 'Express']) {
   assert.match(html, new RegExp(service, 'i'), `page should mention ${service}`);
 }
 
+assert.doesNotMatch(html, /id="(?:origin|destination)Postal"/, 'no inputs that have no effect on the result');
+assert.match(html, /name="units" value="metric"/);
+assert.match(html, /id="assumptions"/);
+for (const [field, imperial, metric] of [['weight', 5, 2.26796185], ['length', 20, 50.8], ['width', 10, 25.4], ['height', 8, 20.32]]) {
+  assert.equal(shipping.toImperial(field, metric, 'metric'), imperial);
+  assert.equal(shipping.toImperial(field, imperial, 'imperial'), imperial);
+  approx(shipping.fromImperial(field, imperial, 'metric'), metric);
+}
+assert.equal(shipping.billableWeight({weight: shipping.toImperial('weight', 4.5359237, 'metric')}), 10);
+assert.equal(shipping.billableWeight({weight: shipping.toImperial('weight', 4.5359238, 'metric')}), 11);
+for (const estimate of caToUs.estimates) {
+  assert.ok(html.includes('$' + estimate.low.toFixed(2) + '–$' + estimate.high.toFixed(2)), 'no-script prices must match the interactive model');
+}
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.match(home, /href="\/shipping\/"/i, 'homepage should link to the shipping calculator');
 assert.match(home, /href="\/tools\/"/i, 'homepage should link to the free-tools hub');

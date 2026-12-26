@@ -94,39 +94,32 @@ const publicEntries = elementsWithAttribute(html, 'data-app');
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'homepage IDs must be unique');
 
-assert.match(html, /<title>Attahir Labs \| E-commerce Apps, Web Design &amp; Shopify Setup<\/title>/);
+assert.match(html, /<title>Shopify Apps &amp; Storefront Design \| Attahir Labs<\/title>/);
 assert.match(html, /<link rel="canonical" href="https:\/\/attahirlabs\.com\/">/);
 assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
 assert.doesNotMatch(html, /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i, 'production homepage must be indexable');
 assert.match(html, /<body\b[^>]*data-page="home"[^>]*data-design="navy-district"/, 'retain the selected navy district design');
 const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
 assert.equal(headings.length, 1);
-assert.equal(headings[0][1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), 'Build a better e-commerce business.');
+assert.equal(headings[0][1].replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), 'From storefront to stockroom.');
 assert.match(html, /<a\b[^>]*class="skip-link"[^>]*href="#main"[^>]*>Skip to content<\/a>/);
 assert.match(html, /<main\b[^>]*id="main"/);
 includes('Explore the apps');
 includes('Start a project');
 includes('href="/web-design/start/"');
-for (const route of ['/apps/', '/tools/', '/web-design/start/', '/blog/', '/contact.html', '/privacy.html', '/terms.html']) {
+for (const route of ['/apps/', '/tools/', '/web-design/start/', '/blog/', '/contact', '/privacy', '/terms']) {
   includes(`href="${route}"`, `homepage retains the ${route} destination`);
 }
 
 assert.deepEqual(publicEntries.map(entry => entry.value).sort(), publicCatalog.products.map(product => product.slug).sort(),
-  'the two primary cards and two compact public entries together cover exactly the public catalog');
-const primaryGrid = elementsWithAttribute(html, 'class').find(entry => entry.value.split(/\s+/).includes('app-grid'));
-assert.ok(primaryGrid, 'retain the primary app showcase');
-assert.deepEqual(elementsWithAttribute(primaryGrid.html, 'data-app').map(entry => entry.value).sort(), ['shelflife', 'stockclearance'],
-  'StockClearance and ShelfLife retain the selected large scene cards');
-const portfolio = elementsWithAttribute(html, 'class').find(entry => entry.value.split(/\s+/).includes('portfolio-note'));
-assert.ok(portfolio, 'the supporting apps remain in the separate portfolio band');
-assert.deepEqual(elementsWithAttribute(portfolio.html, 'data-app').map(entry => entry.value).sort(), ['storechronicle', 'tariffshield']);
+  'four equal cards cover the public catalog exactly once');
+const grid = elementsWithAttribute(html, 'id').find(entry => entry.value === 'apps');
+assert.ok(grid, 'the tour skip link lands on the app collection');
+assert.deepEqual(elementsWithAttribute(grid.html, 'data-app').map(entry => entry.value).sort(), publicCatalog.products.map(product => product.slug).sort());
 for (const product of publicCatalog.products) {
   const entry = publicEntries.find(candidate => candidate.value === product.slug).html;
   assert.ok(entry.includes(`href="/apps/${product.slug}/"`), `${product.name}: retain the app-page route`);
-  const primaryCard = elementsWithAttribute(primaryGrid.html, 'class').find(candidate =>
-    candidate.value.split(/\s+/).includes('app-showcase') &&
-    elementsWithAttribute(candidate.html, 'data-app').some(app => app.value === product.slug));
-  assert.ok((primaryCard?.html || entry).includes(product.icon), `${product.name}: retain the catalog icon with its public presentation`);
+  assert.ok(entry.includes(product.icon), `${product.name}: include the product icon`);
   assert.ok(fs.existsSync(path.join(root, product.icon.slice(1))), `${product.name}: the icon exists locally`);
   assert.match(entry, /Shopify App Store/, `${product.name}: retain its public status`);
   const listingLinks = [...entry.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
@@ -159,7 +152,8 @@ const organization = organizationSchemas[0];
 assert.equal(organization.name, 'Attahir Labs');
 assert.equal(organization.url, 'https://attahirlabs.com/');
 assert.equal(organization.logo, 'https://attahirlabs.com/icon-512.png');
-assert.deepEqual(organization.sameAs, publicCatalog.products.map(product => product.listing));
+assert.equal(organization['@id'], 'https://attahirlabs.com/#organization');
+assert.deepEqual(organization.sameAs, ['https://apps.shopify.com/partners/attahir-labs']);
 assert.equal(organization.makesOffer.length, publicEntries.length);
 assert.deepEqual(organization.makesOffer.map(offer => ({name:offer.itemOffered.name, url:offer.url, price:offer.price, currency:offer.priceCurrency})),
   publicCatalog.products.map(product => ({name:product.name, url:product.listing, price:String(Math.min(...product.plans.map(plan => plan.price))), currency:publicCatalog.currency})));
@@ -171,7 +165,7 @@ const tools = elementsWithAttribute(html, 'id').find(entry => entry.value === 't
 assert.ok(tools, 'retain the stable tools section destination');
 for (const route of ['/duty/', '/shipping/', '/tools/access-checker/']) assert.ok(tools.html.includes(`href="${route}"`));
 includes('Shipping calculator');
-includes('/blog/dead-stock-clearance-q2-2026/');
+includes('/blog/dead-stock-prevention-guide-shopify-slow-movers/');
 includes('/blog/product-expiry-date-management-shopify/');
 const nav = html.match(/<nav\b[^>]*data-menu[^>]*>[\s\S]*?<\/nav>/)?.[0];
 assert.ok(nav, 'retain a labelled primary menu for the selected layout');
@@ -207,11 +201,24 @@ assert.match(sitemap, /<loc>https:\/\/attahirlabs\.com\/<\/loc>\s*<lastmod>\d{4}
 
 includes('Illustrative website concept');
 includes('Illustrative data');
-includes('data-parallax', 'retain bounded ambient art motion');
+includes('data-reveal');
+includes('id="street" alt="" fetchpriority="high"');
+includes('id="walk" muted playsinline preload="none"');
+includes('id="film" aria-hidden="true"');
+includes('href="#apps" aria-label="Skip tour"');
+includes('type="range" min="0" max="1000" value="0" aria-label="Move through the storefront tour"');
+assert.deepEqual([...html.matchAll(/data-size="(\w+)" disabled aria-pressed="(true|false)"/g)].map(a=>a.slice(1)), [['S','false'],['M','true'],['L','false']]);
+const runtime = fs.readFileSync(path.join(root, 'assets/district/home.js'), 'utf8');
+for (const guard of ['prefers-reduced-motion', 'saveData', 'webglcontextlost', 'visibilitychange', 'Pause tour', 'Replay tour']) {
+  assert.ok(runtime.includes(guard), `tour missing ${guard}`);
+}
+assert.match(html, /href="\/apps\/"[^>]*>Explore the apps/);
+assert.ok([...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Start a project/g)].length >= 2);
+for (const [, target] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Start a project/g)) assert.equal(target, '/web-design/start/');
 excludes(/A world of commerce|Illustrative scene|Step (?:inside|into) the caf[ée]|Take a look around|Pause motion|Scene credits|Analytics preferences/i, 'removed homepage labels stay absent');
 excludes(/data-motion-toggle|data-scene-open|id="cafe-dialog"|data-cafe-video/, 'removed controls do not leave an unreachable café viewer');
 assert.doesNotMatch(html, /\/assets\/cinema\/(?:home\.css|motion\.js)|data-cinema-video/, 'do not retain the replaced full-website cinematic homepage runtime');
 const localAssets = [...new Set([...html.matchAll(/(?:src|data-src|poster|href)="(\/assets\/[^"?#]+)(?:\?[^\"]*)?"/g)].map(match => match[1]))];
-assert.ok(localAssets.includes('/assets/navy-district/district.webp'));
+assert.ok(localAssets.includes('/assets/district/street.webp'));
 assert.deepEqual(localAssets.filter(asset => !fs.existsSync(path.join(root, asset.slice(1)))), [], 'every homepage media, font and runtime dependency exists locally');
 console.log('Navy district homepage: selected layout, public catalog, listing/SEO metadata and simplified homepage controls passed');

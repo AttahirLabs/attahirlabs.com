@@ -1,50 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#111827">
+    <meta name="theme-color" content="#041824">
     <meta charset="UTF-8">
-    <script src="/assets/analytics.js"></script>
+    <script src="/assets/analytics.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>WarrantyTracker for Shopify Warranty Claims and Lookup | Attahir Labs</title>
-    <meta name="description" content="WarrantyTracker is the Attahir Labs Shopify workflow for warranty registrations, coverage lookup, claim tracking, and warranty analytics.">
+    <title>WarrantyTracker | Shopify warranty tracking in development</title>
+    <meta name="description" content="Follow a sample warranty claim from purchase to status update. Request a launch email for WarrantyTracker, in development for Shopify.">
     <link rel="canonical" href="https://attahirlabs.com/apps/warrantytracker/">
-    <link rel="stylesheet" href="/apps/apps.css?v=20260630-app-router-wheel">
-    <link rel="stylesheet" href="/apps/footer-logo.css?v=20260630">
     <link rel="stylesheet" href="/assets/release-signup.css?v=20260914">
     <script defer src="/assets/release-signup.js?v=20260914"></script>
-<link rel="stylesheet" href="/apps/product-pages.css?v=20260913">
-<meta property="og:title" content="WarrantyTracker for Shopify Warranty Claims and Lookup | Attahir Labs">
-    <meta property="og:description" content="WarrantyTracker is the Attahir Labs Shopify workflow for warranty registrations, coverage lookup, claim tracking, and warranty analytics.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://attahirlabs.com/apps/warrantytracker/">
-    <meta property="og:image" content="https://attahirlabs.com/icon-512.png">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/product.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
+<script defer src="/assets/district/product.js?v=20261226"></script>
+<!-- search-metadata -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Attahir Labs">
+<meta property="og:title" content="WarrantyTracker | Shopify warranty tracking in development">
+<meta property="og:description" content="Follow a sample warranty claim from purchase to status update. Request a launch email for WarrantyTracker, in development for Shopify.">
+<meta property="og:url" content="https://attahirlabs.com/apps/warrantytracker/">
+<meta property="og:image" content="https://attahirlabs.com/assets/blog/shopify-warranty-management-what-merchants-need-to-track/read.webp">
+<meta property="og:image:alt" content="A support agent checks an order.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WarrantyTracker | Shopify warranty tracking in development">
+<meta name="twitter:description" content="Follow a sample warranty claim from purchase to status update. Request a launch email for WarrantyTracker, in development for Shopify.">
+<meta name="twitter:image" content="https://attahirlabs.com/assets/blog/shopify-warranty-management-what-merchants-need-to-track/read.webp">
+<meta name="twitter:image:alt" content="A support agent checks an order.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Shopify apps","item":"https://attahirlabs.com/apps/"},{"@type":"ListItem","position":3,"name":"WarrantyTracker","item":"https://attahirlabs.com/apps/warrantytracker/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"WarrantyTracker | Shopify warranty tracking in development","description":"Follow a sample warranty claim from purchase to status update. Request a launch email for WarrantyTracker, in development for Shopify.","url":"https://attahirlabs.com/apps/warrantytracker/","publisher":{"@id":"https://attahirlabs.com/#organization","@type":"Organization","name":"Attahir Labs","url":"https://attahirlabs.com/"},"inLanguage":"en","isPartOf":{"@id":"https://attahirlabs.com/#website"},"about":{"@type":"Thing","name":"WarrantyTracker"}}</script>
+<!-- /search-metadata -->
 </head>
-<body data-product="warrantytracker" data-page="product" data-cinematic-site data-cinematic-route="product">
+<body data-product="warrantytracker" data-page="product" data-view="product">
 <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="product-nav" aria-label="Primary"><div class="nav-inner"><a class="product-brand" href="/apps/warrantytracker/"><img src="/assets/icons/warrantytracker-suite.svg" alt="" width="42" height="42"><span>WarrantyTracker<small>by Attahir Labs</small></span></a><ul class="nav-links"><li><a href="#features">Product</a></li><li><a href="#setup">How it works</a></li><li><a class="product-nav-action" href="#notify">Get notified</a></li><li><a href="/contact.html">Support</a></li><li><a href="/apps/">All apps ↗</a></li></ul></div></nav>
-    <main class="product-page" id="main"><section class="page-hero product-hero"><div class="container hero-copy" data-cinematic-reveal><div class="eyebrow">Warranty operations for Shopify</div><div class="product-heading"><img class="product-icon" src="/assets/icons/warrantytracker-suite.svg" alt="WarrantyTracker logo" width="28" height="28"><span>WarrantyTracker</span></div><h1 data-cinematic-reveal>Care that continues after checkout.</h1><p class="lede">Keep the purchase, warranty terms and open claim together so support can answer a customer’s next question.</p><div class="button-row"><a class="btn btn-primary" href="#notify">Get notified at launch ↗</a><a class="btn btn-secondary" href="#features">Explore the product</a></div><p class="plan-summary">App Store listing in preparation</p></div><div class="product-stage" data-depth-scene data-cinematic-depth><div class="cinema-product-scene" data-cinema-stage data-cinematic-depth data-cinema-static><img class="cinema-scene-poster" data-cinema-poster src="/assets/cinema/district-poster.webp" alt="" width="1280" height="720" decoding="async"><video class="cinema-scene-video" data-cinema-video data-src="/assets/cinema/district-loop.mp4" poster="/assets/cinema/district-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="stage-interface" data-depth="-0.025" data-cinematic-depth><figure class="product-shot"><div class="concept-dashboard"><div class="dash-top"><img src="/assets/icons/warrantytracker-suite.svg" alt="" width="25" height="25"><span>WarrantyTracker</span><span>Interface concept</span></div><h3>Warranty workspace</h3><div class="dash-row"><span>Product</span><span>Table lamp</span></div><div class="dash-row"><span>Order</span><span>1042</span></div><div class="dash-row"><span>Claim status</span><span>Awaiting photo</span></div></div><figcaption>Illustrative preview · App in development</figcaption></figure></div></div></section><div class="product-links" aria-label="On this page"><a href="#features">Product</a><a href="#setup">How it works</a><a href="#notify">Launch notification</a><a href="#faq">Questions</a></div><section id="features"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Built around the work</div><h2>What support needs to know.</h2></div><div class="feature-grid"><article class="card" data-cinematic-reveal><h3>Identify the purchase</h3><p>Keep the order reference and product together when registering an item.</p></article><article class="card" data-cinematic-reveal><h3>Check the terms</h3><p>Review the coverage dates and covered issue before setting an expectation with the customer.</p></article><article class="card" data-cinematic-reveal><h3>Follow the open claim</h3><p>Give support a status and a next step to communicate while the claim is under review.</p></article></div></div></section><section class="walkthrough" id="walkthrough"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">A clearer way to work</div><h2>Follow a table lamp from purchase to claim</h2><p class="section-copy">This fictional shop covers switch defects for 12 months. A customer reports a faulty switch on November 3, 2026. These example terms belong to the shop.</p></div><div class="demo" data-demo><div class="demo-controls" role="group" aria-label="Explore WarrantyTracker workflow"><button type="button" data-step="0" aria-pressed="true" aria-controls="demo-panel-0"><span class="demo-number">01</span><span><strong>Register the purchase</strong><span>Which order and item does the warranty cover?</span></span><span aria-hidden="true">↗</span></button><button type="button" data-step="1" aria-pressed="false" aria-controls="demo-panel-1"><span class="demo-number">02</span><span><strong>Look up the coverage</strong><span>Does the reported fault fall within the example terms?</span></span><span aria-hidden="true">↗</span></button><button type="button" data-step="2" aria-pressed="false" aria-controls="demo-panel-2"><span class="demo-number">03</span><span><strong>Explain the claim status</strong><span>What can support tell the customer today?</span></span><span aria-hidden="true">↗</span></button></div><div class="demo-panels"><figure id="demo-panel-0" class="demo-panel" data-panel="0"><div class="concept-step"><h3>Registration · Order 1042</h3><p>One table lamp, purchased January 12, 2026. The registration ties that lamp to order 1042.</p><p><strong>What support can say</strong><br>“I found the table lamp registered to your January 12 order.”</p></div><figcaption>Illustrative example · App in development</figcaption></figure><figure id="demo-panel-1" class="demo-panel" data-panel="1"><div class="concept-step"><h3>Coverage · Switch defects</h3><p>The example warranty runs January 12, 2026 through January 11, 2027. The November 3 switch report is within that period. The claim still needs review.</p><p><strong>What support can say</strong><br>“Your lamp is within its coverage period. We can review the reported switch fault.”</p></div><figcaption>Illustrative example · App in development</figcaption></figure><figure id="demo-panel-2" class="demo-panel" data-panel="2"><div class="concept-step"><h3>Claim · Awaiting photo</h3><p>Support has opened a claim against the registered lamp and requested a photo of the switch. A replacement decision is pending.</p><p><strong>What support can say</strong><br>“Your claim is open. Please send the switch photo so we can review it.”</p></div><figcaption>Illustrative example · App in development</figcaption></figure></div></div><p class="button-row"><a class="btn btn-primary" href="#notify">Notify me at launch</a></p></div></section><section id="setup" class="route-band"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">What’s next</div><h2>Be there from the beginning.</h2></div><ol class="setup-grid"><li class="card" data-cinematic-reveal><span class="step-number">01</span><h3>Leave your email</h3><p>Request a launch notification for WarrantyTracker.</p></li><li class="card" data-cinematic-reveal><span class="step-number">02</span><h3>Hear when it’s ready</h3><p>We’ll email when the app is publicly available.</p></li><li class="card" data-cinematic-reveal><span class="step-number">03</span><h3>Choose your next step</h3><p>Review the released features and plans before installing.</p></li></ol></div></section><section id="notify" class="signup-section"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Stay in the loop</div><h2>A useful update.<br>When it’s ready.</h2></div><form class="release-signup" data-release-signup action="/api/release-signup" method="post" aria-labelledby="signup-heading">
-<h2 id="signup-heading">Be first to know when WarrantyTracker launches.</h2>
-<p>Leave your email and we’ll let you know when the app is available.</p>
+    <header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/" data-section="active">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+    <main class="product-page" id="main">
+   <section class="product-hero al-dark"><div class="container">
+     <div class="hero-copy"><div class="product-brand"><img class="product-icon" src="/assets/icons/warrantytracker-suite.svg" alt="" width="48" height="48"><span>WarrantyTracker</span></div>
+       <h1 class="al-title">Care that continues after checkout.</h1>
+       <p class="al-lead">See how a support team could check a purchase, look up the warranty terms and give a customer a clear update on an open claim.</p>
+       <div class="button-row" id="setup"><a class="al-action" href="#notify">Get notified at launch</a><a class="al-link" href="#walkthrough">Follow a claim</a></div>
+       <p class="plan-summary">App Store listing in preparation</p>
+     </div>
+     <div class="sandbox" data-example="warrantytracker" role="group" aria-label="WarrantyTracker concept">
+    <div class="sandbox-scene">
+      <img src="/assets/blog/shopify-warranty-management-what-merchants-need-to-track/thumb.webp" alt="" width="640" height="360">
+      <div><span>App concept</span><strong>Warranty workspace</strong></div>
+    </div>
+    <div class="sandbox-body"><dl><div><dt>Product</dt><dd>Table lamp</dd></div><div><dt>Order</dt><dd>1042</dd></div><div><dt>Claim status</dt><dd>Awaiting photo</dd></div></dl>
+       <p class="sandbox-answer">The switch is within the coverage period. Review the photo before promising a replacement.</p>
+       <p class="sandbox-note">Fictional example · App in development</p>
+    </div>
+  </div>
+   </div></section>
+   <section id="features"><div class="container">
+     <div class="section-head"><div class="al-kicker">Warranty operations for Shopify</div><h2>What support needs to know.</h2></div>
+     <div class="feature-grid"><article data-reveal><span aria-hidden="true">01</span><h3>Identify the purchase</h3><p>Keep the order reference and product together when registering an item.</p></article><article data-reveal><span aria-hidden="true">02</span><h3>Check the terms</h3><p>Review the coverage dates and covered issue before setting an expectation with the customer.</p></article><article data-reveal><span aria-hidden="true">03</span><h3>Follow the open claim</h3><p>Give support a status and a next step to communicate while the claim is under review.</p></article></div>
+   </div></section>
+   <section class="walkthrough" id="walkthrough"><div class="container">
+    <div class="section-head"><div class="al-kicker">Worked example</div>
+      <h2>Follow a table lamp from purchase to claim</h2>
+      <p class="section-copy">This fictional shop covers switch defects for 12 months. A customer reports a faulty switch on November 3, 2026. These example terms belong to the shop.</p>
+    </div>
+    <div class="demo" data-demo>
+      <div class="demo-controls" role="group" aria-label="Explore WarrantyTracker workflow">
+        <button type="button" data-step="0" aria-pressed="true" aria-controls="demo-panel-0"><span class="demo-number">01</span><span><strong>Register the purchase</strong><span>Which order and item does the warranty cover?</span></span></button>
+<button type="button" data-step="1" aria-pressed="false" aria-controls="demo-panel-1"><span class="demo-number">02</span><span><strong>Look up the coverage</strong><span>Does the reported fault fall within the example terms?</span></span></button>
+<button type="button" data-step="2" aria-pressed="false" aria-controls="demo-panel-2"><span class="demo-number">03</span><span><strong>Explain the claim status</strong><span>What can support tell the customer today?</span></span></button>
+      </div>
+      <div class="demo-panels"><figure id="demo-panel-0" class="demo-panel product-shot" data-panel="0">
+      <p class="step-copy"><strong>Register the purchase</strong> Which order and item does the warranty cover?</p>
+      <div class="concept-step"><h3>Registration · Order 1042</h3><p>One table lamp, purchased January 12, 2026. The registration ties that lamp to order 1042.</p><p><strong>What support can say</strong><br>“I found the table lamp registered to your January 12 order.”</p></div><figcaption>Illustrative example · App in development</figcaption>
+    </figure>
+<figure id="demo-panel-1" class="demo-panel" data-panel="1">
+      <p class="step-copy"><strong>Look up the coverage</strong> Does the reported fault fall within the example terms?</p>
+      <div class="concept-step"><h3>Coverage · Switch defects</h3><p>The example warranty runs January 12, 2026 through January 11, 2027. The November 3 switch report is within that period. The claim still needs review.</p><p><strong>What support can say</strong><br>“Your lamp is within its coverage period. We can review the reported switch fault.”</p></div><figcaption>Illustrative example · App in development</figcaption>
+    </figure>
+<figure id="demo-panel-2" class="demo-panel" data-panel="2">
+      <p class="step-copy"><strong>Explain the claim status</strong> What can support tell the customer today?</p>
+      <div class="concept-step"><h3>Claim · Awaiting photo</h3><p>Support has opened a claim against the registered lamp and requested a photo of the switch. A replacement decision is pending.</p><p><strong>What support can say</strong><br>“Your claim is open. Please send the switch photo so we can review it.”</p></div><figcaption>Illustrative example · App in development</figcaption>
+    </figure></div>
+    </div>
+
+    <p class="button-row"><a class="al-link" href="#notify">Notify me at launch</a></p>
+  </div></section>
+   <section id="notify" class="two-col signup-section"><div class="container">
+     <div class="section-head"><div class="al-kicker">In development</div>
+       <h2>One email at launch.</h2><p class="section-copy">We’ll let you know when WarrantyTracker is available on the Shopify App Store.</p>
+     </div><form class="release-signup" data-release-signup action="/api/release-signup" method="post" aria-labelledby="signup-heading">
+<h3 id="signup-heading">Get notified about WarrantyTracker</h3>
 <input type="hidden" name="app" value="warrantytracker"><input type="hidden" name="consent" value="launch-v1">
 <label for="signup-email">Email address</label><div class="signup-row"><input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required aria-describedby="signup-consent"><button class="btn btn-primary" type="submit">Notify me at launch</button></div>
 <div class="signup-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<p class="signup-consent" id="signup-consent">By clicking “Notify me at launch,” you agree to receive a launch email for WarrantyTracker. No newsletter. To cancel, email <a href="mailto:support@attahirlabs.com">support@attahirlabs.com</a>. <a href="/privacy.html#release-notifications">Privacy policy</a>.</p>
+<p class="signup-consent" id="signup-consent">By clicking “Notify me at launch,” you agree to receive a launch email for WarrantyTracker. No newsletter. To cancel, email <a href="mailto:support@attahirlabs.com">support@attahirlabs.com</a>. <a href="/privacy#release-notifications">Privacy policy</a>.</p>
 <p role="status" aria-live="polite" aria-atomic="true"></p>
 <noscript><p>Please enable JavaScript to sign up, or email <a href="mailto:support@attahirlabs.com">support@attahirlabs.com</a> to request a launch notification.</p></noscript>
-</form></div></section><section id="faq" class="route-band"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Questions</div><h2>Before the launch.</h2></div><div class="faq-list"><details><summary>Can I install WarrantyTracker today?</summary><p>The public Shopify App Store listing is in preparation. Leave your email above to hear when it is available.</p></details><details><summary>What will you email me?</summary><p>A launch notification for WarrantyTracker. This does not subscribe you to a newsletter. You can cancel by emailing support@attahirlabs.com.</p></details><details><summary>Are the features and plans final?</summary><p>The page describes the product direction. Review the released Shopify listing for available features, prices, and terms before installing.</p></details><details><summary>How can I reach the team?</summary><p>Email <a href="mailto:support@attahirlabs.com">support@attahirlabs.com</a> or visit our <a href="/contact.html">contact page</a>.</p></details></div></div></section></main>
-    <footer class="product-footer"><div class="footer-inner"><a class="product-brand" href="/apps/warrantytracker/"><img src="/assets/icons/warrantytracker-suite.svg" alt="" width="42" height="42"><span>WarrantyTracker<small>by Attahir Labs</small></span></a><ul class="footer-links"><li><a href="/">Attahir Labs</a></li><li><a href="/apps/">Apps</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html#release-notifications">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div><div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+</form>
+   </div></section>
+   <section id="faq" class="two-col"><div class="container"><div class="section-head">
+    <div class="al-kicker">Questions</div><h2>Before the launch.</h2></div>
+    <div class="faq-list">
+     <details><summary>Can I install WarrantyTracker today?</summary><p>The public listing is still in preparation. Follow the example above to see how a claim could work.</p></details>
+     <details><summary>What will you email me?</summary><p>You’ll get a launch notification for WarrantyTracker. You can cancel by emailing <a href="mailto:support@attahirlabs.com">support@attahirlabs.com</a>.</p></details>
+     <details><summary>Are the features and plans final?</summary><p>These examples show the product direction. Check the released listing for available features, prices and terms before installing.</p></details>
+     <details><summary>How can I reach the team?</summary><p>Visit <a href="/contact">Contact</a> for support and product questions.</p></details>
+    </div>
+   </div></section>
+ </main>
+    <footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy#release-notifications">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

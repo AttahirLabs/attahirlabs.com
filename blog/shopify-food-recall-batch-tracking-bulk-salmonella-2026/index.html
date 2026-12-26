@@ -1,248 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
-    <script src="/assets/analytics.js"></script>
-    <title>Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts | Attahir Labs</title>
-    <meta name="description" content="A Class I FDA recall involving a bulk banana smoothie ingredient shows why Shopify food merchants need lot-level batch tracking, supplier records, and fast recall workflows.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#041824">
+    <title>Tracing a bulk ingredient into finished products | Attahir Labs</title>
+    <meta name="description" content="Follow a bulk ingredient from supplier lot to finished food, including repacked units, production runs and the Shopify orders they reached.">
     <link rel="canonical" href="https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/">
-    <meta property="og:image" content="https://attahirlabs.com/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/hero.jpg">
-    <meta property="og:image:width" content="3840">
-    <meta property="og:image:height" content="2160">
-    <meta property="og:image:alt" content="Editorial photo of expiry and batch shelf for the article topic and merchant operations context.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/hero.jpg">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts",
-      "description": "A Class I FDA recall involving a bulk banana smoothie ingredient shows why Shopify food merchants need lot-level batch tracking, supplier records, and fast recall workflows.",
-      "datePublished": "2026-06-13",
-      "dateModified": "2026-06-13",
-      "author": {
-        "@type": "Organization",
-        "name": "Attahir Labs"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Attahir Labs"
-      },
-      "mainEntityOfPage": "https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/",
-      "image": "https://attahirlabs.com/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/hero.jpg"
-    }
-    </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the main Shopify lesson from this FDA recall?","acceptedAnswer":{"@type":"Answer","text":"The main lesson is that merchants need to track ingredient lots through finished products. SKU-level inventory alone does not answer which batches used a recalled ingredient."}},{"@type":"Question","name":"Is this recall about a Shopify product?","acceptedAnswer":{"@type":"Answer","text":"No. The FDA record describes a bulk banana smoothie product used in manufacturing, not a Shopify listing. The Shopify lesson is about upstream ingredient traceability and downstream batch response."}},{"@type":"Question","name":"What does Class I mean for merchant operations?","acceptedAnswer":{"@type":"Answer","text":"Class I should trigger the strictest internal workflow: stop sale where needed, quarantine affected stock, identify downstream products, preserve records, and document actions."}},{"@type":"Question","name":"Can Shopify inventory tracking replace batch tracking?","acceptedAnswer":{"@type":"Answer","text":"No. Shopify inventory tracking is useful for quantities and locations, but batch tracking connects supplier lots, internal production, finished SKUs, and orders."}},{"@type":"Question","name":"How often should merchants test recall readiness?","acceptedAnswer":{"@type":"Answer","text":"Quarterly is a reasonable baseline for food, beverage, supplement, cosmetic, or expiry-sensitive merchants. The test should start with one supplier lot and end with a list of affected products and orders."}},{"@type":"Question","name":"What records should be kept for each batch?","acceptedAnswer":{"@type":"Answer","text":"Keep supplier, lot code, receiving date, production date, ingredients used, finished SKU, variant, location, quantity, expiry date, and action history."}},{"@type":"Question","name":"Where does ShelfLife fit?","acceptedAnswer":{"@type":"Answer","text":"ShelfLife helps merchants keep expiry and batch records tied to operational inventory, so recalls, holds, and customer-impact checks can happen faster."}}]}</script>
-
-    <style>
-        :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#0f766e; --bg:#ffffff; }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
-        /* Shared article nav: keep all primary links visible and readable. */
-        .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .site-nav .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
-        .site-nav .nav-logo { color: #ffffff; font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
-        .site-nav .nav-logo span { color: #818cf8; }
-        .site-nav .nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; flex-wrap: nowrap; }
-        .site-nav .nav-links li { margin: 0; }
-        .site-nav .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
-        .site-nav .nav-links a:hover { color: #ffffff; text-decoration: none; }
-        @media (max-width: 768px) {
-            .site-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .site-nav .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .site-nav .nav-logo { flex: 0 0 auto; }
-            .site-nav .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; scrollbar-width: none; }
-            .site-nav .nav-links::-webkit-scrollbar { display: none; }
-            .site-nav .nav-links li { flex: 0 0 auto; }
-            .site-nav .nav-links a { display: block; font-size: 0.85rem; }
-        }
-        main { width: min(900px, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 4rem; }
-        article { width: min(760px, 100%); margin: 0 auto; }
-        h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; margin: 1.5rem 0 1rem; letter-spacing:-0.035em; }
-        h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height:1.2; margin: 2.5rem 0 0.9rem; }
-        h3 { font-size: 1.2rem; margin: 1.7rem 0 0.6rem; }
-        p, li { font-size: 1.05rem; }
-        a { color: var(--brand); }
-        .post-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-        .lead { font-size: 1.2rem; color: #334155; }
-        article img { display: block; max-width: 100%; height: auto; }
-        .post-figure { width: 100%; margin: 2rem 0; }
-        .post-figure img { width: 100%; border-radius: 18px; object-fit: cover; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12); }
-        .post-figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-        ul, ol { padding-left: 1.4rem; }
-        blockquote { border-left: 4px solid var(--brand); padding-left: 1rem; color:#334155; margin-left:0; }
-        table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.95rem; }
-        th, td { border:1px solid var(--line); padding:0.65rem; text-align:left; vertical-align:top; }
-        th { background:#f8fafc; }
-        .cta-box { position: relative; margin: 2.25rem 0; padding: 1.45rem; border: 1px solid #5eead4; border-top: 5px solid var(--brand); border-radius: 16px; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); box-shadow: 0 18px 45px rgba(15, 118, 110, 0.12); }
-        .cta-box strong { display: block; margin: 0.35rem 0 0.45rem; color: var(--ink); font-size: 1.22rem; line-height: 1.25; }
-        .cta-box p { margin-bottom: 0; }
-        .cta-box a[data-app-store-cta] { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 410px); margin-top: 1.1rem; padding: 0.9rem 1.08rem; border-radius: 11px; background: var(--brand); color: #ffffff; font-weight: 800; text-decoration: none; box-shadow: 0 12px 24px rgba(15, 118, 110, 0.22); }
-        .cta-box a[data-app-store-cta]:hover { background: #115e59; text-decoration: none; }
-        footer { border-top:1px solid var(--line); color:var(--muted); padding:2rem 1.5rem; text-align:center; }
-    
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-    </style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:title" content="Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts">
-    <meta property="og:description" content="A Class I FDA recall involving a bulk banana smoothie ingredient shows why Shopify food merchants need lot-level batch tracking, supplier records, and fast recall workflows.">
     <meta property="og:type" content="article">
+    <meta property="og:title" content="Tracing a bulk ingredient into finished products">
+    <meta property="og:description" content="Follow a bulk ingredient from supplier lot to finished food, including repacked units, production runs and the Shopify orders they reached.">
     <meta property="og:url" content="https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Labeled dry ingredients in bulk storage.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tracing a bulk ingredient into finished products">
+    <meta name="twitter:description" content="Follow a bulk ingredient from supplier lot to finished food, including repacked units, production runs and the Shopify orders they reached.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/read.webp">
+    <meta name="twitter:image:alt" content="Labeled dry ingredients in bulk storage.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"Tracing a bulk ingredient into finished products","item":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/"}]}</script>
+    <meta property="article:published_time" content="2026-06-13">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/#article","headline":"Tracing a bulk ingredient into finished products","description":"Follow a bulk ingredient from supplier lot to finished food, including repacked units, production runs and the Shopify orders they reached.","url":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/","mainEntityOfPage":"https://attahirlabs.com/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/","image":"https://attahirlabs.com/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/read.webp","datePublished":"2026-06-13","dateModified":"2026-12-26","articleSection":"Expiry & recalls","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
 <main id="main">
-<article class="post-content">
-<p class="post-meta">June 13, 2026</p>
-<h1 data-cinematic-reveal>Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts</h1>
-
-        <figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-            <picture>
-                <img src="/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/hero.jpg" width="3840" height="2160" alt="Editorial photo of expiry and batch shelf for the article topic and merchant operations context." fetchpriority="high" decoding="async">
-            </picture>
-            <figcaption>Concrete merchant operations problem shown through physical evidence, not abstract software UI.</figcaption>
-        </figure>
-
-<p>A new Class I FDA food recall is a sharp reminder that Shopify food and beverage merchants do not only need to track finished goods. They also need a way to trace supplier ingredients, lots, production batches, and customer-facing products when a problem starts upstream.</p>
-<p>The FDA enforcement record identifies an ongoing Class I recall for Honeyville, Inc. involving <code>(BULK) SPL-BEV Banana CWT (Banana Smoothie); Super Sack Tote Item# 355-0099</code>. The reason given is that the firm received and used a potentially Salmonella-contaminated ingredient to manufacture various products. The record lists lot <code>0325357B201</code>, 4,980 pounds, distribution to California and Utah consignees, a recall initiation date of April 21, 2026, and a report date of June 3, 2026: FDA openFDA enforcement record<sup class="citation"><a href="#ref-1">[1]</a></sup>.</p>
-<p>For a small merchant, the operational lesson is not that this exact bulk product will appear in a Shopify catalog. It probably will not. The lesson is that a recall can start with one supplier ingredient and still force decisions across many downstream SKUs.</p>
-<h2>Quick answer</h2>
-<p>When a recall starts with an ingredient, merchants need three records ready before the alert arrives: the supplier lot, every internal batch that used it, and every saleable product connected to those batches. The FDA says openFDA food enforcement reports come from the FDA Recall Enterprise System and are updated weekly after recalls are classified: openFDA food enforcement overview<sup class="citation"><a href="#ref-2">[2]</a></sup>. FDA recall resources also explain that recalls remove or correct products that may be defective or potentially harmful: FDA recalls, market withdrawals, and safety alerts<sup class="citation"><a href="#ref-3">[3]</a></sup>.</p>
-<p>For Shopify merchants selling food, beverages, supplements, cosmetics, or any product where lot-level safety matters, that means generic product inventory is not enough. You need batch tracking that can answer: which lots are affected, where the stock is, who received it, and what needs to be held, removed, refunded, or messaged.</p>
-<p>ShelfLife is built around that operating problem: expiry dates, batch records, supplier-linked lots, and recall-ready product histories.</p>
-<h2>What happened in the FDA record</h2>
-<p>The FDA enforcement record describes an ongoing Class I recall tied to a bulk banana smoothie product. The item is not a consumer-facing Shopify product page. It is a bulk ingredient/product line used in production. The recall reason says the firm received and used a potentially contaminated Salmonella ingredient to manufacture various products: FDA openFDA enforcement record<sup class="citation"><a href="#ref-1">[1]</a></sup>.</p>
-<p>That is exactly why batch tracking matters. A merchant may know that Product A is in inventory. They may even know how many units are left. But during an ingredient-driven recall, the more important questions are different:</p>
-<ul>
-<li>Which supplier lot entered the building?</li>
-<li>Which internal production batches used it?</li>
-<li>Which finished SKUs contain those batches?</li>
-<li>Which units are still on hand, in transit, or already sold?</li>
-<li>Which customers, wholesale accounts, or fulfillment locations need action?</li>
-</ul>
-<p>If those answers live in email, spreadsheets, supplier invoices, and memory, response time slows down. In food safety, slow response is the risk.</p>
-<h2>Why Class I changes the operating standard</h2>
-<p>FDA recall classifications matter because they reflect health risk. FDA's recall resources explain that recalls remove or correct products that may be defective or potentially harmful, and FDA oversees recall strategy, classification, and adequacy once a recall is classified: FDA recalls, market withdrawals, and safety alerts<sup class="citation"><a href="#ref-3">[3]</a></sup>. The Honeyville record is marked Class I, the highest FDA recall classification: FDA openFDA enforcement record<sup class="citation"><a href="#ref-1">[1]</a></sup>.</p>
-<p>For merchants, Class I should trigger the strictest workflow:</p>
-<ul>
-<li>Stop sale on potentially affected products.</li>
-<li>Quarantine affected and possibly affected stock.</li>
-<li>Preserve supplier, lot, and receiving records.</li>
-<li>Identify downstream products and orders.</li>
-<li>Prepare customer, wholesale, or fulfillment notifications where appropriate.</li>
-<li>Document every action and timestamp.</li>
-</ul>
-<p>This is not about overreacting to every supplier email. It is about having a repeatable playbook when the facts are serious.</p>
-<h2>Ingredient recalls are harder than finished-product recalls</h2>
-<p>Finished-product recalls are painful, but they are conceptually simple: find the product, match the lot, pull the units, contact affected buyers. Ingredient recalls are messier because one contaminated input can appear across multiple finished products.</p>
-<p>A banana smoothie ingredient can become smoothie bases, beverage mixes, private-label products, or components inside another production process. A spice blend can affect sauces, prepared meals, snacks, or meal kits. A nut ingredient can affect cookies, bars, toppings, and bulk bins. The problem spreads through the bill of materials.</p>
-<p>That creates a traceability gap for Shopify merchants. Standard inventory records can tell a merchant how much product is available, but they do not automatically tell the merchant which supplier lot went into which finished product batch. That extra relationship has to be captured somewhere.</p>
-<p>For food and beverage merchants, that somewhere should not be an inbox search.</p>
-<h2>The batch-tracking workflow merchants need</h2>
-<p>A practical recall-ready workflow has five layers.</p>
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+        <h1>Tracing a bulk ingredient into finished products</h1>
+        <p class="al-lead" id="quick-answer">A supplier lot can feed several production runs. Use the bulk banana smoothie case to trace an ingredient through repacking and match each finished lot to the orders it reached.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-06-13">June 13, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/read.webp" srcset="/assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/thumb.webp 640w, /assets/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Labeled dry ingredients in bulk storage." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#the-source-record">The source record</a></li>
+<li><a href="#follow-one-tote-through-two-production-runs">Follow one tote through two production runs</a></li>
+<li><a href="#trace-the-finished-units-separately">Trace the finished units separately</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="the-source-record">The source record</h2>
+<p>FDA record <a href="https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0849-2026%22">H-0849-2026</a> describes Honeyville’s bulk SPL-BEV Banana CWT smoothie product and a potentially contaminated ingredient. A merchant who buys a bulk ingredient may sell several products under entirely different names.</p>
+<div class="callout">
+<p><strong>Historical case.</strong> Use the <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts">latest official notice</a> and supplier instructions for any real incident. The practice records below are fictional. They cannot identify affected goods or authorize a sale.</p></div>
+<h2 id="follow-one-tote-through-two-production-runs">Follow one tote through two production runs</h2>
+<p>In this drill, receiving logs a 100 kg tote under supplier lot B-14. The kitchen uses 35 kg in Monday’s run and 40 kg in Wednesday’s run. Two kilograms are documented as waste. Staff find 23 kg in storage. That reconciles the input. It says nothing yet about the finished units.</p>
+<div class="table-scroll" role="region" aria-label="Follow one tote through two production runs table" tabindex="0">
 <table>
-<thead><tr><th>Layer</th><th>What to record</th><th>Why it matters</th></tr></thead>
+<thead>
+<tr><th scope="col">Input</th><th scope="col">Production record</th><th scope="col">Where to look next</th></tr></thead>
 <tbody>
-<tr><td>Supplier lot</td><td>Supplier, lot code, certificate of analysis if available, received date, and quantity</td><td>Identifies the upstream source when a recall begins</td></tr>
-<tr><td>Internal batch</td><td>Production date, ingredients used, staff and process notes, and quantity produced</td><td>Connects supplier input to finished goods</td></tr>
-<tr><td>Finished SKU</td><td>Shopify product, variant, batch, expiry date, and location</td><td>Shows which saleable units may be affected</td></tr>
-<tr><td>Order and customer</td><td>Order IDs, fulfillment dates, wholesale accounts, and destinations</td><td>Supports targeted notices instead of broad panic</td></tr>
-<tr><td>Action log</td><td>Hold, release, disposal, refund, notification, timestamp, and owner</td><td>Creates a defensible record of response</td></tr>
-</tbody>
+<tr><td>35 kg from B-14</td><td>Run A, 350 small pouches</td><td>Individual pouches and sampler packs</td></tr>
+<tr><td>40 kg from B-14</td><td>Run B, 200 large pouches</td><td>Wholesale cases and subscription orders</td></tr>
+<tr><td>23 kg remaining</td><td>Storage bin and hold record</td><td>Physical count and access restrictions</td></tr>
+<tr><td>2 kg waste</td><td>Signed waste log</td><td>Verify date and disposition</td></tr></tbody>
 </table>
-<p>The FDA's Food Traceability Rule under FSMA is not a universal rule for every product, but it is a useful reference point for how regulators think about key data elements and traceability events in higher-risk foods: FDA FSMA food traceability rule<sup class="citation"><a href="#ref-4">[4]</a></sup>. Even when a merchant is outside the exact covered-food list, the operating logic is still useful.</p>
-<h2>How to handle the first hour after a recall alert</h2>
-<p>The first hour should be boring because the process is already known. Do not start by rewriting policy. Start by preserving facts and stopping spread.</p>
-<ol>
-<li>Save the source notice or enforcement record.</li>
-<li>Search supplier lots, ingredient names, lot codes, and received dates.</li>
-<li>Put affected lots and possibly affected finished products on hold.</li>
-<li>Pause listings or variants only when the product/batch match is plausible.</li>
-<li>Pull inventory by location.</li>
-<li>Export affected orders.</li>
-<li>Assign one person to customer/vendor communication and one person to evidence collection.</li>
-<li>Record every action.</li>
-</ol>
-<p>FDA recall resources emphasize that recall information is specific to the affected product, firm, lot, and recall classification: FDA recalls, market withdrawals, and safety alerts<sup class="citation"><a href="#ref-3">[3]</a></sup>. Merchants should use the same discipline internally. Do not guess that every related SKU is affected, but do not keep selling while the batch relationship is unclear.</p>
-<h2>Where Shopify merchants usually break down</h2>
-<p>The breakdown is usually not the big product. It is the connector between records.</p>
-<p>A merchant can find the supplier invoice. Another person can find the purchase order. Someone else can find the Shopify SKU. But nobody can quickly prove whether lot <code>0325357B201</code> was used in Batch B, which became Product C, which shipped to Orders D through H.</p>
-<p>That is the gap ShelfLife is meant to close. For expiry-driven merchants, batch records often start as a date-control problem. The same records become recall infrastructure when the issue is contamination, allergens, mislabeling, or ingredient substitution.</p>
-<p>The useful question is simple: if a supplier calls at 4:45 p.m. on a Friday, can you find every affected Shopify order before dinner?</p>
-<h2>A simple merchant checklist</h2>
-<p>Use this checklist before the next recall, not after it.</p>
-<ul>
-<li>Require supplier lot numbers on receiving records.</li>
-<li>Record internal batch IDs whenever ingredients are transformed, repacked, bundled, or relabeled.</li>
-<li>Attach expiry dates and lot IDs to finished inventory.</li>
-<li>Keep separate fields for supplier lot and internal batch.</li>
-<li>Map batches to Shopify products and variants.</li>
-<li>Keep a hold/release status for each batch.</li>
-<li>Export affected orders by batch, not just by SKU.</li>
-<li>Test the workflow quarterly with one mock recall.</li>
-</ul>
-<p>The FDA enforcement record in this case lists a specific lot, quantity, distribution pattern, initiation date, and report date: FDA openFDA enforcement record<sup class="citation"><a href="#ref-1">[1]</a></sup>. If a merchant cannot map those fields to internal records, the recall response depends on manual investigation.</p>
-<h2>Why this matters even when stock is on hold</h2>
-<p>The FDA record says the recalled quantity was on hold at a customer location: FDA openFDA enforcement record<sup class="citation"><a href="#ref-1">[1]</a></sup>. That detail is reassuring for this specific record, but it does not remove the broader lesson. Holds only work when the right inventory is identified early.</p>
-<p>For Shopify merchants, the equivalent is a location-level hold, a batch-level hold, or a product-level sales pause. If a batch is still in receiving, the response is easy. If it is already in finished goods, the response is harder. If it has shipped, the response becomes customer-facing.</p>
-<p>The sooner a merchant can narrow the affected batch, the fewer customers and products need to be disturbed.</p>
-<h2>What to put in ShelfLife</h2>
-<p>For a product category with recall risk, ShelfLife should become the place where operational facts live:</p>
-<ul>
-<li>supplier and receiving date;</li>
-<li>supplier lot and internal batch;</li>
-<li>product, variant, and location;</li>
-<li>expiry or best-by date;</li>
-<li>quantity produced, received, sold, held, or disposed;</li>
-<li>hold/release status;</li>
-<li>recall notes and source links;</li>
-<li>order/customer export references.</li>
-</ul>
-<p>That turns a recall from a search project into a response workflow.</p>
-<h2>FAQ</h2>
-<h3>What is the main Shopify lesson from this FDA recall?</h3>
-<p>The main lesson is that merchants need to track ingredient lots through finished products. SKU-level inventory alone does not answer which batches used a recalled ingredient.</p>
-<h3>Is this recall about a Shopify product?</h3>
-<p>No. The FDA record describes a bulk banana smoothie product used in manufacturing, not a Shopify listing. The Shopify lesson is about upstream ingredient traceability and downstream batch response.</p>
-<h3>What does Class I mean for merchant operations?</h3>
-<p>Class I should trigger the strictest internal workflow: stop sale where needed, quarantine affected stock, identify downstream products, preserve records, and document actions.</p>
-<h3>Can Shopify inventory tracking replace batch tracking?</h3>
-<p>No. Shopify inventory tracking is useful for quantities and locations, but batch tracking connects supplier lots, internal production, finished SKUs, and orders.</p>
-<h3>How often should merchants test recall readiness?</h3>
-<p>Quarterly is a reasonable baseline for food, beverage, supplement, cosmetic, or expiry-sensitive merchants. The test should start with one supplier lot and end with a list of affected products and orders.</p>
-<h3>What records should be kept for each batch?</h3>
-<p>Keep supplier, lot code, receiving date, production date, ingredients used, finished SKU, variant, location, quantity, expiry date, and action history.</p>
-<h3>Where does ShelfLife fit?</h3>
-<p>ShelfLife helps merchants keep expiry and batch records tied to operational inventory, so recalls, holds, and customer-impact checks can happen faster.</p>
-<h2>Disclaimer</h2>
-<p>This article is general operational information for ecommerce merchants. It is not legal, food safety, medical, regulatory, or recall-management advice. Always verify product-specific recall facts with FDA, your supplier, qualified counsel, and appropriate food-safety professionals before making customer, disposal, refund, or compliance decisions.</p>
-<section class="related-reading" aria-label="Related guide"><h2>Related guide</h2><p><a href="/blog/how-to-handle-product-recalls-on-shopify/">Use the Shopify product recall checklist</a> — Follow the practical steps for finding affected orders and recording a recall response.</p></section>
-<aside class="blog-app-cta" data-app-cta="shelflife">
-<p class="blog-cta-eyebrow">For dated and batch-sensitive inventory</p>
-<h2>Keep batches, expiry dates, and recall records connected</h2>
-<p>ShelfLife is free to use with unlimited batches and lots, expiry tracking, FEFO picking guidance, CSV import/export, opt-in email alerts, and supplier and traceability reports. It does not decide whether a product is legally recallable or replace official notices, food-safety procedures, or qualified advice.</p>
-<a data-app-store-cta href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install ShelfLife</a>
+</div>
+<h2 id="trace-the-finished-units-separately">Trace the finished units separately</h2>
+<p>Search the two production codes in packing and shipment records. Include any rework carried into another batch. Count packaged units in their own units of measure. Don’t add pouches to kilograms. Keep any unlinked run or undocumented transfer in the unresolved list.</p>
+<p><a href="/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/">Follow a seasoning lot through a recipe.</a> <a href="/blog/how-to-handle-product-recalls-on-shopify/">Review the full response procedure.</a></p>
+      <!-- /guide-body -->
+      <aside class="blog-app-cta" data-app-cta="shelflife" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow"><img src="/assets/icons/shelflife-suite.png" srcset="/assets/icons/shelflife-144.webp 1x" width="44" height="44" alt="" loading="lazy">ShelfLife for Shopify</p>
+<h2 id="next-action">Which lot should ship first?</h2>
+<p>Keep the lot code, supplier and expiry date together. Use picking guidance and set expiry alerts for the stock you need to check. Follow official instructions for safety and recall decisions.</p>
+<a data-app-store-cta href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install ShelfLife<span aria-hidden="true"></span></a>
 </aside>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://api.fda.gov/food/enforcement.json?search=product_description:%22SPL-BEV%20Banana%20CWT%22" rel="noopener" target="_blank">FDA openFDA enforcement record</a></li><li id="ref-2"><a href="https://open.fda.gov/apis/food/enforcement/" rel="noopener" target="_blank">openFDA food enforcement overview</a></li><li id="ref-3"><a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts" rel="noopener" target="_blank">FDA recalls, market withdrawals, and safety alerts</a></li><li id="ref-4"><a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods" rel="noopener" target="_blank">FDA FSMA food traceability rule</a></li></ol></section></article>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li><a href="https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0849-2026%22">FDA · Enforcement record H-0849-2026 (data file)</a></li>
+<li id="ref-2"><a href="https://open.fda.gov/apis/food/enforcement/">openFDA food enforcement overview</a></li>
+<li id="ref-3"><a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts">FDA · Current recalls and safety alerts</a></li>
+<li id="ref-4"><a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods">FDA FSMA food traceability rule</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h3>How to trace a seasoning lot through a recipe</h3>
+
+    <div class="tile-end"><span>Case study</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/product-batch-tracking-and-fefo-for-shopify/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/product-batch-tracking-and-fefo-for-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">3 min read</span></div>
+    <h3>Product batch tracking and FEFO for Shopify</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
 </main>
-<footer>© 2026 Attahir Labs. Informational content only; verify duties with official sources.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

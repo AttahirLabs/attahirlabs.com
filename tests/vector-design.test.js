@@ -7,9 +7,9 @@ const products=['stockclearance','tariffshield','shelflife','accessshield','stor
 for(const slug of products){
  const html=fs.readFileSync(`apps/${slug}/index.html`,'utf8');
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
- assert.ok(html.includes('class="product-brand"'));
+ assert.ok(html.includes('class="al-brand"') && html.includes('id="site-menu"') && html.includes('data-view="product"'));
  assert.ok(html.includes('data-demo'));
- const expectedSteps = ['storechronicle', 'tariffshield'].includes(slug) ? 2 : 3;
+ const expectedSteps = {stockclearance: 3, shelflife: 4, storechronicle: 2, tariffshield: 2, accessshield: 3, warrantytracker: 3}[slug];
  const stepButtons = [...html.matchAll(/data-step="(\d+)"[^>]*aria-controls="([^"]+)"/g)];
  assert.equal(stepButtons.length, expectedSteps, `${slug}: expected workflow steps`);
  stepButtons.forEach(([, step, panel], index) => {
@@ -21,7 +21,7 @@ for(const slug of products){
  assert.equal(new Set(ids).size,ids.length,`${slug}: duplicate IDs`);
  for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),`${slug}: missing anchor ${m[1]}`);
  for(const m of html.matchAll(/(?:src|href)="(\/assets\/[^"?]+)(?:\?[^"]*)?"/g))assert.ok(fs.existsSync('.'+m[1]),`${slug}: missing asset ${m[1]}`);
- assert.ok(html.indexOf('/assets/vector.css')>html.indexOf('/apps/product-pages.css'),'theme overrides load last');
+ assert.ok(html.indexOf('/assets/district/product.css')>html.indexOf('/assets/district/site.css')&&html.includes('/assets/district/site.css'),'theme overrides load last');
 }
 for (const [slug, cta, evidence] of [
  ['accessshield', 'Get notified when AccessShield launches', ['&lt;label for=&quot;contact-email&quot;&gt;', 'screen reader']],
@@ -39,4 +39,4 @@ for(const text of ['App measurement:', 'off by default', 'independent deletion l
 const content=fs.readFileSync('data/storechronicle-details.inc','utf8');
 for(const text of ['not a whole-store backup','up to 120 days','Free includes all available supported features','no automatic age-based expiry while installed'])assert.ok(content.includes(text));
 assert.doesNotMatch(content,/\b(?:Standard|Pro)\b|seven-day read-only|\$9|\$19/);
-console.log('Vector pages: generator consistency, distinct product navigation, asset and anchor integrity, newer live disclosures preserved');
+console.log('District product pages: generator consistency, distinct product navigation, asset and anchor integrity, newer live disclosures preserved');

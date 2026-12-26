@@ -41,8 +41,8 @@ const publicApps = publicCatalog.products.map(app => ({
 assert.ok(organization, 'homepage should expose parseable Organization JSON-LD');
 assert.deepEqual(
   [...organization.sameAs].sort(),
-  publicApps.map((app) => app.url).sort(),
-  'Organization sameAs should expose the exact order-independent set of public app URLs'
+  ['https://apps.shopify.com/partners/attahir-labs'],
+  'Organization sameAs should point to the developer profile. Product listings belong to makesOffer'
 );
 assert.deepEqual(
   organization.makesOffer.map((offer) => ({
@@ -94,12 +94,12 @@ for (const [url, expected] of Object.entries({
 
 assert.ok(elementsWithAttribute(homepage, 'data-app').some(entry => entry.value === 'shelflife'), 'homepage should retain ShelfLife in the public app showcase');
 assert.ok(
-  ['StockClearance', 'ShelfLife'].every(name => homepage.includes(`Install ${name}`)) && homepage.includes('aria-label="View on Shopify: TariffShield"'),
-  'homepage public-app proof should name ShelfLife'
+  ['StockClearance', 'ShelfLife', 'TariffShield', 'StoreChronicle'].every(name => homepage.includes(`Install ${name}`)),
+  'each listed app should have an explicit install link'
 );
 assert.match(
   appsHub,
-  /<a class="workflow-row" href="\/apps\/shelflife\/" aria-label="Open ShelfLife app page"><span>Track expiry and recalls<\/span><span class="status status-live">ShelfLife<\/span><\/a>/,
+  /<a class="workflow-row" href="\/apps\/shelflife\/"><span>Track expiry dates<\/span><span class="status status-live">ShelfLife<\/span><\/a>/,
   'apps hub router should label ShelfLife as live while keeping app-page navigation'
 );
 

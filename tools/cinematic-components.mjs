@@ -1,62 +1,217 @@
-// Progressive presentation only: application logic, copy and form contracts stay in their owners.
-import {applyCTAContract} from './cta-components.mjs';
-const VERSION = '20261029-actions';
-const TYPOGRAPHY_VERSION = '20261029-type';
-const poster = kind => `/assets/cinema/${kind === 'warehouse' ? 'warehouse' : kind === 'retail' ? 'retail' : 'district'}-poster.webp`;
-const video = kind => `/assets/cinema/${kind === 'warehouse' ? 'warehouse' : kind === 'retail' ? 'retail' : 'district'}-loop.mp4`;
-const media = kind => `<img class="cinema-scene-poster" data-cinema-poster src="${poster(kind)}" alt="" width="1280" height="720" decoding="async"><video class="cinema-scene-video" data-cinema-video data-src="${video(kind)}" poster="${poster(kind)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`;
-const credits = `<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div>`;
-
-function attr(tag, name, value = '') {
-  return new RegExp(`\\s${name}(?:\\s|=|>)`).test(tag) ? tag : tag.replace(/>$/, ` ${name}${value ? `="${value}"` : ''}>`);
+// Shared, static site shell. Only the home page needs the camera runtime.
+import { applyCTAContract } from './cta-components.mjs';
+import fs from 'node:fs';
+import { searchMetadata } from './search-metadata.mjs';
+const version = '20261226';
+const { products, unlistedApps } = JSON.parse(
+  fs.readFileSync(new URL('../data/public-apps.json', import.meta.url)),
+);
+const pages = [
+  ['Apps', '/apps/'],
+  ['Web design', '/web-design/'],
+  ['Free tools', '/tools/'],
+  ['Guides', '/blog/'],
+];
+const tasks = {
+  stockclearance: 'Clear slow sellers',
+  shelflife: 'Track expiry dates',
+  tariffshield: 'Check import margins',
+  storechronicle: 'Trace store changes',
+  accessshield: 'Accessibility · Coming soon',
+  warrantytracker: 'Warranties · Coming soon',
+};
+const calculators = [
+  ['Inventory calculator', '/apps/stockclearance/#calculator', 'Check the cost of slow sellers'],
+  ['Shipping calculator', '/shipping/', 'Compare parcel costs'],
+  ['Duty checklist', '/duty/', 'U.S. quartz · Estimates paused'],
+  ['Accessibility checker', '/tools/access-checker/', 'Scan a storefront page'],
+];
+const brand =
+  '<a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>';
+const appMenu = [...products, ...unlistedApps].map((p) => [
+  p.name,
+  p.path || `/apps/${p.slug}/`,
+  tasks[p.slug || p.path.split('/')[2]],
+]);
+const submenu = (entries, key) =>
+  `<button class="al-disclosure" type="button" aria-expanded="false" aria-controls="${key}-links" aria-label="Show ${key} links" hidden></button><div class="${key}-dropdown" id="${key}-links">${entries.map(([label, href, hint]) => `<a href="${href}"><strong>${label}</strong><span>${hint}</span></a>`).join('')}</div>`;
+function header(relative) {
+  const home = relative === 'index.html';
+  const service = relative === 'web-design/start/index.html';
+  const links = pages
+    .map(([label, href]) => {
+      const key = href.split('/')[1];
+      const current =
+        relative === key + '/index.html'
+          ? ' aria-current="page"'
+          : relative.startsWith(key + '/')
+            ? ' data-section="active"'
+            : '';
+      const more = home
+        ? ''
+        : key === 'apps'
+          ? submenu(appMenu, key)
+          : key === 'tools'
+            ? submenu(calculators, key)
+            : '';
+      return `<div class="nav-item-${key}"><a href="${href}"${current}>${label}</a>${more}</div>`;
+    })
+    .join('');
+  const action = service
+    ? '<a class="al-project" href="/contact">Contact</a>'
+    : '<a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a>';
+  return `<header class="al-header"${home ? ' id="top"' : ''}>
+  <div class="al-width">${brand}
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation">${links}${action}</nav>
+  </div>
+</header>`;
 }
-
+function footer(relative) {
+  const product = relative.match(/^apps\/([^/]+)\/index\.html$/)?.[1];
+  const privacy = product
+    ? '#' + (products.some((p) => p.slug === product) ? product : 'release-notifications')
+    : '';
+  return `<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature">${brand}<p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy${privacy}">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>`;
+}
 export function cinematicRoute(relative) {
   if (/^apps\/[^/]+\/index\.html$/.test(relative)) return 'product';
-  return ({'apps/index.html':'apps','tools/index.html':'tools','web-design/index.html':'services','blog/index.html':'journal','contact.html':'contact','privacy.html':'legal','terms.html':'legal','analytics-preferences/index.html':'preferences','duty/index.html':'duty','duty/rates/index.html':'rates','shipping/index.html':'shipping','tools/access-checker/index.html':'access-checker'})[relative] || (relative.startsWith('blog/') ? 'article' : 'utility');
+  if (relative.startsWith('apps/') && relative !== 'apps/index.html') return 'watch';
+  return (
+    {
+      'index.html': 'home',
+      'apps/index.html': 'apps',
+      'tools/index.html': 'tools',
+      'web-design/index.html': 'services',
+      'web-design/start/index.html': 'inquiry',
+      'blog/index.html': 'journal',
+      'contact.html': 'contact',
+      'privacy.html': 'legal',
+      'terms.html': 'legal',
+      'analytics-preferences/index.html': 'preferences',
+      'duty/index.html': 'duty',
+      'duty/rates/index.html': 'rates',
+      'shipping/index.html': 'shipping',
+      'tools/access-checker/index.html': 'access-checker',
+      '404.html': 'missing',
+    }[relative] || (relative.startsWith('blog/') ? 'article' : 'utility')
+  );
 }
-
-export function applyCinematic(html, relative) {
-  html = applyCTAContract(html, relative);
-  if (relative === 'web-design/start/index.html') return html;
-  if (relative === 'index.html' || /^(?:prototypes|releases|review|_site)\//.test(relative) || !html.includes('</head>') || !/<nav\b/.test(html)) return html;
+const styles = {
+  home: ['district/tour', 'district/home'],
+  article: ['district/reading', 'district/article'],
+  journal: ['district/reading', 'district/journal'],
+  legal: ['district/utility'],
+  preferences: ['district/utility'],
+  contact: ['district/utility'],
+  missing: ['district/utility'],
+  'access-checker': ['district/utility'],
+  services: ['district/services'],
+  inquiry: ['district/services'],
+  apps: ['district/directory'],
+  tools: ['district/directory'],
+  product: ['district/product'],
+  shipping: ['district/calculators'],
+  duty: ['district/calculators'],
+  rates: ['district/calculators'],
+  watch: ['district/watch'],
+};
+function resources(route, withSheet) {
+  const css = (name) => `<link rel="stylesheet" href="/assets/${name}.css?v=${version}">`;
+  const js = (name) =>
+    `<script defer${name === 'district/site' && ['journal', 'article', 'product', 'home', 'apps'].includes(route) ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${version}"></script>`;
+  return [
+    '<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">',
+    css('district/site'),
+    ...(styles[route] || []).map(css),
+    js('district/site'),
+    ...(withSheet ? [css('district/worksheet'), js('district/worksheet')] : []),
+    ...(['home', 'journal', 'product', 'services'].includes(route) ? [js('district/' + route)] : []),
+  ].join('\n');
+}
+export function applyCinematic(source, relative) {
+  if (!source.includes('</head>') || (relative.startsWith('blog/') && /http-equiv=["']refresh/i.test(source)))
+    return source;
   const route = cinematicRoute(relative);
-  html = html.replaceAll('/assets/cinema/district.webp', '/assets/cinema/district-poster.webp').replaceAll('/assets/cinema/stockclearance.webp', '/assets/cinema/warehouse-poster.webp').replaceAll('/assets/cinema/shelflife.webp', '/assets/cinema/retail-poster.webp');
-  html = html.replace(/<body([^>]*)>/, (_, attrs) => `<body${attrs.replace(/ data-cinematic-(?:site|route)(?:="[^"]*")?/g, '')} data-cinematic-site data-cinematic-route="${route}">`);
-  html = html.replace(/<link[^>]*href="\/assets\/cinematic-site\.css[^>]*>\s*/g, '').replace(/<link[^>]*href="\/assets\/cinema\/motion\.css[^>]*>\s*/g, '').replace(/<script[^>]*src="\/assets\/cinema\/motion\.js[^>]*><\/script>\s*/g, '');
-  html = html.replace('</head>', `<link rel="stylesheet" href="/assets/cinema/motion.css?v=${VERSION}">\n<link rel="stylesheet" href="/assets/cinematic-site.css?v=${TYPOGRAPHY_VERSION}">\n<script defer src="/assets/cinema/motion.js?v=${VERSION}"></script>\n</head>`);
-
-  // Real HTML interfaces sit over a moving illustrative miniature stage.
-  if (route === 'product') {
-    const slug = relative.split('/')[1];
-    const kind = slug === 'stockclearance' ? 'warehouse' : slug === 'shelflife' ? 'retail' : 'district';
-    html = html.replace(/<div class="product-stage"([^>]*)>/, (_, attrs) => `<div class="product-stage"${attrs.includes('data-cinematic-depth') ? attrs : `${attrs} data-cinematic-depth`}>`);
-    html = html.replace(/<img class="stage-backdrop"[^>]*>/, `<div class="cinema-product-scene" data-cinema-stage data-cinematic-depth>${media(kind)}</div>`);
-    html = html.replace(/<div class="stage-interface"([^>]*)>/, (_, attrs) => attr(`<div class="stage-interface"${attrs}>`, 'data-cinematic-depth'));
+  let html = applyCTAContract(source, relative);
+  // Remove the retired theme layers and the last generated resource list.
+  html = html
+    .replace(
+      /<link\b[^>]*href="\/(?:apps\/(?:apps|footer-logo|product-pages|shelflife\/shelflife)|site-nav|assets\/(?:district\/[a-z-]+|vector|studio|cinematic-site|cinema\/motion|navy-district\/style))\.css[^"]*"[^>]*>\s*/g,
+      '',
+    )
+    .replace(
+      /<script\b[^>]*src="\/assets\/(?:vector|cinema\/motion|navy-district\/scene|district\/(?:site|product|journal|home|services|worksheet))\.js[^"]*"[^>]*><\/script>\s*/g,
+      '',
+    )
+    .replace(/<link rel="preload" href="\/assets\/fonts\/manrope-latin\.woff2"[^>]*>\s*/g, '')
+    .replace(/<meta http-equiv="X-Content-Type-Options"[^>]*>\s*/gi, '')
+    .replace(/\s*<\/head>/, `\n${resources(route, html.includes('data-sheet='))}\n</head>`)
+    .replace(
+      /<body([^>]*)>/,
+      (_, attrs) =>
+        `<body${attrs.replace(/ data-(?:cinematic-site|cinematic-route|view|motion)(?:="[^"]*")?/g, '')} data-view="${route}">`,
+    )
+    .replace(/ data-cinematic-(?:depth|reveal)(?:="[^"]*")?/g, '')
+    .replace(/<aside class="cinema-footer-controls"[^>]*>[\s\S]*?<\/aside>/g, '');
+  // Opt in at the start of the document. A stylesheet arriving after first paint
+  // can cancel a cross-document animation, including a quick back navigation.
+  const motion =
+    '<style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>';
+  html = html
+    .replace(/<style data-navigation-motion>[^<]*<\/style>\s*/g, '')
+    .replace(/<head>\s*/, '<head>\n    ' + motion + '\n    ');
+  // Keep optional measurement after the navigation script. Deferred scripts run
+  // in source order, so a low-priority download before it would gate the first paint.
+  const optional = '<script src="/assets/analytics.js" defer fetchpriority="low"></script>';
+  if (html.includes(optional)) {
+    html = html
+      .replace(
+        /^[ \t]*<script src="\/assets\/analytics\.js" defer fetchpriority="low"><\/script>[ \t]*\n?/m,
+        '',
+      )
+      .replace(
+        /(<script defer blocking="render" src="\/assets\/district\/site\.js[^"]*"><\/script>)/,
+        '$1\n    ' + optional,
+      );
   }
-  if ((route === 'apps' || route === 'tools') && !html.includes('class="cinema-hub-stage"')) {
-    html = html.replace(/<aside class="product-shot"([^>]*)>[\s\S]*?<\/aside>/, aside => `<div class="cinema-hub-stage" data-cinema-stage data-cinematic-depth>${media(route === 'tools' ? 'warehouse' : 'district')}${aside}</div>`);
-  }
-  if (route === 'services') {
-    html = html.replace(/<(?:figure|div) class="(?:studio-storefront|studio-desktop|studio-phone)"[^>]*>/g, tag => attr(tag, 'data-cinematic-depth'));
-  }
-  if (route === 'contact' && !/<main\b/.test(html)) {
-    html = html.replace(/(<\/nav>\s*)(<div class="container">[\s\S]*?)(\s*<footer\b)/, '$1<main id="main" class="cinema-contact">$2</main>$3');
-  }
-  // Decorative scenes remain still when there is no visible playback control.
-  html = html.replace(/<(?:div|figure) class="cinema-(?:product-scene|hub-stage)"[^>]*>/g, tag => attr(attr(tag, 'data-cinema-stage'), 'data-cinema-static'));
-  if (!/<(?:main|article)\b/.test(html) && !/\bid="main"/.test(html)) html = html.replace(/<div class="container"([^>]*)>/, '<div class="container"$1 id="main" role="main">');
-  if (!html.includes('class="skip-link"') && /<(?:main|article)\b[^>]*id="main"/.test(html)) html = html.replace(/(<body[^>]*>)/, '$1\n<a class="skip-link" href="#main">Skip to content</a>');
-
-  // Reveal groups leave long-form paragraphs, input controls and dynamic results stationary.
-  html = html.replace(/<(?:div|header|article|figure|li)\b[^>]*class="[^"]*"[^>]*>/g, tag => {
-    const classes = tag.match(/class="([^"]*)"/)?.[1].split(/\s+/) || [];
-    return classes.some(c => ['section-head','hero-copy','service-hero-copy','studio-journal-head','post-card','card','blog-hero-figure','service-inquiry'].includes(c)) && !/\b(?:aria-live|data-panel)=/.test(tag) ? attr(tag, 'data-cinematic-reveal') : tag;
-  });
-  html = html.replace(/(<h2\b[^>]*?) data-cinematic-reveal(?:="[^"]*")?/g, '$1');
-  html = html.replace(/<h1\b[^>]*>/g, tag => attr(tag, 'data-cinematic-reveal'));
-  html = html.replace(/<aside\b[^>]*class="cinema-footer-controls"[^>]*>[\s\S]*?<\/aside>\s*/g, '')
-    .replace(/<div\b[^>]*class="cinema-motion-control"[^>]*>[\s\S]*?<\/div>/g, '');
-  html = html.includes('</footer>') ? html.replace(/<\/footer>/, `${credits}</footer>`) : html.replace('</body>', `<aside class="cinema-footer-controls" aria-label="Scene attribution">${credits}</aside>\n</body>`);
-  return html;
+  const nav = header(relative);
+  if (html.includes('<header class="al-header"'))
+    html = html.replace(/<header class="al-header"[\s\S]*?<\/header>/, nav);
+  else if (route === 'watch' || route === 'inquiry' || route === 'home')
+    html = html.replace(/<header\b[\s\S]*?<\/header>/, nav);
+  else html = html.replace(/<nav\b[\s\S]*?<\/nav>/, nav);
+  const foot = footer(relative);
+  if (html.includes('</footer>')) html = html.replace(/<footer\b[\s\S]*?<\/footer>/, foot);
+  else html = html.replace('</body>', foot + '\n</body>');
+  if (!html.includes('class="skip-link"') && html.includes('id="main"'))
+    html = html.replace(/(<body[^>]*>)/, '$1\n<a class="skip-link" href="#main">Skip to content</a>');
+  html = html.replace(
+    /<img\b(?![^>]*\bsrcset=)([^>]*?)(src="\/assets\/icons\/(stockclearance|shelflife|tariffshield|storechronicle)-suite\.png")/g,
+    '<img$1$2 srcset="/assets/icons/$3-144.webp 1x"',
+  );
+  // Only the displayed preview is reduced. The anchor always preserves the full-size original.
+  html = html.replace(
+    /<img\b(?![^>]*\bsrcset=)([^>]*?)src="(\/assets\/apps\/[^"]+)\.(png|jpg)"/g,
+    (match, attrs, stem) => {
+      const small = stem + '-small.webp';
+      return fs.existsSync(new URL('..' + small, import.meta.url))
+        ? match + ' srcset="' + small + ' 1x"'
+        : match;
+    },
+  );
+  return searchMetadata(
+    html
+      .replace(/href="\/(terms|privacy|contact)\.html([#"?])/g, 'href="/$1$2')
+      .replace(/(<meta name="theme-color" content=")[^"]+/g, '$1#041824')
+      .replace(/[ \t]+$/gm, ''),
+    route,
+  );
 }

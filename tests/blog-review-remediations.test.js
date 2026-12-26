@@ -8,13 +8,15 @@ const ctaContract = JSON.parse(read('data/blog-cta-contract.json'));
 
 const amazon = read('blog/amazon-fba-landed-cost-guide/index.html');
 assert.doesNotMatch(amazon, /estimate tariff exposure, customs fees, and delivered import cost/i);
-assert.match(amazon, /supported U\.S\. scenario/i);
-assert.match(amazon, /does not calculate customs fees, freight, Amazon charges, or delivered import cost/i);
-
+const articleBody = s=>s.match(/<article\b[\s\S]*?<\/article>/)?.[0] || s;
+const noDutyPitch = s=>assert.doesNotMatch(articleBody(s),/href="\/(?:apps\/tariffshield|duty)\/|free duty calculator|apps\.shopify\.com\/tariffshield/i);
+noDutyPitch(amazon);
+assert.match(amazon,/hypothetical statement amounts/);
+assert.match(amazon,/\$8,771\.08 ÷ 1,000 = \$8\.77/);
 const batch = read('blog/product-batch-tracking-and-fefo-for-shopify/index.html');
-assert.match(batch, /For a supported U\.S\. scenario[\s\S]{0,180}>free duty calculator<\/a>/i);
-assert.match(batch, /For Canadian imports, do not use a U\.S\. calculator result/i);
-assert.doesNotMatch(batch, /For U\.S\. and Canadian import planning[^<]+tools help/i);
+noDutyPitch(batch);
+assert.match(batch, /id="two-lot-example"/);
+assert.match(batch, /record|actual split/i);
 
 const ukSource = read('_posts/2026-04-20-uk-import-duty-post-brexit.md');
 assert.doesNotMatch(ukSource, /^appTieIn:/m);
@@ -26,18 +28,19 @@ const cbpSource = read('_posts/2026-04-20-cbp-tariff-refund-portal-live.md');
 const cbpPage = read('blog/cbp-tariff-refund-portal-live/index.html');
 for (const [name, content] of [['CBP source', cbpSource], ['CBP page', cbpPage]]) {
   assert.doesNotMatch(content, /product-level tariff exposure monitoring/i, `${name} overstates product monitoring`);
-  assert.match(content, /only for supported U\.S\. exact-input scenarios/i, `${name} must scope the free calculator`);
-  assert.match(content, /does not monitor products/i, `${name} must state the monitoring exclusion`);
+  noDutyPitch(content);
+  assert.match(content,/June update added certain entries flagged for reconciliation/);
+  assert.match(content,/https:\/\/content.govdelivery.com\/accounts\/USDHSCBP\/bulletins\/41d65dd/);
 }
 
 const sourcePolicies = {
   '2026-03-26-march-sales-slump-dead-stock.md': ['dead-stock-clearance-q2-2026', 'stockclearance'],
-  '2026-03-31-shopify-account-takeover-protection.md': ['shopify-account-takeover-protection', 'none'],
-  '2026-04-20-cbp-tariff-refund-portal-live.md': ['cbp-tariff-refund-portal-live', 'tariffshield'],
+  '2026-03-31-shopify-account-takeover-protection.md': ['shopify-account-takeover-protection', 'security'],
+  '2026-04-20-cbp-tariff-refund-portal-live.md': ['cbp-tariff-refund-portal-live', 'sources'],
   '2026-04-20-uk-import-duty-post-brexit.md': ['uk-import-duty-post-brexit', 'official-sources'],
   '2026-04-21-doj-ada-website-accessibility-deadline-2026.md': ['doj-ada-website-accessibility-deadline-2026', 'access-checker'],
   '2026-04-21-retail-bankruptcies-dead-stock-warning-2026.md': ['retail-bankruptcies-dead-stock-warning-2026', 'stockclearance'],
-  '2026-05-07-shopify-benchmark-comparisons-removed-may-19.md': ['shopify-benchmark-comparisons-removed-may-19', 'stockclearance']
+  '2026-05-07-shopify-benchmark-comparisons-removed-may-19.md': ['shopify-benchmark-comparisons-removed-may-19', 'metric-targets']
 };
 
 const deployedSourceFiles = fs.readdirSync(path.join(root, '_posts'))
@@ -100,10 +103,8 @@ for (const sourceFile of deployedSourceFiles) {
   }
 }
 
-for (const [sourceFile, slug, assignment, marker] of [
-  ['2026-05-07-shopify-benchmark-comparisons-removed-may-19.md', 'shopify-benchmark-comparisons-removed-may-19', 'stockclearance', 'data-app-cta'],
-  ['2026-04-21-doj-ada-website-accessibility-deadline-2026.md', 'doj-ada-website-accessibility-deadline-2026', 'access-checker', 'data-resource-cta']
-]) {
+for(const [sourceFile,[slug,assignment]] of Object.entries(sourcePolicies)){
+  const marker=Object.hasOwn(ctaContract.publicApps,assignment)?'data-app-cta':'data-resource-cta';
   const source = read(`_posts/${sourceFile}`);
   const page = read(`blog/${slug}/index.html`);
   const pattern = new RegExp(`<aside\\b(?=[^>]*${marker}=["']${assignment}["'])[^>]*>[\\s\\S]*?<\\/aside>`, 'i');

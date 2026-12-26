@@ -124,7 +124,7 @@ const analyticsSource = read('assets/analytics.js');
 // must still contain only their existing finite contract values.
 
 for (const [name, html] of [['DutyCalc', dutyRuntime], ['ShippingCalc', shipping]]) {
-  assert.match(html, /<script src="\/assets\/analytics\.js"><\/script>/, `${name} must load the shared contract`);
+  assert.match(html, /<script src="\/assets\/analytics\.js" defer><\/script>/, `${name} must load the shared contract`);
   assert.match(html, /tool_started/);
   assert.match(html, /tool_completed/);
   assert.match(html, /tool_failed/);

@@ -258,24 +258,8 @@ function dutyLinkContexts(html) {
   return contexts;
 }
 
-// The normalized 70-article CTA contract replaced broad DutyCalc sales links
-// with one reviewed app/resource CTA per article. These are the exact remaining
-// editorial DutyCalc contexts; changing this inventory requires claim review.
-const reviewedDutyLinkedBlogFiles = [
-  'blog/amazon-fba-landed-cost-guide/index.html',
-  'blog/cbp-tariff-refund-portal-live/index.html',
-  'blog/customs-broker-due-diligence-checklist-for-shopify-merchants/index.html',
-  'blog/customs-broker-shopify/index.html',
-  'blog/ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges/index.html',
-  'blog/de-minimis-threshold-2026/index.html',
-  'blog/dead-stock-prevention-guide-shopify-slow-movers/index.html',
-  'blog/gamestop-retro-inventory-playbook-2026/index.html',
-  'blog/product-batch-tracking-and-fefo-for-shopify/index.html',
-  'blog/quartz-countertop-tariffs-2026/index.html',
-  'blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/index.html',
-  'blog/tariff-engineering-legal-ways-to-reduce-import-duties-2026/index.html',
-  'blog/us-drone-tariffs-2026/index.html'
-];
+// Estimates remain unavailable. The only contextual link is a paused, non-numeric checklist.
+const reviewedDutyLinkedBlogFiles = ['blog/quartz-countertop-tariffs-2026/index.html'];
 
 function plainText(html) {
   return html
@@ -395,6 +379,9 @@ test('blog DutyCalc links are claim-safe and the repaired CUSMA sources and FAQ 
     assert.ok(contexts.length <= 1, `${relative} has an unreviewed additional DutyCalc context`);
     for (const context of contexts) {
       contextCount += 1;
+      assert.match(context,/href="\/duty\/">public filing checklist<\/a>/);
+      assert.match(context,/Estimates are paused/);
+      assert.doesNotMatch(context,/calculate duty|estimate now|\d+%/i);
       const text = plainText(context);
       for (const claim of calculatorClaimFailures(text)) {
         failures.push(`${relative}: ${claim}: ${text}`);

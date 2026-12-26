@@ -1,9 +1,151 @@
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
-const assert=require('node:assert/strict');const fs=require('fs');
-(async()=>{const b=await chromium.launch({...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {}),headless:true});const base=process.env.QA_URL||'http://127.0.0.1:8765';const routes=['/','/web-design/','/apps/','/apps/stockclearance/','/apps/tariffshield/','/apps/shelflife/','/apps/accessshield/','/apps/storechronicle/','/apps/warrantytracker/','/blog/','/blog/dead-stock-clearance-q2-2026/','/tools/','/duty/','/shipping/','/tools/access-checker/','/privacy','/terms','/contact','/analytics-preferences/'];let results=[];let failures=[];const p=await b.newPage();p.on('pageerror',e=>failures.push('JS: '+e.message));await p.route('**/*google-analytics.com/**',r=>r.abort());await p.route('**/*googletagmanager.com/**',r=>r.abort());for(const width of [1440,768,390,320]){await p.setViewportSize({width,height:900});for(const route of routes){const resp=await p.goto(base+route);if(resp.status()===404){failures.push('404 '+route);continue;}console.log('Checking',width,route);if(route==='/tools/access-checker/'){await p.waitForURL('https://accesschecker.attahirlabs.com/**',{waitUntil:'domcontentloaded'});await p.locator('h1').waitFor({state:'visible'});}await p.waitForTimeout(300);const result=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,h1:document.querySelectorAll('h1').length,main:!!document.querySelector('main,article,.container'),broken:[...document.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src)}));results.push({width,route,...result});if(result.overflow||result.h1!==1||result.broken.length)failures.push(JSON.stringify({width,route,...result}));}}
-await p.setViewportSize({width:390,height:844});await p.goto(base+'/apps/shelflife/');await p.getByRole('button',{name:'Menu',exact:true}).click();assert.equal(await p.getByRole('button',{name:'Close',exact:true}).getAttribute('aria-expanded'),'true');await p.keyboard.press('Escape');assert.equal(await p.getByRole('button',{name:'Menu',exact:true}).getAttribute('aria-expanded'),'false');
-await p.locator('[data-step="1"]').click();assert.equal(await p.locator('[data-panel="1"]').isVisible(),true);await p.keyboard.press('ArrowDown');assert.equal(await p.locator('[data-panel="2"]').isVisible(),true);
-await p.emulateMedia({reducedMotion:'reduce'});await p.goto(base+'/');await p.evaluate(()=>scrollTo(0,300));await p.waitForTimeout(100);assert.equal(await p.locator('.glass-artwork').evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await p.locator('.glass-artwork').evaluate(e=>e.style.getPropertyValue('--depth')),'0.0px');
-const nojs=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const n=await nojs.newPage();await n.goto(base+'/apps/shelflife/');assert.equal(await n.locator('[data-panel]:visible').count(),3);assert.equal(await n.getByRole('link',{name:'All apps ↗',exact:true}).isVisible(),true);await nojs.close();
-await p.emulateMedia({reducedMotion:'no-preference'});for(const [name,url,width]of [['home','/',1440],['web-design','/web-design/',1440],['web-design-mobile','/web-design/',390],['shelflife','/apps/shelflife/',1440],['storechronicle','/apps/storechronicle/',1440],['blog','/blog/',1440],['mobile','/',390],['shelflife-mobile','/apps/shelflife/',390]]){await p.setViewportSize({width,height:1000});await p.goto(base+url);await p.waitForTimeout(1100);await p.evaluate(async()=>{for(const i of document.querySelectorAll('img[loading="lazy"]'))i.loading='eager';await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});await p.screenshot({path:'/tmp/vector-'+name+'.png',fullPage:true});}
-console.log(JSON.stringify({checks:results.length,failures,interactions:'Mobile menu, Escape, keyboard demo, reduced motion, no-JS passed'},null,2));fs.writeFileSync('/tmp/vector-browser-results.json',JSON.stringify({base,results,failures},null,2));await b.close();if(failures.length)process.exit(1);})().catch(e=>{console.error(e);process.exit(1)});
+// Run on the explicit local build only. Skip the third-party checker handoff
+// and test canonical URLs rather than loading stale redirect shells as articles.
+const { readFileSync, readdirSync, mkdirSync } = require('node:fs');
+const path = require('node:path');
+const pw = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const assert = require('node:assert/strict');
+const engine = process.env.ENGINE || 'chromium';
+const base = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
+const root = path.join(__dirname, '..', '_site');
+const routes = readdirSync(root, { recursive: true })
+  .filter(
+    (name) =>
+      name.endsWith('.html') && !/http-equiv=["']refresh/i.test(readFileSync(path.join(root, name), 'utf8')),
+  )
+  .map((name) => '/' + name.replace(/(?:index)?\.html$/, ''));
+const widths = (process.env.WIDTHS || '320,390,768,1024,1440').split(',').map(Number);
+const shots = process.env.QA_SHOTS;
+if (shots) mkdirSync(shots, { recursive: true });
+(async () => {
+  const browser = await pw[engine].launch({
+    headless: true,
+    ...(engine === 'chromium' && process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+  });
+  const faults = [];
+  let count = 0;
+  try {
+    async function context(js) {
+      const ctx = await browser.newContext({
+        javaScriptEnabled: js,
+        reducedMotion: 'reduce',
+        serviceWorkers: 'block',
+      });
+      await ctx.addInitScript(() => {
+        window.ATTAHIR_ANALYTICS_DISABLED = true;
+      });
+      await ctx.route('**/*', (route) => {
+        const req = route.request(),
+          url = req.url();
+        if (req.method() === 'GET' && (url.startsWith(base + '/') || url.startsWith('blob:' + base + '/')))
+          return route.continue();
+        faults.push(req.method() + ' ' + url);
+        return route.abort();
+      });
+      return ctx;
+    }
+    async function verify(ctx, width, route, js) {
+      const p = await ctx.newPage();
+      const tag = [engine, route, width, js ? 'JS' : 'no-JS'].join(' ');
+      p.setDefaultTimeout(15000);
+      p.on('pageerror', (e) => faults.push(tag + ' ' + e.message));
+      p.on('response', (r) => {
+        if (r.status() >= 400 && !(r.status() === 404 && route === '/404' && r.url() === base + '/404'))
+          faults.push(tag + ' ' + r.url());
+      });
+      try {
+        await p.setViewportSize({ width, height: width < 440 ? 844 : 950 });
+        await p.goto(base + route);
+        const results = await p.evaluate(async () => {
+          await document.fonts.ready;
+          const images = await Promise.all(
+            [...document.images].map(async (img) => {
+              img.loading = 'eager';
+              try {
+                await img.decode();
+              } catch {}
+              return !img.naturalWidth ? img.currentSrc || img.src : '';
+            }),
+          );
+          const broken = images.filter(Boolean);
+          const locators = [
+            'main',
+            'h1',
+            'header.al-header',
+            'footer.al-footer',
+            'nav[aria-label="Main navigation"]',
+          ];
+          const missing = locators.filter((sel) => document.querySelectorAll(sel).length !== 1);
+          const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+          const repeats = ids.filter((id, n) => ids.indexOf(id) !== n);
+          return {
+            overflow: document.documentElement.scrollWidth > innerWidth + 1,
+            broken,
+            missing,
+            repeats,
+          };
+        });
+        if (results.overflow || results.broken.length || results.missing.length || results.repeats.length)
+          faults.push(tag + ' ' + JSON.stringify(results));
+        if (route === '/' && (await p.locator('#rail').isVisible()))
+          faults.push(tag + ' reduced-motion tour must be hidden');
+        if (!js) {
+          if (route === '/apps/shelflife/') assert.equal(await p.locator('[data-panel]:visible').count(), 4);
+          if (route === '/blog/')
+            assert.deepEqual(
+              new Set(
+                await p
+                  .locator('.guide-tile:visible,.journal-pick:visible')
+                  .evaluateAll((tiles) => tiles.map((a) => a.pathname)),
+              ),
+              new Set(
+                Object.keys(require('../data/guide-index.json').guides).map((slug) => '/blog/' + slug + '/'),
+              ),
+            );
+          if (route.endsWith('landed-cost/')) {
+            assert(await p.locator('[data-paper]').isVisible());
+            assert(await p.locator('.sheet-fields').isHidden());
+          }
+          if (route === '/') assert(await p.locator('[data-continue]').isVisible());
+        }
+        if (shots && js)
+          await p.screenshot({
+            path: path.join(shots, (route.slice(1).replaceAll('/', '-') || 'home-') + width + '.jpg'),
+            fullPage: true,
+            quality: 85,
+          });
+        count++;
+      } catch (error) {
+        faults.push(tag + ' ' + error.message);
+      } finally {
+        await p.close();
+      }
+    }
+    const jobs = widths.flatMap((width) => routes.map((route) => ({ width, route })));
+    async function worker() {
+      const ctx = await context(true);
+      let job;
+      while ((job = jobs.shift())) await verify(ctx, job.width, job.route, true);
+      await ctx.close();
+    }
+    await Promise.all([worker(), worker(), worker()]);
+    const off = await context(false);
+    for (const width of [375, 1380])
+      for (const route of [
+        '/',
+        '/apps/shelflife/',
+        '/blog/',
+        '/blog/how-to-calculate-landed-cost/',
+        '/shipping/',
+        '/web-design/start/',
+      ])
+        await verify(off, width, route, false);
+    await off.close();
+    assert.deepEqual(faults, []);
+    console.log(engine + ' ' + count + ' static and enhanced route checks passed');
+  } finally {
+    await browser.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -13,6 +13,7 @@ const listingApps = new Map(catalog.products.map(product => {
   return [listing.pathname, product.slug];
 }));
 function surface(p) {
+  if (p === '/404.html') return 'error';
   if (p === '/') return 'homepage';
   if (p === '/web-design/' || p === '/web-design/start/') return 'services';
   if (p === '/apps/') return 'apps_hub';
@@ -41,7 +42,7 @@ for (const file of publicPages(root)) {
   const relative = path.relative(root, file).split(path.sep).join('/');
   const publicPath = '/' + relative.replace(/(^|\/)index\.html$/, '$1');
   const html = fs.readFileSync(file, 'utf8');
-  const disabled = publicPath === '/analytics-preferences/' || publicPath.startsWith('/review/') || /http-equiv=["']refresh["']/i.test(html);
+  const disabled = publicPath === '/404.html' || publicPath === '/analytics-preferences/' || publicPath.startsWith('/review/') || /http-equiv=["']refresh["']/i.test(html);
   // Titles come only from reviewed source files, never dynamic document content.
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1].replace(/\s+/g, ' ').trim();
   if (!title || title.length > 200) throw new Error('Missing/bounded title: ' + relative);
@@ -74,11 +75,16 @@ for (const file of publicPages(root)) {
     });
     return start + updated + end;
   });
-  const tag = '    <script src="/assets/analytics.js"' + (disabled ? ' data-analytics-transport="disabled"' : '') + '></script>';
+  const deferred=['/','/blog/','/apps/','/apps/stockclearance/'].includes(publicPath)?' defer fetchpriority="low"':' defer';
+  const tag = '    <script src="/assets/analytics.js"' + (disabled ? ' data-analytics-transport="disabled"' : deferred) + '></script>';
   // A meta CSP must take effect before scripts execute. Charset stays early too.
   const before = next.match(/<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*>/i)?.[0]
     || next.match(/<meta\b[^>]*charset=[^>]*>/i)?.[0];
-  if (before) next = next.replace(before, before + '\n' + tag);
+  // Place the low-priority tag after the shared page transition script. Otherwise
+  // the browser must wait for it before running that render-blocking script.
+  const navigation = next.match(/<script defer blocking="render" src="\/assets\/district\/site\.js[^"]*"><\/script>/)?.[0];
+  if (tag.includes('fetchpriority="low"') && navigation) next = next.replace(navigation, navigation + '\n' + tag);
+  else if (before) next = next.replace(before, before + '\n' + tag);
   else next = next.replace(/(<head\b[^>]*>\s*\n)/i, '$1' + tag + '\n');
   update(file, next);
 }

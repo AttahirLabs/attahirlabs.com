@@ -37,7 +37,7 @@
       <p>Watch a $100 item drop to $95 in a development-store preview. See why other items stay out of the sale when cost or stock is missing.</p>
       <p class="fine"><a href="/assets/apps/stockclearance/variant-markdown-review.pdf">Download the one-page review sheet (PDF)</a></p>
     </div>
-    <video controls playsinline preload="none" width="1280" height="720" style="display:block;max-width:100%;height:auto" aria-label="StockClearance price preview and merchant approval" poster="/assets/apps/stockclearance/gallery-03-price-preview.jpg">
+    <video controls playsinline preload="none" loading="lazy" width="1280" height="720" style="display:block;max-width:100%;height:auto" aria-label="StockClearance price preview and merchant approval" poster="/assets/apps/stockclearance/gallery-03-poster.webp">
       <source src="/assets/apps/stockclearance/price-preview-and-approval.mp4" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="/assets/apps/stockclearance/price-preview-and-approval.vtt" default>
       <a href="/assets/apps/stockclearance/price-preview-and-approval.mp4">Download the video</a>

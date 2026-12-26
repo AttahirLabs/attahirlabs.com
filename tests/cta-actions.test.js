@@ -35,6 +35,7 @@ const {pathToFileURL} = require('node:url');
       let target = path.join(root, decodeURIComponent(url.pathname));
       if (url.pathname.endsWith('/')) target = path.join(target, 'index.html');
       else if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
+      if (!fs.existsSync(target) && !path.extname(target) && fs.existsSync(target+'.html')) target+='.html';
       assert.ok(fs.existsSync(target), `${relative}: destination exists for ${label}: ${url.pathname}`);
       if (url.hash && path.extname(target) === '.html') {
         const fragment = decodeURIComponent(url.hash.slice(1));
@@ -60,5 +61,5 @@ const {pathToFileURL} = require('node:url');
   const formPage = fs.readFileSync(path.join(root, 'web-design/start/index.html'), 'utf8');
   assert.match(formPage, /<form\b[^>]*data-project-inquiry/);
   for (const name of ['name', 'email', 'service', 'brief']) assert.match(formPage, new RegExp(`<(?:input|select|textarea)\\b[^>]*name="${name}"[^>]*required`));
-  console.log(`CTA actions: ${pages.length} public pages, ${links} links and ${projectLinks} direct project links resolve; no pause buttons remain.`);
+  console.log(`CTA actions: ${pages.length} public pages, ${links} links and ${projectLinks} direct project links resolve; no obsolete scene actions remain.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

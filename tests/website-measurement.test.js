@@ -198,7 +198,7 @@ assert.equal(chronicleEvents[0][2].campaign_name, 'storechronicle');
 assert.equal(chronicleEvents[0][2].destination_type, 'shopify_app_store');
 assert.equal(chronicleEvents[0][2].placement, 'hero');
 assert.equal(chronicleEvents[0][2].campaign_content, chronicleHeroUrl.searchParams.get('utm_content'));
-for (const [ancestors, placement] of [[['nav', '.page-hero'], 'nav'], [['footer'], 'footer'], [['.blog-app-cta'], 'article_footer'], [['.app-card'], 'app_card'], [[], 'content']]) {
+for (const [ancestors, placement] of [[['nav', '.page-hero'], 'nav'], [['footer'], 'footer'], [['.blog-app-cta'], 'article_footer'], [['.app-card'], 'app_card'], [['.app-info'], 'app_card'], [[], 'content']]) {
   const runtime = browser({ path: '/apps/storechronicle/' });
   runtime.dispatch('click', { target: target(chronicleHeroHref, ancestors) });
   assert.equal(runtime.events().find(event => event[1] === 'app_store_outbound')[2].placement, placement);

@@ -20,6 +20,6 @@ assert.equal(descriptions[0][1], expectedDescription, 'contact.html should use t
 
 const canonicals = [...contactHtml.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']\s*\/?\s*>/gi)];
 assert.equal(canonicals.length, 1, 'contact.html should have exactly one canonical link');
-assert.equal(canonicals[0][1], 'https://attahirlabs.com/contact.html', 'contact.html should use its production canonical URL');
+assert.equal(canonicals[0][1], 'https://attahirlabs.com/contact', 'contact.html should use its production canonical URL');
 
 console.log('website guardrail tests passed');

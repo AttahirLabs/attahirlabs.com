@@ -104,7 +104,9 @@ for (const slug of articleSlugs) {
 
   if (assigned === 'stockclearance') {
     const offer = html.match(/<aside\b[^>]*data-app-cta="stockclearance"[^>]*>([\s\S]*?)<\/aside>/i)?.[1] || '';
-    if (!/the free StockClearance plan lets you compare sales by variant and preview staged markdowns/i.test(textContent(offer)) ||
+    if (!/Scan inventory and find slow sellers with the free plan/i.test(textContent(offer)) ||
+        !/check campaign access in the app/i.test(textContent(offer)) ||
+        /including staged markdowns|free (?:plan )?(?:includes|lets you)[^.]*markdown/i.test(textContent(offer)) ||
         /all current StockClearance features are free|25 products on free|paid plan for 14 days|Pro rules/i.test(textContent(offer))) {
       fail(`${relative} must describe the current free StockClearance offer`);
     }
@@ -129,6 +131,11 @@ for (const slug of articleSlugs) {
     }
   }
 
+  const actions = [...html.matchAll(/<aside\b[^>]*data-(?:app|resource)-cta="([^"]+)"/g)];
+  if (actions.length !== 1 || actions[0][1] !== assigned) fail(`${relative} must have exactly one assigned next step`);
+  if (assigned === 'tariffshield' && !['shopify-import-duties', 'quartz-countertop-tariffs-2026'].includes(slug)) {
+    fail(`${relative} recommends TariffShield without a supported quartz review`);
+  }
   const directApps = publicEntries.filter(([, url]) => html.includes(url)).map(([app]) => app);
   if (Object.hasOwn(contract.publicApps, assigned)) {
     const expectedUrl = contract.articleHrefOverrides?.[slug] || `${contract.publicApps[assigned]}?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=${assigned}&amp;utm_content=blog_cta`;

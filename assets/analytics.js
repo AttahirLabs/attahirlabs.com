@@ -12,6 +12,11 @@
   const VERSION = 'website-v2';
   // BEGIN GENERATED PAGES (tools/sync-measurement.mjs)
   const pages = Object.freeze({
+  "/404.html": {
+    "surface": "error",
+    "title": "Page not found | Attahir Labs",
+    "disabled": true
+  },
   "/analytics-preferences/": {
     "surface": "legal",
     "title": "Analytics Preferences | Attahir Labs",
@@ -19,15 +24,15 @@
   },
   "/apps/accessshield/": {
     "surface": "app_page",
-    "title": "AccessShield for Shopify Accessibility Workflows | Attahir Labs"
+    "title": "AccessShield | Shopify accessibility checks in development"
   },
   "/apps/": {
     "surface": "apps_hub",
-    "title": "Shopify Apps by Merchant Problem | Attahir Labs"
+    "title": "Shopify Apps for Store Operations | Attahir Labs"
   },
   "/apps/shelflife/": {
     "surface": "app_page",
-    "title": "ShelfLife for Shopify Expiry, Batch, and Recall Workflows | Attahir Labs"
+    "title": "ShelfLife | Expiry dates and batch tracking for Shopify"
   },
   "/apps/shelflife/which-lot-to-pick-first/": {
     "surface": "app_page",
@@ -43,67 +48,67 @@
   },
   "/apps/storechronicle/": {
     "surface": "app_page",
-    "title": "StoreChronicle for Shopify Store Records and Change History | Attahir Labs"
+    "title": "StoreChronicle | Shopify change history and price tracking"
   },
   "/apps/tariffshield/": {
     "surface": "app_page",
-    "title": "TariffShield for Shopify Import Costs and Margins | Attahir Labs"
+    "title": "TariffShield | Import costs and margins for Shopify"
   },
   "/apps/warrantytracker/": {
     "surface": "app_page",
-    "title": "WarrantyTracker for Shopify Warranty Claims and Lookup | Attahir Labs"
+    "title": "WarrantyTracker | Shopify warranty tracking in development"
   },
   "/blog/ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know/": {
     "surface": "blog_article",
-    "title": "ADA Accessibility Lawsuits 2026: What Shopify Merchants Need to Know | Attahir Labs"
+    "title": "ADA website lawsuits and Shopify stores | Attahir Labs"
   },
   "/blog/amazon-fba-landed-cost-guide/": {
     "surface": "blog_article",
-    "title": "Amazon FBA Landed Cost: Complete Guide for 2026 | Attahir Labs"
+    "title": "How to calculate landed cost for Amazon FBA | Attahir Labs"
   },
   "/blog/at-home-ceo-transition-dead-stock-lessons-shopify-2026/": {
     "surface": "blog_article",
-    "title": "At Home Is Changing CEOs After Bankruptcy. Shopify Merchants Should Treat It as a Dead-Stock Warning | Attahir Labs"
+    "title": "At Home’s reset and the risk of dead stock | Attahir Labs"
   },
   "/blog/best-shopify-dead-stock-apps/": {
     "surface": "blog_article",
-    "title": "Best Shopify dead stock apps for four clearance jobs | Attahir Labs"
+    "title": "Four Shopify apps for clearing dead stock | Attahir Labs"
   },
   "/blog/canada-canned-vegetable-safeguard-tariff-2026/": {
     "surface": "blog_article",
-    "title": "Canada's Canned-Vegetable Safeguard Tariff: What Shopify Merchants Should Notice | Attahir Labs"
+    "title": "Canada’s safeguard on canned vegetables | Attahir Labs"
   },
   "/blog/canada-surtax-on-chinese-goods-2026/": {
     "surface": "blog_article",
-    "title": "Canada Tariffs on Chinese Goods 2026: Surtax Rates &amp; Import Rules | Attahir Labs"
+    "title": "Canadian surtaxes on goods from China | Attahir Labs"
   },
   "/blog/cbp-tariff-refund-portal-live/": {
     "surface": "blog_article",
-    "title": "CBP Tariff Refund Portal: Who Qualifies, What Phase 1 Covers, and What Importers Should Do Next | Attahir Labs"
+    "title": "CBP tariff refunds and the CAPE process | Attahir Labs"
   },
   "/blog/cusma-usmca-guide/": {
     "surface": "blog_article",
-    "title": "CUSMA/USMCA in 2026: Qualification Is Not the Whole Duty Answer | Attahir Labs"
+    "title": "CUSMA and USMCA origin checks for merchants | Attahir Labs"
   },
   "/blog/customs-broker-due-diligence-checklist-for-shopify-merchants/": {
     "surface": "blog_article",
-    "title": "Customs Broker Due-Diligence Checklist for Shopify Merchants | Attahir Labs"
+    "title": "How to vet a customs broker for your Shopify store | Attahir Labs"
   },
   "/blog/customs-broker-shopify/": {
     "surface": "blog_article",
-    "title": "How to Find a Customs Broker for Your Shopify Store | Attahir Labs"
+    "title": "How to find a customs broker for a Shopify store | Attahir Labs"
   },
   "/blog/ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges/": {
     "surface": "blog_article",
-    "title": "DDP vs Duties at Checkout for Shopify: How Merchants Actually Handle Import Charges | Attahir Labs"
+    "title": "DDP and collecting duties at Shopify checkout | Attahir Labs"
   },
   "/blog/de-minimis-threshold-2026/": {
     "surface": "blog_article",
-    "title": "De Minimis Court Ruling 2026: The $800 Exemption Stays Suspended | Attahir Labs"
+    "title": "What the 2026 U.S. de minimis ruling addressed | Attahir Labs"
   },
   "/blog/dead-stock-clearance-q2-2026/": {
     "surface": "blog_article",
-    "title": "March Sales Slump? How to Clear Dead Stock Before Q2 | Attahir Labs"
+    "title": "How to clear dead stock after a slow quarter | Attahir Labs"
   },
   "/blog/dead-stock-prevention-guide-shopify-slow-movers/": {
     "surface": "blog_article",
@@ -111,81 +116,81 @@
   },
   "/blog/dead-stock-prevention-guide-stockclearance-tie-in/": {
     "surface": "blog_article",
-    "title": "Redirecting to Dead Stock Prevention Guide | Attahir Labs",
+    "title": "Guide moved | Attahir Labs",
     "disabled": true
   },
   "/blog/doj-ada-website-accessibility-deadline-2026/": {
     "surface": "blog_article",
-    "title": "ADA Website Accessibility Deadline 2026: What Shopify Merchants Need to Know | Attahir Labs"
+    "title": "Which ADA web deadlines apply to Shopify stores? | Attahir Labs"
   },
   "/blog/eu-low-value-import-duty-changes-2026/": {
     "surface": "blog_article",
-    "title": "EU Low-Value Import Duty 2026: EUR 3 Rule from July 1 | Attahir Labs"
+    "title": "The EU’s €3 duty on low-value imports | Attahir Labs"
   },
   "/blog/eu-tariff-rates-importing-to-europe-2026/": {
     "surface": "blog_article",
-    "title": "EU Tariff Rates: Importing to Europe in 2026 | Attahir Labs"
+    "title": "How to look up EU import duties | Attahir Labs"
   },
   "/blog/gamestop-retro-inventory-playbook-2026/": {
     "surface": "blog_article",
-    "title": "Dead Stock vs Collectible Inventory: GameStop’s Retro Playbook for Shopify | Attahir Labs"
+    "title": "Collectible or dead stock? A lesson from GameStop | Attahir Labs"
   },
   "/blog/guitar-center-turnaround-dead-stock-lessons-shopify-2026/": {
     "surface": "blog_article",
-    "title": "Guitar Center’s Turnaround: The Dead-Stock Lesson Shopify Merchants Should Use Now | Attahir Labs"
+    "title": "Guitar Center and the cost of too much choice | Attahir Labs"
   },
   "/blog/home-retail-dead-stock-2026/": {
     "surface": "blog_article",
-    "title": "Home Retailers Are Under Pressure in 2026: A Dead Stock Playbook for Shopify Merchants | Attahir Labs"
+    "title": "How to review slow-moving home goods | Attahir Labs"
   },
   "/blog/how-to-calculate-landed-cost/": {
     "surface": "blog_article",
-    "title": "How to Calculate Landed Cost in 2026 Without Guessing the Duty | Attahir Labs"
+    "title": "How to calculate landed cost per unit | Attahir Labs"
   },
   "/blog/how-to-find-a-customs-broker/": {
     "surface": "blog_article",
-    "title": "Redirecting to the Customs Broker Guide | Attahir Labs",
+    "title": "Guide moved | Attahir Labs",
     "disabled": true
   },
   "/blog/how-to-handle-product-recalls-on-shopify/": {
     "surface": "blog_article",
-    "title": "How to Handle Product Recalls on Shopify | Attahir Labs"
+    "title": "How to handle a product recall on Shopify | Attahir Labs"
   },
   "/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/": {
     "surface": "blog_article",
-    "title": "How to See Who Changed a Product in Shopify | Attahir Labs"
+    "title": "How to see who changed a product in Shopify | Attahir Labs"
   },
   "/blog/hts-code-lookup/": {
     "surface": "blog_article",
-    "title": "HTS Code Lookup in 2026: Base Classification Plus Chapter 99 Checks | Attahir Labs"
+    "title": "How to look up a U.S. HTS code | Attahir Labs"
   },
   "/blog/hts-code-reclassification-tariff-margin/": {
     "surface": "blog_article",
-    "title": "HTS Reclassification and Margin Risk: Rebuild the Duty Stack | Attahir Labs"
+    "title": "How an HTS change can affect your margin | Attahir Labs"
   },
   "/blog/import-duty-from-india-to-us/": {
     "surface": "blog_article",
-    "title": "Import Duty from India to the U.S. in 2026: Product-Specific Verification | Attahir Labs"
+    "title": "Importing from India to the U.S. | Attahir Labs"
   },
   "/blog/import-duty-from-japan-to-us-2026/": {
     "surface": "blog_article",
-    "title": "Import Duty from Japan to the U.S. in 2026: MFN Formula Required | Attahir Labs"
+    "title": "How to check U.S. duty on imports from Japan | Attahir Labs"
   },
   "/blog/import-duty-from-mexico-to-us-2026/": {
     "surface": "blog_article",
-    "title": "Import Duty from Mexico to the U.S. in 2026: USMCA Plus Product Checks | Attahir Labs"
+    "title": "U.S. duty on imports from Mexico | Attahir Labs"
   },
   "/blog/import-duty-from-vietnam-to-us/": {
     "surface": "blog_article",
-    "title": "U.S. Import Duty on Vietnam Apparel in 2026: HTS and Scope Required | Attahir Labs"
+    "title": "U.S. duty checks for apparel from Vietnam | Attahir Labs"
   },
   "/blog/": {
     "surface": "blog_hub",
-    "title": "Shopify Merchant Guides: Inventory, Imports &amp; Operations | Attahir Labs"
+    "title": "Shopify guides for store owners | Attahir Labs"
   },
   "/blog/is-shopify-ada-compliant-2026/": {
     "surface": "blog_article",
-    "title": "Is Shopify ADA Compliant? What Merchants Still Need to Fix in 2026 | Attahir Labs"
+    "title": "Is a Shopify store accessible by default? | Attahir Labs"
   },
   "/blog/post-holiday-overstock-shopify/": {
     "surface": "blog_article",
@@ -197,177 +202,177 @@
   },
   "/blog/product-expiry-date-management-shopify/": {
     "surface": "blog_article",
-    "title": "Product Expiry Date Management for Shopify | Attahir Labs"
+    "title": "How to track product expiry dates in Shopify | Attahir Labs"
   },
   "/blog/proposed-section-301-forced-labor-tariffs-2026/": {
     "surface": "blog_article",
-    "title": "Final Forced-Labor Section 301 Action: Product Scope Comes First | Attahir Labs"
+    "title": "Section 301 forced-labor measures in July 2026 | Attahir Labs"
   },
   "/blog/quartz-countertop-tariffs-2026/": {
     "surface": "blog_article",
-    "title": "U.S. Quartz Surface Imports: A Filing-Facts Worksheet | Attahir Labs"
+    "title": "U.S. quartz surface imports and filing facts | Attahir Labs"
   },
   "/blog/qvc-bankruptcy-stock-clearance-2026/": {
     "surface": "blog_article",
-    "title": "QVC Bankruptcy Filing: What Shopify Merchants Should Learn About Dead Stock and Liquidation in 2026 | Attahir Labs"
+    "title": "QVC and the difference between sales and cash | Attahir Labs"
   },
   "/blog/retail-bankruptcies-dead-stock-warning-2026/": {
     "surface": "blog_article",
-    "title": "Retail Bankruptcies Are a Warning Sign: How Shopify Merchants Should Handle Dead Stock in 2026 | Attahir Labs"
+    "title": "Retail bankruptcies and the warning signs in stock | Attahir Labs"
   },
   "/blog/saks-global-inventory-forecast-shopify-dead-stock-2026/": {
     "surface": "blog_article",
-    "title": "Saks Global Inventory Forecast: Shopify Dead Stock Lessons | Attahir Labs"
+    "title": "How to test an inventory forecast against sales | Attahir Labs"
   },
   "/blog/saks-global-inventory-lessons-shopify-2026/": {
     "surface": "blog_article",
-    "title": "Saks Global’s Bankruptcy Exit Plan: The Inventory Lesson for Shopify Merchants | Attahir Labs"
+    "title": "Saks Global and the cost of a missed delivery | Attahir Labs"
   },
   "/blog/saks-simon-rent-settlement-inventory-lessons-shopify-2026/": {
     "surface": "blog_article",
-    "title": "Saks and Simon Settled Their Rent Fight. Shopify Merchants Should Read It as an Inventory Warning | Attahir Labs"
+    "title": "What a rent dispute reveals about inventory risk | Attahir Labs"
   },
   "/blog/schedule-shopify-markdowns-with-a-minimum-price/": {
     "surface": "blog_article",
-    "title": "How to schedule Shopify markdowns without going below your minimum price | Attahir Labs"
+    "title": "How to set a minimum price for Shopify markdowns | Attahir Labs"
   },
   "/blog/section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods/": {
     "surface": "blog_article",
-    "title": "Section 232 Full-Value Tariffs After Proclamation 11032 | Attahir Labs"
+    "title": "How to review Section 232 metal duties | Attahir Labs"
   },
   "/blog/section-232-pharma-tariffs-2026/": {
     "surface": "blog_article",
-    "title": "Section 232 Pharma in 2026: Keep July Section 301 Changes Separate | Attahir Labs"
+    "title": "U.S. pharmaceutical imports and Section 232 | Attahir Labs"
   },
   "/blog/section-232-tariffs-explained/": {
     "surface": "blog_article",
-    "title": "Section 232 Tariffs Explained: Verify Scope and Non-Stacking Rules | Attahir Labs"
+    "title": "How to check Section 232 product coverage | Attahir Labs"
   },
   "/blog/section-301-vs-section-232-vs-section-122/": {
     "surface": "blog_article",
-    "title": "Section 301 vs. Section 232 vs. Section 122: July 2026 Status | Attahir Labs"
+    "title": "Section 301, Section 232 and Section 122 compared | Attahir Labs"
   },
   "/blog/shopify-account-takeover-protection/": {
     "surface": "blog_article",
-    "title": "How to Protect Your Shopify Store From Account Takeover in 2026 | Attahir Labs"
+    "title": "Protect a Shopify store from account takeover | Attahir Labs"
   },
   "/blog/shopify-benchmark-comparisons-removed-may-19/": {
     "surface": "blog_article",
-    "title": "Shopify Benchmark Comparisons Are Going Away. Save This Data Now. | Attahir Labs"
+    "title": "Replacing Shopify Benchmark Comparisons | Attahir Labs"
   },
   "/blog/shopify-changelog-best-practices-storechangelog-tie-in/": {
     "surface": "blog_article",
-    "title": "Redirecting to Shopify Changelog Best Practices | Attahir Labs",
+    "title": "Guide moved | Attahir Labs",
     "disabled": true
   },
   "/blog/shopify-changelog-best-practices/": {
     "surface": "blog_article",
-    "title": "Shopify Changelog Best Practices: Build a Change Log That Helps During Incidents | Attahir Labs"
+    "title": "How to keep a useful Shopify change log | Attahir Labs"
   },
   "/blog/shopify-food-recall-batch-tracking-bulk-salmonella-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Food Recall Batch Tracking After Bulk Salmonella Ingredient Alerts | Attahir Labs"
+    "title": "Tracing a bulk ingredient into finished products | Attahir Labs"
   },
   "/blog/shopify-food-recall-batch-tracking-salmonella-seasoning-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Recall Batch Tracking After a Class I Salmonella Recall | Attahir Labs"
+    "title": "How to trace a seasoning lot through a recipe | Attahir Labs"
   },
   "/blog/shopify-food-recall-batch-tracking-undeclared-allergens-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Food Recall Batch Tracking After Undeclared Allergen Alerts | Attahir Labs"
+    "title": "How to trace an undeclared allergen by label | Attahir Labs"
   },
   "/blog/shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Recall Batch Tracking After White Cheddar Salmonella Alert | Attahir Labs"
+    "title": "Tracing white cheddar seasoning through gift boxes | Attahir Labs"
   },
   "/blog/shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout/": {
     "surface": "blog_article",
-    "title": "Shopify HS Codes and Country of Origin: Setup Checklist for Duties at Checkout | Attahir Labs"
+    "title": "How to check HS codes and origin in Shopify | Attahir Labs"
   },
   "/blog/shopify-import-duties-cross-border-guide/": {
     "surface": "blog_article",
-    "title": "Redirecting to Shopify Import Duties Guide | Attahir Labs",
+    "title": "Guide moved | Attahir Labs",
     "disabled": true
   },
   "/blog/shopify-import-duties/": {
     "surface": "blog_article",
-    "title": "Shopify Import Duties in 2026: Use a Source-and-Status Workflow | Attahir Labs"
+    "title": "Shopify import duties and the records behind them | Attahir Labs"
   },
   "/blog/shopify-payments-payout-currency-bank-accounts-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Payments: Payout Bank Accounts by Currency | Attahir Labs"
+    "title": "Shopify Payments payouts in multiple currencies | Attahir Labs"
   },
   "/blog/shopify-product-recall-batch-tracking-undeclared-allergen-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Product Recall Checklist: Batch Tracking After an Undeclared Allergen Alert | Attahir Labs"
+    "title": "How to trace an allergen notice to Shopify orders | Attahir Labs"
   },
   "/blog/shopify-recall-batch-tracking-boichik-sesame-allergen-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Recall Batch Tracking After Boichik Bagels Sesame Allergen Alert | Attahir Labs"
+    "title": "A sesame recall and the problem of changing labels | Attahir Labs"
   },
   "/blog/shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Recall Batch Tracking After Halawa Pistachio Salmonella Alert | Attahir Labs"
+    "title": "Tracing a pistachio halawa lot across locations | Attahir Labs"
   },
   "/blog/shopify-recall-batch-tracking-moringa-pepperoni-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Recall Batch Tracking After Moringa Salmonella and Pepperoni Roll Alerts | Attahir Labs"
+    "title": "Two recall records, two different product searches | Attahir Labs"
   },
   "/blog/shopify-recall-batch-tracking-moringa-salmonella-2026/": {
     "surface": "blog_article",
-    "title": "Shopify Recall Batch Tracking After Moringa Salmonella Alerts | Attahir Labs"
+    "title": "Tracing moringa products by lot and expiry | Attahir Labs"
   },
   "/blog/shopify-warranty-management-what-merchants-need-to-track/": {
     "surface": "blog_article",
-    "title": "Shopify Warranty Management: What Merchants Need to Track | Attahir Labs"
+    "title": "What to track in a Shopify warranty claim | Attahir Labs"
   },
   "/blog/shopifyql-matches-shopify-reports-2026/": {
     "surface": "blog_article",
-    "title": "ShopifyQL MATCHES: Keep Shopify Segments and Reports Aligned in 2026 | Attahir Labs"
+    "title": "Using ShopifyQL MATCHES in Shopify reports | Attahir Labs"
   },
   "/blog/sleep-number-bankruptcy-shopify-inventory-lessons-2026/": {
     "surface": "blog_article",
-    "title": "Sleep Number Bankruptcy: Shopify Inventory Lessons for Slow-Moving Stock | Attahir Labs"
+    "title": "Sleep Number and the cash tied up in slow stock | Attahir Labs"
   },
   "/blog/solar-polysilicon-tariffs-2026/": {
     "surface": "blog_article",
-    "title": "Solar and Polysilicon Tariffs 2026: New Prices Start December 4 | Attahir Labs"
+    "title": "Solar imports and the 2026 minimum price rules | Attahir Labs"
   },
   "/blog/tariff-engineering-legal-ways-to-reduce-import-duties-2026/": {
     "surface": "blog_article",
-    "title": "Tariff Engineering: Legal Ways to Reduce Import Duties in 2026 | Attahir Labs"
+    "title": "Tariff engineering and product design decisions | Attahir Labs"
   },
   "/blog/uk-import-duty-post-brexit/": {
     "surface": "blog_article",
-    "title": "Preferential Duties UK &amp; EU: Reduce Import Costs in 2026 | Attahir Labs"
+    "title": "How to check UK and EU preference claims | Attahir Labs"
   },
   "/blog/us-brazil-section-301-tariff-2026/": {
     "surface": "blog_article",
-    "title": "U.S. Brazil Section 301 Action: 25% Applies Only to Covered Products | Attahir Labs"
+    "title": "Brazilian imports and the July Section 301 action | Attahir Labs"
   },
   "/blog/us-china-tariff-rates-2026/": {
     "surface": "blog_article",
-    "title": "U.S.-China Tariffs in 2026: No Single Current All-Product Rate | Attahir Labs"
+    "title": "How to check U.S. tariffs on goods from China | Attahir Labs"
   },
   "/blog/us-drone-tariffs-2026/": {
     "surface": "blog_article",
-    "title": "U.S. Drone Tariffs 2026: 25% and 100% Start September 3 | Attahir Labs"
+    "title": "Drone imports and the 2026 Section 232 schedules | Attahir Labs"
   },
   "/blog/us-section-338-canada-tariffs-2026/": {
     "surface": "blog_article",
-    "title": "U.S. Section 338 Actions on Canadian Alcohol, Dairy, and Motor Products | Attahir Labs"
+    "title": "Canadian goods and U.S. Section 338 actions | Attahir Labs"
   },
   "/blog/usmca-not-renewed-2026-shopify-tariff-risk/": {
     "surface": "blog_article",
-    "title": "USMCA Was Not Renewed in 2026. It Did Not End. | Attahir Labs"
+    "title": "What the 2026 USMCA review meant for importers | Attahir Labs"
   },
   "/blog/warranty-policy-reduce-refunds/": {
     "surface": "blog_article",
-    "title": "How a Clear Warranty Policy Can Reduce Avoidable Refunds | Attahir Labs"
+    "title": "How to write a clear warranty policy | Attahir Labs"
   },
   "/blog/wcag-accessibility-guide/": {
     "surface": "blog_article",
-    "title": "WCAG Accessibility for Ecommerce: Why Overlay Widgets Don't Work and What Actually Does | Attahir Labs"
+    "title": "WCAG testing for an online store | Attahir Labs"
   },
   "/contact.html": {
     "surface": "contact",
@@ -375,15 +380,15 @@
   },
   "/duty/": {
     "surface": "duty_calculator",
-    "title": "Free US Import Duty Calculator: Signed HTSUS &amp; Chapter 99 Estimate | Attahir Labs"
+    "title": "US Import Duty Calculator &amp; Quartz Checklist | Attahir Labs"
   },
   "/duty/rates/": {
     "surface": "duty_rates",
-    "title": "Historical Country-Level Tariff Planning Assumptions | Attahir Labs"
+    "title": "Historical Tariff Assumptions, March 2026 | Attahir Labs"
   },
   "/": {
     "surface": "homepage",
-    "title": "Attahir Labs | E-commerce Apps, Web Design &amp; Shopify Setup"
+    "title": "Shopify Apps &amp; Storefront Design | Attahir Labs"
   },
   "/privacy.html": {
     "surface": "legal",
@@ -391,7 +396,7 @@
   },
   "/shipping/": {
     "surface": "shipping_calculator",
-    "title": "Shipping Cost Calculator: Retail Benchmark Estimates | Attahir Labs"
+    "title": "Shipping Cost Calculator for Parcels | Attahir Labs"
   },
   "/terms.html": {
     "surface": "legal",
@@ -404,7 +409,7 @@
   },
   "/tools/": {
     "surface": "tools_hub",
-    "title": "Free Shopify Merchant Tools | Attahir Labs"
+    "title": "Free Store Calculators and Website Checks | Attahir Labs"
   },
   "/web-design/": {
     "surface": "services",
@@ -730,7 +735,7 @@
     if (anchor.closest('footer')) return 'footer';
     if (anchor.closest('.blog-app-cta, [data-app-cta]')) return 'article_footer';
     if (anchor.closest('.hero, .page-hero, .product-hero')) return 'hero';
-    if (anchor.closest('.app-card, .product-card')) return 'app_card';
+    if (anchor.closest('.app-card, .product-card, .app-info')) return 'app_card';
     return surface === 'blog_article' ? 'article_inline' : 'content';
   }
 

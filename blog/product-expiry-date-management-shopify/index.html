@@ -1,398 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
-    <script src="/assets/analytics.js"></script>
-    <title>Product Expiry Date Management for Shopify | Attahir Labs</title>
-    <meta name="description" content="Track expiry dates by lot in Shopify. Follow two tea lots from receiving to an expiry alert and a picking decision, then plan for recalls and import delays.">
-    <meta name="keywords" content="product expiry date management Shopify, shopify expiry date tracking, batch tracking Shopify, FEFO Shopify, shelf life management Shopify">
+    <meta name="theme-color" content="#041824">
+    <title>How to track product expiry dates in Shopify | Attahir Labs</title>
+    <meta name="description" content="Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.">
     <link rel="canonical" href="https://attahirlabs.com/blog/product-expiry-date-management-shopify/">
-    <meta property="og:title" content="Product Expiry Date Management for Shopify">
-    <meta property="og:description" content="Track expiry dates by lot in Shopify. Follow two tea lots from receiving to an expiry alert and a picking decision, then plan for recalls and import delays.">
     <meta property="og:type" content="article">
+    <meta property="og:title" content="How to track product expiry dates in Shopify">
+    <meta property="og:description" content="Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.">
     <meta property="og:url" content="https://attahirlabs.com/blog/product-expiry-date-management-shopify/">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/product-expiry-date-management-shopify/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Bottles and jars arranged for an expiry check.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to track product expiry dates in Shopify">
+    <meta name="twitter:description" content="Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/product-expiry-date-management-shopify/read.webp">
+    <meta name="twitter:image:alt" content="Bottles and jars arranged for an expiry check.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"How to track product expiry dates in Shopify","item":"https://attahirlabs.com/blog/product-expiry-date-management-shopify/"}]}</script>
     <meta property="article:published_time" content="2026-04-22">
-    <meta property="article:modified_time" content="2026-12-05">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Product Expiry Date Management for Shopify", "datePublished": "2026-04-22", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Attahir Labs", "url": "https://attahirlabs.com"}, "publisher": {"@type": "Organization", "name": "Attahir Labs", "url": "https://attahirlabs.com"}, "description": "Track expiry dates by lot in Shopify. Follow two tea lots from receiving to an expiry alert and a picking decision, then plan for recalls and import delays.", "mainEntityOfPage": "https://attahirlabs.com/blog/product-expiry-date-management-shopify/"}</script>
-
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-500: #64748b; --gray-700: #334155; --radius: 12px; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--navy); line-height: 1.8; background: var(--white); }
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; }
-        .nav-links a:hover { color: var(--white); }
-        article { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem; }
-        .breadcrumb { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1.5rem; }
-        .breadcrumb a { color: var(--indigo); text-decoration: none; }
-        .meta { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 2rem; }
-        .tag { display: inline-block; background: rgba(99,102,241,0.1); color: var(--indigo); font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; margin-right: 0.3rem; }
-        h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
-        h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--gray-200); }
-        h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        p { margin-bottom: 1rem; color: var(--gray-700); font-size: 1.05rem; }
-        strong { color: var(--navy); }
-        a { color: var(--indigo); }
-        .toc { background: var(--gray-50); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
-        .toc h3 { margin-top: 0; font-size: 0.95rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
-        .toc ul { list-style: none; padding: 0; margin: 0; }
-        .toc li { margin-bottom: 0.3rem; }
-        .toc a { color: var(--indigo); text-decoration: none; font-size: 0.9rem; }
-        ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
-        li { margin-bottom: 0.5rem; color: var(--gray-700); }
-        blockquote { background: var(--gray-50); border-left: 4px solid var(--indigo); padding: 1rem 1.25rem; margin: 1.25rem 0; color: var(--gray-700); }
-        code { background: var(--gray-100); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.95em; }
-        footer { background: var(--navy); color: var(--white); padding: 2rem 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 4rem; }
-        @media (max-width: 768px) { .nav-links { display: none; } h1 { font-size: 1.7rem; } article { padding: 2rem 1rem; } }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-
-        .post-figure { margin: 2rem 0; }
-        .post-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius, 12px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
-        .post-figure figcaption { margin-top: 0.65rem; color: var(--gray-500, #64748b); font-size: 0.88rem; line-height: 1.5; }
-</style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:image" content="https://attahirlabs.com/assets/blog/product-expiry-date-management-shopify/hero.jpg">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/product-expiry-date-management-shopify/#article","headline":"How to track product expiry dates in Shopify","description":"Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.","url":"https://attahirlabs.com/blog/product-expiry-date-management-shopify/","mainEntityOfPage":"https://attahirlabs.com/blog/product-expiry-date-management-shopify/","image":"https://attahirlabs.com/assets/blog/product-expiry-date-management-shopify/read.webp","datePublished":"2026-04-22","dateModified":"2026-12-26","articleSection":"Expiry & recalls","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use one date per SKU?","acceptedAnswer":{"@type":"Answer","text":"Only when every unit shares the relevant date and you can still trace each lot. A second delivery with a different date needs its own record."}},{"@type":"Question","name":"Does FEFO prove which lot shipped?","acceptedAnswer":{"@type":"Answer","text":"No. A suggestion is a picking aid. Save the lot and quantity actually packed against the shipment."}}]}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-    <article id="main">
-<div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Product Expiry Date Management for Shopify</div>
-<div class="meta"><span class="tag">Shopify</span><span class="tag">Inventory</span><span class="tag">ShelfLife</span> Published April 22, 2026 · Updated December 5, 2026 · 13 min read</div>
-<h1 data-cinematic-reveal>Product Expiry Date Management for Shopify</h1>
-<p>A product expiry alert system starts at receiving. Record each lot’s code, expiry date, quantity and shelf. Set a warning early enough for your team to act. When it appears, check which units are available and pick the eligible lot with the earliest expiry. <a href="#product-expiry-alerts">See how that works with two lots of tea</a>.</p>
-<figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-<img alt="Editorial photo of packaged goods, lot labels, barcodes, and a warehouse checklist representing expiry date and batch management for Shopify." decoding="async" fetchpriority="high" height="2160" src="/assets/blog/product-expiry-date-management-shopify/hero.jpg" width="3840"/>
-<figcaption>Expiry management works best when batch tracking, FEFO picking, alerts, and recall readiness are built into daily operations.</figcaption>
-</figure>
-<div class="toc"><h3>In this guide</h3><ul><li><a href="#quick-answer">Quick answer</a></li><li><a href="#why-expiry-date-tracking-matters-more-than-most-shopify-merchants-think">Why expiry date tracking matters more than most Shopify merchants think</a></li><li><a href="#the-five-core-jobs-of-good-shelf-life-management">The five core jobs of good shelf life management</a></li><li><a href="#what-good-product-expiry-date-management-looks-like-on-shopify">What “good” product expiry date management looks like on Shopify</a></li><li><a href="#where-merchants-usually-break-the-process">Where merchants usually break the process</a></li><li><a href="#importing-makes-shelf-life-management-harder">Importing makes shelf life management harder</a></li><li><a href="#tariffs-matter-too-even-when-the-product-itself-does-not-spoil-quickly">Tariffs matter too, even when the product itself does not spoil quickly</a></li><li><a href="#best-before-expiration-date-and-durable-life-are-not-the-same-thing">Best before, expiration date, and durable life are not the same thing</a></li><li><a href="#how-to-build-a-shopify-expiry-workflow-that-actually-works">How to build a Shopify expiry workflow that actually works</a></li><li><a href="#where-shelflife-fits">Where ShelfLife fits</a></li><li><a href="#faq">FAQ</a></li><li><a href="#final-takeaway">Final takeaway</a></li><li><a href="#cta">CTA</a></li></ul></div>
-<p>If you sell products with a limited shelf life, expiry date management is not a side task. It is part inventory control, part customer protection, part margin protection, and part compliance.</p>
-<p>That is especially true on Shopify, where many merchants still try to manage expiry dates with a product note, a spreadsheet, or somebody's memory.</p>
-<p>That works, until it really doesn't.</p>
-<p>A single batch received late, stored incorrectly, mis-labeled, or oversold past its useful window can create a nasty chain reaction: write-offs, refunds, support tickets, chargebacks, reputation damage, and in regulated categories, a real safety or compliance problem.</p>
-<p>The good news is that product expiry date management on Shopify is fixable. You do not need a giant ERP to get the basics right. You do need a system.</p>
-<p>This guide walks through what good shelf life management actually looks like for Shopify merchants, where most stores go wrong, and how to build a workflow around batch tracking, FEFO, expiry alerts, markdown timing, and import-aware inventory planning.</p>
-
-<h2 id="quick-answer">Quick answer</h2>
-<p><strong>Product expiry date management for Shopify means tracking inventory by batch or lot, recording expiry or best-before windows, picking eligible stock in order of expiry, and keeping the lot records you’ll need if you receive a recall notice.</strong></p>
-<p>If you import food, supplements, cosmetics, or other shelf-life-sensitive products, the job is even bigger than date tracking alone. Border requirements, tariff classification, licensing, and shipping delays can reduce the sellable window before stock ever reaches your warehouse.</p>
-<h2 id="why-expiry-date-tracking-matters-more-than-most-shopify-merchants-think">Why expiry date tracking matters more than most Shopify merchants think</h2>
-<p>Many merchants think expiry management is only for obvious categories like food or vitamins.</p>
-<p>That is too narrow.</p>
-<p>Expiry date tracking matters anywhere product value changes over time, including:</p>
-<ul>
-<li>food and beverage</li>
-<li>supplements and nutraceuticals</li>
-<li>cosmetics and skincare</li>
-<li>pet food and treats</li>
-<li>health products</li>
-<li>seasonal bundles with date-sensitive components</li>
-<li>wholesale or B2B inventory sold in lots or cases</li>
-<li>imported goods with shorter remaining shelf life after transit and customs clearance</li>
-</ul>
-<p>In practice, the problem is not just “does this item expire?”</p>
-<p>It is:</p>
-<ul>
-<li>how much time is left when it arrives</li>
-<li>which lot should ship first</li>
-<li>whether a delayed inbound shipment destroys your planned margin</li>
-<li>whether you can identify affected units fast during a complaint or recall</li>
-<li>whether you can discount at the right time instead of panicking too late</li>
-</ul>
-<p>That is why the best operators stop treating expiry as a label issue and start treating it as an inventory system.</p>
-<h2 id="the-five-core-jobs-of-good-shelf-life-management">The five core jobs of good shelf life management</h2>
-<p>A strong Shopify expiry process usually does five things well.</p>
-<h3>1. It tracks by batch or lot, not just by SKU</h3>
-<p>A SKU tells you what the product is.</p>
-<p>A batch or lot tells you <strong>which instance</strong> of that product you are holding.</p>
-<p>That distinction matters because one SKU can exist in multiple batches with different:</p>
-<ul>
-<li>manufacture dates</li>
-<li>expiry dates</li>
-<li>suppliers</li>
-<li>landed costs</li>
-<li>recall risk</li>
-<li>storage history</li>
-</ul>
-<p>If your store only tracks quantity at the SKU level, you can know you have 500 units and still have no idea which 120 need to move first.</p>
-<p>For food traceability, regulators already think in these terms. FDA's Food Traceability Rule requires records around critical tracking events and key data elements for certain foods, and FDA describes the traceability lot code as a unique identifier used to track a lot through the supply chain. CFIA and Canada's Safe Food for Canadians framework likewise emphasize lot codes and traceability to the immediate supplier and immediate customer.</p>
-<p>That does not mean every Shopify merchant is directly subject to every one of those recordkeeping rules. It does mean the regulatory direction is very clear: <strong>lot-level visibility is the serious standard.</strong></p>
-<h3>2. It uses FEFO instead of naive FIFO</h3>
-<p>FIFO, first in first out, is better than random picking. But expiry-sensitive inventory often needs <strong>FEFO, first expired first out</strong>, or more accurately, first to expire, first out.</p>
-<p>Why? Because the first batch received is not always the first batch that should ship.</p>
-<p>A later-received lot may still have an earlier expiry date because of:</p>
-<ul>
-<li>supplier-side aging before shipment</li>
-<li>customs delay</li>
-<li>longer transit time</li>
-<li>warehouse transfer delay</li>
-<li>relabeling or repacking</li>
-</ul>
-<p>If you pick by arrival date, you can ship a longer-dated lot first and leave a shorter-dated lot on the shelf until it expires.</p>
-<h3 id="product-expiry-alerts">3. Set an expiry alert your picking team can act on</h3>
-<p>Suppose you receive two lots of the same green tea 12-pack on the Main shelf. Lot <strong>TEA-A</strong> has 12 packs dated April 15, 2027. Lot <strong>TEA-B</strong> has 30 dated June 1. Enter them as separate lots so the team can tell which of the 42 packs needs attention.</p>
-<p>With a seven-day urgent warning, an expiry check on April 10 flags TEA-A with five days left. In ShelfLife, email alerts are optional. To get them, enter an alert email address in Settings and turn on alerts for warning and urgent batches.</p>
-<p>For an order you can fill within that shelf-life window, check the FEFO picking view for this variant and location. If both lots are available, TEA-A is marked <em>Ship first</em>. A fully held or expired lot is excluded. Staff pick the packs and update the batch quantity as stock moves.</p>
-<p><a href="/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example">Try the same two lots in a sample CSV and preview the picking order</a>.</p>
-<h3>4. It supports recall readiness</h3>
-<p>If a customer complaint or supplier issue hits one lot, you should be able to answer three questions quickly:</p>
-<ul>
-<li>which batch was affected</li>
-<li>where those units went</li>
-<li>what unaffected stock can remain on sale</li>
-</ul>
-<p>CFIA explicitly notes that lot codes help rapidly identify affected food and remove it from the marketplace while avoiding unnecessary over-recall. FDA makes the same basic point in its traceability materials: faster linkage across the supply chain helps identify source and scope sooner.</p>
-<p>Even outside heavily regulated food categories, this is just good operations. Over-broad recalls are expensive. Under-broad recalls are dangerous.</p>
-<h3>5. It connects expiry to pricing and purchasing</h3>
-<p>Expiry data is not just a warehouse field. It should shape:</p>
-<ul>
-<li>reorder timing</li>
-<li>minimum order quantities</li>
-<li>inbound purchase decisions</li>
-<li>bundle strategy</li>
-<li>promotional timing</li>
-<li>wholesale allocation</li>
-<li>markdown thresholds</li>
-</ul>
-<p>This is where many merchants leave money on the table. They track dates, but they do not change decisions soon enough.</p>
-<h2 id="what-good-product-expiry-date-management-looks-like-on-shopify">What “good” product expiry date management looks like on Shopify</h2>
-<p>On Shopify, a practical expiry workflow usually looks like this:</p>
-<ol>
-<li>Receive stock by batch or lot.</li>
-<li>Record lot code, received date, and expiry or best-before date.</li>
-<li>Associate quantities with each lot, not only with the parent SKU.</li>
-<li>Prioritize fulfillment from the earliest viable lot.</li>
-<li>Trigger alerts as batches approach risk windows.</li>
-<li>Launch markdowns, bundles, or channel restrictions before the stock becomes unsellable.</li>
-<li>Preserve enough traceability to support customer service, quality review, and recalls.</li>
-</ol>
-<p>That is the operational core.</p>
-<p>The exact implementation can vary. Some merchants use a dedicated expiry app. Some use warehouse software. Some use a hybrid stack. But if those seven things are not happening, the business is still relying on luck.</p>
-<h2 id="where-merchants-usually-break-the-process">Where merchants usually break the process</h2>
-<p>Here are the most common failure patterns.</p>
-<h3>Spreadsheet dependency</h3>
-<p>The spreadsheet starts as a backup. Then it becomes the real system. Then one person forgets to update it.</p>
-<p>Now the warehouse, support team, and purchasing team are all making decisions from different truths.</p>
-<h3>No lot-level receiving</h3>
-<p>If batches are blended into one quantity bucket the moment they arrive, downstream control is already lost.</p>
-<h3>Static product-level expiry fields</h3>
-<p>One expiry date stored at the product level is not enough when the same SKU exists in multiple lots.</p>
-<h3>Manual picking rules</h3>
-<p>If pick/pack staff need to remember which bin or lot should move first, errors are inevitable.</p>
-<h3>No markdown workflow</h3>
-<p>Merchants often know stock is aging but have no preplanned response. So the response comes late, under pressure, and often with worse margin damage than necessary.</p>
-<h3>No import-aware buffer</h3>
-
-<p>This one is easy to miss. A merchant buys goods with a nominal twelve-month shelf life, but by the time manufacturing, ocean freight, customs clearance, inland transfer, and receiving are done, the store may only control nine or ten useful months. Sometimes less.</p>
-<p>That is not a date-label problem. That is a planning problem.</p>
-<h2 id="importing-makes-shelf-life-management-harder">Importing makes shelf life management harder</h2>
-
-<p>This is where product expiry date management starts to overlap with customs, tariffs, and border compliance.</p>
-<p>If you import shelf-life-sensitive goods, the “real” shelf life available for sale depends on more than the printed date.</p>
-<p>It depends on how long the product spends in:</p>
-<ul>
-<li>supplier production queues</li>
-<li>export staging</li>
-<li>international transit</li>
-<li>customs processing</li>
-<li>inspection or document correction</li>
-<li>domestic transfer</li>
-<li>receiving backlog</li>
-</ul>
-<p>For U.S. importers, USITC's tariff guidance is a reminder that classification is not just a search-box exercise. The Harmonized Tariff Schedule is a legal framework, and importers often need to read notes and apply the correct classification logic instead of relying on common product names alone. CBP then administers those classifications at the border. If goods are misclassified, under-documented, or tied to the wrong compliance assumptions, delay risk increases.</p>
-<p>For Canadian importers, CBSA's 2024 notice on Safe Food for Canadians licence verification makes the consequence even more concrete: importers who do not declare a valid required licence may have shipments delayed or refused entry. If you sell date-sensitive food products, that is not just an administrative annoyance. It can erase sellable shelf life before the customer ever sees the product.</p>
-<p>WTO's SPS framework also matters conceptually here. Countries can apply food safety and plant/animal health measures, but those measures must be science-based and necessary for protection. For merchants, the operational takeaway is simple: cross-border movement of food and related products is governed by real safety rules, not just shipping optimism.</p>
-<h2 id="tariffs-matter-too-even-when-the-product-itself-does-not-spoil-quickly">Tariffs matter too, even when the product itself does not spoil quickly</h2>
-
-<p>At first glance tariffs sound unrelated to expiry date tracking.</p>
-<p>They are not.</p>
-<p>Tax Foundation summarizes the basic point clearly: tariffs are taxes on imported goods, and those costs often flow through businesses and consumers. If you import products with a limited commercial window, tariffs can shrink your flexibility in at least three ways:</p>
-<ul>
-<li>you may order larger batches to offset unit economics, increasing expiry risk</li>
-<li>you may delay markdown decisions because margin is already thinner</li>
-<li>you may hold aging stock longer because replacing it is more expensive</li>
-</ul>
-<p>In other words, poor landed-cost visibility can make expiry problems worse.</p>
-<p>That is why merchants selling imported goods should not manage shelf life in isolation from duty and landed-cost planning. If your replenishment math ignores duties, surtaxes, customs brokerage, and clearance timing, you can end up overbuying the exact inventory that is hardest to rescue later.</p>
-<h2 id="best-before-expiration-date-and-durable-life-are-not-the-same-thing">Best before, expiration date, and durable life are not the same thing</h2>
-<p>This distinction matters because merchants often use the wrong label language internally.</p>
-<p>CFIA explains that foods with a durable life of 90 days or less generally require date markings and, where needed, storage instructions. It also distinguishes durable life or “best before” concepts from true expiration-date requirements, which apply in narrower cases.</p>
-<p>FDA similarly supports more consistent date labeling language for quality-related dates and warns consumers not to interpret every date the same way.</p>
-<p>For Shopify merchants, the practical lesson is this:</p>
-<ul>
-<li>not every date means the same thing legally</li>
-<li>not every category uses “expiration” the same way operationally</li>
-<li>your internal system should store the actual relevant field, not just a generic date label</li>
-</ul>
-<p>For example, you may need to distinguish among:</p>
-<ul>
-<li>expiry date</li>
-<li>best-before date</li>
-<li>use-by date</li>
-<li>packaged-on date</li>
-<li>manufacture date</li>
-<li>minimum remaining shelf life at receipt</li>
-</ul>
-<p>A strong system can support that nuance. A weak one collapses everything into one date field and forces the team to guess.</p>
-<h2 id="how-to-build-a-shopify-expiry-workflow-that-actually-works">How to build a Shopify expiry workflow that actually works</h2>
-<h3>Step 1: Decide what you need to track at lot level</h3>
-<p>At minimum, track:</p>
-<ul>
-<li>SKU</li>
-<li>lot or batch code</li>
-<li>quantity in that lot</li>
-<li>received date</li>
-<li>expiry or best-before date</li>
-<li>supplier</li>
-<li>storage requirement if relevant</li>
-<li>status, such as active, hold, recall, markdown, or blocked</li>
-</ul>
-<p>If you import, also consider storing:</p>
-<ul>
-<li>country of origin</li>
-<li>customs classification reference</li>
-<li>broker or entry reference</li>
-<li>landed cost by batch</li>
-<li>days consumed in transit before receipt</li>
-</ul>
-<h3>Step 2: Define sell-through windows</h3>
-<p>Do not wait until stock is “almost expired.” Define operational windows in advance.</p>
-<p>For example:</p>
-<ul>
-<li>green: more than 120 days remaining</li>
-<li>yellow: 61 to 120 days remaining</li>
-<li>orange: 31 to 60 days remaining</li>
-<li>red: 30 days or less remaining</li>
-</ul>
-<p>Those bands should connect to rules, not just colors.</p>
-<h3>Step 3: Make FEFO the default fulfillment logic</h3>
-<p>If your team must manually remember which lot goes first, you do not really have FEFO.</p>
-<p>The system should surface the right batch by default and flag exceptions clearly.</p>
-<h3>Step 4: Plan markdowns before panic begins</h3>
-<p>Aging stock usually has more value 60 days before expiry than 7 days before expiry.</p>
-<p>Possible interventions include:</p>
-<ul>
-<li>bundle offers</li>
-<li>quantity discounts</li>
-<li>subscription push</li>
-<li>wholesale channel allocation</li>
-<li>limited-time markdowns</li>
-<li>region-specific sell-through campaigns</li>
-</ul>
-<p>The key is timing. The earlier you act, the more options you preserve.</p>
-<h3>Step 5: Add a hold and recall workflow</h3>
-<p>If a lot is under review, it should be possible to stop selling that lot without freezing the entire SKU if unaffected stock exists.</p>
-<p>That protects revenue and reduces confusion.</p>
-<h3>Step 6: Measure waste and rescue rate</h3>
-
-<p>If you do not measure expiry loss, you cannot improve it.</p>
-<p>Track:</p>
-<ul>
-<li>units written off by lot</li>
-<li>value written off</li>
-<li>units rescued via markdowns or bundles</li>
-<li>average days remaining at sale</li>
-<li>stock received below your minimum acceptable shelf-life threshold</li>
-</ul>
-<p>That last metric is especially revealing. It often exposes upstream supplier or import problems faster than anecdotal complaints do.</p>
-<h2 id="where-shelflife-fits">Where ShelfLife fits</h2>
-<p>For merchants dealing with batch tracking, FEFO, expiry alerts, and aging-stock decisions inside Shopify, this is exactly the class of problem ShelfLife is built around.</p>
-<p>The point is not to create more admin work. It is to make the right inventory visible early enough that the team can reduce waste, protect customers, and move product before margin disappears.</p>
-<p>The strongest category language in this space is not vague “expiry management.” It is operational language merchants actually use: batch tracking, FEFO, expiry alerts, recall readiness, and waste reduction.</p>
-<p>That is the lens that tends to matter in the real world.</p>
-<h2 id="faq">FAQ</h2>
-<h3>1. What is the difference between expiry date tracking and regular inventory tracking on Shopify?</h3>
-<p>Regular inventory tracking tells you how many units you have. Expiry date tracking tells you <strong>which batches you have, when they become risky, and which ones should move first</strong>. That extra layer is what enables FEFO, targeted recalls, and planned markdowns.</p>
-<h3>2. Do all Shopify merchants need lot or batch tracking?</h3>
-<p>No. But any merchant selling products with limited shelf life, quality degradation over time, or recall exposure should strongly consider it. The closer you are to food, supplements, cosmetics, or regulated consumables, the more important lot-level control becomes.</p>
-<h3>3. Is FIFO good enough for expiry-sensitive products?</h3>
-<p>Sometimes, but not reliably. FEFO is usually better because the lot that arrived first is not always the lot that expires first. Transit time, customs delay, storage conditions, and supplier aging can change the priority.</p>
-<h3>4. Can customs delays really create expiry problems?</h3>
-<p>Yes. For imported products, every extra day in transit, clearance, or receiving reduces the remaining sellable window. CBSA explicitly warns that missing required food import licence data can lead to delay or refusal. Even when goods are eventually released, that lost time still matters.</p>
-<h3>5. Why should tariff data matter for shelf life management?</h3>
-
-<p>Because tariffs change purchasing behavior. When imported stock becomes more expensive, merchants may over-order to protect unit economics or hesitate to markdown aging stock. That increases expiry risk. Shelf life planning and landed-cost planning belong in the same conversation.</p>
-<h3>6. What should I store for each batch or lot?</h3>
-<p>At minimum: SKU, lot code, quantity, received date, expiry or best-before date, supplier, and status. Import-heavy businesses should also consider country of origin, landed cost, and customs references.</p>
-<h3>7. What is a traceability lot code?</h3>
-<p>FDA describes a traceability lot code as a unique identifier used to identify a traceability lot within the assigning firm's records. In practice, it is the batch identity that lets you connect receiving, transformation, shipping, and recall activity across the supply chain.</p>
-<h3>8. How early should I start markdowns on aging inventory?</h3>
-<p>Earlier than most merchants think. The right timing depends on category and sales velocity, but many teams should begin intervention when there is still enough shelf life left for the customer to feel comfortable buying. If you wait until the stock is obviously old, your options narrow fast.</p>
-<h2 id="final-takeaway">Final takeaway</h2>
-<p>Product expiry date management for Shopify is not just about keeping an “expiry date” field somewhere in the system.</p>
-<p>It is about controlling time-sensitive inventory as it moves from supplier to warehouse to customer.</p>
-<p>The merchants who do this well usually share the same traits:</p>
-<ul>
-<li>they receive inventory by lot</li>
-<li>they prioritize FEFO</li>
-<li>they set intervention windows early</li>
-<li>they keep recall-ready traceability</li>
-<li>they connect expiry risk to purchasing, pricing, and importing decisions</li>
-</ul>
-<p>That is the real standard.</p>
-<p>And if you import shelf-life-sensitive products, it is worth remembering that expiry risk starts before the goods reach your warehouse. Classification, licensing, duties, and border timing all influence how much commercial life you actually have left to sell.</p>
-<p>If you sell imported products, do not manage expiry risk without understanding duty and landed-cost pressure too.</p>
-<p>Better landed-cost planning upstream makes better expiry management downstream.</p>
-<ul>
-<li>U.S. Food and Drug Administration, <strong>FSMA Final Rule on Requirements for Additional Traceability Records for Certain Foods</strong>: https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods</li>
-<li>U.S. Food and Drug Administration, <strong>Traceability Lot Code</strong>: https://www.fda.gov/food/food-safety-modernization-act-fsma/traceability-lot-code</li>
-<li>U.S. Food and Drug Administration, <strong>How to Cut Food Waste and Maintain Food Safety</strong>: https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety</li>
-<li>Canadian Food Inspection Agency, <strong>Date markings and storage instructions on food labels</strong>: https://inspection.canada.ca/en/food-labels/labelling/industry/date-markings-and-storage-instructions</li>
-<li>Canadian Food Inspection Agency, <strong>What to consider when selecting a lot code to meet traceability requirements under the Safe Food for Canadians Regulations</strong>: https://inspection.canada.ca/en/food-safety-industry/traceability/lot-code</li>
-<li>Canadian Food Inspection Agency, <strong>Regulatory requirements: Traceability for food</strong>: https://inspection.canada.ca/en/food-safety-industry/traceability/traceability</li>
-<li>Canada Border Services Agency, <strong>Customs Notice 24-03: Safe Food for Canadians (SFC) licence to import food to Canada</strong>: https://www.cbsa-asfc.gc.ca/publications/cn-ad/cn24-03-eng.html</li>
-<li>U.S. Customs and Border Protection, <strong>Determining Duty Rates</strong>: https://www.cbp.gov/trade/programs-administration/determining-duty-rates</li>
-<li>U.S. Customs and Border Protection, <strong>How to Use the Automated Commercial Environment (ACE)</strong>: https://www.cbp.gov/trade/automated/how-to-use-ace</li>
-<li>World Trade Organization, <strong>Understanding the Sanitary and Phytosanitary Measures Agreement</strong>: https://www.wto.org/english/tratop_e/sps_e/spsund_e.htm</li>
-<li>Tax Foundation, <strong>What Are Tariffs?</strong>: https://taxfoundation.org/taxedu/glossary/tariffs/</li>
-</ul>
-<h2 id="disclaimer">Disclaimer</h2>
-<p>This article is for general educational information only and does not constitute legal, customs, regulatory, food-safety, tax, or professional compliance advice. Requirements vary by product category, country, labeling regime, storage condition, and supply-chain role. If you sell regulated goods or import shelf-life-sensitive products, verify your obligations with qualified legal, customs, regulatory, and food-safety professionals before acting.</p>
-<aside id="cta" class="blog-app-cta" data-app-cta="shelflife">
-<p class="blog-cta-eyebrow">For dated and batch-sensitive inventory</p>
-<h2>Keep batches, expiry dates, and recall records connected</h2>
-<p>ShelfLife is free to use with unlimited batches and lots, expiry tracking, FEFO picking guidance, CSV import/export, opt-in email alerts, and supplier and traceability reports. It does not decide whether a product is legally recallable or replace official notices, food-safety procedures, or qualified advice.</p>
-<a data-app-store-cta href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install ShelfLife</a>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+        <h1>How to track product expiry dates in Shopify</h1>
+        <p class="al-lead" id="quick-answer">Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-04-22">April 22, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/product-expiry-date-management-shopify/read.webp" srcset="/assets/blog/product-expiry-date-management-shopify/thumb.webp 640w, /assets/blog/product-expiry-date-management-shopify/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Bottles and jars arranged for an expiry check." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#copy-the-date-and-what-the-label-calls-it">Copy the date and what the label calls it</a></li>
+<li><a href="#product-expiry-alerts">Pick an alert window the team can use</a></li>
+<li><a href="#test-the-warning-on-two-lots">Test the warning on two lots</a></li>
+<li><a href="#close-out-the-warning">Close out the warning</a></li>
+<li><a href="#faq">Common questions</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="copy-the-date-and-what-the-label-calls-it">Copy the date and what the label calls it</h2>
+<p>At receiving, record the product, variant, location, supplier, lot, quantity, date and date type. A best-before date and a use-by date can have different meanings. Follow the manufacturer’s instructions, applicable rules and your product safety procedures. Ask for clarification if the label is unclear.</p>
+<h2 id="product-expiry-alerts">Pick an alert window the team can use</h2>
+<p>Allow for the time between reviews, picking and delivery, plus any minimum remaining life the customer requires. For example, an item that needs ten days remaining at delivery and three days in transit needs a check before that 13-day boundary. A seven-day alert would be late for that order.</p>
+<h2 id="test-the-warning-on-two-lots">Test the warning on two lots</h2>
+<div class="table-scroll" role="region" aria-label="Test the warning on two lots table" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Green tea, 12-pack</th><th scope="col">Units</th><th scope="col">Recorded expiry</th><th scope="col">Days left on April 10, 2027</th></tr></thead>
+<tbody>
+<tr><td>TEA-A</td><td>12</td><td>April 15, 2027</td><td>5</td></tr>
+<tr><td>TEA-B</td><td>30</td><td>June 1, 2027</td><td>52</td></tr></tbody>
+</table>
+</div>
+<p>A seven-day urgent warning would flag TEA-A. In ShelfLife, email alerts are optional. Check the alert address and warning settings. Then assign a person to check the physical label, holds and order requirements. An alert alone never decides whether the goods can ship.</p>
+<p>For an order that needs ten days remaining, TEA-A already falls short. Review TEA-B separately. If neither lot meets the rules, stop and escalate. <a href="/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example">Download the two-lot CSV and walk through the picking example.</a></p>
+<h2 id="close-out-the-warning">Close out the warning</h2>
+<p>Record the decision, who checked the lot, quantities moved and any hold. Reconcile the remaining quantity at that location. Check the next warning against the physical count so a transfer or return cannot quietly put the wrong stock back in play.</p>
+<h2 id="faq">Common questions</h2>
+<div class="faq">
+<div class="faq-item">
+<div class="faq-q">Can I use one date per SKU?</div>
+<div class="faq-a">Only when every unit shares the relevant date and you can still trace each lot. A second delivery with a different date needs its own record.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Does FEFO prove which lot shipped?</div>
+<div class="faq-a">No. A suggestion is a picking aid. Save the lot and quantity actually packed against the shipment.</div>
+</div>
+</div>
+<p id="disclaimer"><strong>Scope of this guide.</strong> Follow the product label, supplier instructions and safety requirements for your market. A stock alert cannot determine whether an item is safe to sell.</p>
+      <!-- /guide-body -->
+      <aside class="blog-app-cta" data-app-cta="shelflife" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow"><img src="/assets/icons/shelflife-suite.png" srcset="/assets/icons/shelflife-144.webp 1x" width="44" height="44" alt="" loading="lazy">ShelfLife for Shopify</p>
+<h2 id="next-action">Which lot should ship first?</h2>
+<p>Keep the lot code, supplier and expiry date together. Use picking guidance and set expiry alerts for the stock you need to check. Follow official instructions for safety and recall decisions.</p>
+<a data-app-store-cta href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install ShelfLife<span aria-hidden="true"></span></a>
 </aside>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/traceability-lot-code" rel="noopener" target="_blank">FDA Traceability Lot Code</a></li><li id="ref-2"><a href="https://inspection.canada.ca/en/food-safety-industry/traceability/traceability" rel="noopener" target="_blank">CFIA traceability requirements</a></li><li id="ref-3"><a href="https://www.cbsa-asfc.gc.ca/publications/cn-ad/cn24-03-eng.html" rel="noopener" target="_blank">CBSA Customs Notice 24-03</a></li><li id="ref-4"><a href="https://www.cbp.gov/trade/programs-administration/determining-duty-rates" rel="noopener" target="_blank">CBP Determining Duty Rates</a></li><li id="ref-5"><a href="https://www.wto.org/english/tratop_e/sps_e/spsund_e.htm" rel="noopener" target="_blank">WTO SPS overview</a></li><li id="ref-6"><a href="https://taxfoundation.org/taxedu/glossary/tariffs/" rel="noopener" target="_blank">Tax Foundation, What Are Tariffs?</a></li><li id="ref-7"><a href="https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety" rel="noopener" target="_blank">FDA, How to Cut Food Waste and Maintain Food Safety</a></li></ol></section></article>
-    <footer>© 2026 Attahir Labs. Built for practical operators.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/traceability-lot-code">FDA Traceability Lot Code</a></li>
+<li id="ref-2"><a href="https://inspection.canada.ca/en/food-safety-industry/traceability/traceability">CFIA traceability requirements</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/product-batch-tracking-and-fefo-for-shopify/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/product-batch-tracking-and-fefo-for-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">3 min read</span></div>
+    <h3>Product batch tracking and FEFO for Shopify</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/how-to-handle-product-recalls-on-shopify/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/how-to-handle-product-recalls-on-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Expiry &amp; recalls</span><span class="guide-time">2 min read</span></div>
+    <h3>How to handle a product recall on Shopify</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
+</main>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

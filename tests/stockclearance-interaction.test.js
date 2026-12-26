@@ -11,10 +11,10 @@ const inputs = [...html.matchAll(/<input id="(\w+)" type="number"[^>]* value="([
 }));
 assert.deepEqual(inputs.map(f=>f.id), ['units','cost','retail','discount']);
 const output = Object.fromEntries(['tied','unit-sale','total','difference'].map(id=>[id,{dataset:{}}]));
-const error = {}, results = {}, link = {};
+const error = {}, results = {}, link = {}, editor = {hidden:true};
 const calculator = {
   querySelectorAll: () => inputs,
-  querySelector: s => ({'#calc-error':error,dl:results})[s],
+  querySelector: s => ({'#calc-error':error,dl:results,'.calc-fields':editor})[s],
   addEventListener(event,fn) { this[event]=fn; },
 };
 const makeRow = (price,age,percent) => ({
@@ -37,7 +37,7 @@ const document = {
   getElementById:id=>id==='calculator'?calculator:output[id],
   querySelector:()=>link,
 };
-vm.runInNewContext(fs.readFileSync(root+'clearance.js','utf8'),{document});
+vm.runInNewContext(fs.readFileSync(root+'clearance.js','utf8'),{document,URLSearchParams,location:{search:''}});
 for (const [i,price] of [[2,'$75'],[0,'$95'],[1,'$85']]) {
   group.click({target:{closest:()=>options[i]}});
   assert.equal(staged.cells[2].textContent,price);
@@ -47,6 +47,7 @@ for (const [i,price] of [[2,'$75'],[0,'$95'],[1,'$85']]) {
   assert.deepEqual(options.filter(b=>b['aria-pressed']==='true'),[options[i]]);
 }
 assert.equal(link.hidden,false);
+assert.equal(editor.hidden,false);
 const values=()=>Object.values(output).map(el=>el.textContent);
 assert.deepEqual(values(),['$800.00','$40.00','$1,600.00','$800.00']);
 [3,20,12.35,50].forEach((n,i)=>inputs[i].valueAsNumber=n);

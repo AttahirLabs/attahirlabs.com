@@ -1,34 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#111827">
+    <meta name="theme-color" content="#041824">
     <meta charset="UTF-8">
-    <script src="/assets/analytics.js"></script>
+    <script src="/assets/analytics.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>ShelfLife for Shopify Expiry, Batch, and Recall Workflows | Attahir Labs</title>
-    <meta name="description" content="Keep expiry dates, batches, suppliers, and locations together. Review stock at risk, plan what to pick first, and keep traceability records close at hand.">
+    <title>ShelfLife | Expiry dates and batch tracking for Shopify</title>
+    <meta name="description" content="Track expiry dates by lot, import batches from CSV and see which stock to pick first at each location. ShelfLife is free for unlimited batches on Shopify.">
     <link rel="canonical" href="https://attahirlabs.com/apps/shelflife/">
-    <meta property="og:title" content="ShelfLife for Shopify Expiry, Batch, and Recall Workflows">
-    <meta property="og:description" content="Keep expiry dates, batches, suppliers, and locations together. Review stock at risk, plan what to pick first, and keep traceability records close at hand.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://attahirlabs.com/apps/shelflife/">
-    <meta property="og:image" content="https://attahirlabs.com/assets/icons/shelflife-suite.png">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    <meta property="og:image:alt" content="ShelfLife app icon showing product shelves inside a countdown ring">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:image" content="https://attahirlabs.com/assets/icons/shelflife-suite.png">
-    <meta name="twitter:image:alt" content="ShelfLife app icon showing product shelves inside a countdown ring">
-    <link rel="stylesheet" href="/apps/apps.css?v=20260630-app-router-wheel">
-    <link rel="stylesheet" href="/apps/shelflife/shelflife.css?v=20260727-countdown-shelves">
-    <link rel="stylesheet" href="/apps/footer-logo.css?v=20260630">
-<link rel="stylesheet" href="/apps/product-pages.css?v=20260913">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +22,22 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Shopify",
   "url": "https://attahirlabs.com/apps/shelflife/",
-  "description": "Keep expiry dates, batches, suppliers, and locations together. Review stock at risk, plan what to pick first, and keep traceability records close at hand.",
+  "description": "Track expiry dates by batch in Shopify. Check what’s at risk, pick the earliest eligible lot at each location and choose when to get an alert.",
+  "image": "https://attahirlabs.com/assets/apps/shelflife/csv-preview.png",
+  "featureList": [
+    "Keep batch details together",
+    "Review expiry risk",
+    "Choose optional alerts",
+    "Pick by earliest expiry",
+    "Bring records in and out",
+    "Keep supplier and traceability records"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://attahirlabs.com/#organization",
+    "name": "Attahir Labs",
+    "url": "https://attahirlabs.com/"
+  },
   "offers": [
     {
       "name": "Free",
@@ -100,7 +100,7 @@
       "name": "Can I use ShelfLife during a recall?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Batch, supplier, and traceability records can help you investigate affected stock. Their usefulness depends on the records you maintain; you remain responsible for recall decisions and execution."
+        "text": "Batch, supplier, and traceability records can help you investigate affected stock. Their usefulness depends on the records you maintain. You remain responsible for recall decisions and execution."
       }
     },
     {
@@ -108,50 +108,142 @@
       "name": "What happens to my data when I uninstall?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Uninstall starts cleanup of your batch, settings, alert, session, and measurement records. Limited protected identifiers can remain to prevent delayed work from recreating erased data. Use available cleanup controls for Shopify-hosted copies while the app is still installed; after uninstall it no longer has Shopify Admin access. Our privacy policy explains these boundaries."
+        "text": "Uninstall starts cleanup of your batch, settings, alert, session, and measurement records. Limited protected identifiers can remain to prevent delayed work from recreating erased data. Use available cleanup controls for Shopify-hosted copies while the app is still installed. After uninstall it no longer has Shopify Admin access. Our privacy policy explains these boundaries."
       }
     }
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/product.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
+<script defer src="/assets/district/product.js?v=20261226"></script>
+<!-- search-metadata -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Attahir Labs">
+<meta property="og:title" content="ShelfLife | Expiry dates and batch tracking for Shopify">
+<meta property="og:description" content="Track expiry dates by lot, import batches from CSV and see which stock to pick first at each location. ShelfLife is free for unlimited batches on Shopify.">
+<meta property="og:url" content="https://attahirlabs.com/apps/shelflife/">
+<meta property="og:image" content="https://attahirlabs.com/assets/icons/shelflife-suite.png">
+<meta property="og:image:alt" content="ShelfLife app icon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ShelfLife | Expiry dates and batch tracking for Shopify">
+<meta name="twitter:description" content="Track expiry dates by lot, import batches from CSV and see which stock to pick first at each location. ShelfLife is free for unlimited batches on Shopify.">
+<meta name="twitter:image" content="https://attahirlabs.com/assets/icons/shelflife-suite.png">
+<meta name="twitter:image:alt" content="ShelfLife app icon">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Shopify apps","item":"https://attahirlabs.com/apps/"},{"@type":"ListItem","position":3,"name":"ShelfLife","item":"https://attahirlabs.com/apps/shelflife/"}]}</script>
+<!-- /search-metadata -->
 </head>
-<body data-product="shelflife" data-page="product" data-cinematic-site data-cinematic-route="product">
+<body data-product="shelflife" data-page="product" data-view="product">
 <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="product-nav" aria-label="Primary"><div class="nav-inner"><a class="product-brand" href="/apps/shelflife/"><img src="/assets/icons/shelflife-suite.png" alt="" width="42" height="42"><span>ShelfLife<small>by Attahir Labs</small></span></a><ul class="nav-links"><li><a href="#features">Product</a></li><li><a href="#setup">How it works</a></li><li><a class="product-nav-action" href="#pricing">Plans</a></li><li><a href="/contact.html">Support</a></li><li><a href="/apps/">All apps ↗</a></li></ul></div></nav>
+    <header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/" data-section="active">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
     <main class="product-page" id="main">
-<section class="page-hero product-hero"><div class="container hero-copy" data-cinematic-reveal><div class="eyebrow">Available on the Shopify App Store</div><div class="product-heading"><img class="shelflife-hero-icon" src="/assets/icons/shelflife-suite.png" alt="ShelfLife app icon showing product shelves inside a countdown ring" width="48" height="48"><span>ShelfLife</span></div><h1 data-cinematic-reveal>Track batch expiry dates in Shopify and see which lot to pick first.</h1><p class="lede">Keep expiry dates, batches, suppliers, and locations together. Review stock at risk, plan what to pick first, and keep traceability records close at hand.</p><div class="button-row"><a class="btn btn-primary" href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=app_page_hero" rel="noopener" target="_blank">Install ShelfLife</a><a class="btn btn-secondary" href="#features">Explore features <span aria-hidden="true">↗</span></a></div><p class="plan-summary">Free to use · Unlimited batches<br><span>All supported features included</span></p></div><div class="product-stage" data-depth-scene data-cinematic-depth><div class="cinema-product-scene" data-cinema-stage data-cinematic-depth data-cinema-static><img class="cinema-scene-poster" data-cinema-poster src="/assets/cinema/retail-poster.webp" alt="" width="1280" height="720" decoding="async"><video class="cinema-scene-video" data-cinema-video data-src="/assets/cinema/retail-loop.mp4" poster="/assets/cinema/retail-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="stage-interface" data-depth="-0.025" data-cinematic-depth><figure class="product-shot studio-dashboard"><div class="studio-dash-top"><img src="/assets/icons/shelflife-suite.png" alt="" width="28" height="28"><strong>ShelfLife</strong><span aria-hidden="true">⌕</span></div><div class="studio-dash-body"><div class="studio-dash-heading"><h3>Batch overview</h3><span>Overview</span></div><div class="studio-dash-metric"><span>Needs attention</span><strong>3</strong></div><table><thead><tr><th scope="col">Product</th><th scope="col">Batch</th><th scope="col">Expiry risk</th></tr></thead><tbody><tr><td>Green tea</td><td>GT-001</td><td><span class="studio-status status-attention">At risk</span></td></tr><tr><td>Vitamin D3</td><td>VD-002</td><td><span class="studio-status status-soon">Expiring soon</span></td></tr><tr><td>Oat milk</td><td>OM-014</td><td><span class="studio-status ">Healthy</span></td></tr></tbody></table></div><figcaption>Illustrative overview · Example data. <a href="#screenshots">See app screenshots ↗</a></figcaption></figure></div></div></section>
-<div class="product-links" aria-label="On this page"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#setup">Getting started</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></div>
-<section id="features"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">What you can do</div><h2>From batch records to the next stock decision.</h2></div><div class="feature-grid"><article class="card" data-cinematic-reveal><h3>Keep batch details together</h3><p>Record the product variant, lot, supplier, location, quantity, manufacture date, and expiry date.</p></article><article class="card" data-cinematic-reveal><h3>Review expiry risk</h3><p>Run expiry checks and review warning, urgent, and expired stock with waste and activity reports.</p></article><article class="card" data-cinematic-reveal><h3>Choose optional alerts</h3><p>Opt in to expiry emails and a weekly digest, with alert settings you control.</p></article><article class="card" data-cinematic-reveal><h3>Pick by earliest expiry</h3><p>Use first-expiry, first-out (FEFO) guidance to choose an eligible lot of the same variant at the same location.</p></article><article class="card" data-cinematic-reveal><h3>Bring records in and out</h3><p>Import CSV files with preview and validation, then export inventory and supplier records.</p></article><article class="card" data-cinematic-reveal><h3>Keep supplier and traceability records</h3><p>Review supplier shelf life and batches relevant to a product or recall investigation.</p></article></div></div></section>
-<section class="walkthrough" id="walkthrough"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">A clearer way to work</div><h2>One decision at a time.</h2><p class="section-copy">Explore the workflow. Screenshots show example data.</p></div><div class="demo" data-demo><div class="demo-controls" role="group" aria-label="Explore ShelfLife workflow"><button type="button" data-step="0" aria-pressed="true" aria-controls="demo-panel-0"><span class="demo-number">01</span><span><strong>Add your first batches</strong><span>Enter two lots for the same variant and location, or preview a batch CSV using your unique Shopify SKU. Give each lot its own expiry date and quantity.</span></span><span aria-hidden="true">↗</span></button><button type="button" data-step="1" aria-pressed="false" aria-controls="demo-panel-1"><span class="demo-number">02</span><span><strong>Find the first lot to pick</strong><span>After saving your batches, open the FEFO picking view. For lots at the same location, pick the eligible lot with the earliest expiry date. Update lot quantities as stock moves or is sold.</span></span><span aria-hidden="true">↗</span></button><button type="button" data-step="2" aria-pressed="false" aria-controls="demo-panel-2"><span class="demo-number">03</span><span><strong>Choose the tools you need</strong><span>Turn on optional alerts and explore FEFO guidance, CSV tools, and supplier reporting.</span></span><span aria-hidden="true">↗</span></button></div><div class="demo-panels"><figure id="demo-panel-0" class="demo-panel" data-panel="0"><img src="/assets/apps/shelflife/csv-preview.png" alt="ShelfLife CSV import preview in the published listing, showing validation before batches are saved" width="1600" height="900" loading="lazy"><figcaption>ShelfLife CSV import preview in the published listing, showing validation before batches are saved</figcaption></figure><figure id="demo-panel-1" class="demo-panel" data-panel="1"><img src="/assets/apps/shelflife/screen-3.png" alt="FEFO queue ranks earliest expiries for picking guidance" width="1280" height="720" loading="lazy"><figcaption>FEFO queue ranks earliest expiries for picking guidance</figcaption></figure><figure id="demo-panel-2" class="demo-panel" data-panel="2"><img src="/assets/apps/shelflife/screen-1.png" alt="Overview risk cards highlight batches needing attention" width="1280" height="720" loading="lazy"><figcaption>Overview risk cards highlight batches needing attention</figcaption></figure></div></div></div></section>
-<section id="setup"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Getting started</div><h2>Set up your first useful workflow.</h2></div><ol class="setup-grid"><li class="card" data-cinematic-reveal><span class="step-number">01</span><h3>Add your first batches</h3><p>Enter two lots for the same variant and location, or preview a batch CSV using your unique Shopify SKU. Give each lot its own expiry date and quantity.</p></li><li class="card" data-cinematic-reveal><span class="step-number">02</span><h3>Find the first lot to pick</h3><p>After saving your batches, open the FEFO picking view. For lots at the same location, pick the eligible lot with the earliest expiry date. Update lot quantities as stock moves or is sold.</p></li><li class="card" data-cinematic-reveal><span class="step-number">03</span><h3>Choose the tools you need</h3><p>Turn on optional alerts and explore FEFO guidance, CSV tools, and supplier reporting.</p></li></ol></div></section>
-<section id="screenshots" class="route-band"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Inside the app</div><h2>Take a closer look at ShelfLife.</h2><p class="section-copy">The published ShelfLife listing illustrates CSV validation and picking guidance. The worked guide uses a separate two-lot sample you can download.</p></div><div class="screenshot-grid"><figure><a href="/assets/apps/shelflife/csv-preview.png" target="_blank" rel="noopener" aria-label="View full-size screenshot: ShelfLife CSV import preview in the published listing, showing validation before batches are saved"><img src="/assets/apps/shelflife/csv-preview.png" alt="ShelfLife CSV import preview in the published listing, showing validation before batches are saved" width="1600" height="900" loading="lazy"></a><figcaption>ShelfLife CSV import preview in the published listing, showing validation before batches are saved</figcaption></figure><figure><a href="/assets/apps/shelflife/screen-3.png" target="_blank" rel="noopener" aria-label="View full-size screenshot: FEFO queue ranks earliest expiries for picking guidance"><img src="/assets/apps/shelflife/screen-3.png" alt="FEFO queue ranks earliest expiries for picking guidance" width="1280" height="720" loading="lazy"></a><figcaption>FEFO queue ranks earliest expiries for picking guidance</figcaption></figure><figure><a href="/assets/apps/shelflife/screen-1.png" target="_blank" rel="noopener" aria-label="View full-size screenshot: Overview risk cards highlight batches needing attention"><img src="/assets/apps/shelflife/screen-1.png" alt="Overview risk cards highlight batches needing attention" width="1280" height="720" loading="lazy"></a><figcaption>Overview risk cards highlight batches needing attention</figcaption></figure><figure><a href="/assets/apps/shelflife/screen-2.png" target="_blank" rel="noopener" aria-label="View full-size screenshot: Batch and lot tags keep expiry details together"><img src="/assets/apps/shelflife/screen-2.png" alt="Batch and lot tags keep expiry details together" width="1280" height="720" loading="lazy"></a><figcaption>Batch and lot tags keep expiry details together</figcaption></figure></div></div></section>
-<section id="pricing" class="route-band"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Pricing</div><h2>All supported features are free.</h2><p class="section-copy">Use the available tools without a subscription charge.</p></div><div class="pricing-grid"><article class="card plan-card" data-cinematic-reveal><h3>Free</h3><p class="plan-price">Free</p><p class="plan-cycle">No subscription charge</p><ul><li>Unlimited batches and lots</li><li>Expiry checks, recommendations, and opt-in alerts</li><li>FEFO picking guidance and CSV import/export</li><li>Waste, supplier, compliance, and traceability reports</li></ul><a class="btn btn-secondary" href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=app_page_cta" target="_blank" rel="noopener">View Free on Shopify</a></article></div><p class="pricing-source">Pricing checked September 30, 2026. <a href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=app_page_cta" target="_blank" rel="noopener">See the Shopify listing</a>.</p></div></section>
+<section class="product-hero al-dark"><div class="container">
+   <div class="hero-copy">
+    <div class="product-brand"><img class="shelflife-hero-icon" src="/assets/icons/shelflife-suite.png" srcset="/assets/icons/shelflife-144.webp 1x" alt="ShelfLife app icon showing product shelves inside a countdown ring" width="48" height="48"><span>ShelfLife</span></div>
+    <h1 class="al-title">Know which lot to pick first.</h1>
+    <p class="al-lead">Track expiry dates by batch in Shopify. Check what’s at risk, pick the earliest eligible lot at each location and choose when to get an alert.</p>
+    <div class="button-row"><a class="al-action btn btn-primary" href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=app_page_hero" rel="noopener" target="_blank">Install ShelfLife<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="al-link" href="#receiving-to-fefo">Watch 44-sec demo</a></div>
+    <p class="plan-summary">Free to use · Unlimited batches</p>
+   </div><div class="sandbox" data-example="shelflife" role="group" aria-label="ShelfLife example">
+    <div class="sandbox-scene">
+      <img src="/assets/blog/product-batch-tracking-and-fefo-for-shopify/thumb.webp" alt="" width="640" height="360">
+      <div><span>Sample data</span><strong>Green tea · 12 pack</strong><p>Main shelf · March 2027</p></div>
+    </div>
+    <div class="sandbox-body"><div class="sandbox-choice" hidden>
+  <span>Units to pick</span><div role="group" aria-label="Units to pick"><button type="button" aria-pressed="false" data-option="6">6</button><button type="button" aria-pressed="false" data-option="12">12</button><button type="button" aria-pressed="true" data-option="18">18</button><button type="button" aria-pressed="false" data-option="30">30</button></div>
+</div>
+      <div aria-live="polite" aria-atomic="true"><div class="lot">
+      <div><strong>TEA-A</strong><span>12 available · Expires Apr 15</span></div><b data-pick-a>Pick 12</b>
+      <div class="fill"><i style="width:100%"></i></div></div>
+    <div class="lot">
+      <div><strong>TEA-B</strong><span>30 available · Expires Jun 1</span></div><b data-pick-b>Pick 6</b>
+      <div class="fill"><i style="width:20%"></i></div></div>
+        <p class="sandbox-answer">For 18 units, pick 12 from TEA-A first, then 6 from TEA-B.</p>
+      </div><p class="sandbox-note">Both lots are eligible. Your team updates quantities as stock moves.</p>
+    </div>
+  </div>
+ </div></section>
+<nav class="product-links" aria-label="On this page"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#setup">Getting started</a><a href="#receiving-to-fefo">CSV example</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+<section id="features"><div class="container"><div class="section-head"><div class="al-kicker">Features</div><h2>From the receiving dock to the picking list.</h2></div><div class="feature-grid"><article data-reveal><span aria-hidden="true">01</span><h3>Keep batch details together</h3><p>Record the product variant, lot, supplier, location, quantity, manufacture date, and expiry date.</p></article><article data-reveal><span aria-hidden="true">02</span><h3>Review expiry risk</h3><p>Run expiry checks and review warning, urgent, and expired stock with waste and activity reports.</p></article><article data-reveal><span aria-hidden="true">03</span><h3>Choose optional alerts</h3><p>Opt in to expiry emails and a weekly digest, with alert settings you control.</p></article><article data-reveal><span aria-hidden="true">04</span><h3>Pick by earliest expiry</h3><p>Use first-expiry, first-out (FEFO) guidance to choose an eligible lot of the same variant at the same location.</p></article><article data-reveal><span aria-hidden="true">05</span><h3>Bring records in and out</h3><p>Import CSV files with preview and validation, then export inventory and supplier records.</p></article><article data-reveal><span aria-hidden="true">06</span><h3>Keep supplier and traceability records</h3><p>Review supplier shelf life and batches relevant to a product or recall investigation.</p></article></div></div></section>
+<section class="walkthrough" id="walkthrough"><div class="container" id="screenshots">
+    <div class="section-head"><div class="al-kicker">Inside the app</div>
+      <h2>See an expiry date put to work.</h2>
+      <p class="section-copy">Follow a batch from the first CSV import to the picking queue and risk report.</p>
+    </div>
+    <div class="demo" data-demo>
+      <div class="demo-controls" role="group" aria-label="Explore ShelfLife workflow">
+        <button type="button" data-step="0" aria-pressed="true" aria-controls="demo-panel-0"><span class="demo-number">01</span><span><strong>Check the import</strong><span>Match one row to each batch. Fix quantity or SKU errors before you save.</span></span></button>
+<button type="button" data-step="1" aria-pressed="false" aria-controls="demo-panel-1"><span class="demo-number">02</span><span><strong>Find the next lot</strong><span>The first-expiry, first-out (FEFO) queue puts the eligible lot with the earliest expiry first.</span></span></button>
+<button type="button" data-step="2" aria-pressed="false" aria-controls="demo-panel-2"><span class="demo-number">03</span><span><strong>Review the risk</strong><span>Check what’s approaching expiry and decide which stock needs attention.</span></span></button>
+<button type="button" data-step="3" aria-pressed="false" aria-controls="demo-panel-3"><span class="demo-number">04</span><span><strong>Look up a batch</strong><span>Review the lot, quantity and dates behind an inventory record.</span></span></button>
+      </div>
+      <div class="demo-panels"><figure id="demo-panel-0" class="demo-panel product-shot" data-panel="0">
+      <p class="step-copy"><strong>Check the import</strong> Match one row to each batch. Fix quantity or SKU errors before you save.</p>
+      <a href="/assets/apps/shelflife/csv-preview.png" target="_blank" rel="noopener"><img src="/assets/apps/shelflife/csv-preview.png" srcset="/assets/apps/shelflife/csv-preview-small.webp 1x" alt="ShelfLife CSV import preview in the published listing, showing validation before batches are saved" width="1600" height="900" loading="lazy"></a><figcaption>ShelfLife CSV import preview in the published listing, showing validation before batches are saved</figcaption>
+    </figure>
+<figure id="demo-panel-1" class="demo-panel" data-panel="1">
+      <p class="step-copy"><strong>Find the next lot</strong> The first-expiry, first-out (FEFO) queue puts the eligible lot with the earliest expiry first.</p>
+      <a href="/assets/apps/shelflife/screen-3.png" target="_blank" rel="noopener"><img src="/assets/apps/shelflife/screen-3.png" srcset="/assets/apps/shelflife/screen-3-small.webp 1x" alt="FEFO queue ranks earliest expiries for picking guidance" width="1280" height="720" loading="lazy"></a><figcaption>FEFO queue ranks earliest expiries for picking guidance</figcaption>
+    </figure>
+<figure id="demo-panel-2" class="demo-panel" data-panel="2">
+      <p class="step-copy"><strong>Review the risk</strong> Check what’s approaching expiry and decide which stock needs attention.</p>
+      <a href="/assets/apps/shelflife/screen-1.png" target="_blank" rel="noopener"><img src="/assets/apps/shelflife/screen-1.png" srcset="/assets/apps/shelflife/screen-1-small.webp 1x" alt="Overview risk cards highlight batches needing attention" width="1280" height="720" loading="lazy"></a><figcaption>Overview risk cards highlight batches needing attention</figcaption>
+    </figure>
+<figure id="demo-panel-3" class="demo-panel" data-panel="3">
+      <p class="step-copy"><strong>Look up a batch</strong> Review the lot, quantity and dates behind an inventory record.</p>
+      <a href="/assets/apps/shelflife/screen-2.png" target="_blank" rel="noopener"><img src="/assets/apps/shelflife/screen-2.png" srcset="/assets/apps/shelflife/screen-2-small.webp 1x" alt="Batch and lot tags keep expiry details together" width="1280" height="720" loading="lazy"></a><figcaption>Batch and lot tags keep expiry details together</figcaption>
+    </figure></div>
+    </div>
+    <p class="image-note">The published ShelfLife listing illustrates CSV validation and picking guidance. The worked guide uses a separate two-lot sample you can download. Select an image to enlarge it.</p>
+
+  </div></section>
+<section id="setup" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Getting started</div><h2>Try two lots on one shelf.</h2></div><ol class="setup-grid"><li><span class="step-number" aria-hidden="true">01</span><div><h3>Add your first batches</h3><p>Enter two lots for the same variant and location, or preview a batch CSV using your unique Shopify SKU. Give each lot its own expiry date and quantity.</p></div></li><li><span class="step-number" aria-hidden="true">02</span><div><h3>Find the first lot to pick</h3><p>After saving your batches, open the FEFO picking view. For lots at the same location, pick the eligible lot with the earliest expiry date. Update lot quantities as stock moves or is sold.</p></div></li><li><span class="step-number" aria-hidden="true">03</span><div><h3>Set an alert window</h3><p>Opt in to alerts or a weekly digest. Choose timing that leaves your team enough time to act on a short-dated batch.</p></div></li></ol></div></section>
 <section id="receiving-to-fefo" aria-labelledby="receiving-to-fefo-heading">
   <div class="container">
-    <div class="section-head" data-cinematic-reveal>
-      <h2 id="receiving-to-fefo-heading">Import two lots and find which one to pick first</h2>
-      <p class="section-copy">Follow two deliveries of green tea from a receiving spreadsheet to the ShelfLife picking view. This 44-second captioned walkthrough uses example inventory and shows the ShelfLife interface running offline.</p>
+    <div class="section-head"><div class="al-kicker">Video walkthrough</div>
+      <h2 id="receiving-to-fefo-heading">Which lot ships first?</h2>
+      <p class="section-copy">Follow two deliveries of green tea from a receiving spreadsheet to the ShelfLife picking view. The 44-second demo uses example inventory and includes captions.</p>
     </div>
-    <video controls playsinline preload="none" width="1280" height="720" style="display:block;max-width:100%;height:auto" aria-labelledby="receiving-to-fefo-heading" poster="/assets/apps/shelflife/receiving-to-fefo.jpg">
+    <video controls playsinline preload="none" width="1280" height="720" style="display:block;max-width:100%;height:auto" aria-labelledby="receiving-to-fefo-heading" poster="/assets/apps/shelflife/receiving-to-fefo.webp">
       <source src="/assets/apps/shelflife/receiving-to-fefo.mp4" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="/assets/apps/shelflife/receiving-to-fefo.vtt" default>
       <a href="/assets/apps/shelflife/receiving-to-fefo.mp4">Download the walkthrough</a>
     </video>
-    <p>In <strong>Inventory</strong>, select <strong>Import CSV</strong> and preview one row per lot. If TEA-B has a quantity of 0, the preview flags row 3. Check the receiving record, enter 30 and preview again. After you import the two valid rows, the FEFO view marks TEA-A’s 12 units <strong>Ship first</strong> because they expire earlier on the same shelf.</p>
+    <div class="notes"><p>In <strong>Inventory</strong>, select <strong>Import CSV</strong> and preview one row per lot. If TEA-B has a quantity of 0, the preview flags row 3. Check the receiving record, enter 30 and preview again. After you import the two valid rows, the FEFO view marks TEA-A’s 12 units <strong>Ship first</strong> because they expire earlier on the same shelf.</p>
     <p><a href="/apps/shelflife/which-lot-to-pick-first/">Watch the 36-second vertical version</a> for the two quantities, the import correction and the picking order.</p>
-    <p><a href="/assets/apps/shelflife/two-lot-example.csv" download>Download the two-lot CSV</a> or <a href="/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example">follow the written instructions with your development-store SKU</a>.</p>
+    <p><a href="/assets/apps/shelflife/two-lot-example.csv" download>Download the two-lot CSV</a> or <a href="/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example">follow the written instructions with your development-store SKU</a>.</p></div>
   </div>
 </section>
-<section id="faq"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Common questions</div><h2>Before you install ShelfLife.</h2></div><div class="faq-list"><details><summary>Is ShelfLife free to use?</summary><p>Yes. ShelfLife is free to use with unlimited batches and its currently supported features.</p></details><details><summary>Can I import my existing batch spreadsheet?</summary><p>Yes. Save one row per new lot as a CSV. Each row needs a SKU that matches exactly one Shopify variant, a product title, an expiry date and a positive whole-number quantity. Preview the file and correct any errors before saving.</p></details><details><summary>Does ShelfLife automatically maintain batch quantities?</summary><p>Merchants maintain quantities in ShelfLife. Update batch records as inventory moves or is sold so expiry reports and picking guidance reflect your records.</p></details><details><summary>What does FEFO do?</summary><p>First-expiry, first-out (FEFO) guidance ranks eligible lots of the same variant at the same location. The lot with the nearest future expiry comes first. Expired and fully held lots are excluded.</p></details><details><summary>Will it send emails as soon as I install?</summary><p>ShelfLife expiry alerts and weekly digests are opt-in features included in Free. Configure an alert address and enable the notifications you want.</p></details><details><summary>Can I use ShelfLife during a recall?</summary><p>Batch, supplier, and traceability records can help you investigate affected stock. Their usefulness depends on the records you maintain; you remain responsible for recall decisions and execution.</p></details><details><summary>What happens to my data when I uninstall?</summary><p>Uninstall starts cleanup of your batch, settings, alert, session, and measurement records. Limited protected identifiers can remain to prevent delayed work from recreating erased data. Use available cleanup controls for Shopify-hosted copies while the app is still installed; after uninstall it no longer has Shopify Admin access. Our privacy policy explains these boundaries.</p></details></div></div></section>
-<section id="next" class="route-band"><div class="container"><div class="section-head" data-cinematic-reveal><div class="section-kicker">Your next step</div><h2>Know how your store data is used.</h2></div><p class="section-copy">Read the <a href="/privacy.html#shelflife">ShelfLife privacy disclosure</a> and <a href="/terms.html">subscription terms</a>, or contact <a href="mailto:support@attahirlabs.com">support@attahirlabs.com</a> for help.</p><div class="button-row"><a class="btn btn-primary" href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=app_page_footer" rel="noopener" target="_blank">Install ShelfLife</a><a class="btn btn-secondary" href="/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example">Try the two-lot CSV and picking example</a></div></div></section>
+<section id="pricing" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Pricing</div><h2>Unlimited batches, free.</h2><p class="section-copy">Keep batch records, check expiry dates and choose your alerts with no subscription charge.</p></div><div class="card plan-card">
+   <h3>Free</h3><p class="plan-cycle">No subscription charge</p>
+   <ul><li>Unlimited batches and lots</li><li>Expiry checks, recommendations, and opt-in alerts</li><li>FEFO picking guidance and CSV import/export</li><li>Waste, supplier, compliance, and traceability reports</li></ul>
+   <a class="al-link" href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=app_page_cta" target="_blank" rel="noopener">View ShelfLife on Shopify</a>
+ </div></div></section>
+<section id="faq" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Common questions</div><h2>Before you install ShelfLife.</h2></div><div class="faq-list"><details><summary>Is ShelfLife free to use?</summary><p>Yes. ShelfLife is free to use with unlimited batches and its currently supported features.</p></details>
+<details><summary>Can I import my existing batch spreadsheet?</summary><p>Yes. Save one row per new lot as a CSV. Each row needs a SKU that matches exactly one Shopify variant, a product title, an expiry date and a positive whole-number quantity. Preview the file and correct any errors before saving.</p></details>
+<details><summary>Does ShelfLife automatically maintain batch quantities?</summary><p>Merchants maintain quantities in ShelfLife. Update batch records as inventory moves or is sold so expiry reports and picking guidance reflect your records.</p></details>
+<details><summary>What does FEFO do?</summary><p>First-expiry, first-out (FEFO) guidance ranks eligible lots of the same variant at the same location. The lot with the nearest future expiry comes first. Expired and fully held lots are excluded.</p></details>
+<details><summary>Will it send emails as soon as I install?</summary><p>ShelfLife expiry alerts and weekly digests are opt-in features included in Free. Configure an alert address and enable the notifications you want.</p></details>
+<details><summary>Can I use ShelfLife during a recall?</summary><p>Batch, supplier, and traceability records can help you investigate affected stock. Their usefulness depends on the records you maintain. You remain responsible for recall decisions and execution.</p></details>
+<details><summary>What happens to my data when I uninstall?</summary><p>Uninstall starts cleanup of your batch, settings, alert, session, and measurement records. Limited protected identifiers can remain to prevent delayed work from recreating erased data. Use available cleanup controls for Shopify-hosted copies while the app is still installed. After uninstall it no longer has Shopify Admin access. Our privacy policy explains these boundaries.</p></details></div></div></section>
+<section id="next" class="two-col al-dark"><div class="container"><div><div class="section-head"><div class="al-kicker">Available on the Shopify App Store</div><h2>Start with the next delivery.</h2></div>
+   <p><a href="/privacy#shelflife">ShelfLife privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:support@attahirlabs.com">Contact support</a></p></div>
+   <div class="button-row"><a class="al-action btn btn-primary" href="https://apps.shopify.com/shelflife?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=shelflife&amp;utm_content=app_page_footer" rel="noopener" target="_blank">Install ShelfLife<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="al-link" href="/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example">Try the two-lot CSV and picking example</a></div></div></section>
 </main>
-    <footer class="product-footer"><div class="footer-inner"><a class="product-brand" href="/apps/shelflife/"><img src="/assets/icons/shelflife-suite.png" alt="" width="42" height="42"><span>ShelfLife<small>by Attahir Labs</small></span></a><ul class="footer-links"><li><a href="/">Attahir Labs</a></li><li><a href="/apps/">Apps</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html#shelflife">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div><div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy#shelflife">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

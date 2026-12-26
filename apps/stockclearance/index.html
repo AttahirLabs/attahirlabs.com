@@ -1,29 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#111827">
+    <meta name="theme-color" content="#041824">
     <meta charset="UTF-8">
-    <script src="/assets/analytics.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Shopify Dead Stock &amp; Automatic Markdowns | StockClearance</title>
     <meta name="description" content="Find dead stock on Shopify. Try a flash sale, preview a single variant discount or explore automatic markdowns. Estimate the cost of unsold inventory.">
     <link rel="canonical" href="https://attahirlabs.com/apps/stockclearance/">
-    <meta property="og:title" content="Shopify Dead Stock &amp; Automatic Markdowns | StockClearance">
-    <meta property="og:description" content="Find dead stock on Shopify. Try a flash sale, preview a single variant discount or explore automatic markdowns. Estimate the cost of unsold inventory.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://attahirlabs.com/apps/stockclearance/">
-    <meta property="og:image" content="https://attahirlabs.com/assets/icons/stockclearance-512.png">
-    <link rel="stylesheet" href="/apps/apps.css?v=20260630-app-router-wheel">
-    <link rel="stylesheet" href="/apps/footer-logo.css?v=20260630">
-<link rel="stylesheet" href="/apps/stockclearance/clearance.css?v=20261220">
-<script defer src="/apps/stockclearance/clearance.js?v=20261220"></script>
-<link rel="stylesheet" href="/apps/product-pages.css?v=20260913">
+    <link rel="stylesheet" href="/apps/stockclearance/clearance.css?v=20261226">
+<script defer src="/apps/stockclearance/clearance.js?v=20261226"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +23,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Shopify",
   "url": "https://attahirlabs.com/apps/stockclearance/",
-  "description": "Find slow sellers, choose which items to discount and preview every price. Run a timed sale or set automatic markdowns for one-of-a-kind stock.",
+  "description": "Compare stock with recent sales in Shopify. Discount one size, schedule a flash sale or approve automatic markdowns for eligible one-of-a-kind items.",
   "image": "https://attahirlabs.com/assets/apps/stockclearance/stock-reviews.png",
   "featureList": [
     "Find slow sellers",
@@ -44,6 +35,7 @@
   ],
   "publisher": {
     "@type": "Organization",
+    "@id": "https://attahirlabs.com/#organization",
     "name": "Attahir Labs",
     "url": "https://attahirlabs.com/"
   },
@@ -133,7 +125,7 @@
       "name": "Which market catalogs are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Base prices and supported geographic market catalogs can be managed separately. A catalog supports up to eight market contexts and eight active countries with matching effective prices and compare-at values. Competing catalogs, B2B company-location and retail contexts are blocked. Cross-currency inherited pricing requires Markets and publication read access; shop-currency costs remain unknown in another currency."
+        "text": "Base prices and supported geographic market catalogs can be managed separately. A catalog supports up to eight market contexts and eight active countries with matching effective prices and compare-at values. Competing catalogs, B2B company-location and retail contexts are blocked. Cross-currency inherited pricing requires Markets and publication read access. Shop-currency costs remain unknown in another currency."
       }
     },
     {
@@ -163,34 +155,68 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/product.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
+    <script src="/assets/analytics.js" defer fetchpriority="low"></script>
+<script defer src="/assets/district/product.js?v=20261226"></script>
+<!-- search-metadata -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Attahir Labs">
+<meta property="og:title" content="Shopify Dead Stock &amp; Automatic Markdowns | StockClearance">
+<meta property="og:description" content="Find dead stock on Shopify. Try a flash sale, preview a single variant discount or explore automatic markdowns. Estimate the cost of unsold inventory.">
+<meta property="og:url" content="https://attahirlabs.com/apps/stockclearance/">
+<meta property="og:image" content="https://attahirlabs.com/assets/icons/stockclearance-suite.png">
+<meta property="og:image:alt" content="StockClearance app icon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shopify Dead Stock &amp; Automatic Markdowns | StockClearance">
+<meta name="twitter:description" content="Find dead stock on Shopify. Try a flash sale, preview a single variant discount or explore automatic markdowns. Estimate the cost of unsold inventory.">
+<meta name="twitter:image" content="https://attahirlabs.com/assets/icons/stockclearance-suite.png">
+<meta name="twitter:image:alt" content="StockClearance app icon">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Shopify apps","item":"https://attahirlabs.com/apps/"},{"@type":"ListItem","position":3,"name":"StockClearance","item":"https://attahirlabs.com/apps/stockclearance/"}]}</script>
+<!-- /search-metadata -->
 </head>
-<body data-product="stockclearance" data-page="product" data-cinematic-site data-cinematic-route="product">
+<body data-product="stockclearance" data-page="product" data-view="product">
 <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="product-nav" aria-label="Primary"><div class="nav-inner"><a class="product-brand" href="/apps/stockclearance/"><img src="/assets/icons/stockclearance-suite.png" alt="" width="42" height="42"><span>StockClearance<small>by Attahir Labs</small></span></a><ul class="nav-links"><li><a href="#features">Product</a></li><li><a href="#setup">How it works</a></li><li><a class="product-nav-action" href="#pricing">Plans</a></li><li><a href="/contact.html">Support</a></li><li><a href="/apps/">All apps ↗</a></li></ul></div></nav>
+    <header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/" data-section="active">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
     <main id="main" class="sc">
 <div class="top">
   <div class="shell opening">
     <div class="hero">
-      <p class="kicker">Inventory clearance for Shopify</p>
-      <h1 data-cinematic-reveal><span>Clear dead stock.</span> <span>Keep bestsellers</span> <em>at full price.</em></h1>
-      <p class="lede">Find slow sellers, choose which items to discount and preview every price. Run a timed sale or set automatic markdowns for one-of-a-kind stock.</p>
+      <div class="product-brand"><img class="product-icon" src="/assets/icons/stockclearance-suite.png" srcset="/assets/icons/stockclearance-144.webp 1x" alt="StockClearance logo" width="48" height="48"><span>StockClearance</span></div>
+      <h1><span>Clear dead stock.</span> <span>Keep bestsellers</span> <em>at full price.</em></h1>
+      <p class="lede">Compare stock with recent sales in Shopify. Discount one size, schedule a flash sale or approve automatic markdowns for eligible one-of-a-kind items.</p>
       <div class="ctas"><a class="store" target="_blank" rel="noopener" href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=app_page_hero">Install on Shopify <span aria-hidden="true">↗</span></a>
       <a class="video" href="#price-preview-video"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8 16 12 10 16Z" fill="currentColor" stroke="none"/></svg>45-second demo</a></div>
-      <p class="note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>Scans and previews leave your prices unchanged.</p>
+      <p class="note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>Free plan available. Scans and previews leave prices unchanged.</p>
     </div>
     <div class="sample-box" id="walkthrough" data-demo aria-label="Markdown examples" role="region">
       <div class="split"><h2>Try a markdown</h2><span class="sample">Sample data</span></div>
-      <div class="tabs" role="group" aria-label="Choose an example"><button type="button" data-step="0" aria-controls="demo-panel-0" aria-pressed="true">Flash sale</button><button type="button" data-step="1" aria-controls="demo-panel-1" aria-pressed="false">One variant</button><button type="button" data-step="2" aria-controls="demo-panel-2" aria-pressed="false">Automatic</button></div>
+      <div class="tabs" role="group" aria-label="Choose an example"><button type="button" data-step="0" aria-controls="demo-panel-0" aria-pressed="true">One size</button><button type="button" data-step="1" aria-controls="demo-panel-1" aria-pressed="false">Flash sale</button><button type="button" data-step="2" aria-controls="demo-panel-2" aria-pressed="false">Automatic</button></div>
       <div data-panel id="demo-panel-0">
     <div class="item">
-      <img class="photo" src="/assets/apps/stockclearance/sample-mugs.webp" alt="" width="112" height="112">
+      <span class="photo sample-knit" aria-hidden="true"><img src="/assets/district/sweater-detail.webp" alt="" width="400" height="267"><strong>M</strong></span>
+      <div><h3>Everyday knit</h3><p class="sub">Only medium is slow to sell</p>
+        <div class="values" role="group" aria-label="Discount" hidden>
+          <button type="button" data-discount="10" aria-pressed="false">10%</button><button type="button" data-discount="20" aria-pressed="false">20%</button><button type="button" data-discount="25" aria-pressed="true">25%</button>
+        </div>
+      </div>
+    </div>
+    <table aria-label="One size price comparison" aria-live="polite" aria-atomic="true">
+      <thead><tr><th scope="col">Size</th><th scope="col">Original</th><th scope="col">Sale</th><th scope="col">Discount</th></tr></thead>
+      <tbody><tr><th scope="row">S</th><td>$48</td><td class="price">$48</td><td>None</td></tr><tr data-original="48"><th scope="row">M</th><td>$48</td><td class="price">$36</td><td data-percent>25%</td></tr><tr><th scope="row">L</th><td>$48</td><td class="price">$48</td><td>None</td></tr></tbody>
+    </table>
+    <p class="info">Only M goes on sale. The other two sizes stay at $48.</p>
+  </div>
+<div data-panel id="demo-panel-1">
+    <div class="item">
+      <img class="photo" loading="lazy" fetchpriority="low" src="/assets/apps/stockclearance/sample-mugs.webp" alt="" width="112" height="112">
       <div><h3>Stoneware mug set</h3><p class="sub">7-day sale · Both sizes</p>
         <div class="values" role="group" aria-label="Discount" hidden>
           <button type="button" data-discount="10" aria-pressed="false">10%</button><button type="button" data-discount="20" aria-pressed="false">20%</button><button type="button" data-discount="30" aria-pressed="true">30%</button>
@@ -203,24 +229,9 @@
     </table>
     <p class="info">StockClearance checks the sale price before restoring the original. Later edits go to review.</p>
   </div>
-<div data-panel id="demo-panel-1">
-    <div class="item">
-      <img class="photo" src="/assets/apps/stockclearance/sample-jacket.webp" alt="" width="112" height="112">
-      <div><h3>Orbit jacket</h3><p class="sub">XL is slow to sell · Medium is selling</p>
-        <div class="values" role="group" aria-label="Discount" hidden>
-          <button type="button" data-discount="10" aria-pressed="false">10%</button><button type="button" data-discount="15" aria-pressed="true">15%</button><button type="button" data-discount="20" aria-pressed="false">20%</button>
-        </div>
-      </div>
-    </div>
-    <table aria-label="One variant price comparison" aria-live="polite" aria-atomic="true">
-      <thead><tr><th scope="col">Size</th><th scope="col">Original</th><th scope="col">Sale</th><th scope="col">Discount</th></tr></thead>
-      <tbody><tr data-original="100"><th scope="row">XL</th><td>$100</td><td class="price">$85</td><td data-percent>15%</td></tr><tr><th scope="row">Medium</th><td>$100</td><td class="price">$100</td><td>None</td></tr></tbody>
-    </table>
-    <p class="info">Only XL goes on sale. Medium keeps its original price.</p>
-  </div>
 <div data-panel id="demo-panel-2">
     <div class="item">
-      <img class="photo" src="/assets/apps/stockclearance/sample-lamp.webp" alt="" width="112" height="112">
+      <img class="photo" loading="lazy" fetchpriority="low" src="/assets/apps/stockclearance/sample-lamp.webp" alt="" width="112" height="112">
       <div><h3>Vintage desk lamp</h3><p class="sub">Active · 1 variant · 1 unit in stock</p>
         <div class="values" role="group" aria-label="Product age" hidden>
           <button type="button" data-discount="5" aria-pressed="false">Day 30</button><button type="button" data-discount="15" aria-pressed="true">Day 91</button><button type="button" data-discount="25" aria-pressed="false">Day 151</button>
@@ -236,15 +247,17 @@
     </div>
   </div>
 </div>
-<div class="shortcuts" aria-label="On this page"><a href="#stock-reviews">How do I find slow sellers?</a><a href="#automatic-markdowns">Who should use automatic markdowns?</a><a href="#price-preview-video">How do I review prices?</a><a href="#calculator" hidden>Inventory calculator</a><a href="#faq">FAQ</a></div>
-<section id="setup"><div class="shell"><p class="kicker">Getting started</p><h2>From stock review to a confirmed clearance plan.</h2>
-<ol class="three"><li><span>01</span><h3>Scan your inventory</h3><p>Check inventory and recent sales together. Look for older stock that has barely moved.</p></li><li><span>02</span><h3>Review your prices</h3><p>Choose the items, set a price floor and check each stage. Approve a sale or an ongoing program.</p></li><li><span>03</span><h3>Follow the results</h3><p>Check Inbox for price conflicts and Reports for sales and refunds. Pause future changes whenever you need to.</p></li></ol></div></section>
-<section id="calculator" class="estimate" aria-labelledby="estimate-title" hidden>
-    <div class="shell pair">
+<nav class="shortcuts" aria-label="On this page"><a href="#stock-reviews">How do I find slow sellers?</a><a href="#automatic-markdowns">Who should use automatic markdowns?</a><a href="#price-preview-video">How do I review prices?</a><a href="#calculator">Inventory calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<section id="setup"><div class="shell"><p class="kicker">Getting started</p><h2>Plan a sale in three steps.</h2>
+<ol class="three" data-reveal><li><span>01</span><h3>Scan your inventory</h3><p>Check inventory and recent sales together. Look for older stock that has barely moved.</p></li><li><span>02</span><h3>Review your prices</h3><p>Choose the items, set a price floor and check each stage. Approve a sale or an ongoing program.</p></li><li><span>03</span><h3>Follow the results</h3><p>Check Inbox for price conflicts and Reports for sales and refunds. Pause future changes whenever you need to.</p></li></ol></div></section>
+<section id="calculator" class="estimate" aria-labelledby="estimate-title">
+    <div class="shell pair" data-reveal>
       <div><p class="kicker">Inventory cost calculator</p><h2 id="estimate-title">How much cash is tied up in slow sellers?</h2>
       <p>Use one product or a group with the same unit cost and selling price. Adjust the example to compare your cost with a potential sale.</p>
       <p class="fine">Estimates in USD. Assumes every unit sells. Excludes tax, fees, shipping, refunds and other discounts.</p></div>
       <div class="numbers">
+        <noscript><p>For 40 units bought at $20, you have $800 tied up. A 20% discount on a $50 price leaves $40 per unit, or $1,600 if all 40 sell. Enable JavaScript to try your own figures.</p></noscript>
+        <div class="calc-fields" hidden>
         <div class="inputs">
         <label>Units on hand<input id="units" type="number" inputmode="numeric" required min="0" max="1000000" step="1" value="40"></label>
         <label>Cost per unit ($)<input id="cost" type="number" inputmode="decimal" required min="0" step=".01" max="1000000" value="20"></label>
@@ -258,7 +271,7 @@
           <div><dt>Potential sales</dt><dd id="total"></dd></div>
           <div><dt>Sales minus product cost</dt><dd id="difference"></dd></div></dl>
         </div>
-        <p class="fine">Calculated on this device. No store connection needed.</p>
+        <p class="fine">Calculated on this device. No store connection needed.</p></div>
       </div>
     </div>
   </section>
@@ -288,7 +301,7 @@
       <p><a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/">Try a weekly dead stock check</a> or <a href="/apps/stockclearance/mark-down-one-shirt-size/">watch a one-size price preview</a>.</p>
     </div>
     <figure class="review">
-      <a href="/assets/apps/stockclearance/stock-reviews.png" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/stock-reviews.png" width="1260" height="1217" loading="lazy" alt="Open the full Stock reviews screen showing the XL jacket flagged for review and medium at full price"></a>
+      <a href="/assets/apps/stockclearance/stock-reviews.png" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/stock-reviews.png" srcset="/assets/apps/stockclearance/stock-reviews-small.webp 1x" width="1260" height="1217" loading="lazy" alt="Open the full Stock reviews screen showing the XL jacket flagged for review and medium at full price"></a>
       <figcaption>Stock reviews in StockClearance with sample inventory. Select the image to enlarge it.</figcaption>
     </figure>
   </div>
@@ -301,7 +314,7 @@
       <p>Watch a $100 item drop to $95 in a development-store preview. See why other items stay out of the sale when cost or stock is missing.</p>
       <p class="fine"><a href="/assets/apps/stockclearance/variant-markdown-review.pdf">Download the one-page review sheet (PDF)</a></p>
     </div>
-    <video controls playsinline preload="none" width="1280" height="720" style="display:block;max-width:100%;height:auto" aria-label="StockClearance price preview and merchant approval" poster="/assets/apps/stockclearance/gallery-03-price-preview.jpg">
+    <video controls playsinline preload="none" loading="lazy" width="1280" height="720" style="display:block;max-width:100%;height:auto" aria-label="StockClearance price preview and merchant approval" poster="/assets/apps/stockclearance/gallery-03-poster.webp">
       <source src="/assets/apps/stockclearance/price-preview-and-approval.mp4" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="/assets/apps/stockclearance/price-preview-and-approval.vtt" default>
       <a href="/assets/apps/stockclearance/price-preview-and-approval.mp4">Download the video</a>
@@ -309,17 +322,17 @@
   </div>
 </section>
 <section id="features"><div class="shell"><p class="kicker">Features</p><h2>Run a sale on your terms.</h2>
-<div class="three"><article><h3>Find slow sellers</h3><p>Compare inventory with recent sales. Check new deliveries before discounting a product that just came back in stock.</p></article><article><h3>Schedule a flash sale</h3><p>Choose the products and dates. When the sale ends, StockClearance checks for price edits before restoring eligible prices.</p></article><article><h3>Protect a bestseller</h3><p>Mark down one size or color while the rest stay at full price. Set a minimum price and a maximum discount before you approve.</p></article><article><h3>Automate one-of-a-kind stock</h3><p>Set age-based rules for eligible items. Daily catalog checks can pick up new arrivals after you approve the program.</p></article><article><h3>Prepare a clearance collection</h3><p>Use tags, a manual collection or Shopify Flow. Tags and collections apply to the whole product, even if only one size goes on sale.</p></article><article><h3>Review sales and refunds</h3><p>See net sales, refunds and sell-through in Reports. Check cost coverage before interpreting profit or exporting a CSV.</p></article></div></div></section>
+<div class="three" data-reveal><article><h3>Find slow sellers</h3><p>Compare inventory with recent sales. Check new deliveries before discounting a product that just came back in stock.</p></article><article><h3>Schedule a flash sale</h3><p>Choose the products and dates. When the sale ends, StockClearance checks for price edits before restoring eligible prices.</p></article><article><h3>Protect a bestseller</h3><p>Mark down one size or color while the rest stay at full price. Set a minimum price and a maximum discount before you approve.</p></article><article><h3>Automate one-of-a-kind stock</h3><p>Set age-based rules for eligible items. Daily catalog checks can pick up new arrivals after you approve the program.</p></article><article><h3>Prepare a clearance collection</h3><p>Use tags, a manual collection or Shopify Flow. Tags and collections apply to the whole product, even if only one size goes on sale.</p></article><article><h3>Review sales and refunds</h3><p>See net sales, refunds and sell-through in Reports. Check cost coverage before interpreting profit or exporting a CSV.</p></article></div></div></section>
 <section id="screenshots"><div class="shell"><p class="kicker">Inside the app</p><h2>Explore six clearance examples.</h2><p>These examples pair StockClearance screens with sample inventory and prices. Select any image to enlarge it.</p>
-<div class="gallery"><figure><a href="/assets/apps/stockclearance/gallery-01-clearance-plan.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-01-clearance-plan.jpg" width="1600" height="900" loading="lazy" alt="Spot dead stock in a home goods inventory before a sale"></a><figcaption>Spot dead stock in a home goods inventory before a sale</figcaption></figure>
-<figure><a href="/assets/apps/stockclearance/gallery-02-variant-review.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-02-variant-review.jpg" width="1600" height="900" loading="lazy" alt="Discount XL and keep the medium jacket at full price"></a><figcaption>Discount XL and keep the medium jacket at full price</figcaption></figure>
-<figure><a href="/assets/apps/stockclearance/gallery-03-price-preview.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-03-price-preview.jpg" width="1600" height="900" loading="lazy" alt="Preview electronics prices and skip items with missing costs"></a><figcaption>Preview electronics prices and skip items with missing costs</figcaption></figure>
-<figure><a href="/assets/apps/stockclearance/gallery-04-automatic-markdowns.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-04-automatic-markdowns.jpg" width="1600" height="900" loading="lazy" alt="Set automatic markdowns by age for a vintage lamp"></a><figcaption>Set automatic markdowns by age for a vintage lamp</figcaption></figure>
-<figure><a href="/assets/apps/stockclearance/gallery-05-flash-sale.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-05-flash-sale.jpg" width="1600" height="900" loading="lazy" alt="Review sale and restoration prices for two mug sizes"></a><figcaption>Review sale and restoration prices for two mug sizes</figcaption></figure>
-<figure><a href="/assets/apps/stockclearance/gallery-06-reports.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-06-reports.jpg" width="1600" height="900" loading="lazy" alt="Track sports and fitness sales and refunds in reports"></a><figcaption>Track sports and fitness sales and refunds in reports</figcaption></figure></div></div></section>
-<section id="pricing"><div class="shell pair"><div><p class="kicker">Pricing</p><h2>Start with a free inventory scan.</h2><p>The free plan includes inventory scans, dead stock visibility and basic reporting. Check Access and billing in the app for your store’s limits and access to flash sales, automatic markdowns and advanced reports.</p></div>
+<div class="gallery"><figure><a href="/assets/apps/stockclearance/gallery-01-clearance-plan.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-01-clearance-plan.jpg" srcset="/assets/apps/stockclearance/gallery-01-clearance-plan-small.webp 1x" width="1600" height="900" loading="lazy" alt="Spot dead stock in a home goods inventory before a sale"></a><figcaption>Spot dead stock in a home goods inventory before a sale</figcaption></figure>
+<figure><a href="/assets/apps/stockclearance/gallery-02-variant-review.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-02-variant-review.jpg" srcset="/assets/apps/stockclearance/gallery-02-variant-review-small.webp 1x" width="1600" height="900" loading="lazy" alt="Discount XL and keep the medium jacket at full price"></a><figcaption>Discount XL and keep the medium jacket at full price</figcaption></figure>
+<figure><a href="/assets/apps/stockclearance/gallery-03-price-preview.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-03-price-preview.jpg" srcset="/assets/apps/stockclearance/gallery-03-price-preview-small.webp 1x" width="1600" height="900" loading="lazy" alt="Preview electronics prices and skip items with missing costs"></a><figcaption>Preview electronics prices and skip items with missing costs</figcaption></figure>
+<figure><a href="/assets/apps/stockclearance/gallery-04-automatic-markdowns.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-04-automatic-markdowns.jpg" srcset="/assets/apps/stockclearance/gallery-04-automatic-markdowns-small.webp 1x" width="1600" height="900" loading="lazy" alt="Set automatic markdowns by age for a vintage lamp"></a><figcaption>Set automatic markdowns by age for a vintage lamp</figcaption></figure>
+<figure><a href="/assets/apps/stockclearance/gallery-05-flash-sale.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-05-flash-sale.jpg" srcset="/assets/apps/stockclearance/gallery-05-flash-sale-small.webp 1x" width="1600" height="900" loading="lazy" alt="Review sale and restoration prices for two mug sizes"></a><figcaption>Review sale and restoration prices for two mug sizes</figcaption></figure>
+<figure><a href="/assets/apps/stockclearance/gallery-06-reports.jpg" target="_blank" rel="noopener"><img src="/assets/apps/stockclearance/gallery-06-reports.jpg" srcset="/assets/apps/stockclearance/gallery-06-reports-small.webp 1x" width="1600" height="900" loading="lazy" alt="Track sports and fitness sales and refunds in reports"></a><figcaption>Track sports and fitness sales and refunds in reports</figcaption></figure></div></div></section>
+<section id="pricing"><div class="shell pair" data-reveal><div><p class="kicker">Pricing</p><h2>Start with a free inventory scan.</h2><p>The free plan includes inventory scans, dead stock visibility and basic reporting. Check Access and billing in the app for your store’s limits and access to flash sales, automatic markdowns and advanced reports.</p></div>
 <div><h3>Free plan</h3><ul><li>Inventory scans</li><li>Dead stock visibility</li><li>Basic inventory reports</li></ul><a class="store" href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=app_page_cta" target="_blank" rel="noopener">View on Shopify ↗</a></div></div></section>
-<section id="faq"><div class="shell pair"><div><p class="kicker">Common questions</p><h2>Before you install StockClearance.</h2><p>A campaign supports up to 2,048 selected variants, subject to your store’s settings. <a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown">See a one-size markdown example</a>.</p></div>
+<section id="faq"><div class="shell pair" data-reveal><div><p class="kicker">Common questions</p><h2>Before you install StockClearance.</h2><p>A campaign supports up to 2,048 selected variants, subject to your store’s settings. <a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown">See a one-size markdown example</a>.</p></div>
 <div><details><summary>What is StockClearance?</summary><p>StockClearance is a Shopify app for finding slow-moving inventory and planning clearance sales. You can discount selected variants, schedule flash sales or automate markdowns for eligible one-of-a-kind products.</p></details>
 <details><summary>Does a manual inventory scan change my Shopify prices?</summary><p>No. A manual inventory scan or price preview leaves prices unchanged. Once you approve an ongoing program, its rules can change eligible prices without a new approval for each item.</p></details>
 <details><summary>Which products qualify for automatic markdowns?</summary><p>An active product must have exactly one variant and one unit in stock. The program checks age from the product’s creation date in Shopify, applies your exclusions and uses the shop’s base price. For a product with several sizes, choose a clearance campaign instead.</p></details>
@@ -328,14 +341,21 @@
 <details><summary>What happens when I stop a campaign?</summary><p>Pausing stops future changes and leaves current prices in place. When you end a campaign, you can keep verified sale prices or request restoration. StockClearance checks that prices still match its changes before restoring saved originals. Conflicting edits need review.</p></details>
 <details><summary>Does it overwrite compare-at prices?</summary><p>Custom clearance preserves compare-at prices by default. Automatic markdowns default to the saved original selling price as the compare-at price. Check the setting before approval. Storefront display depends on your theme, variant and market.</p></details>
 <details><summary>Can it protect my margin?</summary><p>Optional minimum gross-margin rules require a verified cost in the selected currency. The calculation excludes tax, shipping, fees, overhead and other discounts, so it does not guarantee final order profitability.</p></details>
-<details><summary>Which market catalogs are supported?</summary><p>Base prices and supported geographic market catalogs can be managed separately. A catalog supports up to eight market contexts and eight active countries with matching effective prices and compare-at values. Competing catalogs, B2B company-location and retail contexts are blocked. Cross-currency inherited pricing requires Markets and publication read access; shop-currency costs remain unknown in another currency.</p></details>
+<details><summary>Which market catalogs are supported?</summary><p>Base prices and supported geographic market catalogs can be managed separately. A catalog supports up to eight market contexts and eight active countries with matching effective prices and compare-at values. Competing catalogs, B2B company-location and retail contexts are blocked. Cross-currency inherited pricing requires Markets and publication read access. Shop-currency costs remain unknown in another currency.</p></details>
 <details><summary>What do campaign outcomes measure?</summary><p>Reports match recorded order lines to the times items were in a campaign and account for refunds. Gaps in sales history limit what you can measure. A sale during a campaign does not establish that a markdown caused it.</p></details>
 <details><summary>What data does StockClearance use?</summary><p>Product, variant, inventory, price, available cost, market/catalog context, discount and campaign records, and order-line signals support the workflow. See the StockClearance privacy policy section.</p></details>
 <details><summary>How do I stop using StockClearance?</summary><p>End active campaigns and automatic programs, check any pending restorations and deactivate offers before uninstalling. Uninstalling removes the access needed to restore prices.</p></details></div></div></section>
-<section id="next"><div class="shell pair"><div><h2>Find your first slow seller.</h2><p>Start with a scan. Review the prices before you approve a sale.</p>
-<p class="fine"><a href="/privacy.html#stockclearance">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@attahirlabs.com">Contact support</a></p></div>
-<div><a class="btn btn-primary" href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=app_page_footer" rel="noopener" target="_blank">Install StockClearance</a></div></div></section>
+<section id="next"><div class="shell pair" data-reveal><div><h2>Find your first slow seller.</h2><p>Start with a scan. Review the prices before you approve a sale.</p>
+<p class="fine"><a href="/privacy#stockclearance">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:support@attahirlabs.com">Contact support</a></p></div>
+<div><a class="al-action btn btn-primary" href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=app_page_footer" rel="noopener" target="_blank">Install StockClearance<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></section>
 </main>
-    <footer class="product-footer"><div class="footer-inner"><a class="product-brand" href="/apps/stockclearance/"><img src="/assets/icons/stockclearance-suite.png" alt="" width="42" height="42"><span>StockClearance<small>by Attahir Labs</small></span></a><ul class="footer-links"><li><a href="/">Attahir Labs</a></li><li><a href="/apps/">Apps</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html#stockclearance">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div><div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy#stockclearance">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

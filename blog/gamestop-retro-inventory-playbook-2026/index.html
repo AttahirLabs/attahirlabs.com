@@ -1,340 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;">
-    <script src="/assets/analytics.js"></script>
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Dead Stock vs Collectible Inventory: GameStop’s Retro Playbook for Shopify | Attahir Labs</title>
-  <meta name="description" content="A Shopify dead-stock playbook using GameStop’s retro and pre-owned surfaces: separate collectible long-tail inventory from true dead stock, then choose the right exit path.">
-  <meta name="keywords" content="dead stock vs collectible inventory, GameStop retro inventory strategy, dead stock Shopify, long-tail inventory, StockClearance">
-  <link rel="canonical" href="https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/">
-  <meta property="og:title" content="Dead Stock vs Collectible Inventory: GameStop’s Retro Playbook for Shopify">
-  <meta property="og:description" content="A Shopify dead-stock playbook using GameStop’s retro and pre-owned surfaces: separate collectible long-tail inventory from true dead stock, then choose the right exit path.">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/">
-  <meta property="og:image" content="https://attahirlabs.com/assets/blog/gamestop-retro-inventory-playbook-2026/hero.jpg">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="864">
-  <meta property="og:image:alt" content="Retro gaming inventory bins, barcode labels, and a stock management screen for dead-stock versus collectible inventory decisions">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/gamestop-retro-inventory-playbook-2026/hero.jpg">
-  <meta property="article:published_time" content="2026-04-24">
-  <meta property="article:modified_time" content="2026-06-01">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Dead Stock vs Collectible Inventory: GameStop’s Retro Playbook for Shopify", "datePublished": "2026-04-24", "dateModified": "2026-06-01", "author": {"@type": "Organization", "name": "Attahir Labs", "url": "https://attahirlabs.com"}, "publisher": {"@type": "Organization", "name": "Attahir Labs", "url": "https://attahirlabs.com"}, "description": "A Shopify dead-stock playbook using GameStop’s retro and pre-owned surfaces: separate collectible long-tail inventory from true dead stock, then choose the right exit path.", "mainEntityOfPage": "https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/", "image": "https://attahirlabs.com/assets/blog/gamestop-retro-inventory-playbook-2026/hero.jpg", "keywords": ["dead stock vs collectible inventory", "GameStop retro inventory strategy", "dead stock Shopify", "StockClearance", "Inventory", "Merchandising"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does retro inventory automatically mean high-margin inventory?", "acceptedAnswer": {"@type": "Answer", "text": "No.\u00a0The useful point is not that old inventory automatically becomes premium. The point is that some older inventory still has legitimate niche demand and should be merchandised differently from obvious dead stock."}}, {"@type": "Question", "name": "What is the main merchant lesson from GameStop\u2019s retro surfaces?", "acceptedAnswer": {"@type": "Answer", "text": "Separate inventory by likely exit path. Some items deserve curation, some deserve bundling, some deserve seasonal handling, and some deserve immediate clearance."}}, {"@type": "Question", "name": "How can a normal Shopify store apply this without selling collectibles?", "acceptedAnswer": {"@type": "Answer", "text": "Use the same logic on discontinued colors, replacement parts, open-box units, old but still searchable SKUs, and niche long-tail products. The principle is broader than retro games."}}, {"@type": "Question", "name": "When should a merchant mark down instead of curating the long tail?", "acceptedAnswer": {"@type": "Answer", "text": "When the product has no believable collector, replacement, or niche-demand logic left, waiting usually makes the eventual recovery worse."}}, {"@type": "Question", "name": "Why not just use one universal clearance rule?", "acceptedAnswer": {"@type": "Answer", "text": "Because different inventory states need different actions. A one-size-fits-all rule tends to destroy value in some categories while letting true dead stock linger in others."}}, {"@type": "Question", "name": "What should merchants track after they run clearance actions?", "acceptedAnswer": {"@type": "Answer", "text": "Track capital at risk, recovered revenue, units moved, action type, and whether the SKU category should be bought differently next time. Unit movement alone is not enough."}}]}</script>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--navy:#0f172a;--navy-mid:#1e293b;--indigo:#6366f1;--indigo-light:#818cf8;--white:#ffffff;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-500:#64748b;--gray-700:#334155;--radius:12px}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--navy);line-height:1.8;background:var(--white)}
-    nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.97);backdrop-filter:blur(10px);padding:0 1.5rem;border-bottom:1px solid rgba(255,255,255,.07)}
-    .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
-    .nav-logo{color:var(--white);font-weight:700;font-size:1.15rem;text-decoration:none}
-    .nav-logo span{color:var(--indigo-light)}
-    .nav-links{display:flex;gap:2rem;list-style:none}
-    .nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.9rem;transition:color .15s}
-    .nav-links a:hover{color:var(--white)}
-    article{width:100%;max-width:780px;margin:0 auto;padding:3rem 1.5rem}
-    .breadcrumb{font-size:.85rem;color:var(--gray-500);margin-bottom:1rem}
-    .breadcrumb a{color:var(--indigo);text-decoration:none}
-    .meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font-size:.85rem;color:var(--gray-500);margin-bottom:2rem}
-    .tag{display:inline-block;background:rgba(99,102,241,.1);color:var(--indigo);font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:999px}
-    h1{font-size:2.45rem;font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:1.1rem}
-    h2{font-size:1.55rem;font-weight:800;line-height:1.3;margin:2.5rem 0 1rem;padding-bottom:.55rem;border-bottom:1px solid var(--gray-200)}
-    h3{font-size:1.16rem;font-weight:750;line-height:1.35;margin:1.6rem 0 .55rem}
-    p,li{color:var(--gray-700);font-size:1.04rem}
-    p{margin:0 0 1rem}
-    ul,ol{margin:0 0 1rem;padding-left:1.45rem}
-    li{margin:0 0 .55rem}
-    a{color:var(--indigo)}
-    blockquote{margin:1.4rem 0;padding:1rem 1.2rem;border-left:4px solid var(--indigo);background:var(--gray-50);border-radius:0 10px 10px 0}
-    blockquote p{margin:0}
-    pre{background:var(--navy);color:var(--white);padding:1rem 1.1rem;border-radius:12px;overflow:auto;margin:1.25rem 0}
-    code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:var(--gray-100);padding:.12rem .32rem;border-radius:6px;font-size:.93em}
-    pre code{background:transparent;padding:0;border-radius:0;color:inherit}
-    table{width:100%;border-collapse:collapse;margin:1.3rem 0;background:var(--white)}
-    th,td{border:1px solid var(--gray-200);padding:.75rem .8rem;text-align:left;vertical-align:top}
-    th{background:var(--gray-50);font-weight:700}
-    .cta-box{margin:2rem 0;padding:1.35rem 1.4rem;border:1px solid rgba(99,102,241,.2);background:linear-gradient(135deg, rgba(99,102,241,.08), rgba(129,140,248,.06));border-radius:16px}
-    .cta-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin-bottom:.35rem}
-    .cta-box h2{border:0;margin:.1rem 0 .6rem;padding:0;font-size:1.25rem}
-    .cta-box p{margin:0}
-    .related-box{margin:1rem 0 2rem;padding:1rem 1.15rem;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:14px}
-    .related-label{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:.35rem}
-    .related-link{text-decoration:none}
-    .source-note-hidden{display:none}
-    footer{background:var(--navy);color:var(--white);padding:2rem 1.5rem;text-align:center;font-size:.8rem;opacity:.65;margin-top:4rem}
-    @media (max-width:768px){
-      .nav-links{display:none}
-      article{padding:2rem 1rem}
-      h1{font-size:1.82rem}
-      h2{font-size:1.35rem}
-      .breadcrumb,.meta,.post-figure figcaption,p,li{overflow-wrap:anywhere}
-    }
-
-        .citation { font-size: 0.75em; line-height: 0; vertical-align: super; margin-left: 0.12rem; }
-        .citation a { color: var(--brand, var(--indigo, #6366f1)); text-decoration: none; font-weight: 700; }
-        .citation a:hover { text-decoration: underline; }
-        .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line, var(--gray-200, #e2e8f0)); }
-        .references h2 { margin-top: 0; }
-        .references ol { padding-left: 1.4rem; }
-        .references li { font-size: 0.95rem; word-break: break-word; overflow-wrap: anywhere; }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-
-        .post-figure { margin: 2rem 0; }
-        .post-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius, 12px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
-        .post-figure figcaption { margin-top: 0.65rem; color: var(--gray-500, #64748b); font-size: 0.88rem; line-height: 1.5; }
-
-        .stockclearance-cta { border: 1px solid #99f6e4; border-top: 5px solid #0f766e; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); color: #0f172a; text-align: left; }
-        .stockclearance-cta h2, .stockclearance-cta h3, .stockclearance-cta strong { color: #0f172a; }
-        .stockclearance-cta p { color: #334155; }
-        .stockclearance-cta .cta-button { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 430px); margin-top: 1rem; padding: 0.85rem 1.05rem; border-radius: 10px; background: #0f766e; color: #ffffff; font-weight: 800; text-decoration: none; line-height: 1.25; }
-        .stockclearance-cta .cta-button:hover { background: #115e59; text-decoration: none; }
-</style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta name="theme-color" content="#041824">
+    <title>Collectible or dead stock? A lesson from GameStop | Attahir Labs</title>
+    <meta name="description" content="Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.">
+    <link rel="canonical" href="https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Collectible or dead stock? A lesson from GameStop">
+    <meta property="og:description" content="Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.">
+    <meta property="og:url" content="https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/gamestop-retro-inventory-playbook-2026/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Retro games arranged for inventory review.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Collectible or dead stock? A lesson from GameStop">
+    <meta name="twitter:description" content="Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/gamestop-retro-inventory-playbook-2026/read.webp">
+    <meta name="twitter:image:alt" content="Retro games arranged for inventory review.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"Collectible or dead stock? A lesson from GameStop","item":"https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/"}]}</script>
+    <meta property="article:published_time" content="2026-04-24">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/#article","headline":"Collectible or dead stock? A lesson from GameStop","description":"Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.","url":"https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/","mainEntityOfPage":"https://attahirlabs.com/blog/gamestop-retro-inventory-playbook-2026/","image":"https://attahirlabs.com/assets/blog/gamestop-retro-inventory-playbook-2026/read.webp","datePublished":"2026-04-24","dateModified":"2026-12-26","articleSection":"Inventory","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I tell a collectible from a stale listing?","acceptedAnswer":{"@type":"Answer","text":"Look for a recent completed sale of a comparable edition in similar condition. Check whether buyers ask about a specific feature. An optimistic asking price on somebody else’s site provides little evidence that yours will sell."}},{"@type":"Question","name":"What can a store selling everyday goods borrow from this?","acceptedAnswer":{"@type":"Answer","text":"Set a reason and an end date for each exception. An out-of-season part that fits a popular machine might justify a hold. A discontinued color with no recent interest might justify a small clearance test."}},{"@type":"Question","name":"How can I compare the two decisions?","acceptedAnswer":{"@type":"Answer","text":"For the held item, log storage cost and the best serious offer you turned down. For the discounted item, record the amount collected after selling costs and returns. Compare both on the agreed review date."}}]}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article">
+<body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-  <article id="main">
-<div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Dead Stock vs Collectible Inventory</div>
-<div class="meta"><span class="tag">StockClearance</span><span class="tag">Inventory</span><span class="tag">Merchandising</span><span class="tag">Dead Stock</span><span>Published April 24, 2026 · Updated June 1, 2026 · 12 min read</span></div>
-<div class="source-note-hidden"><p><em>Primary sources: GameStop retro surface<sup class="citation"><a href="#ref-1">[1]</a></sup>, GameStop retro gaming category<sup class="citation"><a href="#ref-2">[2]</a></sup>, GameStop pre-owned page<sup class="citation"><a href="#ref-3">[3]</a></sup>, GameStop FY2024 investor release<sup class="citation"><a href="#ref-4">[4]</a></sup>, GameStop FY2025 investor release<sup class="citation"><a href="#ref-5">[5]</a></sup>.</em></p></div>
-<h1 id="dead-stock-vs-collectible-inventory-gamestops-retro-playbook-for-shopify" data-cinematic-reveal>Dead Stock vs Collectible Inventory: GameStop’s Retro Playbook for Shopify</h1>
-<figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-<img alt="Editorial photo of retro gaming inventory, barcode labels, bins, and a blurred inventory screen representing long-tail stock management." decoding="async" fetchpriority="high" height="2160" src="/assets/blog/gamestop-retro-inventory-playbook-2026/hero.jpg" width="3840"/>
-<figcaption>Retro inventory is not the same as dead stock: the job is to separate collectible long-tail demand from products that need an exit path.</figcaption>
-</figure>
-<p>When merchants hear that GameStop is leaning into retro, the easy reaction is to treat it like brand theater.</p>
-<p>Nostalgia. Content bait. A retail meme with better margins than Funko Pops.</p>
-<p>That is not the useful read.</p>
-<p>The more useful read is operational: <strong>retro is an inventory strategy</strong>.</p>
-<p>GameStop’s official surfaces matter here. The company currently maintains a <strong>retro</strong> surface with store-finder and console/category navigation, a <strong>retro gaming</strong> category, and a broader <strong>pre-owned</strong> commerce surface on its official site. Separately, GameStop’s investor releases show a retailer operating on a smaller revenue base than a few years ago, even while profitability and liquidity have improved. That combination matters. When a retailer is operating with a tighter revenue base, the quality of assortment, sell-through, and inventory routing becomes even more important.</p>
-<p>That is why Shopify merchants should pay attention.</p>
-<p>You do not need to sell old Nintendo cartridges to learn from this move. You just need to understand the principle: <strong>some inventory gets more valuable when it is curated, surfaced, and framed correctly; other inventory is just dying slowly and needs to be cleared fast</strong>.</p>
-<p>A lot of merchants blur those two buckets together. That is how good inventory turns invisible and bad inventory overstays its welcome.</p>
-
-<h2 id="quick-answer">Quick answer</h2>
-
-<p>If you just want the short version: GameStop’s official site shows an active retro and pre-owned merchandising effort, while its investor releases show a retailer that has had to get more disciplined about how every sales surface performs. The practical lesson for Shopify merchants is not “go buy vintage inventory.” It is this: <strong>separate collectible or evergreen long-tail inventory from true dead stock, give each bucket a different merchandising path, and move weak inventory earlier than feels emotionally comfortable</strong>. That is the real inventory lesson.</p>
-<h2 id="what-gamestops-official-surfaces-tell-us-right-now">What GameStop’s official surfaces tell us right now</h2>
-
-<p>Even without leaning on third-party commentary, the official signals are pretty clear.</p>
-<p>As of the June 2026 refresh, GameStop maintains:</p>
-<ul>
-<li>a <strong>retro</strong> surface with a store finder and console/category navigation,</li>
-<li>a dedicated <strong>retro gaming</strong> shopping category,</li>
-<li>a broader <strong>pre-owned</strong> shopping surface.</li>
-</ul>
-<p>That is not accidental merchandising debris.</p>
-<p>It shows that GameStop sees value in surfacing inventory through condition, nostalgia, availability, and category framing rather than treating everything like a standard new-release retail shelf.</p>
-<p>That matters because retro and pre-owned inventory do not behave like normal commodity inventory.</p>
-<p>Some units gain appeal from scarcity, identity, collectibility, platform loyalty, or replacement demand. They do not need the same markdown logic as a stale seasonal SKU that missed its window. But they also cannot just sit around in an undifferentiated pile and magically monetize themselves.</p>
-<p>They need a separate path.</p>
-<p>That is the operational idea Shopify merchants should copy.</p>
-<h2 id="the-financial-context-makes-the-inventory-lesson-sharper">The financial context makes the inventory lesson sharper</h2>
-
-<p>GameStop’s investor releases give useful context for why assortment quality matters so much.</p>
-<p>In the company’s fiscal-year 2024 investor release, GameStop reported:</p>
-<ul>
-<li><strong>$3.823 billion</strong> in net sales for fiscal 2024 versus <strong>$5.273 billion</strong> for fiscal 2023,</li>
-<li><strong>$1.283 billion</strong> in fourth-quarter net sales versus <strong>$1.794 billion</strong> in the prior-year fourth quarter,</li>
-<li><strong>$131.3 million</strong> in fiscal-year net income,</li>
-<li><strong>$4.775 billion</strong> in cash, cash equivalents, and marketable securities at quarter end.</li>
-</ul>
-<p>The company’s fiscal-year 2025 release gives the fresher picture:</p>
-<ul>
-<li><strong>$3.630 billion</strong> in fiscal-year 2025 net sales versus <strong>$3.823 billion</strong> in fiscal 2024,</li>
-<li><strong>$232.1 million</strong> in fiscal-year operating income versus a fiscal 2024 operating loss,</li>
-<li><strong>$418.4 million</strong> in fiscal-year net income,</li>
-<li><strong>$9.0 billion</strong> in cash, cash equivalents, and marketable securities at quarter end.</li>
-</ul>
-<p>There are a lot of ways to interpret those numbers.</p>
-<p>But the part relevant to merchants is simple: when revenue is lower than it used to be, you cannot afford sloppy inventory thinking. Every category page, every retail surface, every long-tail SKU, and every margin-recovery pathway matters more.</p>
-<p>That does not prove retro is the whole story at GameStop. It does not need to. It only tells us that the company is operating in an environment where assortment quality and inventory monetization matter a lot.</p>
-<p>That is exactly the environment most Shopify brands are already in.</p>
-<h2 id="retro-is-not-the-same-as-dead-stock">Retro is not the same as dead stock</h2>
-
-<p>This is the mistake most merchants make.</p>
-<p>They see old inventory and assume it all belongs in one bucket.</p>
-<p>It does not.</p>
-<p>There is a meaningful difference between:</p>
-<ul>
-<li><strong>collectible or evergreen long-tail inventory</strong>, and</li>
-<li><strong>true dead stock</strong>.</li>
-</ul>
-<p>Collectible or evergreen long-tail inventory can still deserve oxygen because demand is narrow but persistent. It may sell slower, but it still has a believable reason to exist. The customer may be searching specifically for that item, platform, version, replacement part, discontinued color, or nostalgia hit.</p>
-<p>True dead stock is different.</p>
-<p>True dead stock has no convincing demand story left. It is not rare enough, useful enough, premium enough, or timely enough to deserve capital, space, and attention. It is just sitting there while the merchant invents reasons not to deal with it.</p>
-<p>GameStop’s official retro and pre-owned surfaces are useful because they remind us that the right answer is not always “discount the old thing.” Sometimes the right answer is “reclassify the old thing correctly.”</p>
-<p>That is a completely different operational move.</p>
-<h2 id="the-merchant-lesson-classify-inventory-by-exit-path-not-just-by-age">The merchant lesson: classify inventory by exit path, not just by age</h2>
-
-<p>The most useful thing a Shopify merchant can steal from this is a classification habit.</p>
-<p>Do not classify aging inventory only by age. Classify it by <strong>likely exit path</strong>.</p>
-<p>That usually means four buckets:</p>
-<h3 id="core-winners">1. Core winners</h3>
-<p>These are healthy products. Leave them alone except to restock, protect margin, and keep merchandising strong.</p>
-<h3 id="slow-but-still-believable-inventory">2. Slow but still believable inventory</h3>
-<p>These products may have narrow demand, replacement demand, collector demand, or strong attachment to a specific niche. They are not “dead.” They need the right surface, better searchability, better bundling, or better framing.</p>
-<h3 id="seasonal-or-timing-sensitive-inventory">3. Seasonal or timing-sensitive inventory</h3>
-<p>These products are not necessarily bad. They are just late, early, or context-dependent. They need a calendar-aware plan before they turn into a problem.</p>
-<h3 id="true-dead-stock">4. True dead stock</h3>
-<p>These products have lost their case. They need a markdown path, a bundle path, a clearance path, or a full exit.</p>
-<p>Most merchants get hurt because they mix bucket two and bucket four together.</p>
-<p>Then they do the wrong thing twice. They discount items that should have been curated. They keep waiting on items that should have been cleared.</p>
-<h2 id="what-shopify-merchants-can-borrow-from-a-retro-style-inventory-strategy">What Shopify merchants can borrow from a retro-style inventory strategy</h2>
-
-<p>You do not need a trade-in empire to use the principle.</p>
-<p>Here is what the principle looks like in a Shopify context.</p>
-<h3 id="curate-the-long-tail-instead-of-hiding-it">Curate the long tail instead of hiding it</h3>
-
-<p>If certain SKUs still have narrow but real demand, stop burying them inside generic collections.</p>
-<p>Give them a home:</p>
-<ul>
-<li>archive collection,</li>
-<li>collector’s corner,</li>
-<li>last-run or discontinued section,</li>
-<li>refurbished or open-box page,</li>
-<li>replacement-part category,</li>
-<li>“hard to find” assortment.</li>
-</ul>
-<p>The point is not to fake scarcity. The point is to stop merchandising these items like normal inventory if they no longer behave like normal inventory.</p>
-<h3 id="separate-condition-and-context-clearly">Separate condition and context clearly</h3>
-
-<p>Pre-owned, open-box, refurbished, scratch-and-dent, legacy, discontinued, collector-grade—those distinctions matter. Customers pay differently when the context is clear.</p>
-<p>A messy product page destroys trust. A clear condition framework can rescue margin.</p>
-<h3 id="use-bundles-for-weak-but-usable-inventory">Use bundles for weak but usable inventory</h3>
-<p>Some aging inventory is not strong enough to win alone but still useful as part of an offer. Accessories, add-ons, leftovers from an older collection, or complementary slow movers often perform better as a bundle than as standalone products.</p>
-<p>That is not charity. It is routing inventory toward a better exit path.</p>
-<h3 id="plan-markdowns-sooner-for-inventory-with-no-collector-logic">Plan markdowns sooner for inventory with no collector logic</h3>
-<p>If the SKU is not collectible, not seasonal anymore, and not useful as an add-on, waiting is usually self-harm.</p>
-<p>The older it gets, the less optionality you have.</p>
-<h2 id="how-merchants-usually-get-this-wrong">How merchants usually get this wrong</h2>
-
-<p>There are three common failure modes.</p>
-<h3 id="mistake-1-treating-every-old-sku-as-a-future-discount">Mistake 1: treating every old SKU as a future discount</h3>
-<p>Some old inventory still deserves a premium or at least a protected margin because the right buyer still values it. If you instantly throw everything old into the markdown bin, you destroy value you could have preserved.</p>
-<h3 id="mistake-2-romanticizing-weak-inventory-as-future-collectible">Mistake 2: romanticizing weak inventory as “future collectible”</h3>
-<p>This is the equal and opposite mistake.</p>
-<p>A merchant convinces themselves that a product is secretly special when really it is just stale. Not every old SKU is retro. Not every overbought item is collectible. Most are not.</p>
-<h3 id="mistake-3-using-one-clearance-rule-for-everything">Mistake 3: using one clearance rule for everything</h3>
-<p>A single clearance rule feels simple, but it usually crushes nuance. Merchants need different logic for:</p>
-<ul>
-<li>dead products,</li>
-<li>slow movers,</li>
-<li>seasonal leftovers,</li>
-<li>bundle candidates,</li>
-<li>long-tail niche products.</li>
-</ul>
-<p>When those all share the same rule, you either clear too aggressively or too slowly.</p>
-<h2 id="a-practical-dead-stock-playbook-inspired-by-the-retro-signal">A practical dead-stock playbook inspired by the retro signal</h2>
-
-<p>Here is the version a Shopify operator can actually use.</p>
-<h3 id="step-1-review-inventory-by-status-not-just-total-stock-value">Step 1: review inventory by status, not just total stock value</h3>
-<p>Look at days since last sale, units on hand, inventory value, margin, product type, and whether the item belongs to a known evergreen niche.</p>
-<h3 id="step-2-force-every-weak-sku-into-one-of-four-actions">Step 2: force every weak SKU into one of four actions</h3>
-<p>Every questionable product should land in one bucket:</p>
-<ul>
-<li>keep as healthy inventory,</li>
-<li>route to long-tail/collector merchandising,</li>
-<li>bundle or repackage,</li>
-<li>discount and clear.</li>
-</ul>
-<p>If you leave the product unclassified, you are really choosing “wait and hope.”</p>
-<h3 id="step-3-make-the-first-markdown-earlier-than-your-emotions-want">Step 3: make the first markdown earlier than your emotions want</h3>
-<p>Merchants almost always wait too long. A controlled markdown while the product still has relevance is better than a desperate markdown once demand has fully decayed.</p>
-<h3 id="step-4-track-recovered-cash-not-just-units-moved">Step 4: track recovered cash, not just units moved</h3>
-<p>A lot of clearance reporting is too shallow. It celebrates unit movement while ignoring whether the actions actually freed meaningful cash or improved inventory health.</p>
-<h3 id="step-5-write-rules-for-next-time">Step 5: write rules for next time</h3>
-<p>If you keep making the same buying mistake, the clearance win is temporary. Add rules around reorder depth, aging thresholds, and bundle candidates so the same SKU pattern does not trap you again.</p>
-<h2 id="why-stockclearance-fits-this-workflow">Why StockClearance fits this workflow</h2>
-
-<p>This is exactly the kind of workflow StockClearance is built for.</p>
-<p>The actual app scans inventory, classifies products into <strong>dead</strong>, <strong>slow</strong>, <strong>seasonal</strong>, and <strong>healthy</strong> states, shows capital at risk, supports flash-sale price actions, can add items to a clearance collection, suggests bundle discounts for qualifying product groups, and supports custom clearance rules on higher plans. That is the operational counterpart to the lesson in the GameStop signal.</p>
-<p>The point is not “copy GameStop’s catalog.” The point is “stop managing aging inventory as one undifferentiated blob.”</p>
-<p>If a SKU belongs in a collector-style long tail, keep it visible and framed correctly. If it belongs in a bundle, bundle it. If it belongs in clearance, clear it. If it belongs in the trash can of bad decisions, stop pretending time will heal it.</p>
-<p>That is how merchants protect cash.</p>
-<h2 id="bottom-line">Bottom line</h2>
-
-<p>The best lesson in GameStop’s current retro emphasis is not about gaming culture.</p>
-<p>It is about inventory honesty.</p>
-<p>Some aging inventory deserves a better frame because it still has real demand. Some aging inventory needs to be moved aggressively because it is just consuming cash.</p>
-<p>Merchants who cannot tell the difference lose twice:</p>
-<ul>
-<li>they bury value that could have been curated,</li>
-<li>and they delay exits that should have happened earlier.</li>
-</ul>
-<p>That is the real dead-stock lesson hiding inside the retro story.</p>
-<div class="cta-box">
-<div class="cta-eyebrow">Tool</div>
-<h2>Need a pricing gut-check too?</h2>
-<p>If inventory decisions also hinge on landed cost or tariff pressure, run a quick estimate in our duty calculator before you set the discount plan. <a href="/duty/">Open the duty calculator</a>.</p>
-</div><div class="related-box">
-<div class="related-label">Related reading</div>
-<a class="related-link" href="/blog/retail-bankruptcies-dead-stock-warning-2026/"><strong>Related:</strong> Retail bankruptcies are another early warning sign for dead stock in 2026.</a>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+        <h1>Collectible or dead stock? A lesson from GameStop</h1>
+        <p class="al-lead" id="quick-answer">Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-04-24">April 24, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/gamestop-retro-inventory-playbook-2026/read.webp" srcset="/assets/blog/gamestop-retro-inventory-playbook-2026/thumb.webp 640w, /assets/blog/gamestop-retro-inventory-playbook-2026/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Retro games arranged for inventory review." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#why-a-long-gap-between-sales-can-be-acceptable">Why a long gap between sales can be acceptable</a></li>
+<li><a href="#run-a-condition-check-before-a-markdown">Run a condition check before a markdown</a></li>
+<li><a href="#separate-a-valuable-unit-from-a-stale-listing">Separate a valuable unit from a stale listing</a></li>
+<li><a href="#set-a-limit-on-the-hold">Set a limit on the hold</a></li>
+<li><a href="#faq">Common questions</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="why-a-long-gap-between-sales-can-be-acceptable">Why a long gap between sales can be acceptable</h2>
+<p>GameStop’s retro and pre-owned sections give buyers a way to look for a particular console, release or accessory. A rare item might sell only once a year. The question is whether there’s evidence someone is still looking for this exact version.</p>
+<h2 id="run-a-condition-check-before-a-markdown">Run a condition check before a markdown</h2>
+<div class="table-scroll" role="region" aria-label="Run a condition check before a markdown table" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Example to record</th></tr></thead>
+<tbody>
+<tr><td>Identity</td><td>Model, region, edition and compatible hardware</td></tr>
+<tr><td>Condition</td><td>Tested functions, visible wear, repairs and original packaging</td></tr>
+<tr><td>Demand</td><td>Recent completed sales for comparable condition, questions and restock requests</td></tr>
+<tr><td>Carrying cost</td><td>Purchase, testing, return risk, display space and insurance</td></tr></tbody>
+</table>
 </div>
-<h2 id="faq">FAQ</h2>
-<h3 id="does-retro-inventory-automatically-mean-high-margin-inventory">Does retro inventory automatically mean high-margin inventory?</h3>
-
-<p>No. The useful point is not that old inventory automatically becomes premium. The point is that some older inventory still has legitimate niche demand and should be merchandised differently from obvious dead stock.</p>
-<h3 id="what-is-the-main-merchant-lesson-from-gamestops-retro-surfaces">What is the main merchant lesson from GameStop’s retro surfaces?</h3>
-
-<p>Separate inventory by likely exit path. Some items deserve curation, some deserve bundling, some deserve seasonal handling, and some deserve immediate clearance.</p>
-<h3 id="how-can-a-normal-shopify-store-apply-this-without-selling-collectibles">How can a normal Shopify store apply this without selling collectibles?</h3>
-
-<p>Use the same logic on discontinued colors, replacement parts, open-box units, old but still searchable SKUs, and niche long-tail products. The principle is broader than retro games.</p>
-<h3 id="when-should-a-merchant-mark-down-instead-of-curating-the-long-tail">When should a merchant mark down instead of curating the long tail?</h3>
-
-<p>When the product has no believable collector, replacement, or niche-demand logic left, waiting usually makes the eventual recovery worse.</p>
-<h3 id="why-not-just-use-one-universal-clearance-rule">Why not just use one universal clearance rule?</h3>
-
-<p>Because different inventory states need different actions. A one-size-fits-all rule tends to destroy value in some categories while letting true dead stock linger in others.</p>
-<h3 id="what-should-merchants-track-after-they-run-clearance-actions">What should merchants track after they run clearance actions?</h3>
-
-<p>Track capital at risk, recovered revenue, units moved, action type, and whether the SKU category should be bought differently next time. Unit movement alone is not enough.</p>
-<ul>
-<li>GameStop retro surface<sup class="citation"><a href="#ref-1">[1]</a></sup></li>
-<li>GameStop retro gaming category<sup class="citation"><a href="#ref-2">[2]</a></sup></li>
-<li>GameStop pre-owned page<sup class="citation"><a href="#ref-3">[3]</a></sup></li>
-<li>GameStop Reports Fourth Quarter and Fiscal Year 2024 Results<sup class="citation"><a href="#ref-4">[4]</a></sup></li>
-<li>GameStop Reports Fourth Quarter and Fiscal Year 2025 Results<sup class="citation"><a href="#ref-5">[5]</a></sup></li>
-</ul>
-<h2 id="disclaimer">Disclaimer</h2>
-<p>This article is for operational and educational purposes only. It is not investment advice, legal advice, or accounting advice. Merchants should evaluate their own inventory economics, condition policies, discount rules, and product demand before making pricing or purchasing decisions.</p>
-<aside class="blog-app-cta" data-app-cta="stockclearance">
-<p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
-<h2>Which size should go on sale?</h2>
-<p>The free StockClearance plan lets you compare sales by variant and preview staged markdowns. Choose a slow-selling size and set a minimum price while other sizes stay at full price.</p>
-<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=blog_cta" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
+<h2 id="separate-a-valuable-unit-from-a-stale-listing">Separate a valuable unit from a stale listing</h2>
+<p>Two copies of a console have had no sales for 90 days. One is a tested limited edition with its original controller and three recent inquiries. The other is a common model with no power cable. List them separately. Give the first a clear condition report and a review date. Check whether sourcing a cable for the second is cheaper than selling it as incomplete.</p>
+<h2 id="set-a-limit-on-the-hold">Set a limit on the hold</h2>
+<p>A high asking price on another site is weak evidence. Use completed sales where possible. Record the minimum proceeds after fees, the evidence that justifies waiting and the day you’ll check again. Keep intentional holds out of a broad clearance campaign.</p>
+<p><a href="/blog/dead-stock-clearance-q2-2026/">Compare a hold with a one-variant clearance test.</a></p>
+<h2 id="faq">Common questions</h2>
+<div class="faq">
+<div class="faq-item">
+<div class="faq-q">How do I tell a collectible from a stale listing?</div>
+<div class="faq-a">Look for a recent completed sale of a comparable edition in similar condition. Check whether buyers ask about a specific feature. An optimistic asking price on somebody else’s site provides little evidence that yours will sell.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">What can a store selling everyday goods borrow from this?</div>
+<div class="faq-a">Set a reason and an end date for each exception. An out-of-season part that fits a popular machine might justify a hold. A discontinued color with no recent interest might justify a small clearance test.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">How can I compare the two decisions?</div>
+<div class="faq-a">For the held item, log storage cost and the best serious offer you turned down. For the discounted item, record the amount collected after selling costs and returns. Compare both on the agreed review date.</div>
+</div>
+</div>
+<p id="disclaimer"><strong>Scope of this guide.</strong> The console examples are fictional. They illustrate how a store might choose a review date and do not describe GameStop’s internal inventory decisions.</p>
+      <!-- /guide-body -->
+      <aside class="blog-app-cta" data-app-cta="stockclearance" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow"><img src="/assets/icons/stockclearance-suite.png" srcset="/assets/icons/stockclearance-144.webp 1x" width="44" height="44" alt="" loading="lazy">StockClearance for Shopify</p>
+<h2 id="next-action">Which size should go on sale?</h2>
+<p>Scan inventory and find slow sellers with the free plan. Preview a markdown for just one size and check the minimum price before approving a campaign. Check campaign access in the app.</p>
+<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=stockclearance&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install StockClearance<span aria-hidden="true"></span></a>
 </aside>
-<section class="references" id="sources"><h2>Sources</h2><ol><li id="ref-1"><a href="https://www.gamestop.com/retro" rel="noopener" target="_blank">GameStop retro surface</a></li><li id="ref-2"><a href="https://www.gamestop.com/video-games/retro-gaming" rel="noopener" target="_blank">GameStop retro gaming category</a></li><li id="ref-3"><a href="https://www.gamestop.com/collection/pre-owned" rel="noopener" target="_blank">GameStop pre-owned page</a></li><li id="ref-4"><a href="https://investor.gamestop.com/news-releases/news-details/2025/GameStop-Reports-Fourth-Quarter-and-Fiscal-Year-2024-Results/default.aspx" rel="noopener" target="_blank">GameStop FY2024 investor release</a></li><li id="ref-5"><a href="https://investor.gamestop.com/news-releases/news-details/2026/GameStop-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Results/default.aspx" rel="noopener" target="_blank">GameStop FY2025 investor release</a></li></ol></section></article>
-  <footer>© 2026 Attahir Labs. Practical tools and guides for cross-border commerce and Shopify operations.<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://www.gamestop.com/retro">GameStop retro surface</a></li>
+<li id="ref-2"><a href="https://www.gamestop.com/video-games/retro-gaming">GameStop retro gaming category</a></li>
+<li id="ref-3"><a href="https://www.gamestop.com/collection/pre-owned">GameStop pre-owned page</a></li>
+<li id="ref-4"><a href="https://investor.gamestop.com/news-releases/news-details/2025/GameStop-Reports-Fourth-Quarter-and-Fiscal-Year-2024-Results/default.aspx">GameStop FY2024 investor release</a></li>
+<li id="ref-5"><a href="https://investor.gamestop.com/news-releases/news-details/2026/GameStop-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Results/default.aspx">GameStop FY2025 investor release</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/dead-stock-prevention-guide-shopify-slow-movers/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">5 min read</span></div>
+    <h3>How do I avoid dead stock on my Shopify store?</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/best-shopify-dead-stock-apps/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/best-shopify-dead-stock-apps/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">3 min read</span></div>
+    <h3>Four Shopify apps for clearing dead stock</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
+</main>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>

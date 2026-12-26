@@ -1,0 +1,268 @@
+/* Contact, privacy, terms and recoverable errors. */
+.contact-page,
+.policy-grid,
+.lost-page .al-width {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 8%;
+  align-items: start;
+}
+.contact-page,
+.policy-page,
+.lost-page .al-width,
+.privacy-choice {
+  padding-block: var(--space);
+}
+.contact-page .al-title {
+  max-width: 11ch;
+}
+body .contact-page h1,
+body .policy-title h1,
+body .lost-page h1 {
+  margin-top: 0.3em;
+}
+body .contact-page .al-lead,
+body .lost-page .al-lead {
+  margin-top: 1.3em;
+}
+.contact-page p,
+.privacy-choice p,
+.policy-page,
+.lost-page p {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.contact-choices section {
+  border-top: 1px solid #b9c8c1;
+  padding-block: 24px;
+}
+.contact-choices section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.contact-choices section:last-child {
+  padding-bottom: 0;
+}
+.contact-choices h2 {
+  font-size: clamp(1.4rem, 2.15vw, 2.25rem);
+  letter-spacing: -0.036em;
+  line-height: 1.24;
+}
+body .contact-choices p {
+  margin-block: 12px 8px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.16rem);
+}
+.lost-page {
+  border-bottom: 1px solid #284251;
+}
+.lost-page .al-width {
+  align-items: center;
+}
+.lost-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lost-page .choices,
+.privacy-choice .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px 23px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.policy-page {
+  max-width: 1190px;
+}
+.policy-grid {
+  grid-template-columns: minmax(230px, 0.75fr) minmax(0, 2.5fr);
+  margin-top: 54px;
+}
+.policy-index {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--bar-height) + 24px);
+  overflow: auto;
+  max-height: calc(100dvh - var(--bar-height) - 52px);
+  padding: 4px 10px 18px 4px;
+}
+.policy-index strong {
+  letter-spacing: 0.06em;
+  font-weight: 790;
+  font-size: 0.89rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+.policy-index a {
+  color: var(--sea);
+  text-decoration: none;
+  font-weight: 680;
+  font-size: 1rem;
+  padding: 7px 0;
+  line-height: 1.5;
+}
+.policy-index a:hover,
+.policy-index a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.policy-body {
+  font-size: clamp(1.06rem, 1.28vw, 1.19rem);
+  line-height: 1.78;
+}
+body .policy-body :is(h2, h3, h4) {
+  margin-top: 1.7em;
+  line-height: 1.27;
+  letter-spacing: -0.04em;
+}
+body .policy-body h2 {
+  font-size: clamp(1.7rem, 2.5vw, 2.35rem);
+  border-top: 1px solid #b4c5c1;
+  padding-top: 1.15em;
+}
+body .policy-body h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  color: var(--sea);
+}
+body .policy-body h4 {
+  font-size: 1.27rem;
+}
+body .policy-body :is(p, ul, li) {
+  margin-top: 1em;
+}
+body .policy-body > :first-child {
+  margin-top: 0;
+}
+.policy-body ul {
+  padding-left: 1.3em;
+}
+.policy-body li::marker {
+  color: var(--sea);
+}
+.policy-body .al-link {
+  margin-top: 32px;
+}
+.policy-body :target {
+  text-decoration: underline;
+  text-decoration-color: #83d3bd;
+  text-underline-offset: 0.16em;
+}
+.policy-body section:target {
+  text-decoration: none;
+}
+.privacy-choice {
+  max-width: 790px;
+  min-height: 52vh;
+}
+body .privacy-choice h1 {
+  margin-block: 0.5em;
+}
+body .privacy-choice p {
+  font-size: clamp(1.03rem, 1.35vw, 1.18rem);
+  margin-top: 1.1em;
+}
+.privacy-choice .status {
+  padding: 20px;
+  font-weight: 690;
+  background: #e3eee6;
+  border-radius: 10px;
+}
+.privacy-choice .actions {
+  gap: 14px;
+}
+.privacy-choice button {
+  min-height: 48px;
+  border: 1px solid #667d72;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 740;
+  padding: 14px 20px;
+}
+.privacy-choice button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.privacy-choice button[aria-pressed='true']::before {
+  content: '✓';
+  margin-right: 10px;
+}
+.privacy-choice button:hover {
+  box-shadow: 0 0 0 2px var(--sea);
+}
+body .privacy-choice .note {
+  font-size: 1rem;
+  color: var(--muted);
+}
+@media (scripting: none) {
+  .privacy-choice :is(.status, .actions) {
+    display: none;
+  }
+}
+@media (max-width: 825px) {
+  .contact-page,
+  .policy-grid,
+  .lost-page .al-width {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .contact-page .al-title {
+    max-width: 15ch;
+  }
+  .policy-grid {
+    margin-top: 30px;
+    gap: 24px;
+  }
+  .policy-index {
+    position: static;
+    max-height: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+    padding: 0;
+  }
+  .policy-index strong {
+    grid-column: 1/-1;
+  }
+  .policy-index a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 8px;
+    font-size: 0.97rem;
+  }
+  .policy-body p,
+  .policy-body li {
+    line-height: 1.72;
+  }
+}
+@media (max-width: 480px) {
+  .contact-page,
+  .policy-page,
+  .lost-page .al-width,
+  .privacy-choice {
+    padding-block: 42px 54px;
+  }
+  .privacy-choice .actions button {
+    width: 100%;
+  }
+  .lost-page .choices {
+    gap: 12px 16px;
+  }
+  .policy-index {
+    gap: 0 10px;
+  }
+  .policy-body ul {
+    padding-left: 1.1em;
+  }
+  .privacy-choice .al-heading {
+    font-size: 2.05rem;
+  }
+}

@@ -1,0 +1,1157 @@
+{
+  "categories": {
+    "stock": "Inventory",
+    "batches": "Expiry & recalls",
+    "ops": "Store operations",
+    "costs": "Shipping & duties",
+    "access": "Accessibility"
+  },
+  "featured": [
+    "post-holiday-overstock-shopify",
+    "product-batch-tracking-and-fefo-for-shopify",
+    "how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short",
+    "how-to-calculate-landed-cost",
+    "is-shopify-ada-compliant-2026",
+    "schedule-shopify-markdowns-with-a-minimum-price",
+    "quartz-countertop-tariffs-2026",
+    "dead-stock-prevention-guide-shopify-slow-movers",
+    "shopify-warranty-management-what-merchants-need-to-track",
+    "shopify-changelog-best-practices",
+    "product-expiry-date-management-shopify",
+    "ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges"
+  ],
+  "guides": {
+    "ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know": {
+      "title": "ADA website lawsuits and Shopify stores",
+      "intro": "Start with the parts of your store customers need to complete a purchase. Test product options, the cart and checkout with a keyboard, then record any barriers you find.",
+      "description": "Test product selection, the cart and checkout for accessibility barriers on Shopify. See how to document issues and follow up on an ADA complaint.",
+      "category": "access",
+      "published": "2026-06-20",
+      "modified": "2026-12-26",
+      "image": "ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know",
+      "alt": "A shopper compares products on a desktop monitor.",
+      "related": [
+        "is-shopify-ada-compliant-2026",
+        "wcag-accessibility-guide"
+      ],
+      "keywords": "ADA lawsuit complaint disability accessibility demand letter",
+      "format": "Checklist"
+    },
+    "amazon-fba-landed-cost-guide": {
+      "title": "How to calculate landed cost for Amazon FBA",
+      "intro": "Add the cost of getting a shipment to the fulfillment center and divide by sellable units. Track Amazon’s selling and fulfillment fees separately so you can see what each sale earns.",
+      "description": "Work through an Amazon FBA shipment from supplier cost to landed cost per unit. Keep referral fees, fulfillment and storage separate from the import budget.",
+      "category": "costs",
+      "published": "2026-04-06",
+      "modified": "2026-12-26",
+      "image": "amazon-fba-landed-cost-guide",
+      "alt": "Shipping scale and open cartons at a packing bench.",
+      "related": [
+        "how-to-calculate-landed-cost",
+        "customs-broker-due-diligence-checklist-for-shopify-merchants"
+      ],
+      "keywords": "Fulfillment by Amazon FBA cost per unit freight"
+    },
+    "at-home-ceo-transition-dead-stock-lessons-shopify-2026": {
+      "title": "At Home’s reset and the risk of dead stock",
+      "intro": "If a supplier needs a long lead time, set the review date before the next order becomes binding. Check open orders alongside the stock already on your shelves.",
+      "description": "If a supplier needs a long lead time, set the review date before the next order becomes binding. Check open orders alongside the stock already on your shelves.",
+      "category": "stock",
+      "published": "2026-05-19",
+      "modified": "2026-12-26",
+      "image": "at-home-ceo-transition-dead-stock-lessons-shopify-2026",
+      "alt": "Shelves of boxed stock beside an order tablet.",
+      "related": [
+        "dead-stock-prevention-guide-shopify-slow-movers",
+        "saks-global-inventory-forecast-shopify-dead-stock-2026"
+      ],
+      "keywords": "At Home CEO bankruptcy",
+      "format": "Case study"
+    },
+    "best-shopify-dead-stock-apps": {
+      "title": "Four Shopify apps for clearing dead stock",
+      "intro": "A scheduled discount, a storefront countdown and a cash recovery report solve different problems. Compare four apps by the decision you need to make this week.",
+      "description": "A scheduled discount, a storefront countdown and a cash recovery report solve different problems. Compare four apps by the decision you need to make this week.",
+      "category": "stock",
+      "published": "2026-12-05",
+      "modified": "2026-12-26",
+      "image": "best-shopify-dead-stock-apps",
+      "alt": "Home goods grouped on a stockroom shelf.",
+      "related": [
+        "schedule-shopify-markdowns-with-a-minimum-price",
+        "post-holiday-overstock-shopify"
+      ],
+      "keywords": "StockClearance Soldio StockSweep Dead Stock Radar"
+    },
+    "canada-canned-vegetable-safeguard-tariff-2026": {
+      "title": "Canada’s safeguard on canned vegetables",
+      "intro": "Canada replaced its provisional measure with a tariff rate quota on December 1, 2026. Check the product, origin, shipment date and quota documents with your broker before pricing an order.",
+      "description": "Canada’s canned vegetable safeguard changed in December 2026. Review product coverage, origin and quota records with your broker before pricing an order.",
+      "category": "costs",
+      "published": "2026-06-19",
+      "modified": "2026-12-26",
+      "image": "canada-canned-vegetable-safeguard-tariff-2026",
+      "alt": "Sample cans beside a shipment checklist.",
+      "related": [
+        "eu-tariff-rates-importing-to-europe-2026",
+        "cusma-usmca-guide"
+      ]
+    },
+    "canada-surtax-on-chinese-goods-2026": {
+      "title": "Canadian surtaxes on goods from China",
+      "intro": "A vehicle, a shipment of steel and an appliance containing metal can call for different documents. Use the July 2026 source notes to build a list of questions for your broker.",
+      "description": "A July 2026 source review of Canada’s China surtaxes on vehicles, steel and aluminum, with documents to check before using any rate.",
+      "category": "costs",
+      "published": "2026-04-14",
+      "modified": "2026-12-26",
+      "image": "canada-surtax-on-chinese-goods-2026",
+      "alt": "Metal samples and paperwork overlooking a container terminal.",
+      "related": [
+        "canada-canned-vegetable-safeguard-tariff-2026",
+        "cusma-usmca-guide"
+      ],
+      "format": "Source notes"
+    },
+    "cbp-tariff-refund-portal-live": {
+      "title": "CBP tariff refunds and the CAPE process",
+      "intro": "Start with the entry number, duty paid and filing status. Check the latest CBP instructions with your broker before using the Phase 1 notes in this guide.",
+      "description": "Start with the entry number, duty paid and filing status. Check the latest CBP instructions with your broker before using the Phase 1 notes in this guide.",
+      "category": "costs",
+      "published": "2026-04-20",
+      "modified": "2026-12-26",
+      "image": "cbp-tariff-refund-portal-live",
+      "alt": "A reviewer checks entry paperwork at a desk.",
+      "related": [
+        "customs-broker-due-diligence-checklist-for-shopify-merchants",
+        "how-to-calculate-landed-cost"
+      ],
+      "keywords": "IEEPA ACE CAPE refund portal",
+      "format": "Source notes"
+    },
+    "cusma-usmca-guide": {
+      "title": "CUSMA and USMCA origin checks for merchants",
+      "intro": "A preference claim needs evidence for the specific product. Keep the origin certification, supporting production records and any separate duty review together.",
+      "description": "A preference claim needs evidence for the specific product. Keep the origin certification, supporting production records and any separate duty review together.",
+      "category": "costs",
+      "published": "2026-03-24",
+      "modified": "2026-12-26",
+      "image": "cusma-usmca-guide",
+      "alt": "Parts and shipping records on a broker’s desk.",
+      "related": [
+        "import-duty-from-mexico-to-us-2026",
+        "usmca-not-renewed-2026-shopify-tariff-risk"
+      ],
+      "keywords": "CUSMA ACEUM North America origin Canada Mexico",
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "customs-broker-due-diligence-checklist-for-shopify-merchants": {
+      "title": "How to vet a customs broker for your Shopify store",
+      "intro": "Ask each broker to walk through the same sample shipment. Compare who checks classification, what the quote covers and who follows up when an entry needs a correction.",
+      "description": "Vet a customs broker with a sample shipment. Compare quotes, classification review, service boundaries and who follows up on a correction.",
+      "category": "costs",
+      "published": "2026-06-16",
+      "modified": "2026-12-26",
+      "image": "customs-broker-due-diligence-checklist-for-shopify-merchants",
+      "alt": "An outgoing parcel on a shipping scale.",
+      "related": [
+        "customs-broker-shopify",
+        "how-to-calculate-landed-cost"
+      ],
+      "format": "Worksheet"
+    },
+    "customs-broker-shopify": {
+      "title": "How to find a customs broker for a Shopify store",
+      "intro": "List the countries, products and shipment types you handle. Use that list to find a licensed broker and ask for an itemized quote before the first shipment leaves.",
+      "description": "List the countries, products and shipment types you handle. Use that list to find a licensed broker and ask for an itemized quote before the first shipment leaves.",
+      "category": "costs",
+      "published": "2026-04-13",
+      "modified": "2026-12-26",
+      "image": "customs-broker-shopify",
+      "alt": "A broker reviewing a shipment near a container yard.",
+      "related": [
+        "customs-broker-due-diligence-checklist-for-shopify-merchants",
+        "shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout"
+      ]
+    },
+    "ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges": {
+      "title": "DDP and collecting duties at Shopify checkout",
+      "intro": "Collecting duties at checkout is only one step. Check that the label, carrier service and delivery terms agree about who pays import charges at the border.",
+      "description": "Collecting duties at checkout is only one step. Check that the label, carrier service and delivery terms agree about who pays import charges at the border.",
+      "category": "costs",
+      "published": "2026-05-23",
+      "modified": "2026-12-26",
+      "image": "ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges",
+      "alt": "A stack of customs documents awaiting review.",
+      "related": [
+        "shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout",
+        "shopify-import-duties"
+      ],
+      "keywords": "delivered duty paid carrier shipping"
+    },
+    "de-minimis-threshold-2026": {
+      "title": "What the 2026 U.S. de minimis ruling addressed",
+      "intro": "The August ruling addressed a low-value shipment exemption. For a new parcel, check the rules for its entry date, shipping method, origin and product.",
+      "description": "The August ruling addressed a low-value shipment exemption. For a new parcel, check the rules for its entry date, shipping method, origin and product.",
+      "category": "costs",
+      "published": "2026-03-24",
+      "modified": "2026-12-26",
+      "image": "de-minimis-threshold-2026",
+      "alt": "A merchant checks a stack of small parcels.",
+      "related": [
+        "ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges",
+        "shopify-import-duties"
+      ],
+      "keywords": "de minimis $800 low value parcels",
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "dead-stock-clearance-q2-2026": {
+      "title": "How to clear dead stock after a slow quarter",
+      "intro": "Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.",
+      "description": "Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.",
+      "category": "stock",
+      "published": "2026-03-26",
+      "modified": "2026-12-26",
+      "image": "dead-stock-clearance-q2-2026",
+      "alt": "Packed shelves and markdown notes in a back room.",
+      "related": [
+        "post-holiday-overstock-shopify",
+        "schedule-shopify-markdowns-with-a-minimum-price"
+      ],
+      "keywords": "dead stock clearance sale Q2 March"
+    },
+    "dead-stock-prevention-guide-shopify-slow-movers": {
+      "title": "How do I avoid dead stock on my Shopify store?",
+      "intro": "Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.",
+      "description": "Check each size and color before reordering. Divide available units by average weekly sales to see which variants will last beyond your next delivery.",
+      "category": "stock",
+      "published": "2026-07-10",
+      "modified": "2026-12-26",
+      "image": "dead-stock-prevention-guide-shopify-slow-movers",
+      "alt": "Inventory sheets and a calculator on a buyer’s desk.",
+      "related": [
+        "schedule-shopify-markdowns-with-a-minimum-price",
+        "best-shopify-dead-stock-apps"
+      ],
+      "keywords": "StockClearance slow movers inventory spreadsheet overstock variant CSV"
+    },
+    "doj-ada-website-accessibility-deadline-2026": {
+      "title": "Which ADA web deadlines apply to Shopify stores?",
+      "intro": "The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.",
+      "description": "The U.S. Title II web deadlines concern state and local governments. A private merchant needs a separate review of the obligations that apply to its store.",
+      "category": "access",
+      "published": "2026-06-20",
+      "modified": "2026-12-26",
+      "image": "doj-ada-website-accessibility-deadline-2026",
+      "alt": "Keyboard and laptop set up to test a storefront.",
+      "related": [
+        "is-shopify-ada-compliant-2026",
+        "wcag-accessibility-guide"
+      ],
+      "keywords": "DOJ Title II web accessibility government deadline 2027",
+      "format": "Checklist"
+    },
+    "eu-low-value-import-duty-changes-2026": {
+      "title": "The EU’s €3 duty on low-value imports",
+      "intro": "For a covered parcel, the number of tariff categories matters. Check how the goods are classified and keep the duty separate from VAT and carrier charges.",
+      "description": "For a covered parcel, the number of tariff categories matters. Check how the goods are classified and keep the duty separate from VAT and carrier charges.",
+      "category": "costs",
+      "published": "2026-05-26",
+      "modified": "2026-12-26",
+      "image": "eu-low-value-import-duty-changes-2026",
+      "alt": "Import records beside a calculator.",
+      "related": [
+        "eu-tariff-rates-importing-to-europe-2026",
+        "ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges"
+      ],
+      "keywords": "EUR EU VAT IOSS tariff"
+    },
+    "eu-tariff-rates-importing-to-europe-2026": {
+      "title": "How to look up EU import duties",
+      "intro": "Start with the product code, customs value, origin and date of import. Check the tariff measures and any preference documents before building the cost into your price.",
+      "description": "Find EU import duties by commodity code, origin, value and entry date. Learn where to check preference documents, taxes and additional measures.",
+      "category": "costs",
+      "published": "2026-04-16",
+      "modified": "2026-12-26",
+      "image": "eu-tariff-rates-importing-to-europe-2026",
+      "alt": "Cartons beside a window overlooking a port.",
+      "related": [
+        "eu-low-value-import-duty-changes-2026",
+        "uk-import-duty-post-brexit"
+      ]
+    },
+    "gamestop-retro-inventory-playbook-2026": {
+      "title": "Collectible or dead stock? A lesson from GameStop",
+      "intro": "Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.",
+      "description": "Check whether buyers still search for that model and whether its condition is clear. A collectible may need a better listing before it needs a lower price.",
+      "category": "stock",
+      "published": "2026-04-24",
+      "modified": "2026-12-26",
+      "image": "gamestop-retro-inventory-playbook-2026",
+      "alt": "Retro games arranged for inventory review.",
+      "related": [
+        "dead-stock-prevention-guide-shopify-slow-movers",
+        "best-shopify-dead-stock-apps"
+      ],
+      "format": "Case study"
+    },
+    "guitar-center-turnaround-dead-stock-lessons-shopify-2026": {
+      "title": "Guitar Center and the cost of too much choice",
+      "intro": "Group similar items by the customer need they serve. Check which models sell at full price and which keep absorbing cash every time you reorder.",
+      "description": "Group similar items by the customer need they serve. Check which models sell at full price and which keep absorbing cash every time you reorder.",
+      "category": "stock",
+      "published": "2026-07-20",
+      "modified": "2026-12-26",
+      "image": "guitar-center-turnaround-dead-stock-lessons-shopify-2026",
+      "alt": "A worker compares shelf stock with a tablet.",
+      "related": [
+        "at-home-ceo-transition-dead-stock-lessons-shopify-2026",
+        "dead-stock-prevention-guide-shopify-slow-movers"
+      ],
+      "format": "Case study"
+    },
+    "home-retail-dead-stock-2026": {
+      "title": "How to review slow-moving home goods",
+      "intro": "A sofa and a cushion can tie up the same amount of cash and very different amounts of space. Rank slow sellers by storage cost and the margin left after delivery.",
+      "description": "A sofa and a cushion can tie up the same amount of cash and very different amounts of space. Rank slow sellers by storage cost and the margin left after delivery.",
+      "category": "stock",
+      "published": "2026-04-15",
+      "modified": "2026-12-26",
+      "image": "home-retail-dead-stock-2026",
+      "alt": "Home goods sorted in a stockroom.",
+      "related": [
+        "sleep-number-bankruptcy-shopify-inventory-lessons-2026",
+        "post-holiday-overstock-shopify"
+      ],
+      "format": "Case study"
+    },
+    "how-to-calculate-landed-cost": {
+      "title": "How to calculate landed cost per unit",
+      "intro": "Add the costs of getting a shipment to its destination and divide by the sellable units. Leave unconfirmed duty open and label the amount you know as a subtotal.",
+      "description": "Add the costs of getting a shipment to its destination and divide by the sellable units. Leave unconfirmed duty open and label the amount you know as a subtotal.",
+      "category": "costs",
+      "published": "2026-03-24",
+      "modified": "2026-12-26",
+      "image": "how-to-calculate-landed-cost",
+      "alt": "Sample boxes, product costs and a calculator on a desk.",
+      "related": [
+        "amazon-fba-landed-cost-guide",
+        "hts-code-reclassification-tariff-margin"
+      ],
+      "keywords": "shipping customs freight worksheet unit economics",
+      "format": "Worksheet",
+      "requiresReview": true
+    },
+    "how-to-handle-product-recalls-on-shopify": {
+      "title": "How to handle a product recall on Shopify",
+      "intro": "Match the official notice to your product and lot records. Trace affected units through stock, bundles and orders, and follow the instructions from the supplier and regulator.",
+      "description": "Trace products from a recall notice to lots, bundles, stock and Shopify orders. Keep a record of affected units, open questions and follow-up actions.",
+      "category": "batches",
+      "published": "2026-06-22",
+      "modified": "2026-12-26",
+      "image": "how-to-handle-product-recalls-on-shopify",
+      "alt": "Labeled lots of dry goods beside a scanner.",
+      "related": [
+        "product-batch-tracking-and-fefo-for-shopify",
+        "product-expiry-date-management-shopify"
+      ],
+      "keywords": "ShelfLife lot codes product recall inventory"
+    },
+    "how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short": {
+      "title": "How to see who changed a product in Shopify",
+      "intro": "Open the product’s activity history and inspect the actor, time and changed fields. If the earlier price is missing, look for a dated export or an observation saved before the edit.",
+      "description": "Find the actor, time and changed fields in Shopify’s store activity log. See a variant price example and how to investigate a missing previous value.",
+      "category": "ops",
+      "published": "2026-06-26",
+      "modified": "2026-12-26",
+      "image": "how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short",
+      "alt": "Product records next to a computer keyboard.",
+      "related": [
+        "shopify-changelog-best-practices",
+        "shopify-account-takeover-protection"
+      ],
+      "keywords": "StoreChronicle activity log changed variant price restore rollback"
+    },
+    "hts-code-lookup": {
+      "title": "How to look up a U.S. HTS code",
+      "intro": "Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.",
+      "description": "Gather the materials, function and construction of the product. Compare the tariff descriptions and legal notes, then check Chapter 99 separately for the entry date.",
+      "category": "costs",
+      "published": "2026-04-01",
+      "modified": "2026-12-26",
+      "image": "hts-code-lookup",
+      "alt": "Footwear samples and product specifications.",
+      "related": [
+        "hts-code-reclassification-tariff-margin",
+        "shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout"
+      ],
+      "keywords": "HS codes HTSUS CBP",
+      "requiresReview": true
+    },
+    "hts-code-reclassification-tariff-margin": {
+      "title": "How an HTS change can affect your margin",
+      "intro": "Save the original classification and the reason for the proposed change. Rebuild the shipment costs using the reviewed classification before you change a retail price.",
+      "description": "Compare the old and proposed HTS classification, review changes to duty treatment and test the effect on margin before updating your store.",
+      "category": "costs",
+      "published": "2026-03-31",
+      "modified": "2026-12-26",
+      "image": "hts-code-reclassification-tariff-margin",
+      "alt": "A buyer checks documents against a supplier quote.",
+      "related": [
+        "hts-code-lookup",
+        "how-to-calculate-landed-cost"
+      ],
+      "requiresReview": true
+    },
+    "import-duty-from-india-to-us": {
+      "title": "Importing from India to the U.S.",
+      "intro": "Record what the item is made of, where it was produced and when it enters the U.S. Confirm the classification and any special measures before committing to a supplier quote.",
+      "description": "Collect specifications, manufacturing records and entry details for a shipment from India. Find the U.S. tariff sources to check before quoting.",
+      "category": "costs",
+      "published": "2026-03-27",
+      "modified": "2026-12-26",
+      "image": "import-duty-from-india-to-us",
+      "alt": "Textile samples and shipping paperwork.",
+      "related": [
+        "hts-code-lookup",
+        "how-to-calculate-landed-cost"
+      ],
+      "requiresReview": true
+    },
+    "import-duty-from-japan-to-us-2026": {
+      "title": "How to check U.S. duty on imports from Japan",
+      "intro": "Get the tariff classification and ordinary duty treatment first. Ask the broker how any additional measure applies to that exact entry and what evidence supports it.",
+      "description": "Get the tariff classification and ordinary duty treatment first. Ask the broker how any additional measure applies to that exact entry and what evidence supports it.",
+      "category": "costs",
+      "published": "2026-04-29",
+      "modified": "2026-12-26",
+      "image": "import-duty-from-japan-to-us-2026",
+      "alt": "Components and documents at a receiving desk.",
+      "related": [
+        "hts-code-lookup",
+        "section-301-vs-section-232-vs-section-122"
+      ],
+      "requiresReview": true
+    },
+    "import-duty-from-mexico-to-us-2026": {
+      "title": "U.S. duty on imports from Mexico",
+      "intro": "Shipping from Mexico and qualifying for USMCA preference are separate questions. Check production records against the product’s rule of origin before relying on a preference.",
+      "description": "Check a Mexican supplier’s documentation, USMCA origin rules and separate product measures before budgeting duty for a U.S. shipment.",
+      "category": "costs",
+      "published": "2026-04-28",
+      "modified": "2026-12-26",
+      "image": "import-duty-from-mexico-to-us-2026",
+      "alt": "Packed cartons beside a shipment record.",
+      "related": [
+        "cusma-usmca-guide",
+        "usmca-not-renewed-2026-shopify-tariff-risk"
+      ],
+      "requiresReview": true
+    },
+    "import-duty-from-vietnam-to-us": {
+      "title": "U.S. duty checks for apparel from Vietnam",
+      "intro": "Ask for fiber percentages, garment construction and production records by style. A broad label such as “cotton top” leaves too much open for an entry review.",
+      "description": "Ask for fiber percentages, garment construction and production records by style. A broad label such as “cotton top” leaves too much open for an entry review.",
+      "category": "costs",
+      "published": "2026-03-25",
+      "modified": "2026-12-26",
+      "image": "import-duty-from-vietnam-to-us",
+      "alt": "Fabric swatches and garment specifications.",
+      "related": [
+        "hts-code-lookup",
+        "shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout"
+      ],
+      "requiresReview": true
+    },
+    "is-shopify-ada-compliant-2026": {
+      "title": "Is a Shopify store accessible by default?",
+      "intro": "Your theme, content and apps shape what customers can use. Test the actual path from selecting a variant to submitting an order, including errors and pop-ups.",
+      "description": "Your theme, content and apps shape what customers can use. Test the actual path from selecting a variant to submitting an order, including errors and pop-ups.",
+      "category": "access",
+      "published": "2026-05-09",
+      "modified": "2026-12-26",
+      "image": "is-shopify-ada-compliant-2026",
+      "alt": "Laptop, separate keyboard and color samples.",
+      "related": [
+        "wcag-accessibility-guide",
+        "ada-accessibility-lawsuits-2026-what-shopify-merchants-need-to-know"
+      ],
+      "format": "Checklist"
+    },
+    "post-holiday-overstock-shopify": {
+      "title": "How to clear post-holiday overstock on Shopify",
+      "intro": "Count returns and incoming stock first. Compare each color with normal weekly demand, then choose a price floor and a review date for the variants that need a sale.",
+      "description": "Count returns and incoming stock first. Compare each color with normal weekly demand, then choose a price floor and a review date for the variants that need a sale.",
+      "category": "stock",
+      "published": "2026-12-05",
+      "modified": "2026-12-26",
+      "image": "post-holiday-overstock-shopify",
+      "alt": "Folded scarves sorted by color on a shop counter.",
+      "related": [
+        "dead-stock-prevention-guide-shopify-slow-movers",
+        "schedule-shopify-markdowns-with-a-minimum-price"
+      ],
+      "keywords": "Christmas overstock sale red scarves StockClearance"
+    },
+    "product-batch-tracking-and-fefo-for-shopify": {
+      "title": "Product batch tracking and FEFO for Shopify",
+      "intro": "Record lots when stock arrives. Pick the earliest eligible expiry first, then save which lot actually shipped so you can trace it back to an order.",
+      "description": "Record lots when stock arrives. Pick the earliest eligible expiry first, then save which lot actually shipped so you can trace it back to an order.",
+      "category": "batches",
+      "published": "2026-07-01",
+      "modified": "2026-12-26",
+      "image": "product-batch-tracking-and-fefo-for-shopify",
+      "alt": "Lot labels and a handheld scanner beside packaged food.",
+      "related": [
+        "product-expiry-date-management-shopify",
+        "how-to-handle-product-recalls-on-shopify"
+      ],
+      "keywords": "first expired first out ShelfLife batch CSV"
+    },
+    "product-expiry-date-management-shopify": {
+      "title": "How to track product expiry dates in Shopify",
+      "intro": "Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.",
+      "description": "Give each lot its own date and quantity. Set an alert far enough ahead for your team to check the stock and decide what to do before its selling window closes.",
+      "category": "batches",
+      "published": "2026-04-22",
+      "modified": "2026-12-26",
+      "image": "product-expiry-date-management-shopify",
+      "alt": "Bottles and jars arranged for an expiry check.",
+      "related": [
+        "product-batch-tracking-and-fefo-for-shopify",
+        "how-to-handle-product-recalls-on-shopify"
+      ],
+      "keywords": "ShelfLife expiry alerts expiration FEFO"
+    },
+    "proposed-section-301-forced-labor-tariffs-2026": {
+      "title": "Section 301 forced-labor measures in July 2026",
+      "intro": "Check the product schedule, origin and entry timing together. The July source record explains why a country name alone can’t settle a duty question.",
+      "description": "Check the product schedule, origin and entry timing together. The July source record explains why a country name alone can’t settle a duty question.",
+      "category": "costs",
+      "published": "2026-06-03",
+      "modified": "2026-12-26",
+      "image": "proposed-section-301-forced-labor-tariffs-2026",
+      "alt": "A reviewer checks supplier documents.",
+      "related": [
+        "section-301-vs-section-232-vs-section-122",
+        "hts-code-lookup"
+      ],
+      "keywords": "USTR forced labor tariffs",
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "quartz-countertop-tariffs-2026": {
+      "title": "U.S. quartz surface imports and filing facts",
+      "intro": "Use one worksheet per entry. Collect the slab’s composition, manufacturing history, reviewed classification and quota evidence. Flag anything the reviewer still needs to resolve.",
+      "description": "Download a U.S. quartz surface import worksheet. Track product scope, manufacturing history, classification, value and quota evidence for a broker review.",
+      "category": "costs",
+      "published": "2026-08-17",
+      "modified": "2026-12-26",
+      "image": "quartz-countertop-tariffs-2026",
+      "alt": "Quartz samples beside a measuring tape.",
+      "related": [
+        "hts-code-lookup",
+        "how-to-calculate-landed-cost"
+      ],
+      "keywords": "TariffShield QSP countertop duties worksheet",
+      "format": "Worksheet",
+      "requiresReview": true
+    },
+    "qvc-bankruptcy-stock-clearance-2026": {
+      "title": "QVC and the difference between sales and cash",
+      "intro": "Compare the cash each clearance option could release after returns, fees and fulfillment. A big sales number alone won’t tell you whether a promotion helps the next buying cycle.",
+      "description": "Compare cash released by different clearance options. Learn from the QVC case and account for fees, returns, storage and delivery in your next decision.",
+      "category": "stock",
+      "published": "2026-04-16",
+      "modified": "2026-12-26",
+      "image": "qvc-bankruptcy-stock-clearance-2026",
+      "alt": "A shop owner reviews a list of slow-moving goods.",
+      "related": [
+        "dead-stock-clearance-q2-2026",
+        "home-retail-dead-stock-2026"
+      ],
+      "format": "Case study"
+    },
+    "retail-bankruptcies-dead-stock-warning-2026": {
+      "title": "Retail bankruptcies and the warning signs in stock",
+      "intro": "Look for rising stock cover, deeper discounts and orders that keep arriving after demand slows. Put the next purchase order on the same sheet as the remaining units.",
+      "description": "Look for rising stock cover, deeper discounts and orders that keep arriving after demand slows. Put the next purchase order on the same sheet as the remaining units.",
+      "category": "stock",
+      "published": "2026-04-21",
+      "modified": "2026-12-26",
+      "image": "retail-bankruptcies-dead-stock-warning-2026",
+      "alt": "Boxed inventory and a merchant’s notes.",
+      "related": [
+        "dead-stock-prevention-guide-shopify-slow-movers",
+        "dead-stock-clearance-q2-2026"
+      ],
+      "format": "Case study"
+    },
+    "saks-global-inventory-forecast-shopify-dead-stock-2026": {
+      "title": "How to test an inventory forecast against sales",
+      "intro": "Use the Saks Global case to separate a sales forecast from a buying commitment. Test what happens if the next delivery arrives before the last one sells.",
+      "description": "Use the Saks Global case to separate a sales forecast from a buying commitment. Test what happens if the next delivery arrives before the last one sells.",
+      "category": "stock",
+      "published": "2026-05-26",
+      "modified": "2026-12-26",
+      "image": "saks-global-inventory-forecast-shopify-dead-stock-2026",
+      "alt": "A buyer checks apparel and shelf stock.",
+      "related": [
+        "saks-global-inventory-lessons-shopify-2026",
+        "at-home-ceo-transition-dead-stock-lessons-shopify-2026"
+      ],
+      "format": "Case study"
+    },
+    "saks-global-inventory-lessons-shopify-2026": {
+      "title": "Saks Global and the cost of a missed delivery",
+      "intro": "When a key supplier delays a shipment, check whether the original selling window still holds. Revisit the order quantity and the price you expect customers to pay.",
+      "description": "When a key supplier delays a shipment, check whether the original selling window still holds. Revisit the order quantity and the price you expect customers to pay.",
+      "category": "stock",
+      "published": "2026-05-04",
+      "modified": "2026-12-26",
+      "image": "saks-global-inventory-lessons-shopify-2026",
+      "alt": "Clothing racks and folded sweaters in a boutique.",
+      "related": [
+        "saks-simon-rent-settlement-inventory-lessons-shopify-2026",
+        "saks-global-inventory-forecast-shopify-dead-stock-2026"
+      ],
+      "format": "Case study"
+    },
+    "saks-simon-rent-settlement-inventory-lessons-shopify-2026": {
+      "title": "What a rent dispute reveals about inventory risk",
+      "intro": "List stock commitments beside the bills due this month. Compare the time it takes to sell each variant with the date its supplier needs to be paid.",
+      "description": "List stock commitments beside the bills due this month. Compare the time it takes to sell each variant with the date its supplier needs to be paid.",
+      "category": "stock",
+      "published": "2026-05-11",
+      "modified": "2026-12-26",
+      "image": "saks-simon-rent-settlement-inventory-lessons-shopify-2026",
+      "alt": "A worker reviews stock between two racks.",
+      "related": [
+        "saks-global-inventory-forecast-shopify-dead-stock-2026",
+        "dead-stock-prevention-guide-shopify-slow-movers"
+      ],
+      "format": "Case study"
+    },
+    "schedule-shopify-markdowns-with-a-minimum-price": {
+      "title": "How to set a minimum price for Shopify markdowns",
+      "intro": "Set the lowest price you can accept for each variant, then preview every scheduled step. A $32 floor keeps a $40 shirt at $32 when the next markdown calls for 25% off.",
+      "description": "Preview a Shopify markdown with a price floor. Follow a $40 shirt through two scheduled reductions and check what happens when the campaign ends.",
+      "category": "stock",
+      "published": "2026-12-05",
+      "modified": "2026-12-26",
+      "image": "schedule-shopify-markdowns-with-a-minimum-price",
+      "alt": "Folded shirts separated by size.",
+      "related": [
+        "post-holiday-overstock-shopify",
+        "dead-stock-prevention-guide-shopify-slow-movers"
+      ],
+      "keywords": "StockClearance clearance schedule price floor discount"
+    },
+    "section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods": {
+      "title": "How to review Section 232 metal duties",
+      "intro": "Ask which value the measure applies to and what records support that choice. Gather product specifications, metal content and supplier documentation before using a rate.",
+      "description": "Review the duty base for a metal shipment. Gather product specifications, content records and classification before a Section 232 review.",
+      "category": "costs",
+      "published": "2026-06-17",
+      "modified": "2026-12-26",
+      "image": "section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods",
+      "alt": "Metal samples and import documents.",
+      "related": [
+        "section-232-tariffs-explained",
+        "hts-code-reclassification-tariff-margin"
+      ],
+      "format": "Source notes"
+    },
+    "section-232-pharma-tariffs-2026": {
+      "title": "U.S. pharmaceutical imports and Section 232",
+      "intro": "Separate the product classification from the legal measure. A change to a pharmaceutical schedule under one trade program doesn’t establish the duty under another.",
+      "description": "Separate the product classification from the legal measure. A change to a pharmaceutical schedule under one trade program doesn’t establish the duty under another.",
+      "category": "costs",
+      "published": "2026-06-04",
+      "modified": "2026-12-26",
+      "image": "section-232-pharma-tariffs-2026",
+      "alt": "A technician checks a shipment of packaged medicines.",
+      "related": [
+        "section-232-tariffs-explained",
+        "section-301-vs-section-232-vs-section-122"
+      ],
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "section-232-tariffs-explained": {
+      "title": "How to check Section 232 product coverage",
+      "intro": "Read the product description and tariff schedule together. Ask which goods or components fall within scope and whether another measure excludes the same portion.",
+      "description": "Read the product description and tariff schedule together. Ask which goods or components fall within scope and whether another measure excludes the same portion.",
+      "category": "costs",
+      "published": "2026-03-24",
+      "modified": "2026-12-26",
+      "image": "section-232-tariffs-explained",
+      "alt": "Metal components at a workbench.",
+      "related": [
+        "section-232-full-value-tariffs-on-steel-aluminum-and-copper-goods",
+        "section-301-vs-section-232-vs-section-122"
+      ],
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "section-301-vs-section-232-vs-section-122": {
+      "title": "Section 301, Section 232 and Section 122 compared",
+      "intro": "For each measure, record its legal basis, product list and effective dates. An old example that adds the percentages together can misprice a new shipment.",
+      "description": "For each measure, record its legal basis, product list and effective dates. An old example that adds the percentages together can misprice a new shipment.",
+      "category": "costs",
+      "published": "2026-05-04",
+      "modified": "2026-12-26",
+      "image": "section-301-vs-section-232-vs-section-122",
+      "alt": "A tariff reference and entry documents.",
+      "related": [
+        "section-232-tariffs-explained",
+        "proposed-section-301-forced-labor-tariffs-2026"
+      ],
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "shopify-account-takeover-protection": {
+      "title": "Protect a Shopify store from account takeover",
+      "intro": "Secure the email accounts that control recovery, turn on two-step authentication and check staff permissions. If access looks wrong, use Shopify’s official support channels.",
+      "description": "Review staff permissions, two-step authentication and email recovery. Learn what to check if someone may have gained access to your Shopify store.",
+      "category": "ops",
+      "published": "2026-03-25",
+      "modified": "2026-12-26",
+      "image": "shopify-account-takeover-protection",
+      "alt": "Security key and phone at a store workstation.",
+      "related": [
+        "shopify-changelog-best-practices",
+        "how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short"
+      ],
+      "keywords": "phishing MFA two step security 2FA",
+      "format": "Checklist"
+    },
+    "shopify-benchmark-comparisons-removed-may-19": {
+      "title": "Replacing Shopify Benchmark Comparisons",
+      "intro": "Use a comparable period from your own store, record what changed and set a target you can act on. Shopify retired Benchmark Comparisons in May 2026.",
+      "description": "Use a comparable period from your own store, record what changed and set a target you can act on. Shopify retired Benchmark Comparisons in May 2026.",
+      "category": "ops",
+      "published": "2026-05-07",
+      "modified": "2026-12-26",
+      "image": "shopify-benchmark-comparisons-removed-may-19",
+      "alt": "A merchant reviews sales and conversion data.",
+      "related": [
+        "shopifyql-matches-shopify-reports-2026",
+        "dead-stock-prevention-guide-shopify-slow-movers"
+      ],
+      "keywords": "analytics targets reporting conversion"
+    },
+    "shopify-changelog-best-practices": {
+      "title": "How to keep a useful Shopify change log",
+      "intro": "For each important edit, record the item, previous value, new value, time and reason. Save a reference to the approval so the next person can check what happened.",
+      "description": "For each important edit, record the item, previous value, new value, time and reason. Save a reference to the approval so the next person can check what happened.",
+      "category": "ops",
+      "published": "2026-07-06",
+      "modified": "2026-12-26",
+      "image": "store-change-log",
+      "alt": "A shop calendar and tablet beside shelves of folded apparel.",
+      "related": [
+        "how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short",
+        "shopify-account-takeover-protection"
+      ],
+      "keywords": "StoreChronicle store history changes audit exports rollback"
+    },
+    "shopify-food-recall-batch-tracking-bulk-salmonella-2026": {
+      "title": "Tracing a bulk ingredient into finished products",
+      "intro": "A supplier lot can feed several production runs. Use the bulk banana smoothie case to trace an ingredient through repacking and match each finished lot to the orders it reached.",
+      "description": "Follow a bulk ingredient from supplier lot to finished food, including repacked units, production runs and the Shopify orders they reached.",
+      "category": "batches",
+      "published": "2026-06-13",
+      "modified": "2026-12-26",
+      "image": "shopify-food-recall-batch-tracking-bulk-salmonella-2026",
+      "alt": "Labeled dry ingredients in bulk storage.",
+      "related": [
+        "shopify-food-recall-batch-tracking-salmonella-seasoning-2026",
+        "product-batch-tracking-and-fefo-for-shopify"
+      ],
+      "keywords": "Honeyville banana smoothie Salmonella",
+      "format": "Case study"
+    },
+    "shopify-food-recall-batch-tracking-salmonella-seasoning-2026": {
+      "title": "How to trace a seasoning lot through a recipe",
+      "intro": "Start with the supplier’s lot on the seasoning bag. Follow each batch sheet to the finished products that used it, including products sold in another size.",
+      "description": "Start with the supplier’s lot on the seasoning bag. Follow each batch sheet to the finished products that used it, including products sold in another size.",
+      "category": "batches",
+      "published": "2026-06-01",
+      "modified": "2026-12-26",
+      "image": "shopify-food-recall-batch-tracking-salmonella-seasoning-2026",
+      "alt": "Ingredient bags and batch records at a receiving bench.",
+      "related": [
+        "shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026",
+        "shopify-food-recall-batch-tracking-bulk-salmonella-2026"
+      ],
+      "keywords": "Solina ranch Salmonella",
+      "format": "Case study"
+    },
+    "shopify-food-recall-batch-tracking-undeclared-allergens-2026": {
+      "title": "How to trace an undeclared allergen by label",
+      "intro": "Match the product, lot and label that shipped. The chocolate mix case shows why a pack size and a copy of the label can matter as much as a SKU.",
+      "description": "Match the product, lot and label that shipped. The chocolate mix case shows why a pack size and a copy of the label can matter as much as a SKU.",
+      "category": "batches",
+      "published": "2026-05-25",
+      "modified": "2026-12-26",
+      "image": "shopify-food-recall-batch-tracking-undeclared-allergens-2026",
+      "alt": "Packaged goods set aside for a label check.",
+      "related": [
+        "shopify-product-recall-batch-tracking-undeclared-allergen-2026",
+        "shopify-recall-batch-tracking-boichik-sesame-allergen-2026"
+      ],
+      "keywords": "chocolate bridge mix allergen",
+      "format": "Case study"
+    },
+    "shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026": {
+      "title": "Tracing white cheddar seasoning through gift boxes",
+      "intro": "A jar can leave as a single item or inside an assortment. Link the supplier lot to the repacked jars, then follow the bundle records to the orders that included them.",
+      "description": "See how a white cheddar seasoning recall can affect both jars and gift boxes. Connect a supplier lot to repacked units, bundles and Shopify orders.",
+      "category": "batches",
+      "published": "2026-06-15",
+      "modified": "2026-12-26",
+      "image": "shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026",
+      "alt": "Seasoning jars and a batch log.",
+      "related": [
+        "shopify-food-recall-batch-tracking-salmonella-seasoning-2026",
+        "product-batch-tracking-and-fefo-for-shopify"
+      ],
+      "keywords": "Jonco Salmonella seasoning",
+      "format": "Case study"
+    },
+    "shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout": {
+      "title": "How to check HS codes and origin in Shopify",
+      "intro": "Start with one variant. Compare its HS code and country of origin with the supplier records, then verify what reaches the checkout, shipping label and customs documents.",
+      "description": "Check HS codes and country of origin by Shopify variant. Trace the information from supplier documents to checkout and international shipping labels.",
+      "category": "costs",
+      "published": "2026-05-18",
+      "modified": "2026-12-26",
+      "image": "shopify-hs-codes-and-country-of-origin-setup-checklist-for-duties-at-checkout",
+      "alt": "A customs form and a calculator.",
+      "related": [
+        "ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges",
+        "shopify-import-duties"
+      ],
+      "keywords": "harmonized tariff classification checkout international shipping",
+      "format": "Checklist"
+    },
+    "shopify-import-duties": {
+      "title": "Shopify import duties and the records behind them",
+      "intro": "Keep the evidence for each variant alongside its customs fields. When a supplier changes, record who checked the classification, origin and entry assumptions before reusing them.",
+      "description": "Build a customs record for each Shopify variant. Track sources, classification, origin and the facts to revisit when an item or supplier changes.",
+      "category": "costs",
+      "published": "2026-04-03",
+      "modified": "2026-12-26",
+      "image": "shopify-import-duties",
+      "alt": "Cartons arranged for shipping.",
+      "related": [
+        "ddp-vs-duties-at-checkout-for-shopify-how-merchants-actually-handle-import-charges",
+        "how-to-calculate-landed-cost"
+      ],
+      "keywords": "TariffShield supplier customs HTS",
+      "format": "Worksheet",
+      "requiresReview": true
+    },
+    "shopify-payments-payout-currency-bank-accounts-2026": {
+      "title": "Shopify Payments payouts in multiple currencies",
+      "intro": "Check your store’s eligibility and bank requirements before adding a payout currency. Compare fees and decide who will reconcile deposits, refunds and conversions.",
+      "description": "Check your store’s eligibility and bank requirements before adding a payout currency. Compare fees and decide who will reconcile deposits, refunds and conversions.",
+      "category": "ops",
+      "published": "2026-08-01",
+      "modified": "2026-12-26",
+      "image": "shopify-payments-payout-currency-bank-accounts-2026",
+      "alt": "A merchant checks payout records.",
+      "related": [
+        "shopify-changelog-best-practices",
+        "shopifyql-matches-shopify-reports-2026"
+      ],
+      "keywords": "multi currency bank accounts fees international finance"
+    },
+    "shopify-product-recall-batch-tracking-undeclared-allergen-2026": {
+      "title": "How to trace an allergen notice to Shopify orders",
+      "intro": "Match the exact pack in the notice to receiving and fulfillment records. A shared product name can cover several sizes or recipes that need separate checks.",
+      "description": "Match the exact pack in the notice to receiving and fulfillment records. A shared product name can cover several sizes or recipes that need separate checks.",
+      "category": "batches",
+      "published": "2026-05-12",
+      "modified": "2026-12-26",
+      "image": "shopify-product-recall-batch-tracking-undeclared-allergen-2026",
+      "alt": "Packaged products beside a barcode scanner.",
+      "related": [
+        "shopify-food-recall-batch-tracking-undeclared-allergens-2026",
+        "how-to-handle-product-recalls-on-shopify"
+      ],
+      "keywords": "Schreiber almond allergen",
+      "format": "Case study"
+    },
+    "shopify-recall-batch-tracking-boichik-sesame-allergen-2026": {
+      "title": "A sesame recall and the problem of changing labels",
+      "intro": "Keep the label version with each production run. In the Boichik Bagels case, a team checking a mix would need to match the exact package and batch before tracing orders.",
+      "description": "See how a label version and production batch help trace a sesame allergen notice to individual packages and orders in an online store.",
+      "category": "batches",
+      "published": "2026-07-06",
+      "modified": "2026-12-26",
+      "image": "shopify-recall-batch-tracking-boichik-sesame-allergen-2026",
+      "alt": "Bags of baking mix grouped on a shelf.",
+      "related": [
+        "shopify-food-recall-batch-tracking-undeclared-allergens-2026",
+        "product-batch-tracking-and-fefo-for-shopify"
+      ],
+      "keywords": "Boichik bagels sesame",
+      "format": "Case study"
+    },
+    "shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026": {
+      "title": "Tracing a pistachio halawa lot across locations",
+      "intro": "Use the supplier’s lot code to reconcile receipts, transfers and shipments. A storewide inventory count can hide where the last jars of a particular lot went.",
+      "description": "Use the supplier’s lot code to reconcile receipts, transfers and shipments. A storewide inventory count can hide where the last jars of a particular lot went.",
+      "category": "batches",
+      "published": "2026-06-30",
+      "modified": "2026-12-26",
+      "image": "shopify-recall-batch-tracking-halawa-pistachio-salmonella-2026",
+      "alt": "Packaged goods on shelves in a warehouse.",
+      "related": [
+        "shopify-recall-batch-tracking-moringa-pepperoni-2026",
+        "how-to-handle-product-recalls-on-shopify"
+      ],
+      "keywords": "Al Yaman pistachio Salmonella",
+      "format": "Case study"
+    },
+    "shopify-recall-batch-tracking-moringa-pepperoni-2026": {
+      "title": "Two recall records, two different product searches",
+      "intro": "A moringa capsule and a pepperoni roll need different identifiers. Compare how a team would search by lot and expiry in one case and by pack and label in the other.",
+      "description": "A moringa capsule and a pepperoni roll need different identifiers. Compare how a team would search by lot and expiry in one case and by pack and label in the other.",
+      "category": "batches",
+      "published": "2026-07-14",
+      "modified": "2026-12-26",
+      "image": "shopify-recall-batch-tracking-moringa-pepperoni-2026",
+      "alt": "Wrapped goods above a receiving checklist.",
+      "related": [
+        "shopify-recall-batch-tracking-moringa-salmonella-2026",
+        "shopify-product-recall-batch-tracking-undeclared-allergen-2026"
+      ],
+      "keywords": "MOGO pepperoni roll allergen",
+      "format": "Case study"
+    },
+    "shopify-recall-batch-tracking-moringa-salmonella-2026": {
+      "title": "Tracing moringa products by lot and expiry",
+      "intro": "Work from a specific lot and expiry date to the units received, sold and still on hand. Keep unresolved orders in the review until you can verify which stock shipped.",
+      "description": "Trace a moringa product by lot and expiry date. Compare receipts, shipments and on-hand quantities, then flag the orders that still need evidence.",
+      "category": "batches",
+      "published": "2026-06-23",
+      "modified": "2026-12-26",
+      "image": "shopify-recall-batch-tracking-moringa-salmonella-2026",
+      "alt": "Pouches of powdered ingredients ready for review.",
+      "related": [
+        "shopify-food-recall-batch-tracking-bulk-salmonella-2026",
+        "product-expiry-date-management-shopify"
+      ],
+      "keywords": "Salmonella expiry lots",
+      "format": "Case study"
+    },
+    "shopify-warranty-management-what-merchants-need-to-track": {
+      "title": "What to track in a Shopify warranty claim",
+      "intro": "Start with the order, covered item and terms in effect at purchase. Record each decision, the evidence you used and the date you’ll update the customer.",
+      "description": "Start with the order, covered item and terms in effect at purchase. Record each decision, the evidence you used and the date you’ll update the customer.",
+      "category": "ops",
+      "published": "2026-05-14",
+      "modified": "2026-12-26",
+      "image": "shopify-warranty-management-what-merchants-need-to-track",
+      "alt": "A support agent reviews a boxed item.",
+      "related": [
+        "warranty-policy-reduce-refunds",
+        "shopify-changelog-best-practices"
+      ],
+      "keywords": "WarrantyTracker claims refunds support",
+      "format": "Checklist"
+    },
+    "shopifyql-matches-shopify-reports-2026": {
+      "title": "Using ShopifyQL MATCHES in Shopify reports",
+      "intro": "Define the customer behavior once, then compare a segment and a report using the same dates and conditions. Investigate differences before acting on a count.",
+      "description": "Define the customer behavior once, then compare a segment and a report using the same dates and conditions. Investigate differences before acting on a count.",
+      "category": "ops",
+      "published": "2026-04-24",
+      "modified": "2026-12-26",
+      "image": "shopifyql-matches-shopify-reports-2026",
+      "alt": "A laptop displaying a store report.",
+      "related": [
+        "shopify-benchmark-comparisons-removed-may-19",
+        "shopify-changelog-best-practices"
+      ],
+      "keywords": "reports customer segments analytics"
+    },
+    "sleep-number-bankruptcy-shopify-inventory-lessons-2026": {
+      "title": "Sleep Number and the cash tied up in slow stock",
+      "intro": "Review slow items by cash tied up, storage space and time to sell. For bulky products, compare the cost of waiting with the margin you would give up in a sale.",
+      "description": "Review slow items by cash tied up, storage space and time to sell. For bulky products, compare the cost of waiting with the margin you would give up in a sale.",
+      "category": "stock",
+      "published": "2026-06-13",
+      "modified": "2026-12-26",
+      "image": "sleep-number-bankruptcy-shopify-inventory-lessons-2026",
+      "alt": "Rolled textiles and supplies in a stockroom.",
+      "related": [
+        "home-retail-dead-stock-2026",
+        "retail-bankruptcies-dead-stock-warning-2026"
+      ],
+      "format": "Case study"
+    },
+    "solar-polysilicon-tariffs-2026": {
+      "title": "Solar imports and the 2026 minimum price rules",
+      "intro": "A minimum price per watt or kilogram needs different inputs from a percentage duty. Collect the product form, quantity, value and contract records for review.",
+      "description": "A minimum price per watt or kilogram needs different inputs from a percentage duty. Collect the product form, quantity, value and contract records for review.",
+      "category": "costs",
+      "published": "2026-08-17",
+      "modified": "2026-12-26",
+      "image": "solar-polysilicon-tariffs-2026",
+      "alt": "Solar wafers and silicon samples beside a scale.",
+      "related": [
+        "section-232-tariffs-explained",
+        "hts-code-reclassification-tariff-margin"
+      ],
+      "keywords": "polysilicon minimum price wafer",
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "tariff-engineering-legal-ways-to-reduce-import-duties-2026": {
+      "title": "Tariff engineering and product design decisions",
+      "intro": "Document proposed changes to materials, construction and sourcing before production. Have the actual design reviewed before you build any duty savings into a forecast.",
+      "description": "Document a proposed change to materials, sourcing or construction. See what to ask a customs professional before counting on any duty savings.",
+      "category": "costs",
+      "published": "2026-05-11",
+      "modified": "2026-12-26",
+      "image": "tariff-engineering-legal-ways-to-reduce-import-duties-2026",
+      "alt": "Product details and import documents under review.",
+      "related": [
+        "hts-code-reclassification-tariff-margin",
+        "customs-broker-due-diligence-checklist-for-shopify-merchants"
+      ]
+    },
+    "uk-import-duty-post-brexit": {
+      "title": "How to check UK and EU preference claims",
+      "intro": "Compare the commodity code, production steps and proof of origin with the agreement for the route. Confirm duty and import VAT separately before quoting a customer.",
+      "description": "Compare the commodity code, production steps and proof of origin with the agreement for the route. Confirm duty and import VAT separately before quoting a customer.",
+      "category": "costs",
+      "published": "2026-04-20",
+      "modified": "2026-12-26",
+      "image": "uk-import-duty-post-brexit",
+      "alt": "A delivery being checked against a customs form.",
+      "related": [
+        "eu-tariff-rates-importing-to-europe-2026",
+        "cusma-usmca-guide"
+      ],
+      "keywords": "Brexit TCA VAT trade agreement"
+    },
+    "us-brazil-section-301-tariff-2026": {
+      "title": "Brazilian imports and the July Section 301 action",
+      "intro": "Match the exact product to the published schedules and exclusions. Keep the production country, entry date and supporting classification on the same review sheet.",
+      "description": "Match the exact product to the published schedules and exclusions. Keep the production country, entry date and supporting classification on the same review sheet.",
+      "category": "costs",
+      "published": "2026-07-25",
+      "modified": "2026-12-26",
+      "image": "how-to-find-a-customs-broker",
+      "alt": "Import records and a partially packed carton.",
+      "related": [
+        "proposed-section-301-forced-labor-tariffs-2026",
+        "hts-code-lookup"
+      ],
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "us-china-tariff-rates-2026": {
+      "title": "How to check U.S. tariffs on goods from China",
+      "intro": "Check the base classification and the relevant product lists for the date of entry. A supplier’s old invoice can help identify the goods but can’t establish today’s duty.",
+      "description": "Review the classification, entry date, product exclusions and tariff schedules behind U.S. duties on Chinese goods before relying on an old invoice.",
+      "category": "costs",
+      "published": "2026-03-24",
+      "modified": "2026-12-26",
+      "image": "us-china-tariff-rates-2026",
+      "alt": "A reviewer compares records near a container yard.",
+      "related": [
+        "section-301-vs-section-232-vs-section-122",
+        "hts-code-reclassification-tariff-margin"
+      ],
+      "requiresReview": true
+    },
+    "us-drone-tariffs-2026": {
+      "title": "Drone imports and the 2026 Section 232 schedules",
+      "intro": "A complete drone, a thermal imaging model and a spare part can follow different schedules. Collect weight, equipment specifications and intended use before checking coverage.",
+      "description": "Check the specifications for complete drones, thermal imaging models and spare parts. Review the August 2026 source notes before checking current rules.",
+      "category": "costs",
+      "published": "2026-08-17",
+      "modified": "2026-12-26",
+      "image": "us-drone-tariffs-2026",
+      "alt": "Drone components sorted on an inspection bench.",
+      "related": [
+        "section-232-tariffs-explained",
+        "hts-code-lookup"
+      ],
+      "keywords": "UAS unmanned aircraft duty",
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "us-section-338-canada-tariffs-2026": {
+      "title": "Canadian goods and U.S. Section 338 actions",
+      "intro": "The July actions listed specific goods in three sectors. Check the product schedules and later changes separately from any USMCA preference claim.",
+      "description": "The July actions listed specific goods in three sectors. Check the product schedules and later changes separately from any USMCA preference claim.",
+      "category": "costs",
+      "published": "2026-07-25",
+      "modified": "2026-12-26",
+      "image": "shopify-changelog-best-practices",
+      "alt": "Palletized cartons and paperwork at the loading dock.",
+      "related": [
+        "cusma-usmca-guide",
+        "usmca-not-renewed-2026-shopify-tariff-risk"
+      ],
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "usmca-not-renewed-2026-shopify-tariff-risk": {
+      "title": "What the 2026 USMCA review meant for importers",
+      "intro": "The joint review and a product’s eligibility for preference are different questions. Keep origin evidence up to date and check for changes that affect your product.",
+      "description": "The joint review and a product’s eligibility for preference are different questions. Keep origin evidence up to date and check for changes that affect your product.",
+      "category": "costs",
+      "published": "2026-07-01",
+      "modified": "2026-12-26",
+      "image": "usmca-not-renewed-2026-shopify-tariff-risk",
+      "alt": "Origin documents and a calculator.",
+      "related": [
+        "cusma-usmca-guide",
+        "import-duty-from-mexico-to-us-2026"
+      ],
+      "keywords": "CUSMA preference tariffs",
+      "format": "Source notes",
+      "requiresReview": true
+    },
+    "warranty-policy-reduce-refunds": {
+      "title": "How to write a clear warranty policy",
+      "intro": "Tell a customer what’s covered, what evidence to send and when to expect a reply. Use a real support question to check whether the policy gives a clear next step.",
+      "description": "Tell a customer what’s covered, what evidence to send and when to expect a reply. Use a real support question to check whether the policy gives a clear next step.",
+      "category": "ops",
+      "published": "2026-03-31",
+      "modified": "2026-12-26",
+      "image": "warranty-policy-reduce-refunds",
+      "alt": "A support agent reviews an order at a desk.",
+      "related": [
+        "shopify-warranty-management-what-merchants-need-to-track",
+        "how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short"
+      ],
+      "keywords": "WarrantyTracker claims returns refunds"
+    },
+    "wcag-accessibility-guide": {
+      "title": "WCAG testing for an online store",
+      "intro": "Test a purchase with a keyboard, zoom and a screen reader. Use automated findings to locate issues, then repeat the task after each fix to check what customers can do.",
+      "description": "Use keyboard, zoom and screen reader checks to test an online purchase. See where automated WCAG tests help and how to verify your storefront fixes.",
+      "category": "access",
+      "published": "2026-03-25",
+      "modified": "2026-12-26",
+      "image": "wcag-accessibility-guide",
+      "alt": "A shopper uses a keyboard to navigate a product grid.",
+      "related": [
+        "is-shopify-ada-compliant-2026",
+        "doj-ada-website-accessibility-deadline-2026"
+      ],
+      "keywords": "WCAG accessibility checker audit overlay",
+      "format": "Checklist"
+    }
+  }
+}

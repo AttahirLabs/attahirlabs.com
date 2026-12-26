@@ -1,62 +1,63 @@
 ---
-layout: post
-title: "March Sales Slump? How to Clear Dead Stock Before Q2"
-date: 2026-03-26
-categories: [inventory, strategy]
-description: "A practical, evidence-led workflow for reviewing slow inventory and choosing a clearance path before Q2."
-author: Attahir Labs
+layout: "post"
+title: "How to clear dead stock after a slow quarter"
+slug: "dead-stock-clearance-q2-2026"
+date: "2026-03-26"
+last_modified_at: "2026-12-26"
+description: "Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result."
+author: "Attahir Labs"
 ---
 
-A slower sales period is a useful prompt to review inventory, but it is not evidence that every store or category is experiencing the same trend. Start with your own product-level sales history, margin, stock age, storage constraints, and upcoming demand rather than a broad market benchmark.
+Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.
 
-Dead stock ties up cash and operating attention. The right response depends on the product, remaining margin, brand position, seasonality, and whether another sales channel can reach a better-fit customer. The five approaches below are decision options to test, not guaranteed outcomes.
+<h2 id="make-a-short-list-by-variant">Make a short list by variant</h2>
+<p>Use the last selling period that reflects normal demand. For each size or color, write down units available, units sold, unit cost, last sale and days left in the season. Set aside units that were hidden, out of stock or waiting on photography. Give those a fair chance to sell first.</p>
+<h2 id="what-can-sell-before-the-deadline">What can sell before the deadline?</h2>
+<p>You have six weeks before a new collection takes the display. The same sweater comes in three sizes. At the recent pace, small and large can sell through without a discount.</p>
+<div class="table-scroll" role="region" aria-label="What can sell before the deadline? table" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Size</th><th scope="col">Available</th><th scope="col">Sales per week</th><th scope="col">Likely excess after six weeks</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td>8</td><td>2</td><td>0</td></tr>
+<tr><td>Medium</td><td>24</td><td>2</td><td>12</td></tr>
+<tr><td>Large</td><td>6</td><td>1</td><td>0</td></tr></tbody>
+</table>
+</div>
+<div class="callout">
+<p><strong>Medium needs a decision.</strong> At a cost of $18 each, the 12 units likely to remain represent $216 in inventory cost. That’s the amount at risk. It isn’t the cash a sale will return.</p></div>
+<h2 id="choose-a-first-move-and-a-review-date">Choose a first move and a review date</h2>
+<ol>
+<li><strong>Fix visibility.</strong> Check the size guide, photography and location availability. Stop any automatic reorder for that size only if your buying rules allow it.</li>
+<li><strong>Choose the offer.</strong> If medium has had a fair test, <a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown">preview a price change for one size</a> or try a bundle with a complementary item. Include the cost of both pieces.</li>
+<li><strong>Review in a week.</strong> To clear 24 in six weeks you need four sales per week. Compare actual units and contribution with that target. Write down what you’ll do with remaining stock before choosing a deeper cut.</li></ol>
+<h2 id="faq">Common questions</h2>
+<div class="faq">
+<div class="faq-item">
+<div class="faq-q">When is a slow product dead stock?</div>
+<div class="faq-a">There’s no universal day count. Compare expected sales with the remaining time to sell. A winter coat in July and an unsold holiday gift box in January call for different decisions.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can I do this in a spreadsheet?</div>
+<div class="faq-a">Yes. Start with one row per variant and location. Track sold, available and incoming quantities separately. Keep the original price and record each action.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can an app help identify slow sellers?</div>
+<div class="faq-a"><a href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_faq">StockClearance</a> can surface slow inventory for review. Confirm that your comparison period includes days the item was available before planning a sale.</div>
+</div>
+</div>
 
-## 1. Run a Time-Boxed, Product-Specific Sale
+<aside class="blog-app-cta" data-app-cta="stockclearance" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow"><img src="/assets/icons/stockclearance-suite.png" srcset="/assets/icons/stockclearance-144.webp 1x" width="44" height="44" alt="" loading="lazy">StockClearance for Shopify</p>
+<h2 id="next-action">Which size should go on sale?</h2>
+<p>Scan inventory and find slow sellers with the free plan. Preview a markdown for just one size and check the minimum price before approving a campaign. Check campaign access in the app.</p>
+<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_cta" rel="noopener" target="_blank">Install StockClearance<span aria-hidden="true"></span></a>
+</aside>
 
-Choose products using store evidence such as days since last sale, sell-through, weeks of supply, and remaining margin. Avoid discounting the whole catalog just because a subset is slow.
-
-If one size is slow and the rest still sell at full price, [see how to preview a markdown for one size](/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown).
-
-Set a clear start and end, explain the offer accurately, and choose a markdown that remains acceptable for the business. There is no universal duration or discount percentage that works across products. Review the result against a written baseline, including units sold, contribution margin, and whether full-price products were displaced.
-
-Email and on-site promotion can both be useful when the audience and message fit. Segment only with data your store is permitted to use, and avoid false scarcity or unsupported former-price comparisons.
-
-## 2. Test a Complementary Bundle
-
-A slow-moving product may work better when paired with a product customers already understand. The bundle should solve a coherent customer problem rather than hide an unwanted item.
-
-Start with a small, controlled test. Compare bundle margin, conversion, return rate, and whether the bundle merely shifts demand away from the standalone winner. Keep, revise, or stop the bundle based on that evidence.
-
-## 3. Compare Alternative Channels
-
-Marketplace, wholesale, liquidation, and donation paths have different fees, operational requirements, brand effects, and accounting consequences. Compare expected net recovery and workload before acting.
-
-- A marketplace can reach a different buyer but may add fees and fulfillment work.
-- A wholesale buyer may prefer a coherent lot rather than individual products.
-- A liquidation buyer can reduce handling time, usually in exchange for lower recovery.
-- Donation may be appropriate for some goods, but tax treatment is fact-specific and should be checked with a qualified adviser.
-
-## 4. Use Inventory as a Deliberate Promotion Cost
-
-A free gift, sampling program, or giveaway can be reasonable when it reaches the intended customer and the economics are measured. Set eligibility, disclosure, and success criteria before launch. Do not assume that creator reach, engagement, or follower counts translate into sales.
-
-Treat the product cost, fulfillment cost, and staff time as campaign costs. Compare the result with another promotion you could have run using the same resources.
-
-## 5. Create a Repeatable Slow-Inventory Review
-
-The most durable fix is a recurring review with thresholds chosen for the store and category. Useful signals can include:
-
-- days since last sale;
-- sell-through and sales-velocity direction;
-- weeks of supply;
-- remaining seasonal selling window;
-- landed cost, storage cost, and margin available for action; and
-- supplier, return, donation, or disposal constraints.
-
-No single age threshold defines dead stock for every merchant. Document why an item is flagged, who owns the next decision, and when it will be reviewed again.
-
-StockClearance can help identify slow or dead inventory, show capital at risk, and organize products for review. Merchants still decide and execute any pricing, discount, bundle, collection, or disposal action.
-
-## The Bottom Line
-
-Use store-specific evidence, choose one bounded action, and measure the result. An early, reviewed decision preserves more options than waiting for inventory to become obviously unsellable, but the correct path remains product- and business-specific.
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports">Shopify · Inventory reports and sell-through</a></li>
+<li id="ref-2"><a href="/assets/apps/stockclearance/variant-markdown-review.pdf">StockClearance · Variant markdown review sheet (PDF)</a></li>
+</ol>
+</section>

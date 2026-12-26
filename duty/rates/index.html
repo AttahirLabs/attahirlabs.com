@@ -1,170 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#041824">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://duty-calc-api-production.up.railway.app https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
-    <script src="/assets/analytics.js"></script>
-    <title>Historical Country-Level Tariff Planning Assumptions | Attahir Labs</title>
-    <meta name="description" content="Browse a legacy snapshot of historical country-level tariff planning assumptions for the US, Canada, EU, UK, and Australia, with explicit freshness and scope limits.">
+    <script src="/assets/analytics.js" defer></script>
+    <title>Historical Tariff Assumptions, March 2026 | Attahir Labs</title>
+    <meta name="description" content="View a historical snapshot for five markets. Read the data limits before comparing country-level figures from March 2026. No current duty rates are available.">
     <link rel="canonical" href="https://attahirlabs.com/duty/rates/">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
-            --navy: #0f172a; --navy-mid: #1e293b; --indigo: #6366f1; --indigo-light: #818cf8;
-            --green: #10b981; --red: #ef4444; --amber: #f59e0b;
-            --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0;
-            --gray-500: #64748b; --gray-700: #334155; --radius: 12px;
-        }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--white); line-height: 1.6; background: var(--navy); }
-        nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(10px); padding: 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .nav-logo { color: var(--white); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .nav-logo span { color: var(--indigo-light); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; transition: color 0.15s; }
-        .nav-links a:hover { color: var(--white); }
-        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
-        .header { margin-bottom: 1.5rem; }
-        .header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-        .header p { color: rgba(255,255,255,0.6); font-size: 0.95rem; }
-        .accuracy-panel { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.45); border-radius: var(--radius); padding: 1.15rem 1.25rem; margin-bottom: 1rem; }
-        .accuracy-panel h2 { color: #fbbf24; font-size: 1rem; margin-bottom: 0.45rem; }
-        .accuracy-panel p { color: rgba(255,255,255,0.82); font-size: 0.88rem; margin-top: 0.35rem; }
-        .accuracy-panel strong { color: var(--white); }
-        .response-metadata { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.7rem 0.75rem; margin-bottom: 1.5rem; }
-        .response-metadata span { color: rgba(255,255,255,0.68); font-size: 0.72rem; overflow-wrap: anywhere; }
-        .response-metadata strong { color: rgba(255,255,255,0.88); display: block; }
-        .filters { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        .filters input, .filters select { background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.6rem 0.75rem; color: var(--white); font-size: 0.9rem; outline: none; }
-        .filters input { flex: 1; min-width: 200px; }
-        .filters input:focus, .filters select:focus { border-color: var(--indigo); }
-        .filters select { min-width: 150px; }
-        .count { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 0.75rem; }
-        .table-wrap { background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); overflow: hidden; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        th { text-align: left; padding: 0.75rem 1rem; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.1); font-weight: 600; color: var(--gray-500); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-        td { padding: 0.6rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
-        tr:hover td { background: rgba(255,255,255,0.03); }
-        .country-name { font-weight: 600; }
-        .country-code { color: var(--gray-500); font-size: 0.8rem; margin-left: 0.4rem; }
-        .rate-high { color: var(--red); font-weight: 700; }
-        .rate-mid { color: var(--amber); font-weight: 700; }
-        .rate-low { color: var(--green); font-weight: 700; }
-        .rate-zero { color: var(--green); font-weight: 700; }
-        .region { color: var(--gray-500); font-size: 0.8rem; }
-        .market-name { color: rgba(255,255,255,0.8); }
-        .status-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
-        .status-tag { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); border-radius: 999px; color: #fbbf24; display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 0.12rem 0.45rem; white-space: nowrap; }
-        .status-tag.review-required { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
-        .empty { text-align: center; padding: 3rem; color: var(--gray-500); }
-        .cta-bar { background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 1.25rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-        .cta-bar p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
-        .cta-bar a { background: var(--indigo); color: var(--white); padding: 0.6rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
-        .cta-bar a:hover { background: #4f46e5; }
-        .source-note { font-size: 0.75rem; color: var(--gray-500); margin-top: 1rem; }
-        footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 2rem 1.5rem; margin-top: 4rem; text-align: center; }
-        footer p { font-size: 0.8rem; color: var(--gray-500); }
-        footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
-        @media (max-width: 768px) {
-            .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; }
-            th, td { padding: 0.5rem 0.6rem; font-size: 0.8rem; }
-            .cta-bar { flex-direction: column; text-align: center; }
-            .response-metadata { grid-template-columns: 1fr 1fr; }
-        }
-
-        /* Mobile nav: keep primary site links visible instead of hiding them. */
-        @media (max-width: 768px) {
-            nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .nav-logo { flex: 0 0 auto; }
-            .nav-links { display: flex !important; width: 100%; justify-content: flex-start; gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; margin: 0; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; }
-            .nav-links a { display: block; font-size: 0.85rem; }
-        }
-</style>
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:title" content="Historical Country-Level Tariff Planning Assumptions | Attahir Labs">
-    <meta property="og:description" content="Browse a legacy snapshot of historical country-level tariff planning assumptions for the US, Canada, EU, UK, and Australia, with explicit freshness and scope limits.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://attahirlabs.com/duty/rates/">
-    <meta property="og:image" content="https://attahirlabs.com/icon-512.png">
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/calculators.css?v=20261226">
+<script defer src="/assets/district/site.js?v=20261226"></script>
+<!-- search-metadata -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Attahir Labs">
+<meta property="og:title" content="Historical Tariff Assumptions, March 2026 | Attahir Labs">
+<meta property="og:description" content="View a historical snapshot for five markets. Read the data limits before comparing country-level figures from March 2026. No current duty rates are available.">
+<meta property="og:url" content="https://attahirlabs.com/duty/rates/">
+<meta property="og:image" content="https://attahirlabs.com/assets/blog/hts-code-lookup/read.webp">
+<meta property="og:image:alt" content="Trade documents ready for review.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Historical Tariff Assumptions, March 2026 | Attahir Labs">
+<meta name="twitter:description" content="View a historical snapshot for five markets. Read the data limits before comparing country-level figures from March 2026. No current duty rates are available.">
+<meta name="twitter:image" content="https://attahirlabs.com/assets/blog/hts-code-lookup/read.webp">
+<meta name="twitter:image:alt" content="Trade documents ready for review.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://attahirlabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Duty checklist","item":"https://attahirlabs.com/duty/"},{"@type":"ListItem","position":4,"name":"Historical tariff assumptions","item":"https://attahirlabs.com/duty/rates/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Historical Tariff Assumptions, March 2026 | Attahir Labs","description":"View a historical snapshot for five markets. Read the data limits before comparing country-level figures from March 2026. No current duty rates are available.","url":"https://attahirlabs.com/duty/rates/","publisher":{"@id":"https://attahirlabs.com/#organization","@type":"Organization","name":"Attahir Labs","url":"https://attahirlabs.com/"},"inLanguage":"en","isPartOf":{"@id":"https://attahirlabs.com/#website"}}</script>
+<!-- /search-metadata -->
 </head>
-<body data-page="utility" data-cinematic-site data-cinematic-route="rates">
+<body data-page="utility" data-view="rates">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
 
-<div class="container" data-tariff-authority-state="review-required" id="main" role="main">
-    <div class="header">
-        <h1 data-cinematic-reveal>Historical Tariff Planning Assumptions</h1>
-        <p>Search country-level planning rows from a legacy snapshot across five destination markets.</p>
-    </div>
-
+<main class="calculator-page" data-tariff-authority-state="review-required" id="main">
+  <div class="calculator-heading al-dark"><div class="al-width">
+    <a class="tool-back" href="/duty/">← Duty checklist</a>
+    <h1 class="al-title">Historical tariff assumptions</h1>
+    <p class="al-lead">A March 2026 archive for the U.S., Canada, the EU, the U.K. and Australia. These figures can’t tell you what you owe today.</p>
+  </div></div>
+  <section class="al-width card rate-card">
     <aside class="accuracy-panel" id="ratesAccuracyNotice" aria-labelledby="ratesAccuracyTitle">
-        <h2 id="ratesAccuracyTitle">Accuracy &amp; freshness notice</h2>
-        <p class="tariff-authority-warning"><strong>Historical country-level planning snapshot only.</strong> No current numeric result is available. No universal current U.S. tariff rate is available from country of origin alone.</p>
-<p><strong>Country-level legacy planning snapshot.</strong> Dataset updated March 18, 2026; supporting evidence verified through March 13, 2026. The update date is not a verification date, and no row-level derivation is preserved.</p>
-        <p>Rows do not model HTS or product classification, exemptions, entry dates, tariff layers, free-trade agreement (FTA) eligibility, or special remedies. This table is not for customs filing or final pricing.</p>
+      <h2 id="ratesAccuracyTitle">For historical reference only</h2>
+      <p class="tariff-authority-warning"><strong>Country-level legacy planning snapshot.</strong> No current numeric result is available. No universal current U.S. tariff rate is available from country of origin alone.</p>
+      <p>Dataset updated March 18, 2026. Supporting evidence verified through March 13, 2026. The update date is separate from verification and no row-level derivation is preserved.</p>
+      <p>This table is not for customs filing or final pricing. It omits product classification, exemptions, entry dates, tariff layers, free-trade agreement eligibility, special remedies, taxes and fees.</p>
     </aside>
-    <div class="response-metadata" id="ratesResponseMetadata" aria-label="Rate data response metadata">
-        <span><strong>Dataset updated</strong>Legacy response not loaded</span>
-        <span><strong>Evidence verified through</strong>Legacy response not loaded</span>
-        <span><strong>Provenance</strong>Legacy response not loaded</span>
-        <span><strong>State</strong>Legacy response not loaded</span>
+    <div class="load-archive">
+      <p>Load the historical country-level planning assumptions from the Attahir Labs archive. You can filter the results on this page.</p>
+      <button id="load-rates" class="al-action dark" aria-controls="rate-table" aria-expanded="false" hidden>Load historical table</button>
+      <noscript><p>Turn on JavaScript to load the archive.</p></noscript>
     </div>
-    <div class="filters">
-        <input type="text" id="search" placeholder="Search by country name..." oninput="filterRates()">
-        <select id="marketFilter" onchange="filterRates()">
-            <option value="">All Markets</option>
-        </select>
-    </div>
-
-    <div class="count" id="count">Loading rates...</div>
-
-    <div class="table-wrap">
+    <div class="count" id="count" role="status"></div>
+    <div id="rate-table" hidden>
+      <div class="filters">
+        <div><label for="search">Origin country</label><input type="search" id="search" placeholder="Name or code" oninput="filterRates()"></div>
+        <div><label for="marketFilter">Destination market</label><select id="marketFilter" onchange="filterRates()">
+          <option value="">All markets</option>
+        </select></div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Archived figures by country and destination">
         <table>
-            <thead>
-                <tr>
-                    <th>Origin Country</th>
-                    <th>Destination</th>
-                    <th>Region</th>
-                    <th style="text-align:right">Rate assumption</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="tbody">
-                <tr><td colspan="5" class="empty">Loading historical planning assumptions...</td></tr>
-            </tbody>
+          <caption>March 2026 · Historical planning assumptions only</caption>
+          <thead><tr>
+            <th scope="col">Origin country</th>
+            <th scope="col">Destination</th>
+            <th scope="col">Region</th>
+            <th scope="col">Rate assumption</th>
+            <th scope="col">Status</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
         </table>
+      </div>
+      <div class="response-metadata" id="ratesResponseMetadata" role="group" aria-label="Archive details"></div>
     </div>
-
-    <div class="cta-bar">
-        <p>Need a rough subtotal using one of these country-level assumptions?</p>
-        <a href="/duty/">Use the planning calculator →</a>
+  </section>
+  <section class="al-width methods">
+    <div><h2 class="al-heading">Planning a new shipment?</h2></div>
+    <div>
+      <p>Check current schedules for the country of import and confirm your filing details with your broker. For U.S. entries, start with the <a href="https://hts.usitc.gov/">USITC tariff schedule</a>.</p>
+      <a class="al-link" href="/duty/">Open the U.S. quartz entry checklist</a>
     </div>
+  </section>
+</main>
 
-    <div class="source-note">
-        These numeric rows are historical country-level planning assumptions from a March 18 legacy dataset, with evidence checked only through March 13. Reference pages do not establish row-level provenance. Product classification, preferences, exemptions, entry timing, special remedies, taxes, and fees are outside this table.
-    </div>
-</div>
-
-<footer>
-    <p>&copy; 2026 Attahir Labs. Historical planning assumptions only — verify the current entry with authoritative sources and a qualified customs professional.</p>
-    <p style="margin-top:0.5rem"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@attahirlabs.com">Contact</a></p>
-<div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></footer>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 
 <script>
 const API = "https://duty-calc-api-production.up.railway.app";
@@ -218,6 +157,8 @@ function hasHistoricalMetadata(rateData) {
         !isRecord(rateData) ||
         rateData.state !== "degraded" ||
         rateData.usable !== false ||
+        rateData.datasetUpdatedAt !== "2026-03-18" ||
+        rateData.verifiedThrough !== "2026-03-13" ||
         !validDateOnly(rateData.datasetUpdatedAt) ||
         !validDateOnly(rateData.verifiedThrough) ||
         !isText(rateData.provenanceStatus) ||
@@ -232,6 +173,8 @@ function hasHistoricalMetadata(rateData) {
         isRecord(metadata) &&
         metadata.state === "review_required" &&
         metadata.usable === false &&
+        metadata.datasetUpdatedAt === rateData.datasetUpdatedAt &&
+        metadata.verifiedThrough === rateData.verifiedThrough &&
         validDateOnly(metadata.datasetUpdatedAt) &&
         validDateOnly(metadata.verifiedThrough) &&
         isText(metadata.provenanceStatus) &&
@@ -278,11 +221,11 @@ function renderEmpty(message) {
     body.replaceChildren(row);
 }
 
-async function init() {
+async function init(options = {}) {
     try {
         const [rr, mr] = await Promise.all([
-            fetch(API + "/api/v1/rates?limit=1000"),
-            fetch(API + "/api/v1/markets")
+            fetch(API + "/api/v1/rates?limit=1000", options),
+            fetch(API + "/api/v1/markets", options)
         ]);
         if (!rr.ok || !mr.ok) throw new Error("Historical planning data unavailable");
         const rd = await rr.json(), md = await mr.json();
@@ -297,30 +240,41 @@ async function init() {
         renderRateMetadata(rd.rateData);
 
         const sel = document.getElementById("marketFilter");
+        const listed = new Set();
         (Array.isArray(md?.markets) ? md.markets : []).forEach(m => {
             if (
-                !isCode(m?.code) ||
+                !isCode(m?.code) || listed.has(m.code) || !rd.rateData.markets[m.code] ||
                 !isText(m?.name) ||
                 !Number.isSafeInteger(m?.rateCount) ||
                 m.rateCount < 0
             ) return;
             const opt = document.createElement("option");
+            listed.add(m.code);
             opt.value = m.code;
             opt.textContent = m.name + " (" + m.rateCount + ")";
             sel.appendChild(opt);
         });
 
+        for (const code of new Set(allRates.map(row => row.destination))) {
+            if (listed.has(code)) continue;
+            const opt = document.createElement("option");
+            opt.value = code;
+            opt.textContent = MARKET_NAMES[code] || code;
+            sel.appendChild(opt);
+        }
         filterRates();
+        return true;
     } catch (e) {
         allRates = [];
         document.getElementById("count").textContent = "Historical planning assumptions unavailable";
         renderEmpty("Failed to load historical planning assumptions. Please try again.");
         renderRateMetadata(null, "unavailable");
+        return false;
     }
 }
 
 function filterRates() {
-    const search = (document.getElementById("search").value || "").toLowerCase();
+    const search = (document.getElementById("search").value || "").trim().toLowerCase();
     const market = document.getElementById("marketFilter").value;
 
     let filtered = allRates;
@@ -412,7 +366,41 @@ function renderRateMetadata(rateData, fallbackState) {
     });
 }
 
-init();
+</script>
+<script>
+(() => {
+  const button = document.getElementById('load-rates');
+  const status = document.getElementById('count');
+  const table = document.getElementById('rate-table');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    if (!table.hidden) {
+      table.hidden = true;
+      status.hidden = true;
+      button.textContent = 'Show historical table';
+    } else {
+      status.hidden = false;
+      if (!allRates.length) {
+        button.disabled = true;
+        status.textContent = 'Loading archive…';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        const loaded = await init({signal: controller.signal, credentials: 'omit', referrerPolicy:'no-referrer'});
+        clearTimeout(timer);
+        button.disabled = false;
+        if (!loaded || !allRates.length) {
+          status.textContent = 'Historical data could not be verified. No figures are shown.';
+          button.textContent = 'Try loading again';
+          return;
+        }
+      }
+      table.hidden = false;
+      button.textContent = 'Hide historical table';
+      document.getElementById('search').focus();
+    }
+    button.setAttribute('aria-expanded', String(!table.hidden));
+  });
+})();
 </script>
 </body>
 </html>

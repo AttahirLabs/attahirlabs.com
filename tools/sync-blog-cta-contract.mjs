@@ -1,239 +1,419 @@
+// Update the guide library, article framing, metadata and calls to action from one inventory.
+// Body copy (between the two guide-body comments) stays in the article HTML.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withWorksheet, sourceBody } from './guide-worksheets.mjs';
+import { action } from './blog-actions.mjs';
+import { applyCinematic } from './cinematic-components.mjs';
+import { escapeHTML as esc } from './design-components.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const blogRoot = path.join(root, 'blog');
-const contract = JSON.parse(fs.readFileSync(path.join(root, 'data/blog-cta-contract.json'), 'utf8'));
+const { categories, featured, guides } = JSON.parse(
+  fs.readFileSync(path.join(root, 'data/guide-index.json')),
+);
 const write = process.argv.includes('--write');
-const stylesheet = '    <link rel="stylesheet" href="/blog/blog-cta.css?v=20260829">\n';
-
-const publicBlocks = {
-  tariffshield: `
-<aside class="blog-app-cta" data-app-cta="tariffshield">
-<p class="blog-cta-eyebrow">For supported U.S. duty scenarios</p>
-<h2>Check exact U.S. duty inputs inside Shopify</h2>
-<p>TariffShield gives authenticated Shopify merchants a read-only Exact Duty workflow for the exact HTSUS number, origin, MFN rate, Chapter 99 facts, customs value, and entry time they supply. It does not classify goods, infer origin or program eligibility, or return a number for unsupported coverage. Verify filing facts with official sources or a qualified customs professional.</p>
-<a data-app-store-cta href="https://apps.shopify.com/tariffshield" rel="noopener" target="_blank">View TariffShield on the Shopify App Store →</a>
-</aside>
-`,
-  stockclearance: `
-<aside class="blog-app-cta" data-app-cta="stockclearance">
-<p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
-<h2>Which size should go on sale?</h2>
-<p>The free StockClearance plan lets you compare sales by variant and preview staged markdowns. Choose a slow-selling size and set a minimum price while other sizes stay at full price.</p>
-<a data-app-store-cta href="https://apps.shopify.com/stockclearance" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
-</aside>
-`,
-  shelflife: `
-<aside class="blog-app-cta" data-app-cta="shelflife">
-<p class="blog-cta-eyebrow">For dated and batch-sensitive inventory</p>
-<h2>Keep batches, expiry dates, and recall records connected</h2>
-<p>ShelfLife is free to use with unlimited batches and lots, expiry tracking, FEFO picking guidance, CSV import/export, opt-in email alerts, and supplier and traceability reports. It does not decide whether a product is legally recallable or replace official notices, food-safety procedures, or qualified advice.</p>
-<a data-app-store-cta href="https://apps.shopify.com/shelflife" rel="noopener" target="_blank">Install ShelfLife</a>
-</aside>
-`
+const base = 'https://attahirlabs.com';
+const mark = { open: '<!-- guide-body -->', close: '<!-- /guide-body -->' };
+const organization = {
+  '@type': 'Organization',
+  '@id': base + '/#organization',
+  name: 'Attahir Labs',
+  url: base + '/',
+  logo: { '@type': 'ImageObject', url: base + '/icon-512.png' },
 };
-
-const resourceBlocks = {
-  'access-checker': `
-<aside class="blog-resource-cta" data-resource-cta="access-checker">
-<p class="blog-cta-eyebrow">Free storefront check</p>
-<h2>Scan the storefront customers actually use</h2>
-<p>Use the free Attahir Labs accessibility checker to find common automated WCAG signals on a public storefront. An automated scan is a starting point, not legal certification or a substitute for manual keyboard, screen-reader, and user testing.</p>
-<a data-resource-link href="/tools/access-checker/">Run the free accessibility checker →</a>
-</aside>
-`,
-  'official-sources': `
-<aside class="blog-resource-cta" data-resource-cta="official-sources">
-<p class="blog-cta-eyebrow">Jurisdiction-specific verification</p>
-<h2>Use the official sources for this market</h2>
-<p>This article covers a jurisdiction outside the current supported U.S. scope of TariffShield and the Attahir Labs duty calculator. Use the primary sources below and a qualified customs professional for the exact classification, origin, preference, rate, value, and entry facts. Do not substitute a U.S. calculator result.</p>
-<a data-resource-link href="#sources">Review the primary sources →</a>
-</aside>
-`,
-  'storechronicle-preview': `
-<aside class="blog-resource-cta" data-resource-cta="storechronicle-preview" data-app-availability="public">
-<p class="blog-cta-eyebrow">StoreChronicle · Available on Shopify</p>
-<h2>Keep the context of store changes</h2>
-<p>StoreChronicle is free to install from the Shopify App Store. Review supported change history, retained values, review rules, and selective restoration. Coverage depends on access, configuration, and available evidence.</p>
-<a data-resource-link href="/apps/storechronicle/">Explore StoreChronicle →</a>
-</aside>
-`,
-  'warrantytracker-preview': `
-<aside class="blog-resource-cta" data-resource-cta="warrantytracker-preview" data-app-availability="in-preparation">
-<p class="blog-cta-eyebrow">Product status: in preparation</p>
-<h2>Build the warranty workflow before choosing software</h2>
-<p>WarrantyTracker is not available to install from the Shopify App Store yet. Use this article's policy, evidence, resolution, and reporting checklist now, and check the product page for current release status.</p>
-<a data-resource-link href="/apps/warrantytracker/">View WarrantyTracker release status →</a>
-</aside>
-`
-};
-
-const appListingAnchor = /<a\b[^>]*href=["']https:\/\/apps\.shopify\.com\/(?:tariffshield|stockclearance|shelflife|accessshield|storechangelog|warrantytracker)(?:[?/#][^"']*)?["'][^>]*>([\s\S]*?)<\/a>/gi;
-
-function containsListing(fragment) {
-  return /https:\/\/apps\.shopify\.com\/(?:tariffshield|stockclearance|shelflife|accessshield|storechangelog|warrantytracker)/i.test(fragment);
-}
-
-function removeLegacySalesCopy(html) {
-  html = html.replace(/<aside\b[^>]*(?:data-app-cta|data-resource-cta)=["'][^"']+["'][^>]*>[\s\S]*?<\/aside>\s*/gi, '');
-  html = html.replace(/<div\b(?=[^>]*class=["'][^"']*\bcta-box\b)[^>]*>[\s\S]*?<\/div>\s*/gi, (block) => containsListing(block) ? '' : block);
-  html = html.replace(/<p\b[^>]*>[\s\S]*?<\/p>\s*/gi, (paragraph) => containsListing(paragraph) ? '' : paragraph);
-  html = html.replace(appListingAnchor, '$1');
-  html = html.replace(/<h2>CTA<\/h2>\s*/gi, '');
-  html = html.replace(/<p>CTA:\s*[\s\S]*?<\/p>\s*/gi, '');
-  return html;
-}
-
-function cleanEditorialLabels(slug, html) {
-  html = html.replaceAll(
-    'Dead Stock Prevention Guide (StockClearance tie-in)',
-    'Dead Stock Prevention Guide: How Shopify Merchants Can Find Slow Movers Before They Become Write-Offs'
-  );
-  html = html.replaceAll(
-    'Shopify Changelog Best Practices (StoreChronicle tie-in)',
-    'Shopify Changelog Best Practices: Build a Change Log That Helps During Incidents'
-  );
-  html = html.replaceAll('Why StockClearance is the right tie-in here', 'Why StockClearance fits this workflow');
-  html = html.replaceAll("StoreChronicle's tie-in is strongest here:", 'A structured store change log is especially useful here:');
-  html = html.replaceAll('This is where the StoreChronicle tie-in becomes practical.', 'This is where a structured store change log becomes practical.');
-  html = html.replace(/<p><strong>SEO title:<\/strong>[\s\S]*?<strong>App tie-in:<\/strong>\s*TariffShield<\/p>\s*/i, '');
-  html = html.replace(/<h2\b[^>]*>\s*CTA\s*<\/h2>\s*/gi, '');
-  html = html.replace(/<(h[2-6])([^>]*)>\s*CTA:\s*([a-z])/gi, (_, tag, attrs, first) => `<${tag}${attrs}>${first.toUpperCase()}`);
-  html = html.replace(/<h2([^>]*)>(check landed cost before the broker files|if your warranty replacements cross borders, model the duty risk too|pair change history with landed-cost discipline|check your duty exposure before you quote the shipment)<\/h2>/gi,
-    (_, attrs, heading) => `<h2${attrs}>${heading.charAt(0).toUpperCase()}${heading.slice(1)}</h2>`);
-  html = html.replace(/<p><strong>CTA:<\/strong>[\s\S]*?<\/p>\s*/gi, '');
-  html = html.replace(
-    /<div class="faq-a">Yes\.\s*StockClearance automates[\s\S]*?<\/div>/i,
-    '<div class="faq-a">StockClearance helps identify slow and dead inventory, show capital at risk, and organize products for review. Merchants still decide and execute any flash sale, bundle, collection, markdown, or disposal action.</div>'
-  );
-  if (slug === 'dead-stock-clearance-q2-2026') {
-    html = html.replace(
-      /(<div class="faq-q">Q: Can an app help with this\?<\/div>\s*)<div class="faq-a">[\s\S]*?<\/div>/i,
-      '$1<div class="faq-a">Yes. <a href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_faq" rel="noopener" target="_blank">StockClearance</a> helps identify slow and dead inventory, show capital at risk, and organize products for review. Merchants still decide and execute any flash sale, bundle, collection, markdown, or disposal action.</div>'
-    );
-  }
-  if (slug === 'dead-stock-prevention-guide-shopify-slow-movers') {
-    html = html.replace(/<p>If you are importing products[\s\S]*?TariffShield[\s\S]*?<\/p>\s*/i, '');
-    html = html.replace(/<p>Dead stock prevention gets easier[\s\S]*?TariffShield[\s\S]*?<\/p>\s*/i, '');
-  }
-  if (slug === 'how-to-handle-product-recalls-on-shopify') {
-    html = html.replace(/<p>This is where a tariff and duty workflow[\s\S]*?<\/p>\s*/i, '');
-  }
-  if (slug === 'how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short') {
-    html = html.replace(/<p>Use TariffShield[\s\S]*?<\/p>\s*/i, '');
-  }
-  if (slug === 'shopify-changelog-best-practices') {
-    html = html.replace(/<p>Use the <strong><a href="\/duty\/">TariffShield duty calculator[\s\S]*?<\/p>\s*/i, '');
-    html = html.replace(/<p>Many merchants change product prices[\s\S]*?TariffShield duty calculator, when duty exposure matters\.<\/p>\s*/i, '');
-  }
-  if (slug === 'shopify-warranty-management-what-merchants-need-to-track') {
-    html = html.replace(/<p>This is also where TariffShield[\s\S]*?<\/p>\s*/i, '');
-    html = html.replace(/<p>Use TariffShield[\s\S]*?<\/p>\s*/i, '');
-  }
-  if (slug === 'eu-low-value-import-duty-changes-2026') {
-    html = html.replace(/<p>If you are trying to price low-value imports into Europe[\s\S]*?<\/p>\s*/i, '');
-  }
-  if (slug === 'doj-ada-website-accessibility-deadline-2026') {
-    html = html.replace(/<p>&lt;div class="cta-box"&gt;[\s\S]*?&lt;\/div&gt;<\/p>\s*/gi, '');
-  }
-  if (slug === 'is-shopify-ada-compliant-2026') {
-    html = html.replace(
-      /<p>Accessibility fixes improve usability[\s\S]*?<\/p>/i,
-      '<p>Accessibility fixes improve usability, conversion quality, and risk posture. Start with the <a href="/tools/access-checker/">free accessibility checker</a>, then prioritize manual keyboard, screen-reader, and customer-journey testing. For related context, read the <a href="/blog/wcag-accessibility-guide/">WCAG accessibility guide</a> and the <a href="/blog/shopify-account-takeover-protection/">Shopify account takeover protection guide</a>.</p>'
-    );
-  }
-  if (slug === 'wcag-accessibility-guide') {
-    html = html.replace(
-      /<p>AccessShield scans your Shopify store for WCAG violations and gives you a prioritized list of fixes[^<]*<\/p>/i,
-      '<p>The free Attahir Labs accessibility checker scans a public storefront for common automated WCAG signals and returns a prioritized starting list. Automated results do not prove compliance and should be followed by manual keyboard, screen-reader, zoom, contrast, and checkout-path testing.</p>'
-    );
-  }
-  if (slug === 'shopify-food-recall-batch-tracking-white-cheddar-seasoning-2026') {
-    html = html.replace(
-      /Until the public App Store listing is ready, use this checklist as the operating standard\./i,
-      'Use this checklist as the operating standard, then connect the records to ShelfLife when the workflow matches your store.'
-    );
-  }
-  if (slug === 'wcag-accessibility-guide') {
-    html = html.replaceAll('https://attahirlabs.com/accessibility-check/', '/tools/access-checker/');
-  }
-  return html;
-}
-
-function insertStylesheet(html) {
-  if (html.includes('/blog/blog-cta.css?v=20260829')) return html;
-  const siteNav = /\s*<link rel="stylesheet" href="\/site-nav\.css[^>]*>\s*/i;
-  if (siteNav.test(html)) return html.replace(siteNav, (match) => `\n${stylesheet}${match.trimEnd()}\n`);
-  return html.replace(/<\/head>/i, `${stylesheet}</head>`);
-}
-
-function insertContractBlock(slug, html) {
-  const assigned = contract.articles[slug];
-  let block = publicBlocks[assigned] || resourceBlocks[assigned] || '';
-  const hrefOverride = contract.articleHrefOverrides?.[slug];
-  if (hrefOverride && contract.publicApps[assigned]) {
-    block = block.replace(`href="${contract.publicApps[assigned]}"`, `href="${hrefOverride}"`);
-  }
-  if (!block) return html;
-  if (!hrefOverride && contract.publicApps[assigned]) {
-    const trackedHref = `${contract.publicApps[assigned]}?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=${assigned}&amp;utm_content=blog_cta`;
-    block = block.replace(`href="${contract.publicApps[assigned]}"`, `href="${trackedHref}"`);
-  }
-
-  if (html.includes('href="#cta"')) {
-    block = block.replace('<aside class=', '<aside id="cta" class=');
-  }
-  const normalizedBlock = `${block.trim()}\n`;
-  const sources = /\s*<section\b(?=[^>]*class=["'][^"']*\breferences\b)(?=[^>]*id=["']sources["'])/i;
-  if (sources.test(html)) return html.replace(sources, `\n${normalizedBlock}<section class="references" id="sources" data-cta-anchor="true"`).replace(
-    /<section class="references" id="sources" data-cta-anchor="true"[^>]*>/i,
-    '<section class="references" id="sources">'
-  );
-  if (/<\/article>/i.test(html)) return html.replace(/\s*<\/article>/i, `\n${normalizedBlock}</article>`);
-  if (/<\/main>/i.test(html)) return html.replace(/\s*<\/main>/i, `\n${normalizedBlock}</main>`);
-  if (/<\/div>\s*<aside class="cinema-footer-controls"/i.test(html)) return html.replace(/\s*<\/div>(\s*<aside class="cinema-footer-controls")/i, `\n${normalizedBlock}</div>$1`);
-  if (/<\/div>\s*<\/body>/i.test(html)) return html.replace(/\s*<\/div>\s*<\/body>/i, `\n${normalizedBlock}</div>\n</body>`);
-  return html.replace(/\s*<\/body>/i, `\n${normalizedBlock}</body>`);
-}
-
-function transform(slug, html) {
-  let next = removeLegacySalesCopy(html);
-  next = cleanEditorialLabels(slug, next);
-  next = insertStylesheet(next);
-  next = insertContractBlock(slug, next);
-  next = next.replaceAll('.cta-box a[href*="apps.shopify.com/tariffshield"]', '.cta-box a[data-app-store-cta]');
-  return next;
-}
-
+const guidePath = (slug) => '/blog/' + slug + '/';
+const photo = (item, size = 'read') => '/assets/blog/' + item.image + '/' + size + '.webp';
+const date = (iso, short = false) =>
+  new Intl.DateTimeFormat('en-US', {
+    month: short ? 'short' : 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(iso));
 const changed = [];
-for (const slug of Object.keys(contract.articles).sort()) {
-  const file = path.join(blogRoot, slug, 'index.html');
-  const current = fs.readFileSync(file, 'utf8');
-  const next = transform(slug, current);
-  if (next !== current) {
-    changed.push(path.relative(root, file));
-    if (write) fs.writeFileSync(file, next);
+const slugList = Object.keys(guides);
+const plain = (s) =>
+  s
+    .replace(/<sup class="citation">[\s\S]*?<\/sup>/g, '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .trim()
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+const schema = (data) =>
+  '<script type="application/ld+json">' +
+  JSON.stringify({ '@context': 'https://schema.org', ...data }).replaceAll('<', '\\u003c') +
+  '</script>';
+const boardTitle = 'Shopify guides for store owners';
+function breadcrumbs(item, url) {
+  return schema({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      ['Attahir Labs', base + '/'],
+      ['Guides', base + '/blog/'],
+      ...(item ? [[item.title, url]] : []),
+    ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+  });
+}
+const references = new Map();
+const getBody = (slug) => {
+  const original = fs.readFileSync(path.join(root, guidePath(slug), 'index.html'), 'utf8');
+  const parts = original.split(mark.open);
+  if (parts.length !== 2 || parts[1].split(mark.close).length !== 2)
+    throw Error('Expected one marked guide body in ' + slug);
+  const refs = original.split('<!-- guide-sources -->');
+  if (refs.length !== 2 || refs[1].split('<!-- /guide-sources -->').length !== 2)
+    throw Error('Expected one marked source list in ' + slug);
+  references.set(slug, refs[1].split('<!-- /guide-sources -->')[0].trim());
+  return sourceBody(parts[1].split(mark.close)[0].trim());
+};
+const bodies = new Map();
+for (const slug of slugList) {
+  const item = guides[slug];
+  if (
+    !categories[item.category] ||
+    !item.published ||
+    !item.modified ||
+    item.related.length !== 2 ||
+    new Set([slug, ...item.related]).size !== 3 ||
+    item.related.some((other) => !guides[other])
+  )
+    throw Error('Guide metadata: ' + slug);
+  const body = getBody(slug);
+  const words = plain(body.split('<section class="references"')[0]).split(' ').length;
+  item.minutes = Math.max(1, Math.ceil(words / 215));
+  bodies.set(slug, body);
+}
+function head(item, slug) {
+  const article = Boolean(slug);
+  const url = base + (article ? guidePath(slug) : '/blog/');
+  const title = article ? item.title : boardTitle;
+  const image = article ? item : guides[featured[0]];
+  const desc = article
+    ? item.description
+    : 'Find a practical Shopify guide on slow inventory, expiry dates, shipping costs, store changes or accessibility. Search by topic or browse the full library.';
+  return `<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer${article ? '' : ' fetchpriority="low"'}></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#041824">
+    <title>${esc(title)} | Attahir Labs</title>
+    <meta name="description" content="${esc(desc)}">
+    <link rel="canonical" href="${url}">
+    <meta property="og:type" content="${article ? 'article' : 'website'}">
+    <meta property="og:title" content="${esc(title)}">
+    <meta property="og:description" content="${esc(desc)}">
+    <meta property="og:url" content="${url}">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="${base + photo(image)}">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="${esc(image.alt)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${esc(title)}">
+    <meta name="twitter:description" content="${esc(desc)}">
+    <meta name="twitter:image" content="${base + photo(image)}">
+    <meta name="twitter:image:alt" content="${esc(image.alt)}">
+    ${breadcrumbs(article ? item : null, url)}`;
+}
+function shell(relative, source) {
+  const file = path.join(root, relative);
+  const next = applyCinematic(source, relative);
+  if (fs.readFileSync(file, 'utf8') === next) return;
+  changed.push(relative);
+  if (write) fs.writeFileSync(file, next);
+}
+function image(item, sizes) {
+  const small =
+    item.image === 'post-holiday-overstock-shopify' ? '/assets/district/scarves-352.webp 352w, ' : '';
+  return `<img src="${photo(item)}" srcset="${small}${photo(item, 'thumb')} 640w, ${item.image === 'post-holiday-overstock-shopify' ? '/assets/district/scarves-840.webp 840w, ' : ''}${photo(item)} 1280w" sizes="${sizes}" width="1280" height="720" alt="${esc(item.alt)}" fetchpriority="high" decoding="async">`;
+}
+function label(item) {
+  return `<span class="topic">${esc(categories[item.category])}</span><span class="guide-time">${item.minutes} min read</span>`;
+}
+function card(slug, related = false) {
+  const item = guides[slug],
+    heading = related ? 'h3' : 'h2';
+  const search = related ? '' : ` data-topic="${item.category}" data-terms="${esc(item.keywords || '')}"`;
+  return `<a href="${guidePath(slug)}" class="guide-tile"${search} data-reveal>
+  <div class="tile-photo"><img src="${photo(item, 'thumb')}" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta">${label(item)}</div>
+    <${heading}>${esc(item.title)}</${heading}>
+    ${related ? '' : `<p>${esc(item.description)}</p>`}
+    <div class="tile-end"><span>${esc(item.format || 'Guide')}</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>`;
+}
+function faqSchema(body) {
+  const faq = [];
+  // Only serialize visible question/answer pairs. Never copy older hidden answers forward.
+  for (const pair of body.matchAll(
+    /<div class="faq-item">\s*<div class="faq-q">([\s\S]*?)<\/div>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/div>/g,
+  )) {
+    const name = plain(pair[1]),
+      text = plain(pair[2]);
+    if (name && text) faq.push({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } });
   }
+  return faq.length ? '\n    ' + schema({ '@type': 'FAQPage', mainEntity: faq }) : '';
 }
-
-const indexFile = path.join(blogRoot, 'index.html');
-const currentIndex = fs.readFileSync(indexFile, 'utf8');
-const nextIndex = cleanEditorialLabels('index', currentIndex);
-if (nextIndex !== currentIndex) {
-  changed.push(path.relative(root, indexFile));
-  if (write) fs.writeFileSync(indexFile, nextIndex);
+function contents(body) {
+  const entries = [];
+  for (const match of body.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g)) {
+    const id = match[1].match(/\bid="([^"]+)"/)?.[1];
+    if (!id) throw Error('Missing heading id on ' + match[2]);
+    const heading = plain(match[2]);
+    if (!/^(?:Disclaimer|Related guide|Quick answer)$/i.test(heading))
+      entries.push(`<li><a href="#${id}">${esc(heading)}</a></li>`);
+  }
+  return entries.join('\n');
 }
-
-if (changed.length) {
-  const verb = write ? 'updated' : 'requires synchronization';
-  console.log(`${changed.length} blog files ${verb}:`);
-  for (const file of changed) console.log(`- ${file}`);
-  if (!write) process.exitCode = 1;
-} else {
-  console.log('blog CTA contract is synchronized');
+// These earlier Markdown exports also feed editorial tools. Keep them in step with the canonical HTML.
+const legacyPosts = new Map(
+  fs
+    .readdirSync(path.join(root, '_posts'))
+    .filter((f) => f.endsWith('.md'))
+    .map((file) => {
+      const name = file.slice(11, -3);
+      const slug = name === 'march-sales-slump-dead-stock' ? 'dead-stock-clearance-q2-2026' : name;
+      if (!guides[slug]) throw Error('Associate this Markdown export with a guide: ' + file);
+      return [slug, file];
+    }),
+);
+function syncMarkdown(slug, raw) {
+  if (!legacyPosts.has(slug)) return;
+  const article = guides[slug];
+  const target = '_posts/' + legacyPosts.get(slug);
+  const fields = {
+    layout: 'post',
+    title: article.title,
+    slug,
+    date: article.published,
+    last_modified_at: article.modified,
+    description: article.description,
+    author: organization.name,
+  };
+  const front = Object.entries(fields)
+    .map(([key, value]) => key + ': ' + JSON.stringify(value))
+    .join('\n');
+  const next =
+    ['---', front, '---', '', article.intro, '', raw, '', action(slug), '', references.get(slug)]
+      .join('\n')
+      .trimEnd() + '\n';
+  const file = path.join(root, target);
+  if (fs.readFileSync(file, 'utf8') === next) return;
+  changed.push(target);
+  if (write) fs.writeFileSync(file, next);
 }
-
-// Keep every generated page on the shared, bounded measurement bootstrap.
-if (write) await import('./sync-measurement.mjs');
+function article(slug) {
+  const item = guides[slug],
+    url = base + guidePath(slug),
+    category = categories[item.category];
+  const copy = bodies.get(slug);
+  const raw = withWorksheet(slug, copy);
+  syncMarkdown(slug, copy.replace('<!-- worksheet -->\n', ''));
+  const toc = contents(raw + references.get(slug));
+  const byline = `<div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="${item.published}">${date(item.published)}</time></span>${item.modified === item.published ? '' : `<span>Updated <time datetime="${item.modified}">${date(item.modified)}</time></span>`}</div>`;
+  const data = {
+    '@type': 'Article',
+    '@id': url + '#article',
+    headline: item.title,
+    description: item.description,
+    url,
+    mainEntityOfPage: url,
+    image: base + photo(item),
+    datePublished: item.published,
+    dateModified: item.modified,
+    articleSection: category,
+    inLanguage: 'en',
+    author: organization,
+    publisher: organization,
+  };
+  const content = `${head(item, slug)}
+    <meta property="article:published_time" content="${item.published}">
+    <meta property="article:modified_time" content="${item.modified}">
+    ${schema(data)}${faqSchema(raw)}
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+</head>
+<body data-page="article">
+<header class="al-header"></header>
+<main id="main">
+<article class="guide-page"${item.requiresReview ? ' data-tariff-authority-state="review-required"' : ''}>
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta">${label(item)}</div>
+        <h1>${esc(item.title)}</h1>
+        <p class="al-lead" id="quick-answer">${esc(item.intro)}</p>
+        ${byline}
+      </div>
+      <figure class="guide-photo">${image(item, '(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px')}</figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol>${toc}</ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      ${mark.open}
+${raw}
+      ${mark.close}
+      ${action(slug)}
+      <!-- guide-sources -->
+${references.get(slug)}
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles">${item.related.map((key) => card(key, true)).join('\n')}</div>
+  </div>
+</section>
+</main>
+<footer></footer>
+</body>
+</html>
+`;
+  shell('blog/' + slug + '/index.html', content);
+}
+function journal() {
+  const primary = featured[0],
+    item = guides[primary];
+  const all = [
+    ...new Set([
+      ...featured,
+      ...slugList.sort(
+        (a, b) => guides[b].published.localeCompare(guides[a].published) || a.localeCompare(b),
+      ),
+    ]),
+  ];
+  const collection = {
+    '@type': 'CollectionPage',
+    '@id': base + '/blog/#guides',
+    name: boardTitle,
+    url: base + '/blog/',
+    publisher: organization,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: all.length,
+      itemListElement: all.map((slug, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: base + guidePath(slug),
+        name: guides[slug].title,
+      })),
+    },
+  };
+  const source = `${head(null, null)}
+</head>
+<body data-page="blog" data-tariff-authority-state="review-required">
+<header class="al-header"></header>
+<main id="main">
+  <div class="al-dark journal-intro">
+    <div class="al-width">
+      <div class="journal-heading"><p class="al-kicker">Field guides</p>
+        <h1 class="al-title">The shopkeeper’s<br> reading room.</h1>
+        <p class="al-lead">Practical Shopify guides for the decisions you make on the shop floor, in the stockroom and at your desk.</p>
+      </div>
+      <a href="${guidePath(primary)}" class="journal-pick" data-description="${esc(item.description)}" data-label="${esc(categories[item.category])}" data-time="${item.minutes}" data-format="${esc(item.format || 'Guide')}" data-topic="${item.category}" data-terms="${esc(item.keywords || '')}">
+        <div class="tile-photo">${image(item, '(max-width:620px) 32vw, (max-width:840px) 39vw, (max-width:1500px) 44vw, 650px')}</div>
+        <div class="pick-note"><span>Editor’s pick</span><h2>${esc(item.title)}</h2><span aria-hidden="true">↗</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="al-width">
+    <div class="journal-controls" hidden>
+      <div class="query-field" role="search">
+        <label for="guide-search">Search guides</label>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="guide-search" autocomplete="off" placeholder="Try “markdowns” or “expiry dates”" maxlength="100">
+        </div>
+      </div>
+      <fieldset class="topics"><legend>Browse by topic</legend>
+        <div>${[['all', 'All'], ...Object.entries(categories)].map(([id, label], i) => `<button data-filter="${id}" aria-pressed="${!i}" type="button">${esc(label)}</button>`).join('')}</div>
+      </fieldset>
+    </div>
+    <div class="journal-summary"><p id="result-count" role="status">${all.length} guides</p><button type="button" class="clear" hidden>Clear filters</button></div>
+    <div id="guide-list">${all
+      .slice(1)
+      .map((key) => card(key))
+      .join('\n')}</div>
+    <div class="no-results" hidden><h2>No matching guides</h2><p>Try a shorter search or choose a different topic.</p><button type="button" class="al-action dark">Show all topics</button></div>
+    <div class="more-guides" hidden>
+      <button class="al-action dark" type="button">Show more guides</button>
+      <button class="show-all" type="button">Show all</button>
+    </div>
+    <p class="journal-notice"><strong>Importing to the U.S.?</strong> No universal current U.S. tariff rate is available from country of origin alone. Consult the official sources in each guide before pricing a shipment.</p>
+    <div class="journal-end"><h2>Ready to try the numbers?</h2><a class="al-link" href="/tools/">Explore free tools</a></div>
+  </div>
+</main>
+    ${schema(collection)}
+<footer></footer>
+</body>
+</html>
+`;
+  shell('blog/index.html', source);
+}
+// The edge handles the permanent redirects. On a plain static host keep a
+// single usable destination and deliberately skip both motion and tracking.
+for (const [, old, destination, slug] of fs
+  .readFileSync(path.join(root, '_redirects'), 'utf8')
+  .matchAll(/^\/(blog\/[^/ ]+\/) (\/blog\/([^/ ]+)\/) 301$/gm)) {
+  const item = guides[slug];
+  if (!item) throw Error('Unknown redirect destination ' + destination);
+  shell(
+    old + 'index.html',
+    `<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'self'; form-action 'none'">
+    <script src="/assets/analytics.js" data-analytics-transport="disabled"></script>
+    <title>Guide moved | Attahir Labs</title>
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="${base + destination}">
+    <meta http-equiv="refresh" content="0; url=${destination}">
+    <link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+</head>
+<body data-view="redirect">
+  <main class="al-width" id="main">
+    <h1>This guide has moved</h1>
+    <p><a href="${destination}">${esc(item.title)}</a></p>
+  </main>
+</body>
+</html>
+`,
+  );
+}
+for (const slug of slugList) article(slug);
+journal();
+if (changed.length && !write) {
+  console.error(
+    'Run node tools/sync-blog-cta-contract.mjs --write for ' +
+      changed.length +
+      ' changed guides. First difference in ' +
+      changed[0],
+  );
+  process.exitCode = 1;
+} else console.log(`Checked ${slugList.length} guides and library. Updated ${changed.length} files.`);

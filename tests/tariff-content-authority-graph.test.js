@@ -41,7 +41,7 @@ for (const page of manifest.pages) {
   assert.equal(page.schemaVersion, 1);
   assert.equal(page.publicationStatus, 'published');
   if (page.path === '/duty/') {
-    assert.equal(page.authorityState, 'release4_active_exact_qsp_ordinary_general_rev20');
+    assert.equal(page.authorityState, 'review_required_expired_rev20');
     assert.equal(page.verifiedThrough, '2026-10-01T13:05:00Z');
     assert.equal(page.reviewAfter, '2026-10-08T13:05:00Z');
     assert.equal(page.inputContract, 'us-qsp-ordinary-general-rev20/v3');
@@ -66,9 +66,16 @@ for (const page of manifest.pages) {
   const file = fileForPath(page.path);
   assert.ok(fs.existsSync(file), `missing published page ${page.path}`);
   const html = fs.readFileSync(file, 'utf8');
-  const expectedState = page.path === '/duty/'
-    ? 'data-tariff-authority-state="release-4-active"'
-    : 'data-tariff-authority-state="review-required"';
+  const expectedState = 'data-tariff-authority-state="review-required"';
+  if (page.path === '/duty/') {
+    assert.match(html, /<template id="expired-duty-contract">[\s\S]*?id="calcBtn"[\s\S]*?<\/template>/);
+    const active = html.replace(/<template\b[\s\S]*?<\/template>/g, '');
+    assert.match(active, /Estimates unavailable/);
+    assert.match(active, /approved data expired on October 8, 2026/);
+    assert.doesNotMatch(active, /release-4-active|id="(?:calcBtn|resultNumbers|customsValue|hts)"|src="\/duty\/|\/api\/authority-duty|\bfetch\(/, 'expired authority must never accept inputs or request a quote');
+    assert.equal(page.pendingAuthority.binding, null);
+    assert.equal(page.pendingAuthority.state, 'not_approved');
+  }
   assert.ok(html.includes(expectedState), `${page.path} lacks expected authority state`);
   if (page.path === '/duty/') {
     assert.ok(
@@ -120,39 +127,31 @@ for (const page of manifest.pages) {
   for (const authorityId of page.authorityIds) {
     assert.ok(registryIds.has(authorityId), `${page.path} has unknown authority ${authorityId}`);
   }
-  const archive = page.path === '/blog/quartz-countertop-tariffs-2026/'
-    ? html.match(/<details id="august-2026-archive">[\s\S]*?<\/details>/)?.[0]
-    : undefined;
-  if (page.path === '/blog/quartz-countertop-tariffs-2026/') {
-    assert.ok(archive?.includes('Historical source note'), 'expired QSP figures belong in the historical source note');
-    assert.doesNotMatch(html.replace(archive, ''), /(?:25|50)%/, 'expired QSP rates must stay out of current copy and metadata');
+  // Every numeric claim in the expired manifest must stay within the closed historic note.
+  const archive = html.match(/<details id="(?:july|august)-2026-archive">[\s\S]*?<\/details>/)?.[0];
+  if (page.numericClaims.length) {
+    assert.ok(archive?.includes('Historical source note'), page.path + ' figures belong in a historical source note');
+    assert.equal(count(archive, 'data-tariff-claim-id='),page.numericClaims.length);
+    assert.doesNotMatch(html.replace(archive, '').replace(/href="[^"]*"/g,''), /data-tariff-claim-id=|\d(?:\.\d+)?%/, 'expired percentages must stay out of current copy and metadata');
   }
   for (const claim of page.numericClaims) {
     assert.match(claim.claimId, /^[a-z0-9][a-z0-9-]+$/);
-    assert.ok(
-      archive ? claim.status === 'historical_review' : ['supported_scope_limited', 'supported_future_scope_limited'].includes(claim.status),
-      `${claim.claimId} has an unsafe publication status`,
-    );
-    assert.ok(
-      (archive || html).includes(`data-tariff-claim-id="${claim.claimId}"`),
-      `${claim.claimId} lacks a visible binding`,
-    );
-    assert.ok(
-      html.includes(`${claim.value}%`),
-      `${claim.claimId} visible value differs from the manifest`,
-    );
+    assert.equal(claim.status, 'historical_review', claim.claimId + ' must remain historical');
+    assert.equal(count(archive, `<span data-tariff-claim-id="${claim.claimId}">${claim.value}%</span>`),1,
+      claim.claimId + ' must be visibly and uniquely bound to the dated value');
   }
 
   if (page.calculatorSupport) {
     assert.ok(
       [
-        'supported_exact_inputs_only',
+        'unavailable_pending_review',
         'unsupported_non_ad_valorem',
       ].includes(page.calculatorSupport),
       `${page.path} has an unknown calculator support state`,
     );
-    if (page.calculatorSupport !== 'supported_exact_inputs_only') {
-      const ctaBlock = html.match(/<div class="cta-box">[\s\S]*?<\/div>/)?.[0] || '';
+    {
+      const ctaBlock = html.match(/<aside\b[^>]*data-(?:app|resource)-cta=[\s\S]*?<\/aside>/)?.[0];
+      assert.ok(ctaBlock, page.path + ' needs a reviewed action');
       assert.ok(
         !ctaBlock.includes('href="/duty/"'),
         `${page.path} CTA must not link unsupported tariff coverage to /duty/`,

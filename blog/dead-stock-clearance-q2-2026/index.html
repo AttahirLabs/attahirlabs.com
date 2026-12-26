@@ -1,171 +1,199 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
+    <style data-navigation-motion>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;">
+    <script src="/assets/analytics.js" defer></script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0f172a">
-<meta charset="utf-8"/>
-    <script src="/assets/analytics.js"></script>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>March Sales Slump? How to Clear Dead Stock Before Q2 | Attahir Labs</title>
-<meta content="A practical framework for reviewing slow-moving inventory before Q2 and choosing whether to hold, remarket, markdown, bundle, return, donate, or liquidate it." name="description"/>
-<meta content="March Sales Slump? How to Clear Dead Stock Before Q2" property="og:title"/>
-<meta content="A practical guide to identifying and liquidating inventory that's dragging down your margins." property="og:description"/>
-<meta content="article" property="og:type"/>
-<meta content="https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/" property="og:url"/>
-<link href="https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/" rel="canonical"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"March Sales Slump? How to Clear Dead Stock Before Q2","description":"A practical framework for reviewing slow-moving inventory before Q2 and choosing whether to hold, remarket, markdown, bundle, return, donate, or liquidate it.","mainEntityOfPage":"https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/","datePublished":"2026-03-26","author":{"@type":"Organization","name":"Attahir Labs"},"publisher":{"@type":"Organization","name":"Attahir Labs"}}</script>
-<style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; background: #fafafa; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; background: white; }
-        h1 { font-size: 2.5em; margin: 20px 0 10px; color: #000; }
-        h2 { font-size: 1.8em; margin: 30px 0 15px; color: #111; border-bottom: 3px solid #007AFF; padding-bottom: 10px; }
-        h3 { font-size: 1.3em; margin: 20px 0 10px; color: #222; }
-        p { margin: 15px 0; }
-        a { color: #007AFF; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        strong { color: #000; }
-        .meta { font-size: 0.9em; color: #666; margin: 20px 0; }
-        .cta-box { background: #007AFF; color: white; padding: 25px; border-radius: 8px; margin: 30px 0; text-align: center; }
-        .cta-box h3 { color: white; border: none; }
-        .cta-box a { color: white; font-weight: bold; text-decoration: underline; }
-        .faq-item { margin: 20px 0; }
-        .faq-q { font-weight: bold; color: #000; margin-bottom: 8px; }
-        .faq-a { color: #555; line-height: 1.7; }
-        ul, ol { margin: 15px 0 15px 30px; }
-        li { margin: 8px 0; }
-        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
-        th { background: #f5f5f5; font-weight: bold; }
-        code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
-
-        .post-figure { margin: 2rem 0; }
-        .post-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius, 12px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
-        .post-figure figcaption { margin-top: 0.65rem; color: var(--gray-500, #64748b); font-size: 0.88rem; line-height: 1.5; }
-
-        /* Shared article nav: keep all primary links visible and readable. */
-        .site-nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.97) !important; backdrop-filter: blur(10px); padding: 0 1.5rem !important; border-bottom: 1px solid rgba(255,255,255,0.07) !important; display: block !important; }
-        .site-nav .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
-        .site-nav .nav-logo { color: #ffffff !important; font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
-        .site-nav .nav-logo span { color: #818cf8; }
-        .site-nav .nav-links { display: flex !important; gap: 2rem; list-style: none; margin: 0; padding: 0; flex-wrap: nowrap; }
-        .site-nav .nav-links li { margin: 0; }
-        .site-nav .nav-links a { color: rgba(255,255,255,0.82) !important; text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
-        .site-nav .nav-links a:hover { color: #ffffff !important; text-decoration: none; }
-        @media (max-width: 768px) {
-            .site-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .site-nav .nav-inner { height: auto; min-height: 64px; padding: 0.75rem 0; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
-            .site-nav .nav-logo { flex: 0 0 auto; }
-            .site-nav .nav-links { width: 100%; justify-content: flex-start; gap: 0.85rem; overflow-x: auto; white-space: nowrap; padding: 0.2rem 0 0.4rem; scrollbar-width: none; }
-            .site-nav .nav-links::-webkit-scrollbar { display: none; }
-            .site-nav .nav-links li { flex: 0 0 auto; }
-            .site-nav .nav-links a { display: block; font-size: 0.85rem; }
-        }
-
-        .stockclearance-cta { border: 1px solid #99f6e4; border-top: 5px solid #0f766e; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); color: #0f172a; text-align: left; }
-        .stockclearance-cta h2, .stockclearance-cta h3, .stockclearance-cta strong { color: #0f172a; }
-        .stockclearance-cta p { color: #334155; }
-        .stockclearance-cta .cta-button { display: inline-flex; align-items: center; justify-content: center; width: min(100%, 430px); margin-top: 1rem; padding: 0.85rem 1.05rem; border-radius: 10px; background: #0f766e; color: #ffffff; font-weight: 800; text-decoration: none; line-height: 1.25; }
-        .stockclearance-cta .cta-button:hover { background: #115e59; text-decoration: none; }
-</style>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=2026082918">
-
-    <link rel="stylesheet" href="/site-nav.css?v=20260630-global-nav">
-<meta property="og:image" content="https://attahirlabs.com/assets/blog/dead-stock-clearance-q2-2026/hero.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How deep should a markdown be?","acceptedAnswer":{"@type":"Answer","text":"There is no universal percentage. Start from unit economics, the remaining selling window, customer expectations, prior tests, and the best alternative exit path. Require approval before a markdown crosses the store's margin floor."}},{"@type":"Question","name":"What if I have really expensive dead stock?","acceptedAnswer":{"@type":"Answer","text":"Model it separately. Higher-value inventory can have different financing, storage, fraud, insurance, and customer-consideration costs, so a rushed blanket discount may be as risky as waiting."}},{"@type":"Question","name":"Should I tell customers it's dead stock?","acceptedAnswer":{"@type":"Answer","text":"No. \"Clearance\" doesn't say \"we messed up.\" It says \"good deals.\" Use it. Marketing is about framing, not lying."}},{"@type":"Question","name":"Can an app help with this?","acceptedAnswer":{"@type":"Answer","text":"Yes. StockClearance helps identify slow and dead inventory, show capital at risk, and organize products for review. Merchants still decide and execute any flash sale, bundle, collection, markdown, or disposal action."}},{"@type":"Question","name":"What's the deal with bundles if people already know they're slow?","acceptedAnswer":{"@type":"Answer","text":"Use bundles when the products belong together and the offer is clear. Do not use bundling to conceal product quality, expiry, condition, or return-policy information."}}]}</script>
-<link rel="stylesheet" href="/assets/vector.css?v=20260922">
-<script defer src="/assets/vector.js?v=20260922"></script>
-<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=20261003">
-<link rel="stylesheet" href="/assets/cinema/motion.css?v=20261029-actions">
-<link rel="stylesheet" href="/assets/cinematic-site.css?v=20261029-type">
-<script defer src="/assets/cinema/motion.js?v=20261029-actions"></script>
+    <meta name="theme-color" content="#041824">
+    <title>How to clear dead stock after a slow quarter | Attahir Labs</title>
+    <meta name="description" content="Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.">
+    <link rel="canonical" href="https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to clear dead stock after a slow quarter">
+    <meta property="og:description" content="Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.">
+    <meta property="og:url" content="https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/">
+    <meta property="og:site_name" content="Attahir Labs">
+    <meta property="og:image" content="https://attahirlabs.com/assets/blog/dead-stock-clearance-q2-2026/read.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Packed shelves and markdown notes in a back room.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to clear dead stock after a slow quarter">
+    <meta name="twitter:description" content="Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.">
+    <meta name="twitter:image" content="https://attahirlabs.com/assets/blog/dead-stock-clearance-q2-2026/read.webp">
+    <meta name="twitter:image:alt" content="Packed shelves and markdown notes in a back room.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://attahirlabs.com/blog/"},{"@type":"ListItem","position":3,"name":"How to clear dead stock after a slow quarter","item":"https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/"}]}</script>
+    <meta property="article:published_time" content="2026-03-26">
+    <meta property="article:modified_time" content="2026-12-26">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/#article","headline":"How to clear dead stock after a slow quarter","description":"Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.","url":"https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/","mainEntityOfPage":"https://attahirlabs.com/blog/dead-stock-clearance-q2-2026/","image":"https://attahirlabs.com/assets/blog/dead-stock-clearance-q2-2026/read.webp","datePublished":"2026-03-26","dateModified":"2026-12-26","articleSection":"Inventory","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is a slow product dead stock?","acceptedAnswer":{"@type":"Answer","text":"There’s no universal day count. Compare expected sales with the remaining time to sell. A winter coat in July and an unsold holiday gift box in January call for different decisions."}},{"@type":"Question","name":"Can I do this in a spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Start with one row per variant and location. Track sold, available and incoming quantities separately. Keep the original price and record each action."}},{"@type":"Question","name":"Can an app help identify slow sellers?","acceptedAnswer":{"@type":"Answer","text":"StockClearance can surface slow inventory for review. Confirm that your comparison period includes days the item was available before planning a sale."}}]}</script>
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
+<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
+<link rel="stylesheet" href="/assets/district/worksheet.css?v=20261226">
+<script defer src="/assets/district/worksheet.js?v=20261226"></script>
 </head>
-<body data-page="article" data-cinematic-site data-cinematic-route="article"><nav class="site-nav" aria-label="Primary"><div class="nav-inner"><a href="/" class="nav-logo">Attahir<span>Labs</span></a><ul class="nav-links"><li class="nav-item-apps"><a href="/apps/" class="nav-apps-link">Apps</a><div class="apps-dropdown" aria-label="App pages"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Dead stock and markdowns</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Tariffs and landed-cost margin</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Expiry, batches, and recalls</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility checks and fixes</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Store changes and rollback context</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranty claims and coverage</span></a></div></li><li class="nav-item-tools"><a href="/tools/" class="nav-tools-link">Free tools</a><div class="tools-dropdown" aria-label="Free tool pages"><a href="/duty/"><strong>Duty calculator</strong><span>For supported U.S. quartz surface imports</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Retail shipping range estimates</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>WCAG storefront scan</span></a></div></li><li><a href="/web-design/">Web design</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact.html">Contact</a></li></ul></div></nav>
-<div class="container" id="main" role="main">
-<div class="meta">March 26, 2026 • 8 min read</div>
-<h1 data-cinematic-reveal>March Sales Slump? How to Clear Dead Stock Before Q2</h1><figure class="post-figure blog-hero-figure" data-generated-visual="editorial-gpt-image-2" data-cinematic-reveal>
-<img alt="Editorial photo of an ecommerce stockroom with unsold goods, inventory bins, markdown stickers, a packing table, and a Q2 clearance planning sheet." decoding="async" fetchpriority="high" height="2160" src="/assets/blog/dead-stock-clearance-q2-2026/hero.jpg" width="3840"/>
-<figcaption>The earlier merchants act on March slow movers, the more cash and shelf space they preserve before Q2 buying decisions arrive.</figcaption>
-</figure>
-<p>If March demand came in below plan, review aging inventory before placing more Q2 orders. Slow-moving stock can tie up cash, occupy storage space, and crowd out products with stronger demand.</p>
-<p>There is no universal deadline or guaranteed clearance result. The useful move is to review each SKU against its sales velocity, margin, seasonality, storage burden, supplier terms, and the store's current cash needs.</p>
-<h2>What Counts as Dead Stock?</h2>
-<p>Dead stock is inventory with little credible path to a profitable sale within the merchant's useful selling window. That is different from a slow product that is seasonal, intentionally long-tail, or waiting on a planned campaign.</p>
-<p>Age is a signal, not a verdict. Review what happens while a product remains unsold:</p>
-<ul>
-<li>Your working capital gets tied up (cash you could use to buy new inventory or run ads)</li>
-<li>Storage costs pile up (warehouse fees, shelf space, potential spoilage)</li>
-<li>Carrying costs compound (especially if you have inventory loans)</li>
-<li>Your eyes stop seeing it as an asset and start seeing it as a liability</li>
-</ul>
-<p>Set category-specific review windows before inventory becomes a problem. A seasonal item, a replacement part, and an evergreen staple should not share the same cutoff.</p>
-<h2>A Three-Stage Review Process</h2>
-<p>If one size is slow and the rest still sell at full price, review that variant separately. <a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown">See how to preview a markdown for one size</a>, including the price floor and the sizes left at full price.</p>
-<h3>1. Diagnose the Cause</h3>
-<p>Check product-page quality, price, placement, demand, seasonality, stock depth, and recent promotion history. A merchandising problem may deserve a controlled test before a markdown.</p>
-<h3>2. Test a Measured Exit</h3>
-<p>Choose one bounded action, such as improved collection placement, a targeted offer, a bundle, or a merchant-approved markdown. Record the starting margin and the decision date so a weak test does not become indefinite waiting.</p>
-<h3>3. Choose the Final Path</h3>
-<p>If the product still lacks a credible recovery path, compare clearance, supplier return, wholesale liquidation, donation, disposal, or discontinuation. Tax and accounting treatment varies, so confirm those consequences with qualified advisers.</p>
-<h2>How Much Money Are You Actually Losing?</h2>
-<p>Use the store's own numbers instead of a generic carrying-cost benchmark. For each SKU, record:</p>
-<ul>
-<li>cash tied up in the remaining units;</li>
-<li>storage, financing, insurance, handling, spoilage, and shrink costs;</li>
-<li>expected proceeds and fulfillment costs under each exit option;</li>
-<li>margin and cash recovered after marketplace, promotion, and payment fees.</li>
-</ul>
-<p>Then compare the expected net recovery from acting now with the expected value of waiting. The answer will differ by product, but writing down the assumptions makes the tradeoff reviewable.</p>
-<h2>The Tools That Actually Work</h2>
-<h3>Flash Sales</h3>
-<p>A time-bounded sale can test price sensitivity without turning every markdown into a permanent catalog decision. Protect margin with an approval threshold and a clear end time.</p>
-<h3>Clearance Collections</h3>
-<p>Group slow items into a single collection. Make it findable. Shoppers actively look for deals—give them a place to hunt.</p>
-<p>Keep the collection honest: show the current price and terms clearly, avoid manufactured scarcity, and remove products when the offer ends.</p>
-<h3>Bundling</h3>
-<p>A bundle can make sense when the products genuinely complement each other and the combined economics remain healthy. Track bundle margin and returns separately so the stronger item does not hide a weak result.</p>
-<h3>Influencer Seeding</h3>
-<p>Product seeding is a marketing expense, not guaranteed recovery. Use it only when the audience fit, disclosure requirements, fulfillment cost, and measurement plan justify the inventory.</p>
-<h2>Why March → April is Make-or-Break</h2>
-<p>Spring brings new inventory from suppliers, new collections you want to feature, and new ads you want to run. But your store has limited shelf real estate—digital and physical.</p>
-<p>Reviewing weak inventory before the next buying cycle helps the team decide how much room and cash it can responsibly commit. It does not guarantee stronger future sales, but it prevents an old assumption from silently becoming a new purchase order.</p>
-<h2>FAQ</h2>
+<body data-page="article" data-view="article">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="al-header">
+  <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
+    <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="guide-page">
+  <div class="guide-hero al-dark">
+    <div class="al-width">
+      <div>
+        <a href="/blog/" class="guide-return">← All guides</a>
+        <div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">2 min read</span></div>
+        <h1>How to clear dead stock after a slow quarter</h1>
+        <p class="al-lead" id="quick-answer">Compare each variant’s remaining selling window with its recent sales. Choose a markdown, a bundle or a reorder pause, then set a date to check the result.</p>
+        <div class="guide-date"><span>By Attahir Labs</span><span>Published <time datetime="2026-03-26">March 26, 2026</time></span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+      </div>
+      <figure class="guide-photo"><img src="/assets/blog/dead-stock-clearance-q2-2026/read.webp" srcset="/assets/blog/dead-stock-clearance-q2-2026/thumb.webp 640w, /assets/blog/dead-stock-clearance-q2-2026/read.webp 1280w" sizes="(max-width: 840px) 92vw, (max-width: 1500px) 40vw, 580px" width="1280" height="720" alt="Packed shelves and markdown notes in a back room." fetchpriority="high" decoding="async"></figure>
+    </div>
+  </div>
+  <div class="reading-layout al-width">
+    <aside class="reading-rail">
+      <details class="guide-outline">
+        <summary>In this guide</summary>
+        <ol><li><a href="#make-a-short-list-by-variant">Make a short list by variant</a></li>
+<li><a href="#what-can-sell-before-the-deadline">What can sell before the deadline?</a></li>
+<li><a href="#worksheet">Weeks of stock calculator</a></li>
+<li><a href="#choose-a-first-move-and-a-review-date">Choose a first move and a review date</a></li>
+<li><a href="#faq">Common questions</a></li>
+<li><a href="#references">Sources and further reading</a></li></ol>
+      </details>
+      <a class="back-up" href="#main">Back to top ↑</a>
+    </aside>
+    <div class="post-content">
+      <!-- guide-body -->
+<h2 id="make-a-short-list-by-variant">Make a short list by variant</h2>
+<p>Use the last selling period that reflects normal demand. For each size or color, write down units available, units sold, unit cost, last sale and days left in the season. Set aside units that were hidden, out of stock or waiting on photography. Give those a fair chance to sell first.</p>
+<h2 id="what-can-sell-before-the-deadline">What can sell before the deadline?</h2>
+<p>You have six weeks before a new collection takes the display. The same sweater comes in three sizes. At the recent pace, small and large can sell through without a discount.</p>
+<div class="table-scroll" role="region" aria-label="What can sell before the deadline? table" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">Size</th><th scope="col">Available</th><th scope="col">Sales per week</th><th scope="col">Likely excess after six weeks</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td>8</td><td>2</td><td>0</td></tr>
+<tr><td>Medium</td><td>24</td><td>2</td><td>12</td></tr>
+<tr><td>Large</td><td>6</td><td>1</td><td>0</td></tr></tbody>
+</table>
+</div>
+<div class="callout">
+<p><strong>Medium needs a decision.</strong> At a cost of $18 each, the 12 units likely to remain represent $216 in inventory cost. That’s the amount at risk. It isn’t the cash a sale will return.</p></div>
+<section class="worksheet" data-sheet="cover" aria-labelledby="worksheet">
+    <div class="sheet-head"><span>Try the example</span><button type="button" data-reset hidden>Reset example</button></div>
+    <h2 id="worksheet">Weeks of stock calculator</h2>
+    <p data-instructions hidden>Start with the medium sweaters. Try a faster week or a shorter selling season.</p>
+    <p data-paper>Divide available units by sales per week. For example, 24 units at two sales a week will last 12 weeks.</p>
+    <div class="sheet-fields" hidden>
+      <div>
+        <label for="sheet-available">Available units</label>
+        <input id="sheet-available" data-number="available" data-scale="1" data-min="0" data-max="10000000" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="24" required>
+
+      </div>
+<div>
+        <label for="sheet-sold">Units sold</label>
+        <input id="sheet-sold" data-number="sold" data-scale="1" data-min="0" data-max="10000000" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="8" required>
+
+      </div>
+<div>
+        <label for="sheet-period">Weeks of sales</label>
+        <input id="sheet-period" data-number="period" data-scale="1" data-min="1" data-max="520" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="4" required>
+
+      </div>
+<div>
+        <label for="sheet-ahead">Weeks ahead</label>
+        <input id="sheet-ahead" data-number="ahead" data-scale="1" data-min="1" data-max="520" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="6" required>
+
+      </div>
+    </div>
+    <div class="sheet-result" role="status" aria-atomic="true" hidden></div>
+    <p class="sheet-note">Assumes a steady sales pace with no new deliveries or returns. Projected sales round down to whole units. Zero sales give no reliable selling pace.</p>
+  </section>
+<h2 id="choose-a-first-move-and-a-review-date">Choose a first move and a review date</h2>
+<ol>
+<li><strong>Fix visibility.</strong> Check the size guide, photography and location availability. Stop any automatic reorder for that size only if your buying rules allow it.</li>
+<li><strong>Choose the offer.</strong> If medium has had a fair test, <a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/#one-size-markdown">preview a price change for one size</a> or try a bundle with a complementary item. Include the cost of both pieces.</li>
+<li><strong>Review in a week.</strong> To clear 24 in six weeks you need four sales per week. Compare actual units and contribution with that target. Write down what you’ll do with remaining stock before choosing a deeper cut.</li></ol>
+<h2 id="faq">Common questions</h2>
+<div class="faq">
 <div class="faq-item">
-<div class="faq-q">Q: How deep should a markdown be?</div>
-<div class="faq-a">There is no universal percentage. Start from unit economics, the remaining selling window, customer expectations, prior tests, and the best alternative exit path. Require approval before a markdown crosses the store's margin floor.</div>
+<div class="faq-q">When is a slow product dead stock?</div>
+<div class="faq-a">There’s no universal day count. Compare expected sales with the remaining time to sell. A winter coat in July and an unsold holiday gift box in January call for different decisions.</div>
 </div>
 <div class="faq-item">
-<div class="faq-q">Q: What if I have really expensive dead stock?</div>
-<div class="faq-a">Model it separately. Higher-value inventory can have different financing, storage, fraud, insurance, and customer-consideration costs, so a rushed blanket discount may be as risky as waiting.</div>
+<div class="faq-q">Can I do this in a spreadsheet?</div>
+<div class="faq-a">Yes. Start with one row per variant and location. Track sold, available and incoming quantities separately. Keep the original price and record each action.</div>
 </div>
 <div class="faq-item">
-<div class="faq-q">Q: Should I tell customers it's dead stock?</div>
-<div class="faq-a">No. "Clearance" doesn't say "we messed up." It says "good deals." Use it. Marketing is about framing, not lying.</div>
+<div class="faq-q">Can an app help identify slow sellers?</div>
+<div class="faq-a"><a href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_faq">StockClearance</a> can surface slow inventory for review. Confirm that your comparison period includes days the item was available before planning a sale.</div>
 </div>
-<div class="faq-item">
-<div class="faq-q">Q: Can an app help with this?</div>
-<div class="faq-a">Yes. <a href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_faq" rel="noopener" target="_blank">StockClearance</a> helps identify slow and dead inventory, show capital at risk, and organize products for review. Merchants still decide and execute any flash sale, bundle, collection, markdown, or disposal action.</div>
 </div>
-<div class="faq-item">
-<div class="faq-q">Q: What's the deal with bundles if people already know they're slow?</div>
-<div class="faq-a">Use bundles when the products belong together and the offer is clear. Do not use bundling to conceal product quality, expiry, condition, or return-policy information.</div>
-</div>
-<h2>The Takeaway</h2>
-<p>Dead stock is an inventory and cash-allocation problem. Identify what is not selling, document why, compare realistic exit paths, and set the next decision date.</p>
-<p>The goal is not aggressive discounting by default. It is an earlier, evidence-based decision while the merchant still has options.</p>
-<section class="related-reading" aria-label="Related guide"><h2>Related guide</h2><p><a href="/blog/dead-stock-prevention-guide-shopify-slow-movers/">Find slow movers earlier</a> — Use the Shopify inventory review checklist before the next clearance cycle.</p></section>
-<aside class="blog-app-cta" data-app-cta="stockclearance">
-<p class="blog-cta-eyebrow">For slow and aging Shopify inventory</p>
-<h2>Which size should go on sale?</h2>
-<p>The free StockClearance plan lets you compare sales by variant and preview staged markdowns. Choose a slow-selling size and set a minimum price while other sizes stay at full price.</p>
-<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_cta" rel="noopener" target="_blank">View StockClearance on the Shopify App Store →</a>
+      <!-- /guide-body -->
+      <aside class="blog-app-cta" data-app-cta="stockclearance" aria-labelledby="next-action">
+<p class="blog-cta-eyebrow"><img src="/assets/icons/stockclearance-suite.png" srcset="/assets/icons/stockclearance-144.webp 1x" width="44" height="44" alt="" loading="lazy">StockClearance for Shopify</p>
+<h2 id="next-action">Which size should go on sale?</h2>
+<p>Scan inventory and find slow sellers with the free plan. Preview a markdown for just one size and check the minimum price before approving a campaign. Check campaign access in the app.</p>
+<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_cta" rel="noopener" target="_blank">Install StockClearance<span aria-hidden="true"></span></a>
 </aside>
-</div>
-<aside class="cinema-footer-controls" aria-label="Scene attribution"><div class="cinema-motion-control"><span class="cinema-motion-note"><a href="/assets/cinema/scene-credits.txt">Scene credits</a></span></div></aside>
+      <!-- guide-sources -->
+<section class="references" id="sources">
+<h2 id="references">Sources and further reading</h2>
+<ol>
+<li id="ref-1"><a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports">Shopify · Inventory reports and sell-through</a></li>
+<li id="ref-2"><a href="/assets/apps/stockclearance/variant-markdown-review.pdf">StockClearance · Variant markdown review sheet (PDF)</a></li>
+</ol>
+</section>
+      <!-- /guide-sources -->
+      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</article>
+<section class="up-next">
+  <div class="al-width"><div class="read-on"><h2 class="al-heading">Keep reading</h2><a class="al-link" href="/blog/">All guides</a></div>
+    <div class="related-tiles"><a href="/blog/post-holiday-overstock-shopify/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/post-holiday-overstock-shopify/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">5 min read</span></div>
+    <h3>How to clear post-holiday overstock on Shopify</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a>
+<a href="/blog/schedule-shopify-markdowns-with-a-minimum-price/" class="guide-tile" data-reveal>
+  <div class="tile-photo"><img src="/assets/blog/schedule-shopify-markdowns-with-a-minimum-price/thumb.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+  <div class="tile-info"><div class="guide-meta"><span class="topic">Inventory</span><span class="guide-time">3 min read</span></div>
+    <h3>How to set a minimum price for Shopify markdowns</h3>
+
+    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+  </div>
+</a></div>
+  </div>
+</section>
+</main>
+<footer class="al-footer">
+  <div class="al-width">
+    <div class="al-signature"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a><p>Shopify apps and web design for independent stores.</p></div>
+    <div class="al-column"><strong>Storefront</strong><a href="/apps/">Shopify apps</a><a href="/web-design/">Web design</a><a href="/web-design/start/">Start a project</a></div>
+    <div class="al-column"><strong>Resources</strong><a href="/tools/">Free tools</a><a href="/blog/">Guides</a><a href="/contact">Contact</a></div>
+    <div class="al-bottom"><span>© 2026 Attahir Labs</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>
