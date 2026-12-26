@@ -35,7 +35,7 @@ const site = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       const q = (selector) => p.locator(selector);
       const tap = (selector) => (phone ? q(selector).tap() : q(selector).click());
       await p.goto(site + '/');
-      assert(await q('#rail').isHidden());
+      assert.equal(await q('#route.is-tour').count(), 0);
       assert(await q('.al-brand').first().isVisible());
       if (enabled) {
         for (const value of ['S', 'M', 'L']) {

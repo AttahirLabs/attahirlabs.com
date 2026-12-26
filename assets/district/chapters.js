@@ -82,10 +82,6 @@ export function chapter(q) {
   const p = stockTime(s);
   const push = fade(24.38, 26.48, s);
   const page = 1 - fade(25.68, 25.91, s);
-  const next = s < at.enter[1] - 0.44 ? 0 : s < at.demo[1] - 0.36 ? 1 : 2;
-  const jump = next < 2 ? at : stops[i + 1];
-  const label = next === 1 ? 'Try example' : (jump?.name ?? 'All apps');
-  const cue = jump ? atSecond(next === 1 ? jump.example : jump.title) : 'apps';
   return {
     s,
     i,
@@ -95,10 +91,7 @@ export function chapter(q) {
     example,
     push,
     page,
-    label,
-    cue,
     shop: s > 23.85,
-    narration: s < 5.75 ? 'Storefront' : at.name + (s >= at.explain[1] ? ' example' : ''),
   };
 }
 

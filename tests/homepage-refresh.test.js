@@ -205,13 +205,12 @@ includes('data-reveal');
 includes('id="street" alt="" fetchpriority="high"');
 includes('id="walk" muted playsinline preload="none"');
 includes('id="film" aria-hidden="true"');
-includes('href="#apps" aria-label="Skip tour"');
-excludes(/id="(?:seek|meter|slider|points)"|Move through the storefront tour/, 'no bottom tour scrubber');
-for (const id of ['play', 'jump']) includes('<button id="' + id + '"');
-includes('aria-label="Jump to an app"');
+includes('<a class="skip-link" href="#apps">Skip to apps</a>');
+excludes(/id="(?:rail|play|jump|seek|meter|slider|points)"|tour-skip|tour-index|Move through the storefront tour|Jump to an app/, 'no bottom tour controls');
 assert.deepEqual([...html.matchAll(/data-size="(\w+)" disabled aria-pressed="(true|false)"/g)].map(a=>a.slice(1)), [['S','false'],['M','true'],['L','false']]);
 const runtime = fs.readFileSync(path.join(root, 'assets/district/home.js'), 'utf8');
-for (const guard of ['prefers-reduced-motion', 'saveData', 'webglcontextlost', 'visibilitychange', 'Pause tour', 'Replay tour']) {
+assert.doesNotMatch(runtime, /Play tour|Pause tour|Replay tour|#rail|\.tour-index/);
+for (const guard of ['prefers-reduced-motion', 'saveData', 'webglcontextlost', 'visibilitychange']) {
   assert.ok(runtime.includes(guard), `tour missing ${guard}`);
 }
 assert.match(html, /href="\/apps\/"[^>]*>Explore the apps/);
