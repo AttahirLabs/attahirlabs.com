@@ -70,20 +70,25 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       return { p, loaded };
     }
 
+    // Use the same native page scroll as a visitor. Wait for the damped camera
+    // movement to settle on the requested scene before checking its controls.
+    async function move(p, percent, selector) {
+      await p.evaluate((percent) => {
+        const distance = document.getElementById('route').offsetHeight - document.getElementById('stage').clientHeight;
+        window.scrollTo({ top: (distance * percent) / 100, behavior: 'instant' });
+      }, percent);
+      await p.waitForFunction((selector) => {
+        const panel = document.querySelector(selector);
+        return !panel.inert && Number(getComputedStyle(panel).opacity) > 0.99;
+      }, selector);
+    }
+
     for (const width of [390, 1440]) {
       const { p, loaded } = await page(width, engine === 'chromium' ? 'gpu' : 'fallback');
       const q = (s) => p.locator(s);
-      const move = async (value) => {
-        await q('#slider').evaluate((slider, n) => {
-          slider.dispatchEvent(new Event('pointerdown'));
-          slider.value = n;
-          slider.dispatchEvent(new Event('input'));
-        }, value);
-        await p.evaluate(
-          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
-        );
-        await q('#slider').dispatchEvent('pointerup');
-      };
+      assert.equal(await q('#rail input[type="range"], #seek, #meter, #points, #slider').count(), 0);
+      assert(await q('#rail').evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       await q('#play').focus();
       if (engine === 'chromium') {
         await q('#stage.rendered').waitFor({ timeout: 18000 });
@@ -91,11 +96,14 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         await p.waitForFunction(() => document.getElementById('walk').readyState >= 2);
       }
       await q('#play').click();
-      await p.waitForFunction(() => +document.getElementById('slider').value > 8);
+      await p.waitForFunction(() => window.scrollY > 60);
       assert.equal(await q('#play').innerText(), 'Pause tour');
       await p.keyboard.press('Escape');
       assert.equal(await q('#play').innerText(), 'Play tour');
-      await move(128);
+      await q('#hero .cta').first().focus();
+      await move(p, 12.8, '#stock');
+      assert.equal(await p.evaluate(() => document.activeElement.id), 'play');
+      assert.match(await q('#rail').getAttribute('aria-label'), /StockClearance/);
       assert.equal(await q('#stock').evaluate((el) => el.inert), false);
       assert.equal(await q('#hero').evaluate((el) => el.inert), true);
       assert.equal(await q('#demo').evaluate((el) => el.inert), true);
@@ -106,20 +114,20 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         await q('[data-chapter]').evaluateAll((nodes) => nodes.map((el) => el.dataset.chapter)),
         ['stockclearance', 'shelflife', 'tariffshield', 'storechronicle'],
       );
-      await move(300);
-      await move(0);
+      await move(p, 30, '#demo');
+      await move(p, 0, '#hero');
       assert.equal(await q('#hero').evaluate((el) => el.inert), false);
       assert.equal(await q('#jump span').innerText(), 'StockClearance');
       for (const [start, end, slug, feature, input, output] of [
-        [447, 541, 'shelflife', 'tea', '30', /12 from lot A, then 18 from lot B/],
-        [656, 750, 'tariffshield', 'margin', '16', /30% margin.*\$93\.34/],
-        [861, 955, 'storechronicle', 'history', '35', /Review the \$35 edit/],
+        [44.7, 54.1, 'shelflife', 'tea', '30', /12 from lot A, then 18 from lot B/],
+        [65.6, 75, 'tariffshield', 'margin', '16', /30% margin.*\$93\.34/],
+        [86.1, 95.5, 'storechronicle', 'history', '35', /Review the \$35 edit/],
       ]) {
-        await move(start);
+        await move(p, start, '[data-chapter="' + slug + '"]');
         const chapter = q('[data-chapter="' + slug + '"]');
         assert.equal(await chapter.evaluate((e) => e.inert), false);
         assert.equal(await chapter.locator('a').getAttribute('href'), '/apps/' + slug + '/');
-        await move(end);
+        await move(p, end, '[data-exercise="' + feature + '"]');
         const sample = q('[data-exercise="' + feature + '"]');
         assert.equal(await sample.evaluate((e) => e.inert), false);
         await sample.locator('[data-choice="' + input + '"]').click();
@@ -130,13 +138,14 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         assert.equal(next.hash, '#tour-example');
         assert.equal(next.searchParams.get('example'), input);
       }
-      await move(1000);
+      await move(p, 100, '[data-exercise="history"]');
+      await p.waitForFunction(() => document.querySelector('#play span').textContent === 'Replay tour');
       assert.equal(await q('#demo').evaluate((el) => el.inert), true);
       assert.equal(await q('[data-exercise="history"]').evaluate((el) => el.inert), false);
       assert.equal(await q('#play').innerText(), 'Replay tour');
-      await move(307);
+      await move(p, 30.7, '#demo');
       assert.equal(await q('#demo').evaluate((el) => el.inert), false);
-      // When scrubbing, an old state must never be visible behind the new choice.
+      // When scrolling back, an old state must never be visible behind the new choice.
       await q('[data-size="L"]').click();
       assert.equal(await q('.picture strong').textContent(), 'L');
       assert.equal(await q('#saving').textContent(), '25% off size L');
@@ -180,17 +189,14 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         );
         await p.goto(origin + '/');
         await p.evaluate(() => window.scrollTo(0, 0));
-        await p.locator('#slider').focus();
-        await p.locator('#slider').evaluate((el) => {
-          el.value = '307';
-          el.dispatchEvent(new Event('input'));
-        });
-        await p.waitForFunction(() => !document.getElementById('demo').inert);
+        await move(p, 30.7, '#demo');
         assert(!(await p.locator('#stage').evaluate((el) => el.classList.contains('rendered'))));
         await p.locator('[data-size="S"]').click();
-        await p.locator('#slider').focus();
-        await p.keyboard.press('End');
-        await p.waitForFunction(() => !document.querySelector('[data-exercise=history]').inert);
+        await p.locator('.tour-index summary').press('Enter');
+        await p.locator('[data-stop="3"]').press('Enter');
+        await p.waitForFunction(() => document.activeElement.id === 'history-title');
+        await p.locator('#jump').press('Enter');
+        await p.waitForFunction(() => document.activeElement.id === 'history-label');
         assert.equal(await p.locator('#jump span').innerText(), 'All apps');
         await p.locator('#jump').click();
         await p.waitForFunction(

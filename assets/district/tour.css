@@ -32,7 +32,6 @@ html:has(#route.is-tour) {
   --accent: #7aedcf;
   --fg: #fff8ee;
   --ink: #04232a;
-  --line: #c2dee33b;
   --paper: #faf4e9;
   --muted: #d0dde0;
   --bar: clamp(68px, 10svh, 96px);
@@ -48,7 +47,6 @@ html:has(#route.is-tour) {
   --accent: #006958;
   --fg: #072226;
   --muted: #34514f;
-  --line: #16363741;
 }
 #film,
 #shade,
@@ -75,10 +73,10 @@ html:has(#route.is-tour) {
   position: absolute;
   display: flex;
   align-items: center;
-  inset: 0 var(--edge) auto;
+  inset: auto 0 0;
+  padding-inline: var(--edge);
   z-index: 6;
   height: var(--bar);
-  border-bottom: 1px solid var(--line);
   font-weight: 650;
   font-size: var(--ui);
   gap: 3.2vw;
@@ -195,11 +193,7 @@ html:has(#route.is-tour) {
   min-height: 44px;
 }
 #rail {
-  bottom: 0;
-  top: auto;
   gap: 2.1vw;
-  border: 0;
-  border-top: 1px solid var(--line);
   height: clamp(62px, 9svh, 99px);
   font-size: clamp(13px, 1.01vw, 20px);
 }
@@ -217,39 +211,6 @@ html:has(#route.is-tour) {
 }
 #rail b {
   font: 400 1.35em/1 Arial;
-}
-#seek {
-  position: relative;
-  flex: 1;
-  height: 44px;
-  display: flex;
-  align-items: center;
-}
-#seek:before,
-#meter {
-  content: '';
-  height: 2px;
-  width: 100%;
-  background: var(--line);
-  position: absolute;
-}
-#meter {
-  background: var(--accent);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-#slider {
-  cursor: ew-resize;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  appearance: none;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-}
-#seek:focus-within {
-  outline: 1px dashed currentColor;
 }
 #demo {
   isolation: isolate;
@@ -713,16 +674,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
 #rail {
   color: var(--fg);
 }
-#rail #meter::after {
-  content: '';
-  position: absolute;
-  top: -1px;
-  right: 0;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: inherit;
-}
 #walk,
 #street {
   position: absolute;
@@ -1163,17 +1114,16 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  inset: -48px calc(-1 * var(--edge)) 0;
+  inset: -48px 0 0;
   opacity: var(--dim, 0);
   background: linear-gradient(transparent, #051824df 57%, #051824 100%);
 }
 #route.is-tour #rail.over-photo {
   --accent: #7aedcf;
-  --line: #c2dee33b;
   --fg: #fff8ee;
 }
 
-/* Four chapters on one normal scrollbar. Copy and actions stay native HTML. */
+/* The document scroll position drives all four chapters. */
 #route.is-tour {
   --distance: 810svh;
 }
@@ -1387,38 +1337,16 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-#points {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-#points i {
-  position: absolute;
-  top: 50%;
-  height: 7px;
-  width: 7px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: var(--fg);
-  opacity: 0.74;
-}
-#rail #slider {
-  z-index: 1;
-}
 #stage #rail {
   gap: 1.96vw;
 }
 #stage #rail #play {
   min-width: 8.12em;
+  margin-inline-end: auto;
 }
 #stage #rail #jump {
   min-width: 9.52em;
   justify-content: flex-end;
-}
-#stage #rail #meter:after {
-  width: 9px;
-  height: 9px;
-  top: -3.5px;
 }
 #stage .tour-index:has(summary:focus-visible) {
   outline: 0;
@@ -1586,15 +1514,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   #stage .tour-skip {
     min-width: 34px;
   }
-  #points i {
-    width: 4px;
-    height: 4px;
-  }
-  #stage #rail #meter:after {
-    width: 6px;
-    height: 6px;
-    top: -2px;
-  }
   #stage #shade {
     background: none;
   }
@@ -1723,33 +1642,11 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   }
 }
 
-/* Keep the native scrubber wide enough for a finger, even below 360px. */
 @media (max-width: 650px) and (max-aspect-ratio: 1/1) {
   #stage #rail {
-    display: grid;
-    grid-template-columns: 1fr auto 44px auto;
-    grid-template-rows: 26px 44px;
-    height: 77px;
-    padding-bottom: 7px;
-    row-gap: 0;
+    height: 58px;
     column-gap: 14px;
-    border: 0;
-  }
-  #stage #rail #seek {
-    grid-column: 1/-1;
-    grid-row: 1;
-    align-self: end;
-    top: 7px;
-    height: 38px;
-  }
-  #stage #rail #slider {
-    height: 38px;
-  }
-  #stage #rail #play {
-    justify-self: start;
-  }
-  #stage #rail #jump {
-    justify-self: end;
+    font-size: clamp(13px, 3.6vw, 15.5px);
   }
   #stage .tour-index summary,
   #stage .tour-skip,
@@ -1758,26 +1655,11 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
     place-items: center;
     min-width: 42px;
   }
-  #stage #points i {
-    width: 7px;
-    height: 7px;
-  }
-  #stage #rail #meter:after {
-    width: 9px;
-    height: 9px;
-    top: -3px;
-  }
   #stage #demo {
-    inset-block: var(--bar-height) 78px;
-  }
-  #stage #rail {
-    font-size: clamp(13px, 3.6vw, 15.5px);
+    inset-block: var(--bar-height) 58px;
   }
   #stage #rail .tour-index > div {
     right: -34px;
-  }
-  #stage #rail:before {
-    inset: -46px calc(-1 * var(--edge)) 0;
   }
 }
 @media (max-width: 375px) {
@@ -1790,7 +1672,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
 }
 @media (max-width: 344px) and (max-aspect-ratio: 1/1) {
   #stage #rail {
-    grid-template-columns: 1fr auto 44px auto;
     column-gap: 2px;
     font-size: 12.75px;
   }
