@@ -230,6 +230,9 @@ body .product-page .plan-summary {
   min-width: 44px;
   font-size: 1rem;
   padding: 8px 12px;
+}
+/* Switch the label and its background together so prices stay legible. */
+.full-view button {
   transition: background 0.2s;
 }
 .sandbox-choice button:hover {

@@ -35,7 +35,15 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
         await main.scrollIntoViewIfNeeded();
         const expectedSummary = route === '/' ? tariff.homeSummary : route === '/apps/' ? tariff.summary : tariff.headline;
         assert.ok((await main.innerText()).includes(expectedSummary), `Missing scope on ${route} at ${width}px`);
-        if (route !== '/') assert.ok((await main.innerText()).includes('Complete reviewed filing facts are required.'));
+        if (route !== '/apps/tariffshield/') assert.doesNotMatch(await main.innerText(), /quartz|HTSUS|filing facts/i);
+        else {
+          assert.ok((await main.innerText()).includes('Complete reviewed filing facts are required.'));
+          assert.doesNotMatch(await page.locator('.product-hero').innerText(), /quartz|slab|HTSUS/i);
+          assert.match(await page.locator('#estimates').innerText(), /quartz surface imports/);
+          assert.equal(await page.locator('[data-profit]').innerText(), '$28');
+          assert.equal(await page.locator('[data-margin]').innerText(), '35%');
+          assert.match(await page.locator('.sandbox-answer').innerText(), /\$12 import charge.*\$86\.67.*40%/);
+        }
         if (route === '/apps/tariffshield/') {
           assert.ok((await main.innerText()).includes(tariff.scopeNote));
           for (const details of await page.locator('#faq details').all()) {
@@ -48,7 +56,7 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
             const imageSrc = await image.getAttribute('src');
             assert.ok(tariff.screenshots.some(screen => screen.alt === imageAlt && screen.src === imageSrc));
           }
-          assert.ok((await page.locator('#screenshots').innerText()).includes('rendered offline with a fictional quartz slab'));
+          assert.ok((await page.locator('#screenshots').innerText()).includes('rendered offline with fictional products'));
           assert.ok((await page.locator('.product-shot figcaption').innerText()).includes(tariff.heroScreenshot.caption));
           const plans = await page.locator('.plan-card').allTextContents();
           assert.equal(plans.length, 1);
@@ -56,7 +64,7 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
           assert.doesNotMatch(await main.innerText(), /\$19|\b(?:Standard|Pro)\b|paid[ -]plan|10 (?:SKUs|variants)/i);
           if (artifactDir && [390, 1440].includes(width)) {
             fs.mkdirSync(artifactDir, { recursive: true });
-            await page.locator('#screenshots').screenshot({ path: path.join(artifactDir, `filing-facts-gallery-${width}.png`) });
+            await page.locator('#screenshots').screenshot({ path: path.join(artifactDir, `quotes-gallery-${width}.png`) });
             // Capture a fresh initial viewport; an element taller than the viewport
             // otherwise moves the sticky navigation over the stitched screenshot.
             await page.goto('http://website-fixture.invalid' + route);
@@ -74,7 +82,7 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
         checks.push({ route, width, ...geometry });
       }
     }
-    const interactive = await browser.newContext({ javaScriptEnabled: true, reducedMotion: 'reduce' });
+    const interactive = await browser.newContext({ javaScriptEnabled: true, reducedMotion: 'no-preference' });
     await interactive.route('**/*', localRoute);
     const live = await interactive.newPage();
     const errors = [];
@@ -83,9 +91,35 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
     for (const width of [320, 390, 768, 1440]) {
       await live.setViewportSize({ width, height: 1000 });
       await live.goto('http://website-fixture.invalid/');
-      await live.getByRole('link', { name: 'Explore TariffShield' }).click();
+      // The tour and catalogue both link here. Playwright includes inert content
+      // in its role locator, so check the browser's own focus behavior too.
+      const chapter = live.locator('[data-chapter="tariffshield"]');
+      if (await live.locator('#route').evaluate(node => node.classList.contains('is-tour'))) {
+        const hidden = await chapter.evaluate((node) => {
+          const link = node.querySelector('a');
+          link.focus({ preventScroll: true });
+          return node.inert && getComputedStyle(node).opacity === '0' && document.activeElement !== link;
+        });
+        assert(hidden, 'The offscreen chapter must stay out of the tab order');
+      }
+      const card = live.locator('[data-app="tariffshield"]');
+      await card.getByRole('link', { name: 'Explore TariffShield', exact: true }).click();
       await live.waitForURL('**/apps/tariffshield/');
-      const step = live.getByRole('button', { name: /Open Review filing facts/ });
+      const toggles = live.locator('.sandbox-choice');
+      // Check the first paint of both states before any transition has time to finish.
+      const visible = await toggles.evaluate((group) => {
+        const buttons = [...group.querySelectorAll('[data-option]')];
+        for (const value of ['8', '16', '12']) {
+          buttons.find((b) => b.dataset.option === value).click();
+          for (const b of buttons) {
+            const style = getComputedStyle(b);
+            if (style.color === style.backgroundColor || b.getAnimations().some(a => a.transitionProperty === 'background-color')) return false;
+          }
+        }
+        return true;
+      });
+      assert(visible, 'Quote amounts should remain legible as the selection changes');
+      const step = live.getByRole('button', { name: /Review proposed prices/ });
       await step.focus();
       await live.keyboard.press('Enter');
       assert.equal(await step.getAttribute('aria-pressed'), 'true');
@@ -97,7 +131,7 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
         const link = gallery.locator('a').filter({ has: live.getByAltText(screen.alt, { exact: true }) });
         assert.equal(await link.getAttribute('href'), screen.src);
       }
-      workflowChecks.push({ width, route: '/apps/tariffshield/', activeStep: 'Review filing facts' });
+      workflowChecks.push({ width, route: '/apps/tariffshield/', activeStep: 'Review proposed prices' });
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ result: 'PASS', staticCases: checks.length, externalNetwork: false, workflowChecks }, null, 2));

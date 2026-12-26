@@ -52,7 +52,7 @@
   },
   "/apps/tariffshield/": {
     "surface": "app_page",
-    "title": "TariffShield | Import costs and margins for Shopify"
+    "title": "TariffShield | Import costs and pricing for Shopify"
   },
   "/apps/warrantytracker/": {
     "surface": "app_page",

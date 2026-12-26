@@ -40,8 +40,8 @@ function main(p) {
   const scope = p.scopeNote
     ? section(
         'estimates',
-        intro('Automatic duty estimates', 'Which entries are covered?') +
-          `<div><p><strong>Complete reviewed filing facts are required.</strong> ${esc(p.scopeNote)}</p><p>${esc(p.planCoverageNote)}</p><a class="al-link" href="${p.guide}">${esc(p.guideLabel)}</a></div>`,
+        intro('Automatic duty estimates', 'Which imports qualify?', 'You can compare your own quotes across markets. Automatic estimates have narrower coverage.') +
+          `<div><p>TariffShield can estimate duty for selected U.S. quartz surface imports when current rate data is available. <strong>Complete reviewed filing facts are required.</strong></p><p>${esc(p.scopeNote)}</p><p>${esc(p.planCoverageNote)}</p><a class="al-link" href="${p.coverageGuide}">${esc(p.coverageGuideLabel)}</a></div>`,
         'two-col',
       )
     : '';
@@ -52,7 +52,7 @@ function main(p) {
   );
   const setupTitles = {
     shelflife: 'Try two lots on one shelf.',
-    tariffshield: 'Check your first quote.',
+    tariffshield: 'Compare your first two quotes.',
     storechronicle: 'Build a useful history.',
   };
   const setup = section(
@@ -85,7 +85,7 @@ function main(p) {
    <div class="button-row">${cta(p, 'app_page_footer')}<a class="al-link" href="${p.guide}">${esc(p.guideLabel)}</a></div>`,
     'two-col al-dark',
   );
-  return `<main class="product-page" id="main">\n${[hero, links, scope, features, walkthrough(p), setup, details, pricing, faq, footer].filter(Boolean).join('\n')}\n</main>`;
+  return `<main class="product-page" id="main">\n${[hero, links, features, walkthrough(p), setup, scope, details, pricing, faq, footer].filter(Boolean).join('\n')}\n</main>`;
 }
 function schemas(p) {
   return [

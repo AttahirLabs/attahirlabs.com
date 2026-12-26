@@ -5,7 +5,7 @@ const examples = [
     label: 'One size',
     photo: 'sweater',
     title: 'Everyday knit',
-    description: 'Only medium is slow to sell',
+    description: 'Size M · 2 sold this month',
     choices: [10, 20, 25],
     initial: 2,
     headings: ['Size', 'Original', 'Sale', 'Discount'],
@@ -14,7 +14,7 @@ const examples = [
       ['M', 48, true],
       ['L', 48, false],
     ],
-    note: 'Only M goes on sale. The other two sizes stay at $48.',
+    note: 'Preview a discount on size M. The other sizes stay at $48.',
   },
   {
     label: 'Flash sale',

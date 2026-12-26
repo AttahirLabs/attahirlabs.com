@@ -20,8 +20,8 @@ const copy = {
   ],
   tariffshield: [
     'TariffShield for Shopify',
-    'Review the margin on a quartz shipment',
-    'Compare scenarios for supported U.S. quartz surface imports. An estimate needs complete reviewed filing facts and current rate evidence. Missing or unsupported inputs leave it blank.',
+    'What will a higher import cost do to your margin?',
+    'Compare your own quotes by variant. See how much you keep on each sale and preview the price that would bring you back to your target margin.',
     'Install TariffShield',
   ],
   storechronicle: [

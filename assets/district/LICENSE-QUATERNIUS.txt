@@ -1,0 +1,9 @@
+Quaternius Universal Animation Library Standard
+Walk_Loop joint samples in walk.js
+https://quaternius.com/packs/universalanimationlibrary.html
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source retained from the earlier AttahirLabs packing table study.
+The head, clothes, arms and parcel are built by the tour renderer.

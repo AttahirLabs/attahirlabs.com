@@ -7,8 +7,8 @@
     const size = requested[0];
     const panel = document.getElementById('demo-panel-0');
     panel.querySelector('.sample-knit strong').textContent = size;
-    panel.querySelector('.sub').textContent = size==='L' ? 'Only large is slow to sell' : 'Only small is slow to sell';
-    panel.querySelector('.info').textContent = 'Only '+size+' goes on sale. The other two sizes stay at $48.';
+    panel.querySelector('.sub').textContent = 'Size ' + size + ' · ' + (size === 'L' ? 16 : 18) + ' sold this month';
+    panel.querySelector('.info').textContent = 'Preview a discount on size ' + size + '. The other sizes stay at $48.';
     for (const row of panel.querySelectorAll('tbody tr')) {
       const selected = row.cells[0].textContent === size;
       if (selected) row.dataset.original = '48';

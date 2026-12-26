@@ -95,19 +95,47 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       assert.equal(await q('#play').innerText(), 'Pause tour');
       await p.keyboard.press('Escape');
       assert.equal(await q('#play').innerText(), 'Play tour');
-      await move(530);
+      await move(128);
       assert.equal(await q('#stock').evaluate((el) => el.inert), false);
       assert.equal(await q('#hero').evaluate((el) => el.inert), true);
       assert.equal(await q('#demo').evaluate((el) => el.inert), true);
       assert(await q('#walk').evaluate((v) => v.paused));
-      assert.equal(await q('#jump span').innerText(), 'Markdown demo');
+      assert.equal(await q('#jump span').innerText(), 'Try example');
+      assert.match(await q('#stock p').innerText(), /Shopify app.*slow sellers.*clearance sale/);
+      assert.deepEqual(
+        await q('[data-chapter]').evaluateAll((nodes) => nodes.map((el) => el.dataset.chapter)),
+        ['stockclearance', 'shelflife', 'tariffshield', 'storechronicle'],
+      );
       await move(300);
       await move(0);
       assert.equal(await q('#hero').evaluate((el) => el.inert), false);
       assert.equal(await q('#jump span').innerText(), 'StockClearance');
+      for (const [start, end, slug, feature, input, output] of [
+        [447, 541, 'shelflife', 'tea', '30', /12 from lot A, then 18 from lot B/],
+        [656, 750, 'tariffshield', 'margin', '16', /30% margin.*\$93\.34/],
+        [861, 955, 'storechronicle', 'history', '35', /Review the \$35 edit/],
+      ]) {
+        await move(start);
+        const chapter = q('[data-chapter="' + slug + '"]');
+        assert.equal(await chapter.evaluate((e) => e.inert), false);
+        assert.equal(await chapter.locator('a').getAttribute('href'), '/apps/' + slug + '/');
+        await move(end);
+        const sample = q('[data-exercise="' + feature + '"]');
+        assert.equal(await sample.evaluate((e) => e.inert), false);
+        await sample.locator('[data-choice="' + input + '"]').click();
+        assert.match(await sample.locator('output').innerText(), output);
+        assert.equal(await sample.locator('[aria-pressed="true"]').count(), 1);
+        const next = new URL(await sample.locator('.chapter-actions a').first().getAttribute('href'),origin);
+        assert.equal(next.pathname, '/apps/' + slug + '/');
+        assert.equal(next.hash, '#tour-example');
+        assert.equal(next.searchParams.get('example'), input);
+      }
       await move(1000);
-      assert.equal(await q('#demo').evaluate((el) => el.inert), false);
+      assert.equal(await q('#demo').evaluate((el) => el.inert), true);
+      assert.equal(await q('[data-exercise="history"]').evaluate((el) => el.inert), false);
       assert.equal(await q('#play').innerText(), 'Replay tour');
+      await move(307);
+      assert.equal(await q('#demo').evaluate((el) => el.inert), false);
       // When scrubbing, an old state must never be visible behind the new choice.
       await q('[data-size="L"]').click();
       assert.equal(await q('.picture strong').textContent(), 'L');
@@ -153,10 +181,16 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         await p.goto(origin + '/');
         await p.evaluate(() => window.scrollTo(0, 0));
         await p.locator('#slider').focus();
-        await p.keyboard.press('End');
+        await p.locator('#slider').evaluate((el) => {
+          el.value = '307';
+          el.dispatchEvent(new Event('input'));
+        });
         await p.waitForFunction(() => !document.getElementById('demo').inert);
         assert(!(await p.locator('#stage').evaluate((el) => el.classList.contains('rendered'))));
         await p.locator('[data-size="S"]').click();
+        await p.locator('#slider').focus();
+        await p.keyboard.press('End');
+        await p.waitForFunction(() => !document.querySelector('[data-exercise=history]').inert);
         assert.equal(await p.locator('#jump span').innerText(), 'All apps');
         await p.locator('#jump').click();
         await p.waitForFunction(

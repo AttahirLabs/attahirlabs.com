@@ -11,8 +11,8 @@
     <script src="/assets/analytics.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>TariffShield | Import costs and margins for Shopify</title>
-    <meta name="description" content="Compare supplier rates and broker quotes against your Shopify margins. Review the limits of automatic duty estimates for supported U.S. quartz imports.">
+    <title>TariffShield | Import costs and pricing for Shopify</title>
+    <meta name="description" content="See how import costs affect profit on each Shopify variant. Compare quotes, test a target margin and review price changes individually or in batches.">
     <link rel="canonical" href="https://attahirlabs.com/apps/tariffshield/">
 <script type="application/ld+json">
 {
@@ -22,15 +22,15 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Shopify",
   "url": "https://attahirlabs.com/apps/tariffshield/",
-  "description": "Compare sourcing options with your own rates or broker quotes. See what you’d keep per unit and the price you’d need to hit your target margin.",
-  "image": "https://attahirlabs.com/assets/apps/tariffshield/catalog-missing-origin.png",
+  "description": "See how import costs affect profit on each variant in your Shopify store. Compare your own rates or broker quotes, then review price changes one at a time or in batches.",
+  "image": "https://attahirlabs.com/assets/apps/tariffshield/quote-comparison.png",
   "featureList": [
-    "Start with a variant",
-    "Compare sourcing costs",
-    "Check your target margin",
-    "Review automatic estimates",
+    "Find missing product details",
+    "Compare sourcing options",
+    "Check profit by variant",
     "Review price changes",
-    "Watch for changes"
+    "Track price decisions",
+    "Watch your margins"
   ],
   "publisher": {
     "@type": "Organization",
@@ -57,7 +57,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can I use a broker quote if there’s no automatic estimate?",
+      "name": "Can I compare quotes without an automatic duty estimate?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Use your own rates or quotes to compare sourcing costs and margins across markets. A planning scenario does not verify the rate, classify your goods or produce a reviewed filing estimate."
@@ -65,10 +65,10 @@
     },
     {
       "@type": "Question",
-      "name": "What if my quartz slab is missing its origin or HS code?",
+      "name": "How does TariffShield suggest a price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open Current catalog and select Review filing facts. Review the manufacturing origin and exact classification with your customs professional. Without those facts there is no automatic duty, margin or suggested price for that entry."
+        "text": "It adds the quoted charge to the unit cost you reviewed, then calculates the price needed for your target margin. Check which costs your quote includes. The result only accounts for the costs you enter."
       }
     },
     {
@@ -76,7 +76,15 @@
       "name": "Will my prices change automatically?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Every price update requires explicit confirmation of the displayed variant and amounts. You can confirm changes individually or in bulk."
+        "text": "No. Every price update requires explicit confirmation of the displayed variant and amounts. You can review changes individually or in batches. Comparing quotes leaves your Shopify prices unchanged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I do if a product is missing its origin or tariff code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the missing details in Catalog and confirm them with your supplier or customs professional. A blank estimate means the app could not calculate one. It does not mean the duty is zero."
       }
     },
     {
@@ -84,7 +92,7 @@
       "name": "Which imports qualify for automatic duty estimates?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, with supported origins and complete reviewed declarations. Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this authority slice."
+        "text": "Automatic estimates are limited to selected U.S. quartz surface imports with supported origins and complete reviewed declarations. Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this coverage. Check Duty coverage for the eligible tariff codes."
       }
     },
     {
@@ -108,7 +116,7 @@
       "name": "What happens if the automatic duty data expires?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Current numeric guidance stops until a reviewed release is active. Historical records stay separate. You can still compare your own quotes."
+        "text": "Current numeric guidance stops until a reviewed release is active. You can still compare your own quotes and review prior records."
       }
     },
     {
@@ -116,7 +124,7 @@
       "name": "Is TariffShield free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. TariffShield is free to install and use. All supported features are included, with no subscription fee or limit on the number of variants you can track."
+        "text": "Yes. You can install and use TariffShield without a subscription. There is no limit on the number of variants you can track."
       }
     },
     {
@@ -124,7 +132,7 @@
       "name": "What data does TariffShield use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The app uses product, variant, inventory, price, available cost, origin, classification, and configuration data, along with saved analysis and price-action records. See the TariffShield section of our privacy policy."
+        "text": "TariffShield uses Shopify product and variant details, including inventory, prices, available costs, origins and tariff codes. It also uses your settings, saved quotes, analysis and price history. See the TariffShield section of our privacy policy."
       }
     }
   ]
@@ -132,20 +140,20 @@
 </script>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="stylesheet" href="/assets/district/site.css?v=20261226">
-<link rel="stylesheet" href="/assets/district/product.css?v=20261226">
+<link rel="stylesheet" href="/assets/district/product.css?v=fa2cb6f51573">
 <script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
-<script defer src="/assets/district/product.js?v=20261226"></script>
+<script defer blocking="render" src="/assets/district/product.js?v=c545f36c4980"></script>
 <!-- search-metadata -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Attahir Labs">
-<meta property="og:title" content="TariffShield | Import costs and margins for Shopify">
-<meta property="og:description" content="Compare supplier rates and broker quotes against your Shopify margins. Review the limits of automatic duty estimates for supported U.S. quartz imports.">
+<meta property="og:title" content="TariffShield | Import costs and pricing for Shopify">
+<meta property="og:description" content="See how import costs affect profit on each Shopify variant. Compare quotes, test a target margin and review price changes individually or in batches.">
 <meta property="og:url" content="https://attahirlabs.com/apps/tariffshield/">
 <meta property="og:image" content="https://attahirlabs.com/assets/icons/tariffshield-suite.png">
 <meta property="og:image:alt" content="TariffShield app icon">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="TariffShield | Import costs and margins for Shopify">
-<meta name="twitter:description" content="Compare supplier rates and broker quotes against your Shopify margins. Review the limits of automatic duty estimates for supported U.S. quartz imports.">
+<meta name="twitter:title" content="TariffShield | Import costs and pricing for Shopify">
+<meta name="twitter:description" content="See how import costs affect profit on each Shopify variant. Compare quotes, test a target margin and review price changes individually or in batches.">
 <meta name="twitter:image" content="https://attahirlabs.com/assets/icons/tariffshield-suite.png">
 <meta name="twitter:image:alt" content="TariffShield app icon">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Attahir Labs","item":"https://attahirlabs.com/"},{"@type":"ListItem","position":2,"name":"Shopify apps","item":"https://attahirlabs.com/apps/"},{"@type":"ListItem","position":3,"name":"TariffShield","item":"https://attahirlabs.com/apps/tariffshield/"}]}</script>
@@ -163,69 +171,70 @@
 <section class="product-hero al-dark"><div class="container">
    <div class="hero-copy">
     <div class="product-brand"><img class="product-icon" src="/assets/icons/tariffshield-suite.png" srcset="/assets/icons/tariffshield-144.webp 1x" alt="TariffShield app icon" width="48" height="48"><span>TariffShield</span></div>
-    <h1 class="al-title">Can your margin absorb a higher import cost?</h1>
-    <p class="al-lead">Compare sourcing options with your own rates or broker quotes. See what you’d keep per unit and the price you’d need to hit your target margin.</p>
+    <h1 class="al-title">What price keeps your margin?</h1>
+    <p class="al-lead">See how import costs affect profit on each variant in your Shopify store. Compare your own rates or broker quotes, then review price changes one at a time or in batches.</p>
     <div class="button-row"><a class="al-action btn btn-primary" href="https://apps.shopify.com/tariffshield?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=tariffshield&amp;utm_content=app_page_hero" rel="noopener" target="_blank">Install TariffShield<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="al-link" href="#walkthrough">See inside the app</a></div>
     <p class="plan-summary">Free to use</p>
-   </div><div class="sandbox" data-example="tariffshield" role="group" aria-label="TariffShield example">
+   </div><div class="sandbox" id="tour-example" data-example="tariffshield" role="group" aria-label="TariffShield example">
     <div class="sandbox-scene">
-      <img src="/assets/blog/quartz-countertop-tariffs-2026/thumb.webp" alt="" width="640" height="360">
-      <div><span>Sample data</span><strong>One imported item</strong><p>$80 selling price · $40 unit cost</p></div>
+      <img src="/assets/apps/tariffshield/harbor.webp" alt="" width="640" height="360">
+      <div><span>Sample data</span><strong>Canvas tote · Sand</strong><p>$80 selling price · $40 unit cost</p></div>
     </div>
     <div class="sandbox-body"><div class="sandbox-choice" hidden>
-  <span>Quoted cost per unit</span><div role="group" aria-label="Quoted cost per unit"><button type="button" aria-pressed="true" data-option="8">$8</button><button type="button" aria-pressed="false" data-option="12">$12</button><button type="button" aria-pressed="false" data-option="16">$16</button></div>
+  <span>Import charge per tote</span><div role="group" aria-label="Import charge per tote"><button type="button" aria-pressed="false" data-option="8">$8</button><button type="button" aria-pressed="true" data-option="12">$12</button><button type="button" aria-pressed="false" data-option="16">$16</button></div>
 </div>
-      <div aria-live="polite" aria-atomic="true"><div class="split-metrics"><div><span>Left per unit</span><strong data-profit>$32</strong></div><div><span>Margin</span><strong data-margin>40%</strong></div></div>
-    <div class="stack" aria-hidden="true"><i style="width:50%"></i><i style="width:10%"></i><i style="width:40%"></i></div>
-    <div class="stack-key"><span>Unit cost</span><span>Quote</span><span>Margin</span></div>
-        <p class="sandbox-answer">With an $8 quote, you keep $32 of the $80 price before other costs.</p>
-      </div><p class="sandbox-note">Illustrative figures in USD. Excludes shipping, taxes and fees. No duty rate is calculated.</p>
+      <div aria-live="polite" aria-atomic="true"><div class="split-metrics"><div><span>Left per unit</span><strong data-profit>$28</strong></div><div><span>Margin</span><strong data-margin>35%</strong></div></div>
+    <div class="stack" aria-hidden="true"><i style="width:50%"></i><i style="width:15%"></i><i style="width:35%"></i></div>
+    <div class="stack-key"><span>Unit cost</span><span>Import charge</span><span>Margin</span></div>
+        <p class="sandbox-answer">With a $12 import charge, a price of $86.67 restores your 40% margin.</p>
+      </div><p class="sandbox-note">Sample amounts in USD, before other costs. No duty rate is calculated and no prices are changed.</p>
     </div>
   </div>
  </div></section>
 <nav class="product-links" aria-label="On this page"><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#setup">Getting started</a><a href="#estimates">Duty coverage</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
-<section id="estimates" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Automatic duty estimates</div><h2>Which entries are covered?</h2></div><div><p><strong>Complete reviewed filing facts are required.</strong> Current coverage: ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins. Product scope, manufacturing origin, AD/CVD treatment and quota disposition must be reviewed. Unsupported or incomplete inputs produce no estimate.</p><p>Your own rate or quote can help you plan across markets. It cannot override a reviewed automatic duty rate.</p><a class="al-link" href="/blog/quartz-countertop-tariffs-2026/#filing-facts">Use the quartz filing-facts worksheet</a></div></div></section>
-<section id="features"><div class="container"><div class="section-head"><div class="al-kicker">Features</div><h2>Compare your options before updating Shopify.</h2></div><div class="feature-grid"><article data-reveal><span aria-hidden="true">01</span><h3>Start with a variant</h3><p>Check the selling price, unit cost, origin and tariff code available in Shopify. Missing values stay unknown.</p></article><article data-reveal><span aria-hidden="true">02</span><h3>Compare sourcing costs</h3><p>Use your own rates or broker quotes to test different origins and destinations. A quote is a planning input, separate from an automatic estimate.</p></article><article data-reveal><span aria-hidden="true">03</span><h3>Check your target margin</h3><p>Compare profit per unit and the price needed for your target. Review the costs that are included before deciding on a price.</p></article><article data-reveal><span aria-hidden="true">04</span><h3>Review automatic estimates</h3><p>Check coverage and filing facts for eligible U.S. quartz imports. Customs value and cost of goods are different inputs.</p></article><article data-reveal><span aria-hidden="true">05</span><h3>Review price changes</h3><p>Compare old and new prices before confirming a supported update. A change in Shopify can block an outdated request.</p></article><article data-reveal><span aria-hidden="true">06</span><h3>Watch for changes</h3><p>Opt in to margin alerts and weekly summaries. Export the catalog to CSV to see which entries have coverage. Unknown estimates are blank.</p></article></div></div></section>
+<section id="features"><div class="container"><div class="section-head"><div class="al-kicker">Features</div><h2>Compare costs before you reprice.</h2></div><div class="feature-grid"><article data-reveal><span aria-hidden="true">01</span><h3>Find missing product details</h3><p>Scan your Shopify catalog for variants missing a cost, country of origin or tariff code. Look up U.S. tariff codes for further review.</p></article><article data-reveal><span aria-hidden="true">02</span><h3>Compare sourcing options</h3><p>Use your own rates or broker quotes to compare origins and destinations. Test a new quote against a saved one without changing your store.</p></article><article data-reveal><span aria-hidden="true">03</span><h3>Check profit by variant</h3><p>See how much you keep from each sale after the costs you entered. Set a target margin to see the selling price that would meet it.</p></article><article data-reveal><span aria-hidden="true">04</span><h3>Review price changes</h3><p>Compare current and proposed prices for one variant or a batch. Choose which changes to approve and apply in Shopify.</p></article><article data-reveal><span aria-hidden="true">05</span><h3>Track price decisions</h3><p>Review your price history. Export catalog data and saved quotes as CSV files to share with your team. Unknown estimates are blank.</p></article><article data-reveal><span aria-hidden="true">06</span><h3>Watch your margins</h3><p>Turn on alerts for margins below your threshold or get a weekly summary. Check the affected variants before you decide whether to reprice.</p></article></div></div></section>
 <section class="walkthrough" id="walkthrough"><div class="container" id="screenshots">
     <div class="section-head"><div class="al-kicker">Inside the app</div>
-      <h2>What happens when a slab has no origin on file?</h2>
-      <p class="section-copy">The catalog flags missing evidence before displaying any automatic estimate.</p>
+      <h2>What changes when a quote goes up?</h2>
+      <p class="section-copy">A canvas tote sells for $80 and costs $40. The quoted import charge rises from $8 to $12. See what it takes to keep a 40% margin.</p>
     </div>
     <div class="demo" data-demo>
       <div class="demo-controls" role="group" aria-label="Explore TariffShield workflow">
-        <button type="button" data-step="0" aria-pressed="true" aria-controls="demo-panel-0"><span class="demo-number">01</span><span><strong>Read the coverage warning</strong><span>The catalog marks the slab as unknown and asks for reviewed manufacturing and origin facts.</span></span></button>
-<button type="button" data-step="1" aria-pressed="false" aria-controls="demo-panel-1"><span class="demo-number">02</span><span><strong>Open Review filing facts</strong><span>Check which facts Shopify supplied. Obtain the missing origin and exact classification from your records and customs professional before using them.</span></span></button>
+        <button type="button" data-step="0" aria-pressed="true" aria-controls="demo-panel-0"><span class="demo-number">01</span><span><strong>Compare two quotes</strong><span>At $80, profit per tote drops from $32 to $28. A price of $86.67 brings the margin back to 40%.</span></span></button>
+<button type="button" data-step="1" aria-pressed="false" aria-controls="demo-panel-1"><span class="demo-number">02</span><span><strong>Review proposed prices</strong><span>After saving the new inputs, check both colors and their quote references. Prices stay the same until you approve and apply the changes.</span></span></button>
       </div>
       <div class="demo-panels"><figure id="demo-panel-0" class="demo-panel product-shot" data-panel="0">
-      <p class="step-copy"><strong>Read the coverage warning</strong> The catalog marks the slab as unknown and asks for reviewed manufacturing and origin facts.</p>
-      <a href="/assets/apps/tariffshield/catalog-missing-origin.png" target="_blank" rel="noopener"><img src="/assets/apps/tariffshield/catalog-missing-origin.png" alt="Example quartz slab marked unknown. TariffShield asks for reviewed manufacturing and origin facts before showing a duty, margin or suggested price." width="1520" height="259" loading="lazy"></a><figcaption>A fictional quartz slab in the released catalog interface.</figcaption>
+      <p class="step-copy"><strong>Compare two quotes</strong> At $80, profit per tote drops from $32 to $28. A price of $86.67 brings the margin back to 40%.</p>
+      <a href="/assets/apps/tariffshield/quote-comparison.png" target="_blank" rel="noopener"><img src="/assets/apps/tariffshield/quote-comparison.png" alt="An $8 charge leaves a 40% margin. A $12 charge leaves 35% and raises the target price to $86.67." width="1632" height="890" loading="lazy"></a><figcaption>The saved quote and the new scenario appear side by side. Trying a scenario leaves Shopify prices unchanged.</figcaption>
     </figure>
 <figure id="demo-panel-1" class="demo-panel" data-panel="1">
-      <p class="step-copy"><strong>Open Review filing facts</strong> Check which facts Shopify supplied. Obtain the missing origin and exact classification from your records and customs professional before using them.</p>
-      <a href="/assets/apps/tariffshield/catalog-filing-facts.png" target="_blank" rel="noopener"><img src="/assets/apps/tariffshield/catalog-filing-facts.png" alt="Filing facts for the same example slab. Origin and HS are missing. The displayed selling price is sample data." width="1520" height="250" loading="lazy"></a><figcaption>Filing facts for the same example slab. Origin and HS are missing. The displayed selling price is sample data.</figcaption>
+      <p class="step-copy"><strong>Review proposed prices</strong> After saving the new inputs, check both colors and their quote references. Prices stay the same until you approve and apply the changes.</p>
+      <a href="/assets/apps/tariffshield/price-review.png" target="_blank" rel="noopener"><img src="/assets/apps/tariffshield/price-review.png" alt="TariffShield shows current and proposed prices for two canvas totes. The approval box is unchecked." width="1632" height="1168" loading="lazy"></a><figcaption>TariffShield shows current and proposed prices for two canvas totes. The approval box is unchecked.</figcaption>
     </figure></div>
     </div>
-    <p class="image-note">The released TariffShield catalog interface, rendered offline with a fictional quartz slab. The two views show the same variant before and after selecting Review filing facts. Select an image to enlarge it.</p>
+    <p class="image-note">TariffShield screens rendered offline with fictional products, codes, quotes and prices. All amounts are in USD. The examples exclude other costs. Select an image to enlarge it.</p>
 
   </div></section>
-<section id="setup" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Getting started</div><h2>Check your first quote.</h2></div><ol class="setup-grid"><li><span class="step-number" aria-hidden="true">01</span><div><h3>Check your costs</h3><p>Pick a variant and verify its price and actual cost of goods. Check the currency and the units used on your quote.</p></div></li><li><span class="step-number" aria-hidden="true">02</span><div><h3>Compare two options</h3><p>Enter a rate or broker quote for the relevant route. Compare the result with a second sourcing option at the same selling price.</p></div></li><li><span class="step-number" aria-hidden="true">03</span><div><h3>Review the difference</h3><p>Check the margin and the price needed to meet your target. Review any proposed price change separately before confirming it.</p></div></li></ol></div></section>
-<section id="pricing" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Pricing</div><h2>TariffShield is free.</h2><p class="section-copy">Compare quotes, review coverage and check prices without a subscription or a variant limit.</p></div><div class="card plan-card">
+<section id="setup" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Getting started</div><h2>Compare your first two quotes.</h2></div><ol class="setup-grid"><li><span class="step-number" aria-hidden="true">01</span><div><h3>Choose a variant</h3><p>Check its Shopify price, unit cost and origin. Keep customs value separate from what you paid for the item.</p></div></li><li><span class="step-number" aria-hidden="true">02</span><div><h3>Save a quote</h3><p>Enter the rate, route, currency and dates from your quote. Set a target margin, review your inputs and save a baseline.</p></div></li><li><span class="step-number" aria-hidden="true">03</span><div><h3>Try a second quote</h3><p>Compare profit and suggested prices side by side. To update Shopify, save the inputs you want to use, then review and approve the proposed changes.</p></div></li></ol></div></section>
+<section id="estimates" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Automatic duty estimates</div><h2>Which imports qualify?</h2><p class="section-copy">You can compare your own quotes across markets. Automatic estimates have narrower coverage.</p></div><div><p>TariffShield can estimate duty for selected U.S. quartz surface imports when current rate data is available. <strong>Complete reviewed filing facts are required.</strong></p><p>Coverage is limited to ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, from supported origins. Review the product scope, manufacturing origin, AD/CVD treatment and quota status. Unsupported or incomplete inputs produce no estimate.</p><p>Check the coverage shown in the app before requesting an estimate. A saved quote cannot override a reviewed duty rate.</p><a class="al-link" href="/blog/quartz-countertop-tariffs-2026/#filing-facts">Use the quartz filing checklist</a></div></div></section>
+<section id="pricing" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Pricing</div><h2>TariffShield is free.</h2><p class="section-copy">Check margins, compare quotes and review price changes without a subscription or a limit on tracked variants.</p></div><div class="card plan-card">
    <h3>Free</h3><p class="plan-cycle">No subscription charge</p>
-   <ul><li>Track unlimited variants.</li><li>Compare broker quotes and supported duty estimates.</li><li>Confirm individual or bulk price changes.</li><li>Opt into margin alerts and weekly summaries.</li><li>Export catalog data to CSV.</li></ul>
+   <ul><li>Track unlimited variants.</li><li>Compare quotes and test target margins.</li><li>Review individual and bulk price changes.</li><li>Opt in to margin alerts and weekly summaries.</li><li>Export catalog data and saved quotes to CSV.</li></ul>
    <a class="al-link" href="https://apps.shopify.com/tariffshield?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=tariffshield&amp;utm_content=app_page_cta" target="_blank" rel="noopener">View TariffShield on Shopify</a>
  </div></div></section>
-<section id="faq" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Common questions</div><h2>Before you install TariffShield.</h2></div><div class="faq-list"><details><summary>Can I use a broker quote if there’s no automatic estimate?</summary><p>Yes. Use your own rates or quotes to compare sourcing costs and margins across markets. A planning scenario does not verify the rate, classify your goods or produce a reviewed filing estimate.</p></details>
-<details><summary>What if my quartz slab is missing its origin or HS code?</summary><p>Open Current catalog and select Review filing facts. Review the manufacturing origin and exact classification with your customs professional. Without those facts there is no automatic duty, margin or suggested price for that entry.</p></details>
-<details><summary>Will my prices change automatically?</summary><p>No. Every price update requires explicit confirmation of the displayed variant and amounts. You can confirm changes individually or in bulk.</p></details>
-<details><summary>Which imports qualify for automatic duty estimates?</summary><p>Ordinary General U.S. entries under HTSUS 6810990020, 6810990040 and 7020006000, with supported origins and complete reviewed declarations. Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this authority slice.</p></details>
+<section id="faq" class="two-col"><div class="container"><div class="section-head"><div class="al-kicker">Common questions</div><h2>Before you install TariffShield.</h2></div><div class="faq-list"><details><summary>Can I compare quotes without an automatic duty estimate?</summary><p>Yes. Use your own rates or quotes to compare sourcing costs and margins across markets. A planning scenario does not verify the rate, classify your goods or produce a reviewed filing estimate.</p></details>
+<details><summary>How does TariffShield suggest a price?</summary><p>It adds the quoted charge to the unit cost you reviewed, then calculates the price needed for your target margin. Check which costs your quote includes. The result only accounts for the costs you enter.</p></details>
+<details><summary>Will my prices change automatically?</summary><p>No. Every price update requires explicit confirmation of the displayed variant and amounts. You can review changes individually or in batches. Comparing quotes leaves your Shopify prices unchanged.</p></details>
+<details><summary>What can I do if a product is missing its origin or tariff code?</summary><p>Check the missing details in Catalog and confirm them with your supplier or customs professional. A blank estimate means the app could not calculate one. It does not mean the duty is zero.</p></details>
+<details><summary>Which imports qualify for automatic duty estimates?</summary><p>Automatic estimates are limited to selected U.S. quartz surface imports with supported origins and complete reviewed declarations. Canada, China, Russia, India, Türkiye, Nicaragua and Malaysia are outside this coverage. Check Duty coverage for the eligible tariff codes.</p></details>
 <details><summary>Does the app classify my products or verify broker documents?</summary><p>No. You supply reviewed classification, Note 41(a) product scope, original slab provenance, customs value, AD/CVD determination and quota evidence where applicable. The app checks whether those declarations match its reviewed coverage.</p></details>
 <details><summary>Are these final customs charges?</summary><p>No. Results are planning estimates for the exact supplied facts, not customs classification, liquidation or legal determinations. Brokerage, taxes, processing fees and unsupported programs are excluded.</p></details>
-<details><summary>What happens if the automatic duty data expires?</summary><p>Current numeric guidance stops until a reviewed release is active. Historical records stay separate. You can still compare your own quotes.</p></details>
-<details><summary>Is TariffShield free?</summary><p>Yes. TariffShield is free to install and use. All supported features are included, with no subscription fee or limit on the number of variants you can track.</p></details>
-<details><summary>What data does TariffShield use?</summary><p>The app uses product, variant, inventory, price, available cost, origin, classification, and configuration data, along with saved analysis and price-action records. See the TariffShield section of our privacy policy.</p></details></div></div></section>
-<section id="next" class="two-col al-dark"><div class="container"><div><div class="section-head"><div class="al-kicker">Available on the Shopify App Store</div><h2>Put a quote to the test.</h2></div>
+<details><summary>What happens if the automatic duty data expires?</summary><p>Current numeric guidance stops until a reviewed release is active. You can still compare your own quotes and review prior records.</p></details>
+<details><summary>Is TariffShield free?</summary><p>Yes. You can install and use TariffShield without a subscription. There is no limit on the number of variants you can track.</p></details>
+<details><summary>What data does TariffShield use?</summary><p>TariffShield uses Shopify product and variant details, including inventory, prices, available costs, origins and tariff codes. It also uses your settings, saved quotes, analysis and price history. See the TariffShield section of our privacy policy.</p></details></div></div></section>
+<section id="next" class="two-col al-dark"><div class="container"><div><div class="section-head"><div class="al-kicker">Available on the Shopify App Store</div><h2>Check your first quote.</h2></div>
    <p><a href="/privacy#tariffshield">TariffShield privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:support@attahirlabs.com">Contact support</a></p></div>
-   <div class="button-row"><a class="al-action btn btn-primary" href="https://apps.shopify.com/tariffshield?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=tariffshield&amp;utm_content=app_page_footer" rel="noopener" target="_blank">Install TariffShield<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="al-link" href="/blog/quartz-countertop-tariffs-2026/#filing-facts">Use the quartz filing-facts worksheet</a></div></div></section>
+   <div class="button-row"><a class="al-action btn btn-primary" href="https://apps.shopify.com/tariffshield?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=tariffshield&amp;utm_content=app_page_footer" rel="noopener" target="_blank">Install TariffShield<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="al-link" href="/blog/how-to-calculate-landed-cost/#worksheet">Try the landed cost calculator</a></div></div></section>
 </main>
 <footer class="al-footer">
   <div class="al-width">

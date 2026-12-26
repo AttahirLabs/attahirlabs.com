@@ -21,6 +21,7 @@ const publicFileExceptions = new Set([
   'assets/apps/shelflife/two-lot-example.csv', 'assets/apps/tariffshield/quartz-filing-worksheet.txt',
   'web-design/shopify-store-setup-brief.txt',
   'assets/commerce/vendor/THREE-LICENSE.txt', 'assets/fonts/Manrope-OFL.txt', 'assets/cinema/scene-credits.txt',
+  'assets/district/LICENSE-QUATERNIUS.txt',
   'assets/navy-district/cafe-credits.txt', 'assets/navy-district/scene-credits.txt',
 ]);
 const privateDirectories = new Set([
