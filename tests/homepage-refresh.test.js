@@ -206,7 +206,9 @@ includes('id="street" alt="" fetchpriority="high"');
 includes('id="walk" muted playsinline preload="none"');
 includes('id="film" aria-hidden="true"');
 includes('href="#apps" aria-label="Skip tour"');
-includes('type="range" min="0" max="1000" value="0" aria-label="Move through the storefront tour"');
+excludes(/id="(?:seek|meter|slider|points)"|Move through the storefront tour/, 'no bottom tour scrubber');
+for (const id of ['play', 'jump']) includes('<button id="' + id + '"');
+includes('aria-label="Jump to an app"');
 assert.deepEqual([...html.matchAll(/data-size="(\w+)" disabled aria-pressed="(true|false)"/g)].map(a=>a.slice(1)), [['S','false'],['M','true'],['L','false']]);
 const runtime = fs.readFileSync(path.join(root, 'assets/district/home.js'), 'utf8');
 for (const guard of ['prefers-reduced-motion', 'saveData', 'webglcontextlost', 'visibilitychange', 'Pause tour', 'Replay tour']) {

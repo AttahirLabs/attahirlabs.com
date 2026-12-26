@@ -34,16 +34,13 @@ import {
     titles = all('[data-chapter]'),
     examples = all('[data-exercise]'),
     index = $('.tour-index'),
-    points = all('#points i'),
     hero = $('#hero'),
     day = $('#day'),
     top = $('#top'),
     shade = $('#shade'),
     demo = $('#demo'),
-    slider = $('#slider'),
     play = $('#play'),
     jump = $('#jump'),
-    meter = $('#meter'),
     video = $('#walk'),
     still = $('#stills'),
     streetImage = $('#street');
@@ -74,7 +71,6 @@ import {
     clearance = 0,
     ambientUntil = 0;
   let running = null,
-    drag = false,
     offscreen = false,
     scrollOwned = null,
     paused = false;
@@ -326,7 +322,7 @@ import {
     const reveal = (node, alpha, transform, enabled = alpha >= 0.43) => {
       const wasVisible = node.style.opacity !== '0';
       if (!alpha && !wasVisible && node.inert) return;
-      if (!enabled && node.contains(document.activeElement)) slider.focus({ preventScroll: true });
+      if (!enabled && node.contains(document.activeElement)) play.focus({ preventScroll: true });
       node.style.opacity = alpha;
       node.style.transform = transform;
       if (node.inert === enabled) node.inert = !enabled;
@@ -363,8 +359,6 @@ import {
     if (v) shade.style.setProperty('--example', i ? step(at.explain[0] - 0.18, at.explain[1] + 0.25, s) : 0);
     const navOpacity = Math.max(a, shift, c);
     header(navOpacity, dayAlpha);
-    meter.style.transform = 'scaleX(' + q + ')';
-    slider.value = Math.round(q * 1000);
     controls.style.setProperty(
       '--dim',
       String(
@@ -386,7 +380,7 @@ import {
       jump.querySelector('span').textContent = jumpName;
       jump.dataset.to = String(route.cue);
       jump.querySelector('b').textContent = '↓';
-      slider.setAttribute('aria-valuetext', narration);
+      controls.setAttribute('aria-label', 'Storefront tour · ' + narration);
       controls.dataset.part = String(i);
       for (const btn of index.querySelectorAll('button')) {
         if (s >= stops[i].enter[0] && Number(btn.dataset.stop) === i)
@@ -507,9 +501,8 @@ import {
     }
     // A critically damped carriage rounds the start AND end of a wheel notch.
     // Two stable poles, evaluated analytically for arbitrary refresh rates.
-    // In a drag the thumb always has direct control. Never intercept native scrolling.
     let next = target;
-    if (!running && !drag && scrollY <= distance + 2 && Math.abs(current - target) > 0.00006) {
+    if (!running && scrollY <= distance + 2 && Math.abs(current - target) > 0.00006) {
       if (damping == null || (damping - current) * (target - current) < 0) damping = current;
       const w = dt * 25.6,
         decay = Math.exp(-w);
@@ -551,8 +544,8 @@ import {
     label();
   }
   // A jump between nonadjacent apps would compress up to a minute of motion
-  // into two seconds. Use a short dissolve for that shortcut. Normal scrolling,
-  // the scrubber and moves to the next scene always follow the actual rail.
+  // into two seconds. Use a short dissolve for that shortcut. Normal scrolling
+  // and moves to the next scene follow the continuous camera path.
   function go(to, keyboard = false) {
     cancel();
     paused = false;
@@ -629,9 +622,6 @@ import {
   all('[data-to]').forEach((b) =>
     b.addEventListener('click', (event) => go(b.dataset.to, event.detail === 0)),
   );
-  points.forEach((p, j) => {
-    p.style.left = atSecond(stops[j].title) * 100 + '%';
-  });
   index.addEventListener('toggle', () => {
     if (index.open) cancel();
   });
@@ -760,26 +750,6 @@ import {
   restoreSamples();
   addEventListener('pageshow', restoreSamples);
   addEventListener('popstate', restoreSamples);
-  slider.addEventListener('input', () => {
-    const position = Number(slider.value) * 0.001;
-    cancel();
-    paused = false;
-    setP(position);
-    // Keep the value and the displayed angle together on a held arrow key.
-    current = target;
-    damping = target;
-    label();
-    warm();
-    request();
-  });
-  slider.addEventListener('pointerdown', () => {
-    drag = true;
-    cancel();
-  });
-  for (const name of ['pointerup', 'pointercancel', 'change', 'lostpointercapture'])
-    window.addEventListener(name, () => {
-      drag = false;
-    });
   for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
     addEventListener(
       name,
