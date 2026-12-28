@@ -25,14 +25,19 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       });
       p.setDefaultTimeout(10000);
       const traffic = [];
+      let releaseCamera;
+      const hold = new Promise((resolve) => (releaseCamera = resolve));
       await p.route('**/*', (route) => {
         const req = route.request();
         const url = req.url();
         if (
           req.method() === 'GET' &&
-          (url.startsWith(origin + '/') || url.startsWith('blob:' + origin + '/'))
+          (url.startsWith(origin + '/') ||
+            url.startsWith('blob:' + origin + '/') ||
+            url.startsWith('blob:null/'))
         ) {
           traffic.push(url);
+          if (mode === 'slow' && url.includes('/camera.js')) return hold.then(() => route.continue());
           return route.continue();
         }
         errors.push(req.method() + ' ' + url);
@@ -63,18 +68,40 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
           );
         });
       }, mode);
-      await p.goto(origin + '/');
-      await p.evaluate(() => document.fonts.ready.then(() => true));
+      await p.goto(origin + '/', { waitUntil: mode === 'slow' ? 'domcontentloaded' : 'load' });
+      if (mode !== 'slow') await p.evaluate(() => document.fonts.ready.then(() => true));
+      const checkAssets = () => {
+        const actors =
+          /\/(?:merchant|porter|packer|anatomy|acting|expression|shelfworker|dispatch|ledger|tea)(?:-still[^.]*)?\.(js|webp)/;
+        assert(!traffic.some((u) => actors.test(u)), 'Keep character assets out of all app views');
+      };
       const loaded = () => traffic.some((url) => /three\.module|street\.mp4|camera\.js/.test(url));
-      assert(!loaded(), 'Defer the 3D runtime and video until interaction');
-      return { p, loaded };
+      if (mode === 'data' || mode === 'reduce') {
+        assert(!loaded(), 'Leave motion and its assets off when the visitor opts out');
+      } else {
+        await p.waitForFunction(() => {
+          const v = document.getElementById('walk');
+          return (
+            v.muted &&
+            v.playsInline &&
+            v.loop &&
+            !v.paused &&
+            v.currentTime > 0.12 &&
+            getComputedStyle(v).opacity === '1'
+          );
+        });
+        assert.equal(await p.evaluate(() => scrollY), 0, 'The shops play before any scroll or gesture');
+        checkAssets();
+      }
+      return { p, loaded, checkAssets, releaseCamera };
     }
 
     // Use the same native page scroll as a visitor. Wait for the damped camera
     // movement to settle on the requested scene before checking its controls.
     async function move(p, percent, selector) {
       await p.evaluate((percent) => {
-        const distance = document.getElementById('route').offsetHeight - document.getElementById('stage').clientHeight;
+        const distance =
+          document.getElementById('route').offsetHeight - document.getElementById('stage').clientHeight;
         window.scrollTo({ top: (distance * percent) / 100, behavior: 'instant' });
       }, percent);
       await p.waitForFunction((selector) => {
@@ -84,22 +111,27 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
     }
 
     for (const width of [390, 1440]) {
-      const { p, loaded } = await page(width, engine === 'chromium' ? 'gpu' : 'fallback');
+      const { p, loaded, checkAssets } = await page(width, engine === 'chromium' ? 'gpu' : 'fallback');
       const q = (s) => p.locator(s);
-      assert.equal(await q('#rail, #play, #jump, .tour-index, .tour-skip, #seek, #meter, #points, #slider').count(), 0);
+      assert.equal(
+        await q('#rail, #play, #jump, .tour-index, .tour-skip, #seek, #meter, #points, #slider').count(),
+        0,
+      );
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      if (engine === 'chromium') await q('#stage.rendered').waitFor({ timeout: 18000 });
       await p.mouse.move(20, 350);
       await p.mouse.wheel(0, 100);
       await p.waitForFunction(() => window.scrollY > 50);
       if (engine === 'chromium') {
-        await q('#stage.rendered').waitFor({ timeout: 18000 });
         assert(loaded());
         await p.waitForFunction(() => document.getElementById('walk').readyState >= 2);
       }
-      // A scroll starts ambient motion without advancing the page on its own.
+      // Escape suspends the storefront without moving the page.
       await p.keyboard.press('Escape');
       // WebKit can deliver the pending scroll after the Escape keydown.
-      await p.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await p.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      );
       assert(await q('#walk').evaluate((v) => v.paused));
       assert(Math.abs((await p.evaluate(() => scrollY)) - 100) < 2);
       await q('#hero .cta').first().focus();
@@ -116,6 +148,9 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       );
       await move(p, 30, '#demo');
       await move(p, 0, '#hero');
+      // Escape remains in effect until deliberate fresh input.
+      await p.mouse.click(5, 305);
+      await p.waitForFunction(() => !document.getElementById('walk').paused);
       assert.equal(await q('#hero').evaluate((el) => el.inert), false);
       for (const [start, end, slug, feature, input, output] of [
         [44.7, 54.1, 'shelflife', 'tea', '30', /12 from lot A, then 18 from lot B/],
@@ -132,7 +167,7 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         await sample.locator('[data-choice="' + input + '"]').click();
         assert.match(await sample.locator('output').innerText(), output);
         assert.equal(await sample.locator('[aria-pressed="true"]').count(), 1);
-        const next = new URL(await sample.locator('.chapter-actions a').first().getAttribute('href'),origin);
+        const next = new URL(await sample.locator('.chapter-actions a').first().getAttribute('href'), origin);
         assert.equal(next.pathname, '/apps/' + slug + '/');
         assert.equal(next.hash, '#tour-example');
         assert.equal(next.searchParams.get('example'), input);
@@ -146,6 +181,7 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       await q('[data-size="L"]').click();
       assert.equal(await q('.picture strong').textContent(), 'L');
       assert.equal(await q('#saving').textContent(), '25% off size L');
+      checkAssets();
       await q('[data-continue]').click();
       await p.waitForURL('**/apps/stockclearance/?size=L#walkthrough');
       if (engine === 'chromium') {
@@ -177,8 +213,32 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       }
       await p.close();
     }
+    if (engine === 'chromium') {
+      // An immediate swipe can finish before the GPU module arrives.
+      // The camera must catch up even if no further input is delivered.
+      const { p, releaseCamera, checkAssets } = await page(390, 'slow');
+      await p.evaluate(() => {
+        const span =
+          document.querySelector('#route').offsetHeight - document.querySelector('#stage').offsetHeight;
+        scrollTo({ top: span * 0.075, behavior: 'instant' });
+      });
+      await p.waitForFunction(() => Number(document.querySelector('.still-room').style.opacity) > 0.8);
+      const rest = await p.evaluate(() => scrollY);
+      releaseCamera();
+      await p.waitForSelector('#stage.rendered');
+      assert.equal(await p.evaluate(() => scrollY), rest);
+      await move(p, 30.7, '#demo');
+      await p.locator('[data-size=L]').click();
+      await p.evaluate(() => document.getElementById('film').dispatchEvent(new Event('webglcontextlost')));
+      await p.waitForFunction(
+        () => getComputedStyle(document.querySelector('#demo .picture')).opacity === '1',
+      );
+      assert.equal(await p.locator('#demo .picture strong').textContent(), 'L');
+      checkAssets();
+      await p.close();
+    }
     for (const mode of ['data', 'reduce', 'fallback']) {
-      const { p, loaded } = await page(390, mode);
+      const { p, loaded, checkAssets } = await page(390, mode);
       if (mode === 'fallback') {
         await p.locator('.skip-link[href="#apps"]').press('Enter');
         await p.waitForFunction(
@@ -203,6 +263,7 @@ const origin = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         assert(!loaded(), mode + ' must not download 3D or film');
       }
       assert.equal(await p.locator('#saving').textContent(), '25% off size S');
+      checkAssets();
       await p.close();
     }
     assert.deepEqual(errors, []);

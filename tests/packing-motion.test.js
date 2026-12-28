@@ -324,9 +324,8 @@ report.face = {
 // The first rig has its own clock. Sample the new 70-second production rail
 // separately, including every optical match, title and example.
 const tour = require('../assets/district/chapters.js');
-const { shopCamera } = require('../assets/district/travel.js');
+const { shopCamera, knitX, knitY, knitZ, sweaterWidth } = require('../assets/district/travel.js');
 const { activity } = require('../assets/district/acting.js');
-const { porterPose } = require('../assets/district/porter.js');
 const captions = tour.stops;
 const published = ['stockclearance', 'shelflife', 'tariffshield', 'storechronicle'];
 assert.deepEqual(
@@ -392,6 +391,9 @@ assert.deepEqual(
 for (const fn of [tour.teaPick, tour.margin, tour.review])
   for (const input of ['unknown', -1, 0, 999, NaN]) assert.equal(fn(input), null);
 assert.deepEqual(tour.varieties, { S: 'Sencha', M: 'Matcha', L: 'Longjing' });
+// The actual production camera no longer hands off between two unrelated
+// rails. Exercise the entire move in each direction, including the macro,
+// studio pullback, and the three passages between product counters.
 const rate = 240,
   shopPaths = dims.map(([w, h]) => shopCamera(w, h)),
   lastAim = [],
@@ -400,54 +402,42 @@ let sampleTotal = 0,
   largestSlide = 0,
   largestZoom = 0,
   largestRoll = 0,
-  largestPan = 0;
-let prevProgress = 0,
-  prevChapter,
-  contactSteps = 0,
-  maxCarry = 0,
-  maxTagMove = 0,
-  previousTag;
+  largestPan = 0,
+  largestFade = 0,
+  previous;
 for (let k = 0; k <= tour.shotDuration * rate; k++) {
   const t = k / rate,
     q = tour.atSecond(t),
     frame = tour.chapter(q);
   assert(Math.abs(frame.s - t) < 1e-10);
-  assert(frame.p >= prevProgress && frame.p <= 1);
   assert(!(frame.intro > 0 && frame.example > 0));
-  if (prevChapter !== frame.i) {
-    assert(!frame.intro && !frame.example, 'Change captions only at the editorial break');
+  assert(frame.i === 0 || (!frame.studio && !frame.storefront));
+  if (previous?.i !== frame.i) {
+    const boundary = tour.chapter(tour.atSecond(frame.at.enter[0]));
+    assert(boundary.intro < 1e-9 && boundary.example < 1e-9, 'Change captions only at the editorial break');
     titles.push(frame.at.name);
   }
-  if (t > 23.85 && t < 25.67) assert.equal(frame.page, 1, 'Do not switch rooms before the opaque paper cut');
-  if (t > 25.93) assert.equal(frame.page, 0);
-  prevProgress = frame.p;
-  prevChapter = frame.i;
-  if (t >= 2 && t <= 7.8) {
-    const actor = porterPose(t);
-    maxCarry = Math.max(maxCarry, actor.error);
-    assert(actor.crate.toArray().every(Number.isFinite));
-    contactSteps++;
+  for (const part of ['intro', 'example', 'storefront', 'studio']) {
+    assert(frame[part] >= 0 && frame[part] <= 1);
+    if (previous) largestFade = Math.max(largestFade, Math.abs(frame[part] - previous[part]));
   }
-  if (frame.p < 0.92) {
-    const g = poseFor(frame.p, t + 6.62);
-    if (previousTag) maxTagMove = Math.max(maxTagMove, g.tagPosition.distanceTo(previousTag));
-    previousTag = g.tagPosition;
-  }
-  if (t > 19.82 && !frame.shop) continue;
+  previous = frame;
   for (const [i, [w, h]] of dims.entries()) {
-    const sample = frame.shop ? shopPaths[i](t) : journeys[i](frame.p);
-    const { ax, ay, az = -231, field, dist, roll, fov, yaw = 0 } = sample;
-    assert([ax, ay, az, field, dist, roll, fov, yaw].every(Number.isFinite));
+    const sample = shopPaths[i](t);
+    const { ax, ay, az, field, dist, roll, fov, yaw, u, v } = sample;
+    assert(Object.values(sample).every(Number.isFinite));
     assert(field > 0 && dist > 0 && fov > 25 && fov < 51);
-    if (frame.shop && t < 25.93) {
+    assert(0 < u && u < 1 && 0 < v && v < 1);
+    if (t >= 14.2 && t <= 24.55) {
+      assert(Math.abs(ax - knitX) + Math.abs(ay - knitY) + Math.abs(az - knitZ) < 1e-5);
       assert(
-        Math.abs(field - tour.matchField(w / h)) < 1e-5 &&
-          Math.abs(ay - 306) < 1e-4 &&
-          Math.abs(az - 393.5) < 1e-4,
+        (sweaterWidth * 136) / 1080 / ((field * w) / h) < 0.38,
+        'Never fill the frame with a bright paper tag',
       );
     }
+    if (frame.i === 0 && frame.example === 1) assert.equal(frame.studio, 1);
     const before = lastAim[i];
-    if (before && frame.shop === before.shop) {
+    if (before) {
       largestSlide = Math.max(
         largestSlide,
         Math.hypot(ax - before.ax, ay - before.ay, az - before.az) / field,
@@ -456,8 +446,20 @@ for (let k = 0; k <= tour.shotDuration * rate; k++) {
       largestRoll = Math.max(largestRoll, Math.abs(roll - before.roll));
       largestPan = Math.max(largestPan, Math.abs(yaw - before.yaw));
     }
-    lastAim[i] = { ax, ay, az, field, roll, yaw, shop: frame.shop };
+    lastAim[i] = sample;
     sampleTotal++;
+  }
+}
+for (const [i, [w, h]] of dims.entries()) {
+  const box = { x: 0.51, y: 0.46, w: w * 0.45 };
+  const camera = shopCamera(w, h, box);
+  for (let t = tour.shotDuration; t >= 0; t -= 0.25) {
+    assert.deepEqual(shopPaths[i](t), shopCamera(w, h)(t), 'Position is independent of scroll direction');
+    if (t < 19.5 || t > 23.5) continue;
+    const { u, v, field } = camera(t);
+    assert.equal(u, box.x);
+    assert.equal(v, box.y);
+    assert(Math.abs((sweaterWidth * h) / field - box.w) < 0.001);
   }
 }
 assert.deepEqual(
@@ -465,10 +467,13 @@ assert.deepEqual(
   captions.map((s) => s.name),
 );
 assert(
-  largestSlide < 0.01 && largestZoom < 0.011 && largestPan < 0.002 && largestRoll < 0.002,
+  largestSlide < 0.01 &&
+    largestZoom < 0.011 &&
+    largestPan < 0.002 &&
+    largestRoll < 0.002 &&
+    largestFade < 0.007,
   'Lens continuity',
 );
-assert(maxCarry < 1e-8 && maxTagMove < 0.17);
 report.tour = {
   titles,
   duration: tour.shotDuration,
@@ -478,10 +483,9 @@ report.tour = {
   largestZoom: round(largestZoom),
   largestPan: round(largestPan),
   largestRoll: round(largestRoll),
-  courierSamples: contactSteps,
-  maxCarryErrorM: round(maxCarry),
-  maxTagMove: round(maxTagMove),
+  largestFade: round(largestFade),
 };
+// Legacy asset checks below are separate from the homepage rendering path.
 report.merchants = {};
 for (const role of ['tea', 'dispatch', 'ledger']) {
   let wrist = 0,

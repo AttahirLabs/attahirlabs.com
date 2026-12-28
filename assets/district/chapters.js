@@ -1,6 +1,5 @@
-// Seconds are a spatial coordinate, measured along a single rail. Pose time
-// is independent so the shopkeepers can work while the camera is at rest.
-import { spline, atSecond as approach } from './journey.js';
+// Time is a distance coordinate on the camera track. The window display
+// and the storefront film can move independently of that track.
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const fade = (lo, hi, t) => {
   const u = clamp((t - lo) / (hi - lo));
@@ -15,89 +14,54 @@ export const stops = [
     name: 'StockClearance',
     title: 8.93,
     example: 21.5,
-    enter: [5.92, 7.25],
-    explain: [11.84, 13.34],
-    demo: [18.47, 19.65],
-    leave: [24.28, 25.04],
+    enter: [5.52, 7.46],
+    explain: [11.63, 14.21],
+    demo: [18.19, 19.39],
+    leave: [23.66, 24.66],
   },
   {
     id: 'shelflife',
     name: 'ShelfLife',
     title: 31.3,
     example: 37.85,
-    enter: [28.31, 29.33],
-    explain: [33.71, 34.55],
-    demo: [34.55, 35.4],
-    leave: [40.06, 40.91],
+    enter: [26.45, 29.25],
+    explain: [33.2, 34.62],
+    demo: [34.62, 36.02],
+    leave: [40.16, 41.82],
   },
   {
     id: 'tariffshield',
     name: 'TariffShield',
     title: 45.94,
     example: 52.51,
-    enter: [42.74, 43.85],
-    explain: [48.06, 48.9],
-    demo: [48.9, 49.75],
-    leave: [54.41, 55.26],
+    enter: [41.82, 43.72],
+    explain: [47.62, 48.97],
+    demo: [48.97, 50.36],
+    leave: [54.48, 56.17],
   },
   {
     id: 'storechronicle',
     name: 'StoreChronicle',
     title: 60.29,
     example: 66.86,
-    enter: [57.09, 58.2],
-    explain: [62.41, 63.25],
-    demo: [63.25, 64.1],
+    enter: [56.17, 58],
+    explain: [61.9, 63.32],
+    demo: [63.32, 64.72],
     leave: [71, 72],
   },
 ];
-// The old doorway timing stays on the walking cycle. The rail slows to let
-// the clearance introduction read, then meets the knot on the second pull.
-const entry = [
-  [4, 0.237],
-  [5.75, 0.38],
-  [7.29, 0.478],
-  [8.55, 0.501],
-  [10.28, 0.522],
-  [11.85, 0.544],
-  [13.06, 0.603],
-  [14.09, 0.662],
-  [14.93, 0.689],
-  [16.19, 0.782],
-  [17.17, 0.846],
-  [17.66, 0.875],
-  [18.61, 0.933],
-  [19.58, 0.991],
-  [19.81, 1],
-];
-export function stockTime(s) {
-  return s <= 5.75 ? approach(s) : s < 19.81 ? spline(s, entry) : 1;
-}
 export function chapter(q) {
   const s = atPosition(q);
-  const i = s < 26 ? 0 : s < 41.82 ? 1 : s < 56.17 ? 2 : 3;
+  const i = s < 26.45 ? 0 : s < 41.82 ? 1 : s < 56.17 ? 2 : 3;
   const at = stops[i];
   const intro = fade(...at.enter, s) * (1 - fade(...at.explain, s));
   const example = fade(...at.demo, s) * (1 - fade(...at.leave, s));
-  const p = stockTime(s);
-  const push = fade(24.38, 26.48, s);
-  const page = 1 - fade(25.68, 25.91, s);
-  return {
-    s,
-    i,
-    p,
-    at,
-    intro,
-    example,
-    push,
-    page,
-    shop: s > 23.85,
-  };
+  const storefront = 1 - fade(0.37, 2.37, s);
+  const studio = fade(15.27, 18.94, s) * (1 - fade(24.05, 26.45, s));
+  return { s, i, at, intro, example, storefront, studio };
 }
 
 export const varieties = { M: 'Matcha', S: 'Sencha', L: 'Longjing' };
-export const matchField = (ratio) => Math.max(63, 60 / ratio);
-export const typeHeight = (207 * 148) / 768;
 export function teaPick(count) {
   const order = Number(count);
   if (![6, 12, 18, 30].includes(order)) return null;

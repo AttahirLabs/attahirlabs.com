@@ -203,7 +203,7 @@ includes('Illustrative website concept');
 includes('Illustrative data');
 includes('data-reveal');
 includes('id="street" alt="" fetchpriority="high"');
-includes('id="walk" muted playsinline preload="none"');
+includes('id="walk" muted playsinline loop preload="none" data-src="/assets/district/street.mp4"');
 includes('id="film" aria-hidden="true"');
 includes('<a class="skip-link" href="#apps">Skip to apps</a>');
 excludes(/id="(?:rail|play|jump|seek|meter|slider|points)"|tour-skip|tour-index|Move through the storefront tour|Jump to an app/, 'no bottom tour controls');
