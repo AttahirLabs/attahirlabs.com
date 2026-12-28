@@ -32,7 +32,8 @@ html:has(#route.is-tour) {
   --accent: #7aedcf;
   --fg: #fff8ee;
   --ink: #04232a;
-  --paper: #faf4e9;
+  --studio: #102c31;
+  --pool: #294842;
   --muted: #d0dde0;
   --bar: clamp(68px, 10svh, 96px);
   --ui: clamp(14px, 1.13vw, 21px);
@@ -43,15 +44,10 @@ html:has(#route.is-tour) {
   background: radial-gradient(ellipse at 75% 38%, #0d334b, #041824 60%, #03141d);
   color: var(--fg);
 }
-#stage.light {
-  --accent: #006958;
-  --fg: #072226;
-  --muted: #34514f;
-}
 #film,
 #shade,
 #vignette,
-#day {
+#studio {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -65,9 +61,9 @@ html:has(#route.is-tour) {
     linear-gradient(0deg, #04121de0, transparent 19%, transparent 74%, #02121bdd);
   opacity: 0;
 }
-#day {
+#studio {
   opacity: 0;
-  background: var(--paper);
+  background: radial-gradient(ellipse at 72% 39%, var(--pool), var(--studio) 43%, #061823 94%);
 }
 #stage em {
   color: var(--accent);
@@ -190,19 +186,19 @@ html:has(#route.is-tour) {
   align-content: center;
   align-items: center;
   opacity: 0;
-  color: #072226;
+  color: var(--fg);
 }
 #demo h2 {
   font-size: 6.8vw;
   line-height: 1.02;
 }
 #demo .cta {
-  background: #07272a;
-  color: #fff9f1;
+  background: var(--accent);
+  color: var(--ink);
   margin-top: 2.1em;
 }
 #demo .cta:hover {
-  background: #006957;
+  background: #a3ffe4;
 }
 .product {
   width: min(37vw, 74svh);
@@ -218,10 +214,61 @@ html:has(#route.is-tour) {
   width: 100%;
   height: auto;
   display: block;
-  mask-image:
-    linear-gradient(transparent, #000 6% 95%, transparent),
-    linear-gradient(90deg, transparent, #000 8% 92%, transparent);
-  mask-composite: intersect;
+  /* The existing knit is photographed on cream paper. Trace the folds
+     so the demo can keep the same dark counter as the other three apps. */
+  clip-path: polygon(
+    9.35% 65.83%,
+    9.72% 60.14%,
+    10.83% 51.94%,
+    13.8% 41.11%,
+    15.37% 29.58%,
+    16.67% 21.25%,
+    19.17% 17.08%,
+    23.89% 13.47%,
+    27.87% 10.42%,
+    31.11% 7.64%,
+    33.24% 6.81%,
+    34.72% 7.22%,
+    36.85% 9.44%,
+    40.56% 11.94%,
+    45.46% 13.19%,
+    49.72% 13.75%,
+    54.26% 13.33%,
+    59.17% 12.22%,
+    61.11% 11.25%,
+    65.83% 7.64%,
+    67.59% 6.81%,
+    68.89% 7.08%,
+    71.48% 9.17%,
+    75.09% 11.81%,
+    78.52% 14.17%,
+    80.93% 16.25%,
+    82.5% 18.75%,
+    83.52% 22.36%,
+    84.17% 25.83%,
+    84.81% 33.47%,
+    85.37% 43.19%,
+    87.5% 48.33%,
+    89.07% 55.14%,
+    87.78% 72.78%,
+    87.96% 76.81%,
+    87.69% 84.17%,
+    87.13% 86.94%,
+    85.28% 88.75%,
+    81.85% 89.17%,
+    66.48% 89.72%,
+    36.2% 89.72%,
+    18.33% 89.31%,
+    12.5% 88.61%,
+    10.93% 86.67%,
+    10.09% 83.75%,
+    10.19% 77.92%,
+    11.02% 74.03%,
+    9.72% 70.42%
+  );
+}
+.picture {
+  filter: drop-shadow(0 10px 9px #070e0f6b);
 }
 .picture strong {
   position: absolute;
@@ -245,7 +292,7 @@ html:has(#route.is-tour) {
   font-weight: 800;
 }
 #saving {
-  color: #006252;
+  color: var(--accent);
   font-size: var(--ui);
   font-weight: 750;
 }
@@ -262,7 +309,8 @@ html:has(#route.is-tour) {
   gap: 0.1em;
   font-weight: 800;
   border-radius: 7px;
-  border: 1px solid #09282b66;
+  border: 1px solid #a1c9ca87;
+  background: #05233291;
   transition:
     background 0.24s,
     color 0.24s;
@@ -273,11 +321,12 @@ html:has(#route.is-tour) {
   font-variant-numeric: tabular-nums;
 }
 .sizes button[aria-pressed='true'] {
-  background: #08292b;
-  color: #fff8ed;
+  background: #ace9d3;
+  border-color: #b2efd9;
+  color: #052622;
 }
 .sizes button[aria-pressed='false']:hover {
-  background: #e6ded0;
+  background: #305057;
 }
 #stock,
 #demo {
@@ -518,22 +567,6 @@ html:has(#route.is-tour) {
     radial-gradient(ellipse at 55% 46%, transparent 42%, #0f050c47 77%, #020e1bcc 100%);
 }
 
-#transfer {
-  position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: none;
-  color: #1d211f;
-  font-size: 100px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: 0;
-  opacity: 0;
-  transform-origin: 50% 50%;
-}
-.picture {
-  transform-origin: 48.9% 53.9%;
-}
 .picture strong {
   letter-spacing: 0;
   line-height: 1;
@@ -550,13 +583,6 @@ body[data-view='home'] #top.in-film {
 body[data-view='home'] #top.in-film > .al-width {
   border-bottom: 1px solid #bfd3d83b;
   width: 90%;
-}
-body[data-view='home'] #top.in-film.at-demo {
-  color: #072226;
-  --al-accent: #006759;
-}
-body[data-view='home'] #top.in-film.at-demo > .al-width {
-  border-color: #09293333;
 }
 #stage h1,
 #stage h2 {
@@ -576,7 +602,7 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   text-align: center;
   margin-top: 13px;
   font-size: 0.86rem;
-  color: #405e5e;
+  color: #c4dadd;
 }
 #stage .productName h3 {
   line-height: 1.18;
@@ -631,20 +657,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
 #film {
   opacity: 0;
 }
-#stage.rendered #film {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  #stage.rendered #film {
-    transition: opacity 0.17s ease-out;
-  }
-  #stage.rendered #stills {
-    transition: opacity 0.14s ease-in;
-  }
-  #stage.rendered .still-room {
-    transition: visibility 0.17s;
-  }
-}
 #route.is-tour {
   height: calc(100svh + var(--distance, 255svh));
 }
@@ -661,8 +673,57 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   position: absolute;
   opacity: 0;
   pointer-events: none;
-  background-position: center;
+  background-position: 72.1% 53.6%;
   background-size: cover;
+  transform-origin: 72.1% 53.6%;
+}
+#route.is-tour #stage:not(.rendered) #demo .picture {
+  transform-origin: 48.88889% 53.88889%;
+}
+#route.is-tour #stage:not(.rendered) :is(#demo .intro > *, #demo .product > :not(.picture)) {
+  opacity: var(--details, 0);
+}
+@media (max-aspect-ratio: 1/1) {
+  #route .still-room {
+    background-position: 50% 67.7%;
+    transform-origin: 50% 67.7%;
+  }
+}
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 1/1) {
+  #route .still-room {
+    background-size: min(100%, 76svh) auto;
+    background-position: 50% 67.7%;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(
+      90deg,
+      transparent calc(50% - 38svh),
+      black calc(50% - 30svh) calc(50% + 30svh),
+      transparent calc(50% + 38svh)
+    );
+  }
+}
+@media (min-aspect-ratio: 8/5) {
+  #route .still-room {
+    background-size: auto 100%;
+    background-position: right center;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(90deg, transparent calc(100% - 160svh), black calc(100% - 114svh));
+  }
+}
+/* Leave the responsive image box in flow for projection and for screen readers.
+   With a working camera the original garment remains visible at every distance. */
+#route.is-tour #stage.rendered #demo .picture,
+#route.is-tour #stage.rendered #studio {
+  opacity: 0 !important;
+}
+/* When leaving for the StockClearance walkthrough the browser needs the
+   garment as an independent layer for the shared-element transition. */
+#route.is-tour #stage.rendered:has(.picture[style*='view-transition-name: knit']) #film {
+  opacity: 0 !important;
+}
+#route.is-tour #stage.rendered:has(.picture[style*='view-transition-name: knit']) #studio,
+#route.is-tour #stage.rendered #demo .picture[style*='view-transition-name: knit'] {
+  opacity: 1 !important;
 }
 #stage.rendered .still-room {
   visibility: hidden;
@@ -670,7 +731,7 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
 #route:not(.is-tour) #stage {
   background: radial-gradient(ellipse at 75% 25%, #0d334b, #041824 61%, #03141d);
 }
-#route:not(.is-tour) :is(#stock, #day, #vignette, #film, #shade, #transfer, .still-room) {
+#route:not(.is-tour) :is(#stock, #studio, #vignette, #film, #shade, .still-room) {
   display: none;
 }
 #route:not(.is-tour) #hero {
@@ -690,11 +751,9 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   min-height: 550px;
 }
 #route:not(.is-tour) #demo {
-  --muted: #34514f;
-  --accent: #006958;
   opacity: 1;
   position: relative;
-  background: var(--paper);
+  background: radial-gradient(ellipse at 72% 39%, var(--pool), var(--studio) 43%, #061823 94%);
   inset: auto;
   padding: var(--space) 9vw;
 }
@@ -711,14 +770,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
     top: 69%;
     width: min(109.5vw, 64.6svh);
   }
-  #route .still-room {
-    background-repeat: no-repeat;
-    inset: 31% 0 0;
-    background-size: cover;
-    background-position: 73% center;
-    transform-origin: 53% 76%;
-    mask-image: linear-gradient(transparent, black 23%);
-  }
   #route.is-tour #stills {
     transform-origin: 77% 70%;
   }
@@ -726,7 +777,7 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
     display: block;
     width: 100%;
     order: 2;
-    color: #314f4f;
+    color: var(--muted);
     font-size: clamp(15px, 1.98svh, 18px);
   }
   #stage #demo {
@@ -766,7 +817,7 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
     order: 1;
     margin: 0;
   }
-  #route:not(.is-tour) #stills img {
+  #route:not(.is-tour) #stills :is(img, video) {
     top: 50%;
   }
   #route:not(.is-tour) #demo {
@@ -871,14 +922,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
     color: black;
   }
 }
-#stage.rendered #stills {
-  display: block;
-  opacity: 0;
-}
-#stage.rendered:not(.has-frame) #walk {
-  visibility: hidden;
-}
-
 /* Follow the selected size through to the full product example. */
 #demo .demo-actions {
   display: flex;
@@ -896,7 +939,7 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   gap: 0.75em;
 }
 #demo .demo-install {
-  color: #0a4e4b;
+  color: var(--accent);
   font-weight: 730;
   min-height: 44px;
   display: inline-flex;
@@ -1123,10 +1166,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
 #stage .kicker {
   font-size: clamp(13px, min(1.06vw, 2.18svh), 19px);
 }
-#route .still-room.shop {
-  background-position: 68% center;
-  background-color: #081923;
-}
 #stage .copy[style*='opacity: 0;'] {
   pointer-events: none;
 }
@@ -1266,7 +1305,7 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   #stage #demo .intro p {
     font-size: clamp(15px, min(4.2vw, 2.1svh), 19px);
     line-height: 1.42;
-    color: #324f4e;
+    color: var(--muted);
   }
   #stage #demo .product {
     width: min(86vw, 46svh);
@@ -1310,9 +1349,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
       transparent 85%,
       #03131e 99%
     );
-  }
-  #route .still-room.shop {
-    background-position: 72% center;
   }
   #route:not(.is-tour) #stage #demo h2 {
     font-size: clamp(1.55rem, 8.24vw, 3.1rem);
@@ -1403,9 +1439,6 @@ body[data-view='home'] #top.in-film.at-demo > .al-width {
   }
 }
 
-#stage #transfer {
-  z-index: 4;
-}
 @media (max-aspect-ratio: 1/1) {
   #stage [data-exercise='tea'] output {
     min-height: 1.45em;
