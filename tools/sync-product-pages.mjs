@@ -18,10 +18,14 @@ const esc = (s) =>
 const list = (items) => `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
 const install = (p, where = 'app_page_hero') =>
   `${p.listing}?utm_source=attahirlabs&utm_medium=website&utm_campaign=${p.slug}&utm_content=${where}`;
-const cta = (p, where) =>
-  `<a class="al-action btn btn-primary" href="${esc(install(p, where))}" rel="noopener" target="_blank">${esc(p.ctaLabel || `Install ${p.name}`)}</a>`;
-const intro = (k, h, p = '') =>
-  `<div class="section-head"><div class="al-kicker">${esc(k)}</div><h2>${esc(h)}</h2>${p ? `<p class="section-copy">${esc(p)}</p>` : ''}</div>`;
+const cta = (p, where, dark = false) =>
+  `<a class="al-action btn btn-primary${dark ? ' dark' : ''}" href="${esc(install(p, where))}" rel="noopener" target="_blank">${esc(p.ctaLabel || `Install ${p.name}`)}</a>`;
+const intro = (kicker, title, copy = '') => {
+  const detail = typeof copy === 'string'
+    ? esc(copy)
+    : `<a href="${esc(copy.href)}">${esc(copy.label)}</a>`;
+  return `<div class="section-head"><div class="al-kicker">${esc(kicker)}</div><h2>${esc(title)}</h2>${detail ? `<p class="section-copy">${detail}</p>` : ''}</div>`;
+};
 const section = (id, content, classes = '') =>
   `<section id="${id}"${classes ? ` class="${classes}"` : ''}><div class="container">${content}</div></section>`;
 function main(p) {
@@ -32,7 +36,7 @@ function main(p) {
     ${productHeading(p)}
     <h1 class="al-title">${esc(p.headline)}</h1>
     <p class="al-lead">${esc(p.description)}</p>
-    <div class="button-row">${cta(p, 'app_page_hero')}<a class="al-link" href="${p.slug === 'shelflife' ? '#receiving-to-fefo' : '#walkthrough'}">${p.slug === 'shelflife' ? 'Watch 44-sec demo' : 'See inside the app'}</a></div>
+    <div class="button-row">${cta(p, 'app_page_hero')}</div>
     <p class="plan-summary">${esc(p.priceSummary)}</p>
    </div>${productExample(p)}
  </div></section>`;
@@ -51,13 +55,15 @@ function main(p) {
       `<div class="feature-grid">${p.features.map(([h, t], i) => `<article data-reveal><span aria-hidden="true">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></article>`).join('')}</div>`,
   );
   const setupTitles = {
-    shelflife: 'Try two lots on one shelf.',
+    shelflife: 'Track two lots on one shelf.',
     tariffshield: 'Compare your first two quotes.',
     storechronicle: 'Build a useful history.',
   };
+  // ShelfLife already links to its guide in the CSV section.
+  const reading = p.slug === 'shelflife' ? '' : { href: p.guide, label: p.guideLabel };
   const setup = section(
     'setup',
-    intro('Getting started', setupTitles[p.slug]) +
+    intro('Getting started', setupTitles[p.slug], reading) +
       `<ol class="setup-grid">${p.steps.map(([h, t], i) => `<li><span class="step-number" aria-hidden="true">0${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(t)}</p></div></li>`).join('')}</ol>`,
     'two-col',
   );
@@ -68,21 +74,23 @@ function main(p) {
       `<div class="card plan-card">
    <h3>Free</h3><p class="plan-cycle">No subscription charge</p>
    ${list(p.plans[0].features)}
-   <a class="al-link" href="${esc(install(p, 'app_page_cta'))}" target="_blank" rel="noopener">View ${p.name} on Shopify</a>
+   ${cta(p, 'app_page_cta', true)}
  </div>`,
     'two-col',
   );
   const faq = section(
     'faq',
-    intro('Common questions', `Before you install ${p.name}.`) +
+    intro('Common questions', `Before you install ${p.name}.`, {
+      href: 'mailto:support@attahirlabs.com',
+      label: 'Contact support',
+    }) +
       `<div class="faq-list">${p.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}</div>`,
     'two-col',
   );
   const footer = section(
     'next',
-    `<div>${intro('Available on the Shopify App Store', p.nextTitle)}
-   <p><a href="/privacy#${p.slug}">${esc(p.name)} privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:support@attahirlabs.com">Contact support</a></p></div>
-   <div class="button-row">${cta(p, 'app_page_footer')}<a class="al-link" href="${p.guide}">${esc(p.guideLabel)}</a></div>`,
+    intro('Available on the Shopify App Store', p.nextTitle) +
+      `<div class="button-row">${cta(p, 'app_page_footer')}</div>`,
     'two-col al-dark',
   );
   return `<main class="product-page" id="main">\n${[hero, links, features, walkthrough(p), setup, scope, details, pricing, faq, footer].filter(Boolean).join('\n')}\n</main>`;
@@ -205,8 +213,7 @@ const cards = cardProducts
  <div><h3><a href="/apps/${p.slug}/">${p.name}</a></h3><span>${esc(p.priceSummary)}</span></div></div>
  <p class="app-benefit">${esc(p.scenario)}</p>
  <p class="app-description">${esc(p.summary)}</p>
- <div class="app-actions"><a class="al-link" href="/apps/${p.slug}/">Explore ${p.name}</a>
- <a class="outbound" href="${esc(install(p, 'apps_hub_hero'))}" rel="noopener" target="_blank">${esc(p.ctaLabel || `Install ${p.name}`)}</a></div>
+ <div class="app-actions">${cta(p, 'apps_hub_hero', true)}</div>
 </article>`,
   )
   .join('\n');
@@ -215,7 +222,7 @@ const hubMain = `<main id="main">
     <div class="al-width">
       <div>
         <div class="al-kicker">Shopify apps</div><h1 class="al-title">What needs your attention?</h1>
-        <p class="al-lead">Choose a task to try an example with sample store data.</p>
+        <p class="al-lead">Choose the job you need to do in Shopify.</p>
         <div class="workflow-links">
           ${cardProducts.map((p) => `<a class="workflow-row" href="/apps/${p.slug}/"><span>${esc(p.outcome)}</span><span class="status status-live">${p.name}</span></a>`).join('\n')}
         </div>
@@ -235,7 +242,7 @@ const hubMain = `<main id="main">
     </div>
   </section>
   <section class="in-progress"><div class="al-width" data-reveal>
-     <div><div class="al-kicker">In development</div><h2 class="al-heading">What’s next?</h2><p>See a worked example or request a launch email.</p></div>
+     <div><div class="al-kicker">In development</div><h2 class="al-heading">What’s next?</h2><p>Get an email when an app launches.</p></div>
      <div>${catalog.unlistedApps.map((p) => `<a class="workflow-row" href="${esc(p.path)}"><div><strong>${esc(p.name)}</strong><p>${esc(p.status)}</p></div><span>${p.name === 'AccessShield' ? 'Accessibility' : 'Warranty claims'}</span></a>`).join('\n')}</div>
   </div></section>
 </main>`;
@@ -297,3 +304,15 @@ write(
   'apps/index.html',
   hub.replace(/<script>\s*[\s\S]*?<\/script>\s*/g, '').replace(/<main\b[\s\S]*?<\/main>/, hubMain),
 );
+
+// The full tutorial has already shown the workflow. Go directly to its listing.
+for (const [slug, film] of [
+  ['stockclearance', 'mark-down-one-shirt-size'],
+  ['shelflife', 'which-lot-to-pick-first'],
+]) {
+  const product = catalog.products.find((p) => p.slug === slug);
+  const file = `apps/${slug}/${film}/index.html`;
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  write(file, html.replace(/<a class="al-action [^"]*dark"[^>]*>[^<]*<\/a>\s*<\/main>/,
+    `${cta(product, 'app_page_footer', true)}\n  </main>`));
+}

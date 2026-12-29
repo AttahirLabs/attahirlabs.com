@@ -9,7 +9,8 @@ assert.ok(tariffPanel, 'homepage must retain the current public TariffShield ent
 assert.match(tariffPanel, /import costs by variant.*target margin/i);
 assert.doesNotMatch(tariffPanel, /quartz|HTSUS|filing facts/i);
 assert.match(tariffPanel, /href="\/apps\/tariffshield\/"/);
-assert.match(tariffPanel, /Explore TariffShield/);
+assert.match(tariffPanel, /<h3><a href="\/apps\/tariffshield\/">TariffShield<\/a>/);
+assert.match(tariffPanel, /Install TariffShield/);
 const tariffDetails = fs.readFileSync(require('node:path').join(__dirname, '..', 'apps/tariffshield/index.html'), 'utf8');
 assert.match(tariffDetails, /complete reviewed declarations/i);
 assert.match(tariffDetails, /Unsupported or incomplete inputs produce no estimate\./);

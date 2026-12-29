@@ -89,14 +89,31 @@ html:has(#route.is-tour) {
 .cta:hover {
   background: #98f7e1;
 }
-.outline {
-  background: transparent;
-  color: var(--fg);
-  border: 1px solid color-mix(in srgb, var(--fg) 46%, transparent);
-  font-weight: 650;
+/* The app name opens details while the button always goes to Shopify. */
+#stage .app-name {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.13em;
+  text-decoration-color: transparent;
 }
-.outline:hover {
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
+#stage .app-name:is(:hover, :focus-visible, :active) {
+  text-decoration-color: currentColor;
+}
+#stage .kicker .app-name {
+  text-underline-offset: 0.24em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -10px;
+}
+#stage :is(.exercise,.intro) .kicker {
+  gap: 0.5em;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+#stage :is(.exercise,.intro) .kicker:before {
+  display: none;
 }
 .copy,
 .intro {
@@ -161,16 +178,6 @@ html:has(#route.is-tour) {
   display: flex;
   gap: 1vw;
   align-items: center;
-}
-.try {
-  font-size: var(--ui);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 48px;
-  margin-left: 0.8em;
-  font-weight: 700;
-  min-height: 44px;
 }
 #demo {
   isolation: isolate;
@@ -476,7 +483,7 @@ html:has(#route.is-tour) {
   .copy p {
     font-size: 14px;
   }
-  .copy .kicker {
+  .copy:not(.exercise) .kicker {
     display: none;
   }
 }
@@ -484,17 +491,12 @@ html:has(#route.is-tour) {
   .actions .cta {
     padding: 0.68em 0.8em;
   }
-  .try {
-    margin-left: 3px;
-    font-size: 14px;
-  }
 }
 @media (orientation: landscape) and (max-width: 800px) {
   .copy {
     font-size: 14px;
   }
-  .actions .cta,
-  .try {
+  .actions .cta {
     font-size: 13px;
   }
   .cta {
@@ -612,15 +614,6 @@ body[data-view='home'] #top.in-film > .al-width {
 #hero .cta:hover,
 #stock .cta:hover {
   color: var(--ink);
-}
-#stage .outline:hover {
-  color: var(--fg);
-}
-#stage .try {
-  color: inherit;
-}
-#stage .try:hover {
-  color: var(--accent);
 }
 #walk,
 #street {
@@ -918,69 +911,34 @@ body[data-view='home'] #top.in-film > .al-width {
     color: black;
   }
 }
-/* Follow the selected size through to the full product example. */
+/* The size picker stays above the install action on narrow screens. */
 #demo .demo-actions {
   display: flex;
-  gap: 10px 1.25em;
-  align-items: center;
-  flex-wrap: wrap;
   margin-top: 1.7em;
-  font-size: var(--ui);
 }
 #route #demo .demo-actions .cta {
-  width: auto;
-  font-size: inherit;
-  min-height: 46px;
   margin: 0;
-  gap: 0.75em;
-}
-#demo .demo-install {
-  color: var(--accent);
-  font-weight: 730;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  white-space: nowrap;
-}
-#demo .demo-install:hover {
-  text-decoration: underline;
+  min-height: 46px;
+  width: auto;
 }
 @media (max-aspect-ratio: 1/1) {
   #demo .demo-actions {
     order: 4;
-    width: min(91vw, 54svh);
-    gap: 0.5em;
-    justify-content: space-between;
     align-self: center;
     margin-top: 1svh;
-    font-size: clamp(13.5px, 3.5vw, 17px);
-    flex-wrap: nowrap;
   }
   #route #demo .demo-actions .cta {
-    order: 0;
+    width: 100%;
     min-height: 44px;
-    padding: 0.75em 0.95em;
-    gap: 0.45em;
+    padding: 0.7em 1.25em;
   }
-  #demo .demo-install {
-    gap: 0.35em;
+  #stage .cta {
+    font-size: clamp(15px, 3.8vw, 18px);
   }
 }
 @media (max-aspect-ratio: 1/1) and (max-height: 740px) {
   #demo .demo-actions {
     margin-top: 0;
-  }
-}
-@media (max-aspect-ratio: 1/1) and (max-width: 365px), (max-aspect-ratio: 1/1) and (max-height: 650px) {
-  #route #demo .demo-actions .cta {
-    padding-inline: 0.67em;
-  }
-  #demo .demo-actions {
-    font-size: 13px;
-  }
-  #demo .demo-actions span {
-    display: none;
   }
 }
 
@@ -1004,11 +962,6 @@ body[data-view='home'] #top.in-film > .al-width {
     inset-block: var(--bar-height) 11svh;
   }
 }
-@media (max-aspect-ratio: 1/1) and (max-width: 360px) {
-  #stage .demo-actions {
-    width: 100%;
-  }
-}
 @media (orientation: landscape) and (max-height: 565px) {
   #stage {
     --ui: 14px;
@@ -1020,10 +973,9 @@ body[data-view='home'] #top.in-film > .al-width {
     min-height: 48px;
   }
   #demo .demo-actions {
-    gap: 0.1em 0.8em;
     margin-top: 1em;
   }
-  #hero .cta {
+  #stage .cta {
     min-height: 44px;
   }
   #hero .kicker {
@@ -1126,24 +1078,10 @@ body[data-view='home'] #top.in-film > .al-width {
 }
 .chapter-actions {
   display: flex;
-  align-items: center;
-  gap: 1.42em;
-  font-size: clamp(14px, min(1.25vw, 2.29svh), 21px);
-  font-weight: 760;
 }
-#stage .chapter-actions a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
+#stage .chapter-actions .cta {
   min-height: 44px;
-  color: var(--accent);
-}
-#stage .chapter-actions a + a {
-  color: #f6f7f3;
-}
-#stage .chapter-actions a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.36em;
+  padding: 0.76em 1.23em;
 }
 #stage .sizes small {
   font-size: max(13px, 0.68em);
@@ -1199,8 +1137,8 @@ body[data-view='home'] #top.in-film > .al-width {
   font-size: clamp(1.55rem, 3.4vw, 3.1rem);
   max-width: none;
 }
-#route:not(.is-tour) #stage .try,
-#route:not(.is-tour) #stage .chapter:not(#stock) .actions {
+/* Static mode stacks introduction and sample. Only the latter needs a button. */
+#route:not(.is-tour) #stage .chapter .actions {
   display: none;
 }
 #route:not(.is-tour) #stage .exercise .kicker:before {
@@ -1276,17 +1214,10 @@ body[data-view='home'] #top.in-film > .al-width {
     padding: 0.42em 0.65em;
   }
   #stage .choices output {
-    margin: 0.59em 0 0.09em;
-    min-height: 2.65em;
+    margin: 0.59em 0 0.8em;
+    min-height: 2.72em;
     line-height: 1.36;
     max-width: 22.5em;
-  }
-  #stage .chapter-actions {
-    font-size: clamp(14px, 3.59vw, 19px);
-    gap: 1.42em;
-  }
-  #stage .chapter-actions a {
-    gap: 0.4em;
   }
   #stage .exercise .choices output {
     color: #fff;
@@ -1352,7 +1283,7 @@ body[data-view='home'] #top.in-film > .al-width {
     top: calc(var(--bar-height) + 2svh);
   }
   #stage .exercise {
-    top: calc(var(--bar-height) + 1.25svh);
+    top: calc(var(--bar-height) + 16px);
   }
   #stage .chapter p,
   #stage .exercise p {
@@ -1396,44 +1327,21 @@ body[data-view='home'] #top.in-film > .al-width {
     font-size: 12px;
     letter-spacing: 0.055em;
   }
-  #stage .chapter-actions {
-    font-size: 13.5px;
-    gap: 1em;
-    white-space: nowrap;
-  }
-  #stage .chapter-actions a {
-    gap: 0.3em;
-  }
   #stage .chapter .actions .cta {
     padding-inline: 0.8em;
   }
-  #stage .chapter .actions .try {
-    margin-left: 0.4em;
-  }
 }
 @media (max-height: 660px) and (max-aspect-ratio: 1/1) {
-  #stage .exercise .kicker:before {
-    display: none;
-  }
   #stage .exercise .choices > span {
     margin-top: 0.25em;
   }
   #stage .exercise .choices output {
-    min-height: 1.45em;
-  }
-  #stage .exercise {
-    top: calc(var(--bar-height) + 0.5svh);
+    margin-bottom: 0.5em;
   }
 }
 
 @media (max-width: 650px) and (max-aspect-ratio: 1/1) {
   #stage #demo {
     inset-block: var(--bar-height) max(4svh, env(safe-area-inset-bottom));
-  }
-}
-
-@media (max-aspect-ratio: 1/1) {
-  #stage [data-exercise='tea'] output {
-    min-height: 1.45em;
   }
 }

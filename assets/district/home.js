@@ -21,7 +21,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
     const t = clamp((x - a) / (b - a));
     return t * t * (3 - 2 * t);
   };
-  const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
   const sample = { size: 'M', tea: 18, charge: 12, price: 36 };
   const el = $('#stage'),
     route = $('#route'),
@@ -62,8 +61,7 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
     last = 0,
     motion = 0,
     ambientUntil = 0;
-  let demoMove = null,
-    offscreen = false,
+  let offscreen = false,
     scrollOwned = null,
     paused = false;
   const motionAllowed = () =>
@@ -111,7 +109,7 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
     const sample = dest.hash === '#tour-example';
     if (dest.hash && !sample) return;
     const link = (sample ? examples : titles).find(
-      (el) => !el.inert && el.querySelector('a').pathname === dest.pathname,
+      (el) => !el.inert && el.querySelector('.app-name').pathname === dest.pathname,
     );
     if (!link) return;
     const title = link.querySelector(sample ? '[data-choice][aria-pressed=true]' : 'h2');
@@ -170,7 +168,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
         mark.q <= 1 &&
         Number.isFinite(mark.t)
       ) {
-        cancel();
         offscreen = false;
         motion = mark.t;
         setP(mark.q);
@@ -401,22 +398,12 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
     if (!active || document.hidden || offscreen) return;
     const dt = last === 0 ? 1 / 60 : Math.min(0.08, (now - last) / 1000);
     last = now;
-    const live = !paused && (!!demoMove || now < ambientUntil);
-    let destination = null;
-    if (live) motion += dt * (demoMove ? 1 : step(0, 1000, ambientUntil - now));
-    if (demoMove) {
-      const { start, from, to, len, focus } = demoMove;
-      const t = clamp((now - start) / (len * 1000));
-      setP(mix(from, to, ease(t)));
-      if (t === 1) {
-        destination = focus;
-        demoMove = null;
-      }
-    }
+    const live = !paused && now < ambientUntil;
+    if (live) motion += dt * step(0, 1000, ambientUntil - now);
     // Smooth both ends of a wheel notch without overriding native scrolling.
     // Two stable poles, evaluated analytically for arbitrary refresh rates.
     let next = target;
-    if (!demoMove && scrollY <= distance + 2 && Math.abs(current - target) > 0.00006) {
+    if (scrollY <= distance + 2 && Math.abs(current - target) > 0.00006) {
       if (damping == null || (damping - current) * (target - current) < 0) damping = current;
       const w = Math.min(0.65, dt * 18.75),
         decay = Math.exp(-w);
@@ -425,43 +412,13 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
       next = Math.max(Math.min(current, target), Math.min(Math.max(current, target), next));
     } else damping = target;
     draw(next, motion);
-    if (destination && !destination.closest('[inert]')) {
-      destination.tabIndex = -1;
-      destination.focus({ preventScroll: true });
-    }
     if (paused || next >= atSecond(5.45)) stopVideo();
     else startVideo();
-    if (joining || demoMove || next !== target || (live && next > 0 && camera)) request();
+    if (joining || next !== target || (live && next > 0 && camera)) request();
     else if (next > 0 && next < atSecond(5.45) && camera && !paused && !video.paused && !playbackFrame) {
       if (video.requestVideoFrameCallback) playbackFrame = video.requestVideoFrameCallback(onFilmFrame);
       else request();
     }
-  }
-  function cancel() {
-    if (!demoMove) return;
-    demoMove = null;
-    target = current;
-    ambientUntil = 0;
-    stopVideo();
-  }
-  // Only an explicit “Try it” request advances to an example.
-  for (const button of all('[data-demo-index]')) {
-    const i = Number(button.dataset.demoIndex);
-    button.addEventListener('click', (event) => {
-      if (!active) return;
-      cancel();
-      paused = false;
-      const to = atSecond(stops[i].example);
-      const section = i ? examples[i - 1] : demo;
-      demoMove = {
-        focus: event.detail === 0 && section.querySelector('h2'),
-        start: performance.now(),
-        from: current,
-        to,
-        len: Math.min(2.4, Math.max(1.06, Math.abs(current - to) * 11.4)),
-      };
-      warm();
-    });
   }
   function remember(key, value) {
     try {
@@ -473,7 +430,7 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
   const restores = [];
   // Transfer only fixed sample values. Real store details never enter these examples.
   function exampleLink(node) {
-    const link = node.querySelector('.chapter-actions a');
+    const link = node.querySelector('[data-continue]');
     const url = new URL(link.href);
     const choice = node.querySelector('[aria-pressed=true][data-choice]');
     url.searchParams.set('example', choice.dataset.choice);
@@ -525,7 +482,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
     for (const b of buttons) {
       b.disabled = false;
       b.addEventListener('click', () => {
-        cancel();
         change(b);
         remember(stateKey, b.dataset.choice);
       });
@@ -545,7 +501,7 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
       option.querySelector('span').textContent = selected ? '$36' : '$48';
     }
     $('#saving').textContent = '25% off size ' + selection;
-    $('[data-continue]').href = '/apps/stockclearance/?size=' + selection + '#walkthrough';
+    demo.querySelector('[data-continue]').href = '/apps/stockclearance/?size=' + selection + '#walkthrough';
   };
   // The knitted tag is shared by the two pages during a browser transition.
   // A fresh document on Back needs the same letter even without a cached DOM.
@@ -556,7 +512,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
   for (const b of choices) {
     b.disabled = false;
     b.addEventListener('click', () => {
-      cancel();
       showSize(b.dataset.size);
       remember('knitSize', selection);
     });
@@ -573,7 +528,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
           !['Tab', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape', ' '].includes(e.key)
         )
           return;
-        cancel();
         if (e.key === 'Escape') {
           paused = true;
           ambientUntil = 0;
@@ -601,7 +555,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
       return;
     }
     scrollOwned = null;
-    if (demoMove) cancel();
     target = clamp(scrollY / distance);
     offscreen = scrollY > distance + H + 8;
     if (scrollY > distance + 6) header();
@@ -615,13 +568,11 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
   }
   addEventListener('scroll', scroll, { passive: true });
   addEventListener('pagehide', () => {
-    cancel();
     stopVideo();
     ambientUntil = 0;
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      cancel();
       stopVideo();
       cancelAnimationFrame(frame);
       frame = 0;
@@ -641,7 +592,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
       if (anchor < 0 && was !== active) window.scrollBy(0, catalogue.getBoundingClientRect().top - anchor);
     };
     active = allow();
-    cancel();
     paused = false;
     route.classList.toggle('is-tour', active);
     if (!active) {
@@ -730,7 +680,6 @@ import { shopCamera, sweaterWidth, knitX } from './travel.js?v=286bbd7ad888';
       draw(p, t, state) {
         cancelAnimationFrame(frame);
         frame = 0;
-        demoMove = null;
         target = p;
         motion = t;
         ambientUntil = 0;

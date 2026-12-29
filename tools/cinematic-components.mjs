@@ -4,14 +4,18 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { searchMetadata } from './search-metadata.mjs';
 const version = '20261229';
-// The tour ships independently from the shared site shell.
-const tourVersion = (file) =>
+// Keep each layout cacheable until its own contents change.
+const assetVersion = (file) =>
   createHash('sha256')
     .update(fs.readFileSync(new URL(`../assets/district/${file}`, import.meta.url)))
     .digest('hex')
     .slice(0, 12);
-const tourStyle = tourVersion('tour.css');
-const tourScript = tourVersion('home.js');
+const layoutStyles = new Map(
+  ['site', 'home', 'product', 'directory', 'services', 'tour'].map((name) => [
+    'district/' + name, assetVersion(name + '.css'),
+  ]),
+);
+const tourScript = assetVersion('home.js');
 const { products, unlistedApps } = JSON.parse(
   fs.readFileSync(new URL('../data/public-apps.json', import.meta.url)),
 );
@@ -66,13 +70,13 @@ function header(relative) {
       return `<div class="nav-item-${key}"><a href="${href}"${current}>${label}</a>${more}</div>`;
     })
     .join('');
-  const action = service
-    ? '<a class="al-project" href="/contact">Contact</a>'
-    : '<a class="al-project" href="/web-design/start/">Start a project</a>';
+  const project = service
+    ? '<a href="/contact">Contact</a>'
+    : '<a href="/web-design/start/">Start a project</a>';
   return `<header class="al-header"${home ? ' id="top"' : ''}>
   <div class="al-width">${brand}
     <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
-    <nav id="site-menu" data-menu aria-label="Main navigation">${links}${action}</nav>
+    <nav id="site-menu" data-menu aria-label="Main navigation">${links}<div class="nav-item-project">${project}</div></nav>
   </div>
 </header>`;
 }
@@ -135,8 +139,7 @@ const styles = {
 function resources(route, withSheet, relative) {
   const hasTourExample = /^apps\/(?:shelflife|tariffshield|storechronicle)\/index\.html$/.test(relative);
   const css = (name) => {
-    const revision = name === 'district/tour' ? tourStyle
-      : name === 'district/product' ? tourVersion('product.css') : version;
+    const revision = layoutStyles.get(name) || version;
     return `<link rel="stylesheet" href="/assets/${name}.css?v=${revision}">`;
   };
   const js = (name) => {
@@ -146,7 +149,7 @@ function resources(route, withSheet, relative) {
     // three linked examples need their selected demo state on first paint.
     const sample = name === 'district/product';
     const beforePaint = name === 'district/site' || (sample && hasTourExample);
-    return `<script defer${beforePaint ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${sample ? tourVersion('product.js') : version}"></script>`;
+    return `<script defer${beforePaint ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${sample ? assetVersion('product.js') : version}"></script>`;
   };
   return [
     '<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">',

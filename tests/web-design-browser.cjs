@@ -11,7 +11,7 @@ const server = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891),
   try {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' });
     const errors = [];
-    await ctx.route('**/*', (r) => {
+    await ctx.route('**/*', async (r) => {
       const q = r.request();
       if (
         ![server + '/', 'blob:' + server + '/'].some((prefix) => q.url().startsWith(prefix)) ||
@@ -19,6 +19,15 @@ const server = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891),
       ) {
         errors.push(q.url().split('?')[0]);
         return r.abort();
+      }
+      // Stub only the OS email handoff. The draft and fallback still run in the browser.
+      if (new URL(q.url()).pathname === '/assets/project-inquiry.js') {
+        const response = await r.fetch();
+        const script = await response.text();
+        const handoff = 'window.location.href = draft.url;';
+        assert.ok(script.includes(handoff), 'Stub the mail client before testing the form');
+        const body = script.replace(handoff, 'window.draftURL = draft.url;');
+        return r.fulfill({ response, body });
       }
       return r.continue();
     });
@@ -46,9 +55,18 @@ const server = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891),
           assert.equal(await loc('#project-service').isEnabled(), true);
         }
       }
+      await p.goto(server + '/web-design/');
+      await loc('#shopify-setup-brief .al-action').click();
+      await p.waitForURL('**/web-design/start/?service=shopify-setup');
+      assert.equal(await p.inputValue('#project-service'), 'shopify-setup');
+      await loc('#project-service').selectOption('storefront-redesign');
       await p.fill('#project-name', 'Test');
       await p.fill('#project-email', 'explorer@example.invalid');
       await p.fill('#project-brief', 'Help make the menu accessible.');
+      assert(await loc('[data-inquiry-copy]').isHidden());
+      await loc('.inquiry-submit').click();
+      assert.equal(await p.evaluate(() => new URL(window.draftURL).protocol), 'mailto:');
+      assert(await loc('[data-inquiry-copy]').isVisible());
       await loc('[data-inquiry-copy]').click();
       await loc('[data-inquiry-manual]').waitFor();
       const body = await p.inputValue('#project-copy-text');
@@ -97,7 +115,7 @@ const server = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891),
         'PASS',
         engine,
         width,
-        'six paths, editable fields, manual copy, concepts, video play and timed captions',
+        'seven paths, editable fields, manual copy, concepts, video play and timed captions',
       );
     }
     assert.deepEqual(errors, []);

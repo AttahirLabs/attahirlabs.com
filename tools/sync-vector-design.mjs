@@ -59,7 +59,6 @@ const products = [
         text: 'Run the checker on the same Contact URL and confirm the missing-label finding for this field has cleared. Tab into the field with a screen reader on. Its announced name should be “Email address”.',
       },
     ],
-    notifyLabel: 'Get notified when AccessShield launches',
   },
   {
     slug: 'warrantytracker',
@@ -110,7 +109,6 @@ const products = [
         reply: 'Your claim is open. Please send the switch photo so we can review it.',
       },
     ],
-    notifyLabel: 'Notify me at launch',
   },
 ].map((p) => ({ ...p, icon: `/assets/icons/${p.slug}-suite.svg` }));
 function write(file, s) {
@@ -136,7 +134,7 @@ for (const p of products) {
      <div class="hero-copy">${productHeading(p)}
        <h1 class="al-title">${p.headline}</h1>
        <p class="al-lead">${p.description}</p>
-       <div class="button-row" id="setup"><a class="al-action" href="#notify">Get notified at launch</a><a class="al-link" href="${checker ? '/tools/access-checker/' : '#walkthrough'}">${checker ? 'Try the free checker' : 'Follow a claim'}</a></div>
+       <div class="button-row" id="setup"><a class="al-action" href="#notify">Get notified at launch</a></div>
        <p class="plan-summary">App Store listing in preparation</p>
      </div>
      ${productExample(p)}
@@ -167,7 +165,7 @@ for (const p of products) {
       ? ' | Shopify accessibility checks in development'
       : ' | Shopify warranty tracking in development');
   const desc = checker
-    ? 'See how to identify a missing form label and test a fix. Try the free accessibility checker or get an email when AccessShield launches.'
+    ? 'See how to identify a missing form label and test a fix. Get an email when AccessShield launches.'
     : 'Follow a sample warranty claim from purchase to status update. Request a launch email for WarrantyTracker, in development for Shopify.';
   html = html
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)

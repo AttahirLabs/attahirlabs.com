@@ -31,7 +31,7 @@ for(const p of products){
   const row = rows.find(e=>e.opening.includes(`href="${route}"`));
   assert.ok(row?.tag==='a' && row.html.includes(`class="status status-live">${p.name}</span>`), p.name);
   const card=live.find(e=>e.value===p.slug)?.html||'';
-  assert.ok(card.includes(`href="${route}"`) && card.includes(`Explore ${p.name}`),p.name);
+  assert.ok(card.includes(`<h3><a href="${route}">${p.name}</a>`) && card.includes(`Install ${p.name}`),p.name);
   assert.doesNotMatch(card, /in preparation|notify me at launch/i);
   verifyListing(card,p,'apps_hub_hero');
   const page=read(route.slice(1)+'index.html');

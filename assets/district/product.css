@@ -144,12 +144,6 @@ body .product-page .hero-copy h1 {
   max-width: 47ch;
   color: var(--grey);
 }
-.product-page .button-row {
-  display: flex;
-  align-items: center;
-  gap: 12px 26px;
-  flex-wrap: wrap;
-}
 body .product-page .button-row {
   margin-top: 1.8rem;
 }
@@ -461,7 +455,7 @@ body .product-page .feature-grid h3 {
   font-size: 1.08rem;
 }
 .product-page #estimates .al-link,
-.product-page .plan-card .al-link {
+.product-page .plan-card .al-action {
   margin-top: 1em;
 }
 .demo {
@@ -614,9 +608,7 @@ body .product-page .feature-grid h3 {
 .product-page #receiving-to-fefo :is(a, .al-kicker) {
   color: var(--mint);
 }
-#receiving-to-fefo p,
-.product-page #next p,
-.product-page #next p a {
+#receiving-to-fefo p {
   color: var(--grey);
 }
 #receiving-to-fefo .container {
@@ -714,7 +706,6 @@ body .product-page .plan-card h3 {
   align-items: center;
 }
 .product-page #next .button-row {
-  flex-direction: column;
   justify-self: center;
   margin: 0;
 }
@@ -898,6 +889,12 @@ html:has(.full-view[open]) {
 .sc #faq .pair {
   align-items: start;
 }
+.sc #faq h2 {
+  margin-top: 0.34em;
+}
+.sc :is(#faq, #next) h2 + p {
+  margin-top: 0.8em;
+}
 .sc dl div {
   gap: 8px;
 }
@@ -979,7 +976,6 @@ html:has(.full-view[open]) {
   }
   .product-page #next .button-row {
     justify-self: start;
-    align-items: start;
   }
 }
 @media (max-width: 600px) {
@@ -992,18 +988,9 @@ html:has(.full-view[open]) {
   body .product-page .button-row {
     margin-top: 21px;
   }
-  .product-page .button-row {
-    gap: 9px 18px;
-  }
-  .product-page .button-row a {
-    padding-inline: 0;
-  }
   .product-page .button-row .al-action {
     padding-inline: 1.12rem;
     gap: 10px;
-  }
-  .product-page .button-row .al-link {
-    gap: 8px;
   }
   .product-page .button-row a,
   .sc .ctas,

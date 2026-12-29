@@ -305,7 +305,7 @@
         ]
       ],
       "guide": "/blog/how-to-calculate-landed-cost/#worksheet",
-      "guideLabel": "Try the landed cost calculator",
+      "guideLabel": "Landed cost calculator",
       "sourceRevision": "e9626c0ef22f15f1b3b962eefe477bdceec8ee57",
       "listing": "https://apps.shopify.com/tariffshield",
       "screenshots": [
@@ -468,7 +468,7 @@
         ]
       ],
       "guide": "/blog/product-batch-tracking-and-fefo-for-shopify/#two-lot-example",
-      "guideLabel": "Try the two-lot CSV and picking example",
+      "guideLabel": "Two-lot CSV and picking example",
       "sourceRevision": "c947e920fadb117c94c7f61fd1d32b20bd6d76df",
       "listing": "https://apps.shopify.com/shelflife",
       "screenshots": [
@@ -650,7 +650,7 @@
         ]
       ],
       "guide": "/blog/how-to-track-who-changed-a-shopify-product-and-why-shopify-s-native-logs-fall-short/#price-investigation",
-      "guideLabel": "Investigate an example Shopify price change",
+      "guideLabel": "Guide to tracing a price change",
       "termsLabel": "app terms",
       "detailsFile": "data/storechronicle-details.inc",
       "screenshotNotice": "These screens show the released StoreChronicle interface running offline with fictional store data. The variant identifier is masked in the event details.",

@@ -49,10 +49,6 @@ body .service-hero h1 {
   margin-top: 0.5em;
 }
 .studio-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px 28px;
-  flex-wrap: wrap;
   margin-top: 32px;
 }
 body .showcase {
@@ -231,8 +227,7 @@ body .services-grid ul {
   background: var(--night);
 }
 .portfolio-films a,
-.studio-case .al-link,
-.brief .al-link {
+.studio-case .al-link {
   margin-top: 18px;
 }
 body .studio-case figure {
@@ -255,6 +250,14 @@ body .studio-case figure {
 }
 body .studio-case p + p {
   margin-top: 1em;
+}
+.brief .al-lead a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.brief .al-lead a:hover {
+  color: var(--mint);
 }
 .brief .al-action {
   margin-top: 28px;
@@ -434,33 +437,30 @@ body .inquiry-intro h1 {
   font-weight: 725;
 }
 .inquiry-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   padding-top: 24px;
 }
-.inquiry-actions button {
+.inquiry-submit {
   padding: 12px 18px;
   font-weight: 740;
   font-size: 1rem;
   min-height: 50px;
-  border-radius: 6px;
-  border: 1px solid #6e8583;
-  color: var(--ink);
-  background: transparent;
-}
-.inquiry-actions .inquiry-submit {
+  border-radius: 7px;
+  border: none;
   color: white;
   background: var(--ink);
-  border-color: var(--ink);
 }
-.inquiry-actions button:hover {
-  border-color: var(--sea);
-  background: var(--mist);
-}
-.inquiry-actions .inquiry-submit:hover {
+.inquiry-submit:hover {
   background: var(--sea);
-  color: white;
+}
+.inquiry-copy {
+  margin-top: 4px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--sea);
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 0.94rem;
 }
 .inquiry-status,
 .inquiry-manual-copy,
@@ -545,7 +545,6 @@ body .inquiry-intro h1 {
     font-size: clamp(2.38rem, 10vw, 3.5rem);
   }
   .studio-actions {
-    gap: 5px 16px;
     margin-top: 24px;
   }
   .studio-actions .al-action {

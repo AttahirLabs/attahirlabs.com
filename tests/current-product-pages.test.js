@@ -166,7 +166,8 @@ for (const page of ['index.html', 'apps/index.html']) {
   assert.doesNotMatch(card, /Paused|currently paused|data under review/i);
   if (page === 'index.html') {
     assert.doesNotMatch(card, /HTSUS|app-scope/, 'the homepage stays a concise app introduction');
-    assert.match(card, /Explore TariffShield/);
+    assert.match(card, /<a href="\/apps\/tariffshield\/">TariffShield<\/a>/);
+    assert.match(card, /Install TariffShield/);
   } else {
     assert.doesNotMatch(card, /quartz|filing facts|HTSUS/i);
     assert.match(card, /sourcing options.*target margin/);

@@ -48,6 +48,5 @@ export function walkthrough(p) {
       <div class="demo-panels">${panels}</div>
     </div>
     ${p.screenshots ? `<p class="image-note">${escapeHTML(p.screenshotNotice || 'Screenshots show example data from the Shopify listing.')} Select an image to enlarge it.</p>` : ''}
-    ${p.notifyLabel ? `<p class="button-row"><a class="al-link" href="#notify">${escapeHTML(p.notifyLabel)}</a></p>` : ''}
   </div></section>`;
 }
