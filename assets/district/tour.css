@@ -86,12 +86,7 @@ html:has(#route.is-tour) {
     background 0.2s,
     transform 0.2s;
 }
-.cta span,
-.try span {
-  font: 400 1.37em/1 Arial;
-}
 .cta:hover {
-  transform: translateY(-2px);
   background: #98f7e1;
 }
 .outline {
@@ -171,7 +166,8 @@ html:has(#route.is-tour) {
   font-size: var(--ui);
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
+  justify-content: center;
+  min-width: 48px;
   margin-left: 0.8em;
   font-weight: 700;
   min-height: 44px;
@@ -1148,9 +1144,6 @@ body[data-view='home'] #top.in-film > .al-width {
 #stage .chapter-actions a:hover {
   text-decoration: underline;
   text-underline-offset: 0.36em;
-}
-#stage .chapter-actions span {
-  font: normal 1.32em Arial;
 }
 #stage .sizes small {
   font-size: max(13px, 0.68em);

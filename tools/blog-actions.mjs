@@ -129,6 +129,6 @@ export function action(slug) {
 <p class="blog-cta-eyebrow">${icon}${esc(kicker)}</p>
 <h2 id="next-action">${esc(title)}</h2>
 <p>${esc(text)}</p>
-<a ${marker} href="${href}"${outbound}>${esc(label)}<span aria-hidden="true"></span></a>
+<a ${marker} href="${href}"${outbound}>${esc(label)}</a>
 </aside>`;
 }

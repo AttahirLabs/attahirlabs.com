@@ -34,19 +34,19 @@
     <meta property="article:modified_time" content="2026-12-26">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://attahirlabs.com/blog/shopifyql-matches-shopify-reports-2026/#article","headline":"Using ShopifyQL MATCHES in Shopify reports","description":"Define the customer behavior once, then compare a segment and a report using the same dates and conditions. Investigate differences before acting on a count.","url":"https://attahirlabs.com/blog/shopifyql-matches-shopify-reports-2026/","mainEntityOfPage":"https://attahirlabs.com/blog/shopifyql-matches-shopify-reports-2026/","image":"https://attahirlabs.com/assets/blog/shopifyql-matches-shopify-reports-2026/read.webp","datePublished":"2026-04-24","dateModified":"2026-12-26","articleSection":"Store operations","inLanguage":"en","author":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}},"publisher":{"@type":"Organization","@id":"https://attahirlabs.com/#organization","name":"Attahir Labs","url":"https://attahirlabs.com/","logo":{"@type":"ImageObject","url":"https://attahirlabs.com/icon-512.png"}}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does MATCHES only work in customer segments?","acceptedAnswer":{"@type":"Answer","text":"Shopify also documents customer-event conditions in ShopifyQL reports. Check that the event and fields you want are supported for the report you are building. Save the exact condition with the report."}},{"@type":"Question","name":"Should I change every old report?","acceptedAnswer":{"@type":"Answer","text":"Start with one decision where segment and report counts disagree. Make a copy, align the dates, use the same event criteria and compare results for a completed period. Keep both definitions until you understand the difference."}},{"@type":"Question","name":"What does a useful boundary test look like?","acceptedAnswer":{"@type":"Answer","text":"For a threshold of five, test fictional customers with four, five and six qualifying orders. The last two should qualify for “at least five”. If only six qualifies, check whether you used a strict greater-than comparison."}}]}</script>
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261229">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
-<link rel="stylesheet" href="/assets/district/site.css?v=20261226">
-<link rel="stylesheet" href="/assets/district/reading.css?v=20261226">
-<link rel="stylesheet" href="/assets/district/article.css?v=20261226">
-<script defer blocking="render" src="/assets/district/site.js?v=20261226"></script>
+<link rel="stylesheet" href="/assets/district/site.css?v=20261229">
+<link rel="stylesheet" href="/assets/district/reading.css?v=20261229">
+<link rel="stylesheet" href="/assets/district/article.css?v=20261229">
+<script defer blocking="render" src="/assets/district/site.js?v=20261229"></script>
 </head>
 <body data-page="article" data-view="article">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="al-header">
   <div class="al-width"><a class="al-brand" href="/" aria-label="AttahirLabs home">Attahir<span>Labs</span><i aria-hidden="true"></i></a>
     <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
-    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a></nav>
+    <nav id="site-menu" data-menu aria-label="Main navigation"><div class="nav-item-apps"><a href="/apps/">Apps</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="apps-links" aria-label="Show apps links" hidden></button><div class="apps-dropdown" id="apps-links"><a href="/apps/stockclearance/"><strong>StockClearance</strong><span>Clear slow sellers</span></a><a href="/apps/tariffshield/"><strong>TariffShield</strong><span>Check import margins</span></a><a href="/apps/shelflife/"><strong>ShelfLife</strong><span>Track expiry dates</span></a><a href="/apps/storechronicle/"><strong>StoreChronicle</strong><span>Trace store changes</span></a><a href="/apps/accessshield/"><strong>AccessShield</strong><span>Accessibility · Coming soon</span></a><a href="/apps/warrantytracker/"><strong>WarrantyTracker</strong><span>Warranties · Coming soon</span></a></div></div><div class="nav-item-web-design"><a href="/web-design/">Web design</a></div><div class="nav-item-tools"><a href="/tools/">Free tools</a><button class="al-disclosure" type="button" aria-expanded="false" aria-controls="tools-links" aria-label="Show tools links" hidden></button><div class="tools-dropdown" id="tools-links"><a href="/apps/stockclearance/#calculator"><strong>Inventory calculator</strong><span>Check the cost of slow sellers</span></a><a href="/shipping/"><strong>Shipping calculator</strong><span>Compare parcel costs</span></a><a href="/duty/"><strong>Duty checklist</strong><span>U.S. quartz · Estimates paused</span></a><a href="/tools/access-checker/"><strong>Accessibility checker</strong><span>Scan a storefront page</span></a></div></div><div class="nav-item-blog"><a href="/blog/" data-section="active">Guides</a></div><a class="al-project" href="/web-design/start/">Start a project</a></nav>
   </div>
 </header>
 <main id="main">
@@ -54,7 +54,7 @@
   <div class="guide-hero al-dark">
     <div class="al-width">
       <div>
-        <a href="/blog/" class="guide-return">← All guides</a>
+        <a href="/blog/" class="guide-return">All guides</a>
         <div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
         <h1>Using ShopifyQL MATCHES in Shopify reports</h1>
         <p class="al-lead" id="quick-answer">Define the customer behavior once, then compare a segment and a report using the same dates and conditions. Investigate differences before acting on a count.</p>
@@ -74,7 +74,7 @@
 <li><a href="#faq">Common questions</a></li>
 <li><a href="#references">Sources and further reading</a></li></ol>
       </details>
-      <a class="back-up" href="#main">Back to top ↑</a>
+      <a class="back-up" href="#main">Back to top</a>
     </aside>
     <div class="post-content">
       <!-- guide-body -->
@@ -115,7 +115,7 @@ GROUP BY customer_id</code></pre>
 <p class="blog-cta-eyebrow"><img src="/assets/icons/storechronicle-suite.png" srcset="/assets/icons/storechronicle-144.webp 1x" width="44" height="44" alt="" loading="lazy">StoreChronicle for Shopify</p>
 <h2 id="next-action">Follow a change back to the record</h2>
 <p>Compare retained values, set rules for review and preview eligible restorations. Coverage depends on access and what the store recorded after setup.</p>
-<a data-app-store-cta href="https://apps.shopify.com/storechangelog?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=storechronicle&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install StoreChronicle<span aria-hidden="true"></span></a>
+<a data-app-store-cta href="https://apps.shopify.com/storechangelog?utm_source=attahirlabs&amp;utm_medium=website&amp;utm_campaign=storechronicle&amp;utm_content=blog_cta" rel="noopener" target="_blank">Install StoreChronicle</a>
 </aside>
       <!-- guide-sources -->
 <section class="references" id="sources">
@@ -128,7 +128,7 @@ GROUP BY customer_id</code></pre>
 </ol>
 </section>
       <!-- /guide-sources -->
-      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+      <a class="back-up mobile-up" href="#main">Back to top</a>
     </div>
   </div>
 </article>
@@ -139,7 +139,7 @@ GROUP BY customer_id</code></pre>
   <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
     <h3>Replacing Shopify Benchmark Comparisons</h3>
 
-    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+    <div class="tile-end"><span>Guide</span></div>
   </div>
 </a>
 <a href="/blog/shopify-changelog-best-practices/" class="guide-tile" data-reveal>
@@ -147,7 +147,7 @@ GROUP BY customer_id</code></pre>
   <div class="tile-info"><div class="guide-meta"><span class="topic">Store operations</span><span class="guide-time">2 min read</span></div>
     <h3>How to keep a useful Shopify change log</h3>
 
-    <div class="tile-end"><span>Guide</span><span aria-hidden="true">↗</span></div>
+    <div class="tile-end"><span>Guide</span></div>
   </div>
 </a></div>
   </div>

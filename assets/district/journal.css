@@ -19,7 +19,7 @@ body[data-view] .journal-heading h1 {
 }
 .pick-note {
   display: grid;
-  grid-template-columns: 1fr 32px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 5px 12px;
   align-items: center;
   margin-top: 18px;
@@ -34,12 +34,6 @@ body[data-view] .journal-heading h1 {
   font-size: clamp(1.35rem, 1.83vw, 1.9rem);
   letter-spacing: -0.036em;
   line-height: 1.24;
-}
-.pick-note > span:last-child {
-  grid-column: 2;
-  grid-row: 1/3;
-  color: var(--mint);
-  font-size: 1.68rem;
 }
 .journal-controls {
   display: grid;
@@ -217,9 +211,6 @@ body[data-view] .journal-notice {
   }
   body[data-view] .pick-note h2 {
     margin-top: 6px;
-  }
-  .pick-note > span:last-child {
-    display: none;
   }
 }
 @media (max-width: 620px) {

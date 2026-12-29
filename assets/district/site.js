@@ -82,8 +82,22 @@
     window.addEventListener('pageshow', closeAll);
   }
 
+  const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let arrival;
   const animations = new Set();
+  function play(element, frames, duration) {
+    const animation = element.animate(frames, { duration, easing: 'cubic-bezier(.18,.78,.2,1)' });
+    animations.add(animation);
+    const done = () => animations.delete(animation);
+    animation.finished.then(done, done);
+    return animation;
+  }
+  reduce.addEventListener('change', () => {
+    if (!reduce.matches) return;
+    for (const a of animations) a.cancel();
+    arrival?.skipTransition();
+  });
   if ('IntersectionObserver' in window && Element.prototype.animate) {
     const appear = new IntersectionObserver(
       (entries) => {
@@ -91,29 +105,137 @@
           if (!e.isIntersecting) continue;
           appear.unobserve(e.target);
           if (reduce.matches || e.boundingClientRect.top < innerHeight * 0.4) continue;
-          const a = e.target.animate(
+          play(
+            e.target,
             [
               { transform: 'translateY(15px)', opacity: 0.7 },
               { transform: 'translateY(0)', opacity: 1 },
             ],
-            { duration: 540, easing: 'cubic-bezier(.18,.78,.2,1)' },
-          );
-          animations.add(a);
-          a.finished.then(
-            () => animations.delete(a),
-            () => animations.delete(a),
+            540,
           );
         }
       },
       { threshold: 0.06 },
     );
     document
-      .querySelectorAll('[data-reveal],.product-page .section-head,.sc .split,.services-page .section-head')
+      .querySelectorAll(
+        '[data-reveal],.product-page .section-head:not(.scene-intro),.sc .split,.services-page .section-head',
+      )
       .forEach((el) => appear.observe(el));
-    reduce.addEventListener('change', () => {
-      if (reduce.matches) for (const a of animations) a.cancel();
-    });
   }
+
+  // CSS marks each spotlight. Measure only the active control, once per frame.
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let candidate, spot, pointer, pending;
+  function unlight() {
+    if (pending) cancelAnimationFrame(pending);
+    pending = pointer = candidate = null;
+    if (!spot) return;
+    spot.style.removeProperty('--light-x');
+    spot.style.removeProperty('--light-y');
+    spot = null;
+  }
+  function light() {
+    pending = null;
+    const rect = spot.getBoundingClientRect();
+    spot.style.setProperty('--light-x', Math.round(pointer.clientX - rect.left) + 'px');
+    spot.style.setProperty('--light-y', Math.round(pointer.clientY - rect.top) + 'px');
+  }
+  function locate(event) {
+    if (event.pointerType !== 'mouse') return;
+    const target = event.target.closest?.('a,button');
+    if (target !== candidate) {
+      unlight();
+      candidate = target;
+      if (target && getComputedStyle(target).getPropertyValue('--spotlight')) spot = target;
+    }
+    if (!spot || spot.matches(':disabled,[aria-disabled=true]')) return;
+    pointer = event;
+    if (!pending) pending = requestAnimationFrame(light);
+  }
+  function pointerFeedback() {
+    unlight();
+    document.removeEventListener('pointermove', locate);
+    if (fine.matches && !reduce.matches) document.addEventListener('pointermove', locate, { passive: true });
+  }
+  fine.addEventListener('change', pointerFeedback);
+  reduce.addEventListener('change', pointerFeedback);
+  document.addEventListener('pointerout', (event) => {
+    if (candidate && !(event.relatedTarget instanceof Node && candidate.contains(event.relatedTarget)))
+      unlight();
+  });
+  addEventListener('pagehide', unlight);
+  pointerFeedback();
+
+  // Native activation controls clicks, form actions, focus and keyboard repeat.
+  // A short release is also visible on touchscreens and keyboard activation.
+  const presses = new WeakMap();
+  document.addEventListener('click', (event) => {
+    if (reduce.matches || event.button || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey)
+      return;
+    // Smooth only a deliberate jump within this document. A new page or
+    // a restored history entry should already be at its destination on paint.
+    const link = event.target.closest?.('a[href*="#"]:not(.skip-link,[download],[target])');
+    if (link?.hash && !event.defaultPrevented && link.href.split('#')[0] === location.href.split('#')[0]) {
+      root.dataset.fragment = '';
+      requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.fragment));
+    }
+    const control = event.target.closest?.('button,summary');
+    if (!control?.animate || control.matches(':disabled,[aria-disabled=true]') || !control.isConnected)
+      return;
+    presses.get(control)?.cancel();
+    const a = play(control, [{ scale: control.matches('summary') ? '0.993' : '0.973' }, { scale: '1' }], 210);
+    presses.set(control, a);
+  });
+
+  // The destination knows whether this was a new document or a traversal.
+  // Never hold navigation open or intercept links, even in an older browser.
+  const direction = () => {
+    const entry = window.navigation?.activation;
+    return entry?.navigationType === 'traverse' && entry.entry?.index < entry.from?.index
+      ? 'back'
+      : 'forward';
+  };
+  function clearArrival() {
+    arrival = null;
+    delete root.dataset.arrival;
+  }
+  function enter(transition, restored) {
+    if (reduce.matches) return;
+    const way = direction();
+    if (transition) {
+      arrival = transition;
+      root.dataset.arrival = way;
+      const end = () => {
+        if (arrival === transition) clearArrival();
+      };
+      transition.finished.then(end, end);
+      return;
+    }
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (!restored && (navigation?.type === 'reload' || !document.referrer.startsWith(location.origin + '/')))
+      return;
+    const main = document.querySelector('main');
+    if (!main?.animate) return;
+    play(
+      main,
+      [
+        { translate: way === 'back' ? '0 -10px' : '0 10px', opacity: 0.83 },
+        { translate: '0 0', opacity: 1 },
+      ],
+      265,
+    );
+  }
+  if ('onpagereveal' in window)
+    addEventListener('pagereveal', (e) =>
+      enter(e.viewTransition, window.navigation?.activation?.navigationType === 'traverse'),
+    );
+  else addEventListener('pageshow', (e) => enter(null, e.persisted));
+  addEventListener('pagehide', () => {
+    clearArrival();
+    delete root.dataset.fragment;
+  });
+
   // An interrupted navigation can skip the browser animation before its first frame.
   for (const name of ['pageswap', 'pagereveal']) {
     addEventListener(name, (event) => {

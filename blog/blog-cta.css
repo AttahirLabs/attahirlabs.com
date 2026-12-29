@@ -27,7 +27,6 @@ body[data-view] .post-content .blog-cta-eyebrow {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:1em;
   border-radius:9px;
   padding:14px 20px;
   min-height:48px;
@@ -40,8 +39,4 @@ body[data-view] .post-content .blog-cta-eyebrow {
   margin-top:7px;
 }
 .post-content a:is([data-app-store-cta],[data-resource-link]):hover { background:white; }
-.post-content [data-resource-link] span::after { content:'→'; }
-.post-content [data-resource-link][href^="#"] span::after { content:'↓'; }
-.post-content [data-app-store-cta] span::after,.post-content [data-resource-link][target] span::after { content:'↗'; }
-.post-content a:is([data-app-store-cta],[data-resource-link]) span { font:500 1.25rem/1 system-ui; }
 .post-content li { overflow-wrap:anywhere; }

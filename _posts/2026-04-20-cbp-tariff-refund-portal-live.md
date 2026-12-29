@@ -45,7 +45,7 @@ Start with the entry number, duty paid and filing status. Check the latest CBP i
 <p class="blog-cta-eyebrow">Source notes</p>
 <h2 id="next-action">Check the original documents</h2>
 <p>Start with the dated notices, then check for amendments or replacement instructions before acting on a new shipment.</p>
-<a data-resource-link href="#sources">Review the sources<span aria-hidden="true"></span></a>
+<a data-resource-link href="#sources">Review the sources</a>
 </aside>
 
 <section class="references" id="sources">

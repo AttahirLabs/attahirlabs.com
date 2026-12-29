@@ -106,14 +106,6 @@ body[data-view='home'] {
   font-weight: 750;
   font-size: 1rem;
 }
-.app-actions svg {
-  width: 1.19em;
-  height: 1.19em;
-  transition: transform 0.23s;
-}
-.app-actions a:hover svg {
-  transform: translateX(4px);
-}
 .app-info small {
   margin-top: 10px;
   color: #abc2ca;
@@ -134,11 +126,6 @@ body[data-view='home'] {
   color: inherit;
   font-weight: 750;
   font-size: 1.175rem;
-}
-.upcoming-links span::after {
-  content: ' ↗';
-  font-size: 0.9em;
-  color: var(--mint);
 }
 .upcoming-links a:hover span {
   color: var(--mint);
@@ -174,14 +161,6 @@ body[data-view='home'] {
   gap: 17px;
   font-size: clamp(1.02rem, 1.43vw, 1.3rem);
   font-weight: 650;
-}
-.service-arrow {
-  margin-left: auto;
-  width: 20px;
-  transition: transform 0.23s;
-}
-.service-list a:hover .service-arrow {
-  transform: translate(3px, -3px);
 }
 .studio-preview {
   width: 100%;
@@ -243,8 +222,10 @@ body[data-view='home'] {
   object-fit: cover;
   transition: transform 0.7s var(--easing);
 }
-.studio-preview:hover .north-cover img {
-  transform: scale(1.06);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .studio-preview:hover .north-cover img {
+    transform: scale(1.06);
+  }
 }
 .north-cover div {
   position: absolute;
@@ -292,8 +273,10 @@ body[data-view='home'] {
   box-shadow: 0 3cqw 8cqw #38211050;
   transition: transform 0.55s var(--easing);
 }
-.studio-preview:hover .preview-phone {
-  transform: translateY(-1.9cqw);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .studio-preview:hover .preview-phone {
+    transform: translateY(-1.9cqw);
+  }
 }
 .preview-phone b {
   font-size: 3cqw;
@@ -337,7 +320,7 @@ body[data-view='home'] {
   padding: 28px 0;
   display: grid;
   align-items: center;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 20px;
   color: var(--ink);
 }
@@ -346,14 +329,6 @@ body[data-view='home'] {
   height: 34px;
   grid-row: span 2;
   color: var(--sea);
-}
-.home-tools svg:last-child {
-  grid-column: 3;
-  grid-row: 1/3;
-  transition: transform 0.25s;
-}
-.home-tools a:hover svg:last-child {
-  transform: translateX(4px);
 }
 .home-tools h3,
 .home-guides h3 {
@@ -386,8 +361,10 @@ body[data-view='home'] {
   aspect-ratio: 16/9;
   transition: transform 0.58s var(--easing);
 }
-.home-guides a:hover img {
-  transform: scale(1.05);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-guides a:hover img {
+    transform: scale(1.05);
+  }
 }
 .home-guides small {
   display: block;
@@ -397,16 +374,6 @@ body[data-view='home'] {
   letter-spacing: 0.115em;
   color: var(--sea);
   margin: 24px 0 10px;
-}
-.home-guides h3 {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 13px;
-}
-.home-guides svg {
-  width: 1em;
-  height: 1em;
 }
 @media (max-width: 1050px) {
   .home-apps > div,

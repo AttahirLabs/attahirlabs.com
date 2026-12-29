@@ -4,18 +4,6 @@
   --accent: #96f5d6;
   --paper: #fcfaf4;
 }
-[data-product='tariffshield'] {
-  --halo: #604336;
-  --accent: #ffd295;
-}
-[data-product='shelflife'] {
-  --halo: #28554b;
-  --accent: #d8f2a3;
-}
-[data-product='storechronicle'] {
-  --halo: #304165;
-  --accent: #b6d9ff;
-}
 .product-page .container {
   width: var(--measure);
   margin-inline: auto;
@@ -62,29 +50,76 @@ body .product-page .al-kicker + h2 {
   grid-template-columns: 1.07fr 0.93fr;
   align-items: center;
 }
+/* The same shop as the homepage, seen from the other side of the counter.
+   Background, foreground light and product detail move at different depths.
+   All interactive content, anchor targets and reading columns stay in flow. */
+[data-product='stockclearance'] {
+  --shop: url('/assets/district/empty.webp');
+  --pan: -1.5%;
+  --rest: -4%;
+}
+[data-product='shelflife'] {
+  --halo: #28554b;
+  --accent: #d8f2a3;
+  --shop: url('/assets/district/atelier/tearoom.webp');
+  --pan: 0.7%;
+  --rest: -1%;
+}
+[data-product='tariffshield'] {
+  --halo: #604336;
+  --accent: #ffd295;
+  --shop: url('/assets/apps/tariffshield/harbor.webp');
+  --pan: -1.2%;
+  --rest: -1.5%;
+}
+[data-product='storechronicle'] {
+  --halo: #304165;
+  --accent: #b6d9ff;
+  --shop: url('/assets/district/atelier/boutique.webp');
+  --pan: 1.4%;
+}
+[data-product='accessshield'] {
+  --shop: url('/assets/blog/doj-ada-website-accessibility-deadline-2026/read.webp');
+  --halo: #18446a;
+  --accent: #b7e3ff;
+  --pan: -0.8%;
+}
+[data-product='warrantytracker'] {
+  --shop: url('/assets/blog/shopify-changelog-best-practices/read.webp');
+  --halo: #54402f;
+  --accent: #ffdba3;
+  --pan: 1%;
+}
 .product-page .product-hero,
 .sc .top {
-  background: radial-gradient(ellipse 51% 95% at 78% 52%, var(--halo), transparent 92%), var(--night);
+  background: var(--night);
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip;
 }
+.product-page .product-hero::before,
 .sc .top::before {
-  display: none;
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -19% -4% -4%;
+  background: var(--shop) 68% 52% / cover no-repeat;
+  opacity: 0.94;
+  mask-image: none;
+  pointer-events: none;
 }
 .product-page .product-hero::after,
 .sc .top::after {
   content: '';
   position: absolute;
-  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: repeating-radial-gradient(
-    ellipse 48% 100% at 100% 49%,
-    transparent 0 26px,
-    #adfff226 26.5px 27px
-  );
-  mask-image: linear-gradient(105deg, transparent 40%, #000 120%);
+  inset: -10%;
+  background:
+    linear-gradient(90deg, var(--night) 7%, #041824e8 29%, #041824be 43%, #04182428 82%),
+    linear-gradient(0deg, var(--night) 3%, transparent 40%, #04182455 90%),
+    radial-gradient(ellipse 38% 76% at 65% 64%, var(--halo), transparent);
 }
 .product-brand {
   display: flex;
@@ -519,9 +554,11 @@ body .product-page .feature-grid h3 {
   font: 500 1.4rem/1 system-ui;
   transition: scale 0.2s var(--easing);
 }
-.demo-panel a:hover::after,
-.sc figure a:hover::after {
-  scale: 1.1;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .demo-panel a:hover::after,
+  .sc figure a:hover::after {
+    scale: 1.1;
+  }
 }
 .demo-panel figcaption,
 .product-page .image-note,
@@ -665,17 +702,6 @@ body .product-page .plan-card h3 {
   font-weight: 750;
   font-size: clamp(1.07rem, 1.3vw, 1.22rem);
   line-height: 1.5;
-}
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.faq-list summary::after {
-  content: '+';
-  font: 400 1.5rem/1 system-ui;
-  color: var(--sea);
-}
-.faq-list details[open] summary::after {
-  content: '−';
 }
 .faq-list details p {
   padding: 0 16px 22px 0;
@@ -1202,4 +1228,222 @@ body .sc #calculator {
   line-height: 1;
   color: #272217;
   transform: translate(-50%, -50%) rotate(5deg);
+}
+
+.product-page .sandbox-scene {
+  overflow: hidden;
+  overflow: clip;
+}
+.product-page .sandbox-scene img {
+  height: 142%;
+  top: -21%;
+}
+
+/* A shallow stage that never crops the product. Only the scenery and prop
+   layers travel. Native view timelines run independently of the UI thread. */
+.scene-intro {
+  --range: 12%;
+  --plinth: 18%;
+  --key: 72%;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  min-height: clamp(255px, 24vw, 335px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(27px, 4vw, 60px);
+  padding-right: 47%;
+  border-radius: var(--radius);
+  background: var(--night);
+  color: #fffaf2;
+}
+.scene-intro .exhibit {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 28%;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+.exhibit::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -18% -4%;
+  background: var(--shop) 59% 38% / cover no-repeat;
+  opacity: 0.86;
+  filter: blur(2px);
+}
+.exhibit::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--night) 2%, #041824f5 24%, transparent 64%),
+    linear-gradient(0deg, #09202b55, transparent 35%, #02192346),
+    linear-gradient(0deg, #46281d, #935f3a var(--plinth), #2d1e18 calc(var(--plinth) + 0.6%), transparent 40%),
+    radial-gradient(ellipse at var(--key) 64%, #eec7833a, #0b22344a 69%, #031824a6);
+}
+.scene-intro .exhibit img {
+  position: absolute;
+  bottom: calc(4% + var(--rest, 0%));
+  right: 0;
+  width: 66%;
+  height: 90%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.scene-intro .al-kicker,
+.sc #screenshots .kicker {
+  color: var(--accent);
+}
+.product-page .scene-intro p,
+.sc #screenshots .scene-intro p:not(.kicker) {
+  color: var(--grey);
+  font-size: clamp(1rem,1.2vw,1.14rem);
+  line-height: 1.55;
+}
+.sc #screenshots .scene-intro h2 {
+  font-size: clamp(2rem,3.55vw,3.45rem);
+  margin: .34em 0 .38em;
+  letter-spacing: -0.052em;
+}
+@media (max-width: 890px) {
+  .product-page .product-hero::before,
+  .sc .top::before {
+    inset: -18% -8% -5%;
+    background-position: 54% 40%;
+  }
+  .product-page .product-hero::after,
+  .sc .top::after {
+    background:
+      linear-gradient(90deg, #041824f0 5%, #041824bd 54%, #04182480),
+      linear-gradient(0deg, var(--night) 6%, transparent 48%, #04182491 93%),
+      radial-gradient(ellipse 60% 75% at 72% 54%, var(--halo), transparent);
+  }
+  .scene-intro {
+    padding-right: 43%;
+  }
+  .scene-intro .exhibit {
+    left: 38%;
+  }
+  .scene-intro .exhibit img {
+    width: 77%;
+    bottom: calc(7% + var(--rest, 0%));
+  }
+}
+@media (max-width: 740px) {
+  .scene-intro {
+    --stage-height: clamp(192px, 54vw, 292px);
+    --key: 52%;
+    padding: 26px clamp(18px, 6vw, 32px) var(--stage-height);
+  }
+  .scene-intro .exhibit {
+    inset: auto 0 0;
+    height: var(--stage-height);
+  }
+  .scene-intro .exhibit::after {
+    background:
+      linear-gradient(180deg, var(--night) 9%, transparent 47%),
+      linear-gradient(0deg, #452619, #935f3a var(--plinth), #332319 calc(var(--plinth) + 1%), transparent 40%),
+      radial-gradient(ellipse at var(--key) 48%, #eec7834f, #0b22344a 60%, #031824a6);
+  }
+  .scene-intro .exhibit img {
+    width: 100%;
+    height: 91%;
+    bottom: calc(2.5% + var(--rest, 0%));
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .exhibit::after {
+    inset-block: -4%;
+    --plinth: 20.37%;
+  }
+  .sandbox-scene {
+    --range: 13%;
+  }
+  @supports (view-timeline: --room block) and (animation-range: exit-crossing 0% exit-crossing 100%) {
+    :root {
+      --native-depth: 1;
+    }
+    :is(.product-page .product-hero, .sc .top) {
+      view-timeline: --room block;
+      view-timeline-inset: 0;
+    }
+    :is(.product-page .product-hero, .sc .top)::before {
+      animation: room-depth linear both;
+      animation-timeline: --room;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    :is(.product-page .product-hero, .sc .top)::after {
+      animation: light-depth linear both;
+      animation-timeline: --room;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    .sandbox-scene, .exhibit {
+      view-timeline: --window block;
+      view-timeline-inset: 0;
+    }
+    .exhibit::before,
+    .sandbox-scene img {
+      animation: window-depth linear both;
+      animation-timeline: --window;
+    }
+    .exhibit img,
+    .exhibit::after {
+      animation: counter-depth linear both;
+      animation-timeline: --window;
+    }
+    @keyframes room-depth {
+      to { transform: translate3d(var(--pan), 13%, 0) scale(1.04); }
+    }
+    @keyframes light-depth {
+      to { transform: translate3d(0, -5%, 0); }
+    }
+    @keyframes window-depth {
+      from { transform: translate3d(0, calc(-1 * var(--range)), 0); }
+      to { transform: translate3d(0, var(--range), 0); }
+    }
+    @keyframes counter-depth {
+      from { transform: translate3d(0, 6px, 0); }
+      to { transform: translate3d(0, -6px, 0); }
+    }
+  }
+  /* Older browsers use the same distances with progress sampled on scroll. */
+  :is(.product-page .product-hero, .sc .top)[data-depth]::before {
+    transform: translate3d(calc(var(--pan) * var(--depth)), calc(13% * var(--depth)), 0)
+      scale(calc(1 + .04 * var(--depth)));
+  }
+  :is(.product-page .product-hero, .sc .top)[data-depth]::after {
+    transform: translate3d(0, calc(-5% * var(--depth)), 0);
+  }
+  .exhibit[data-depth]::before,
+  .sandbox-scene[data-depth] img {
+    transform: translate3d(0, calc(var(--range) * var(--depth)), 0);
+  }
+  .exhibit[data-depth] img,
+  .exhibit[data-depth]::after {
+    transform: translate3d(0, calc(-6px * var(--depth)), 0);
+  }
+}
+@media print {
+  :is(.product-page .product-hero, .sc .top)::before,
+  :is(.product-page .product-hero, .sc .top)::after,
+  .exhibit {
+    display: none;
+  }
+  .scene-intro {
+    padding: 0;
+    min-height: 0;
+    color: inherit;
+    background: none;
+  }
+  .product-page .scene-intro p, .sc #screenshots .scene-intro p:not(.kicker) {
+    color: inherit;
+  }
 }

@@ -21,6 +21,8 @@
   --space: clamp(62px, 7vw, 116px);
   --radius: 16px;
   --easing: cubic-bezier(0.18, 0.78, 0.2, 1);
+  --quick: 160ms;
+  --press: 0.973;
   --title: clamp(2.8rem, 5vw, 5.125rem);
   --heading: clamp(2.2rem, 3.9vw, 3.95rem);
 }
@@ -201,7 +203,6 @@ body .al-footer .al-brand {
 }
 #site-menu .al-project {
   justify-content: center;
-  gap: 1.2em;
   border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
   border-radius: 7px;
   padding: 0.65em 1.1em;
@@ -210,10 +211,6 @@ body .al-footer .al-brand {
 #site-menu .al-project:hover {
   color: var(--al-accent);
   border-color: currentColor;
-}
-#site-menu .al-project span {
-  font-size: 1.22em;
-  line-height: 1;
 }
 #site-menu :is(.apps-dropdown, .tools-dropdown) {
   display: none;
@@ -236,23 +233,53 @@ body .al-footer .al-brand {
   color: inherit;
   background: transparent;
   border: 0;
-  padding: 0 0 4px;
-  width: 26px;
-  height: 38px;
-  margin-right: -9px;
+  padding: 0;
+  width: 32px;
+  height: 44px;
+  margin-right: -10px;
+  position: relative;
 }
-.al-disclosure::before {
+/* The same plus folds into a minus on menu toggles and expandable answers. */
+body[data-view] details > summary {
+  position: relative;
+  list-style: none;
+  padding-inline-end: 1.7em;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.al-disclosure::before,
+.al-disclosure::after,
+details > summary::before,
+details > summary::after {
   content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border: solid;
-  border-width: 0 1.6px 1.6px 0;
-  transform: rotate(45deg);
-  vertical-align: middle;
+  position: absolute;
+  width: .78em;
+  height: 1.6px;
+  right: .12em;
+  top: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
-.al-disclosure[aria-expanded='true']::before {
-  transform: translateY(3px) rotate(225deg);
+.al-disclosure::before, .al-disclosure::after {
+  width: 10px;
+  right: calc(50% - 5px);
+}
+.al-disclosure::before,
+details > summary::before {
+  transform: translateY(-50%) rotate(90deg);
+}
+.al-disclosure[aria-expanded='true']::before,
+details[open] > summary::before {
+  transform: translateY(-50%);
+}
+@media (forced-colors: active) {
+  :is(.al-disclosure, summary)::before,
+  :is(.al-disclosure, summary)::after {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
 }
 #site-menu .al-disclosure[aria-expanded='true'] + div {
   display: block;
@@ -388,7 +415,6 @@ body .al-quiet {
 }
 body .al-action:hover {
   background: #a6f9e1;
-  transform: translateY(-2px);
 }
 body .al-quiet:hover {
   background: #749a9c22;
@@ -409,14 +435,6 @@ body .al-action.dark:hover {
   line-height: 1.45;
   text-decoration: none;
   min-height: 44px;
-}
-.al-link::after {
-  content: '→';
-  font: 500 1.3em/1 system-ui;
-  transition: transform 0.25s var(--easing);
-}
-.al-link:hover::after {
-  transform: translateX(4px);
 }
 .al-dark {
   background: var(--night);
@@ -470,7 +488,6 @@ body .al-action.dark:hover {
     display: none;
   }
   #site-menu .al-project {
-    gap: 12px;
     min-height: 41px;
   }
   #site-menu .al-disclosure,
@@ -611,23 +628,78 @@ body .al-action.dark:hover {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* A short focus pull keeps two crisp headlines from occupying the same
+     space. The outgoing frame stays opaque underneath, even on a slow load. */
+  ::view-transition-group(root) {
+    animation-duration: 400ms;
+    animation-timing-function: var(--easing);
+  }
+  ::view-transition-image-pair(root) {
+    background: var(--night);
+    isolation: isolate;
+    overflow: clip;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation-duration: 400ms, 145ms;
+    animation-timing-function: var(--easing), ease-in-out;
+    animation-fill-mode: both;
+  }
   ::view-transition-old(root) {
-    animation: al-out 0.17s ease-out both;
+    animation-name: page-out, soften;
+    animation-duration: 400ms, 110ms;
   }
   ::view-transition-new(root) {
-    animation: al-in 0.29s var(--easing) both;
+    animation-name: page-in, focus-in;
+    animation-delay: 0ms, 32ms;
   }
-  @keyframes al-out {
-    to {
-      opacity: 0;
-    }
+  html[data-arrival='back']::view-transition-old(root) {
+    animation-name: page-back-out, soften;
   }
-  @keyframes al-in {
-    from {
-      opacity: 0;
-      transform: translateY(5px);
-    }
+  html[data-arrival='back']::view-transition-new(root) {
+    animation-name: page-back-in, focus-in;
   }
+  @keyframes soften {
+    to { filter: blur(4px) brightness(.86); }
+  }
+  @keyframes focus-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes page-out {
+    to { transform: translateX(-2%) scale(1.045); }
+  }
+  @keyframes page-in {
+    from { transform: translateX(min(4vw, 66px)) scale(1.085); }
+  }
+  @keyframes page-back-out {
+    to { transform: translateX(2%) scale(1.045); }
+  }
+  @keyframes page-back-in {
+    from { transform: translateX(max(-4vw, -66px)) scale(1.085); }
+  }
+  ::view-transition-group(site-header) {
+    z-index: 2;
+    animation-duration: 245ms;
+    background: var(--night);
+  }
+  ::view-transition-image-pair(site-header) {
+    background: var(--night);
+    isolation: isolate;
+  }
+  ::view-transition-new(site-header) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+  ::view-transition-group(tour-choice) {
+    animation-duration: 430ms;
+    animation-timing-function: var(--easing);
+  }
+
   .al-header {
     view-transition-name: site-header;
   }
@@ -659,4 +731,152 @@ body .al-action.dark:hover {
 [data-view='redirect'] p {
   padding-top: 1em;
   font-size: 1.2rem;
+}
+
+/* Short, local feedback. The hit area and the baseline of each label stay put. */
+body[data-view] :where(a[href], button, summary, select, [role='button']) {
+  -webkit-tap-highlight-color: #35ae9436;
+}
+body[data-view] :is(button:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+}
+body[data-view] :is(button, summary, a[href]):not(:disabled, [aria-disabled='true']):active {
+  opacity: 0.82;
+}
+body[data-view] :is(.al-link, .text-link, .outbound, .try, .demo-install, .chapter-actions a, .sc .video,
+    .back-up, .guide-return, .inquiry-back, .tool-back, .video-back, .tool-do, .cta-link) {
+  text-decoration-line: underline;
+  text-decoration-color: var(--action-ink, color-mix(in srgb, currentColor 36%, transparent));
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+body[data-view] :is(a, button):not(:disabled, [aria-disabled='true']):is(:active, :focus-visible) {
+  --action-ink: currentColor;
+  --feedback: 1;
+  --line-from: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-view] :is(a, button):not(:disabled, [aria-disabled='true']):hover {
+    --action-ink: currentColor;
+    --feedback: 1;
+    --line-from: left;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body[data-view] :is(button, summary, a[href], select, input, textarea) {
+    transition:
+      color var(--quick), border-color var(--quick), text-decoration-color var(--quick),
+      box-shadow 210ms var(--easing), background-color var(--quick),
+      scale 230ms var(--easing), opacity var(--quick);
+  }
+  /* Selected examples change text and fill as a pair, without a grey-on-grey midpoint. */
+  body[data-view] button[aria-pressed] {
+    transition-property: border-color, box-shadow, scale, opacity;
+    transition-duration: var(--quick), 200ms, 220ms, var(--quick);
+  }
+  body[data-view] :is(button, .cta, .al-action, .al-project, .store, .btn, .button,
+      [data-resource-link], [data-app-store-cta]):not(:disabled, [aria-disabled='true']):active {
+    scale: var(--press);
+    transition-duration: 70ms;
+  }
+  body[data-view] :is(.al-project, .al-action, .cta, .store, .btn, .button, .inquiry-submit,
+      [data-resource-link], [data-app-store-cta], .signup-row button, .workflow-row, .guide-tile,
+      .tool-directory a, .service-list a, .home-tools a) {
+    position: relative;
+    --spotlight: 1;
+  }
+  body[data-view] :is(.al-project, .al-action, .cta, .store, .btn, .button, .inquiry-submit,
+      [data-resource-link], [data-app-store-cta], .signup-row button, .workflow-row, .guide-tile,
+      .tool-directory a, .service-list a, .home-tools a)::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(165px circle at var(--light-x, 50%) var(--light-y, 50%), var(--shine, #ffffff47), transparent);
+    opacity: var(--feedback, 0);
+    transition: opacity 275ms var(--easing);
+  }
+  :is(.tool-directory a, .home-tools a, .service-list a, .guide-tile, .in-progress .workflow-row) {
+    --shine: #00897212;
+  }
+  :is(.al-dark .workflow-row, .al-project, .outline, .al-action.dark, .signup-row button, .inquiry-submit) {
+    --shine: #67ffda21;
+  }
+  :is(#site-menu > div > a, .al-footer a:not(.al-brand), .product-links a, .shortcuts a,
+      .service-list a, .tool-directory a, .workflow-row, .guide-tile, .home-tools a) {
+    position: relative;
+  }
+  :is(#site-menu > div > a, .al-footer a:not(.al-brand), .product-links a, .shortcuts a,
+      .service-list a, .tool-directory a, .workflow-row, .guide-tile, .home-tools a)::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--line-ink, var(--sea));
+    scale: var(--feedback, 0) 1;
+    transform-origin: var(--line-from, right);
+    transition: scale 330ms var(--easing);
+  }
+  :is(#site-menu, .al-footer, .directory-intro) {
+    --line-ink: var(--mint);
+  }
+  .al-disclosure::before,
+  details > summary::before {
+    transition: transform 240ms var(--easing);
+  }
+  .al-brand > i, .app-title img, .app-icon, .home-tools svg, .service-list svg,
+  .demo-panel a::after, .sc figure a::after, .app-ident h3, .tile-info :is(h2,h3), .tool-directory h2,
+  .home-guides h3, .home-tools h3, .tool-do, .workflow-row > span, .service-list a span {
+    transition: color var(--quick), translate 320ms var(--easing), scale 320ms var(--easing), rotate 320ms var(--easing);
+  }
+  #site-menu .al-disclosure[aria-expanded='true'] + div,
+  .al-menu[aria-expanded='true'] + #site-menu > div,
+  details[open] > :is(p,div,ol,ul,nav):not([hidden]),
+  .full-view[open] {
+    animation: unfold 235ms var(--easing);
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.38;
+      translate: 0 -5px;
+    }
+  }
+  /* Fragment targets keep their normal location, focus and history entry. */
+  html[data-fragment] {
+    scroll-behavior: smooth;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    body[data-view] :is(button, .al-project, .al-action, .cta, .store,
+        [data-resource-link], [data-app-store-cta]):not(:disabled, [aria-disabled='true'], :focus-visible,
+        .al-disclosure, .al-menu, .try, .show-all, [data-reset]):hover {
+      box-shadow: 0 4px 12px #0418241f, inset 0 0 0 1px #3bb39788;
+    }
+    :is(.app-card, .app-info):has(a:hover) :is(.app-title img, .app-icon),
+    :is(.home-tools, .service-list) a:hover svg {
+      translate: 0 -2px;
+      scale: 1.055;
+    }
+    .al-brand:hover i {
+      rotate: 90deg;
+      scale: 1.3;
+    }
+    :is(.service-list, .tool-directory, .home-tools) a:hover :is(h2, h3, span:not(.tool-no, .tool-do)),
+    .workflow-row:hover > span:first-child {
+      translate: 4px 0;
+    }
+    :is(.home-guides a, .home-tools a, .service-list a):hover :is(h2,h3,span),
+    summary:hover {
+      color: var(--sea);
+    }
+    :is(.al-dark, .al-header, .al-footer, .home-apps) summary:hover {
+      color: var(--mint);
+    }
+    button:is(.show-all, [data-reset], .al-menu, .al-disclosure):enabled:hover {
+      opacity: 0.78;
+    }
+  }
 }

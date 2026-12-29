@@ -1,6 +1,50 @@
 // Each demonstration uses fictional data. No requests, tracking or storage.
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Without CSS view timelines, batch layout reads and update only visible
+  // layers. Leave scrolling, hit targets and focus to the browser.
+  const scenes = [...document.querySelectorAll('.product-hero, .sc .top, .sandbox-scene, .exhibit')];
+  let depthFrame;
+  function paintDepth() {
+    depthFrame = 0;
+    const height = innerHeight;
+    const positions = scenes.map((scene) => scene.getBoundingClientRect());
+    positions.forEach(({ top, bottom, height: size }, i) => {
+      if (top >= height || bottom <= 0 || !size) return;
+      const el = scenes[i];
+      const depth = el.matches('.product-hero, .sc .top')
+        ? Math.max(0, -top / size)
+        : (2 * (height - top)) / (height + size) - 1;
+      el.style.setProperty('--depth', depth.toFixed(5));
+    });
+  }
+  function updateDepth() {
+    if (!depthFrame) depthFrame = requestAnimationFrame(paintDepth);
+  }
+  function setDepthMode() {
+    const fallback =
+      !motion.matches && !getComputedStyle(document.documentElement).getPropertyValue('--native-depth');
+    if (fallback) {
+      scenes.forEach((scene) => scene.setAttribute('data-depth', ''));
+      addEventListener('scroll', updateDepth, { passive: true });
+      addEventListener('resize', updateDepth);
+      addEventListener('pageshow', updateDepth);
+      updateDepth();
+    } else if (scenes.some((scene) => scene.hasAttribute('data-depth'))) {
+      removeEventListener('scroll', updateDepth);
+      removeEventListener('resize', updateDepth);
+      removeEventListener('pageshow', updateDepth);
+      cancelAnimationFrame(depthFrame);
+      depthFrame = 0;
+      scenes.forEach((scene) => {
+        scene.removeAttribute('data-depth');
+        scene.style.removeProperty('--depth');
+      });
+    }
+  }
+  setDepthMode();
+  motion.addEventListener('change', setDepthMode);
+
   function cue(el) {
     if (!motion.matches && el.animate)
       el.animate(
@@ -147,7 +191,7 @@
   dialog.className = 'full-view';
   dialog.setAttribute('aria-label', 'Enlarged app example');
   dialog.innerHTML =
-    '<div><button type="button" data-zoom aria-pressed="false">Zoom in</button><a target="_blank" rel="noopener">Original image ↗</a><button type="button" data-close autofocus>Close ×</button></div><div class="pan" tabindex="0" role="region" aria-label="App image"></div><p></p>';
+    '<div><button type="button" data-zoom aria-pressed="false">Zoom in</button><a target="_blank" rel="noopener">Original image</a><button type="button" data-close autofocus>Close ×</button></div><div class="pan" tabindex="0" role="region" aria-label="App image"></div><p></p>';
   const expanded = new Image(),
     scale = dialog.querySelector('[data-zoom]'),
     pan = dialog.querySelector('.pan');

@@ -36,7 +36,7 @@ The U.S. Title II web deadlines concern state and local governments. A private m
 <p class="blog-cta-eyebrow">Free storefront check</p>
 <h2 id="next-action">Test a page on your store</h2>
 <p>Start with a product or cart page. Check automated findings with a keyboard and screen reader. A scan alone can’t certify compliance.</p>
-<a data-resource-link href="/tools/access-checker/">Open the accessibility checker<span aria-hidden="true"></span></a>
+<a data-resource-link href="/tools/access-checker/">Open the accessibility checker</a>
 </aside>
 
 <section class="references" id="sources">

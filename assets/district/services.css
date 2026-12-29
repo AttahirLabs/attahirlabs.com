@@ -319,17 +319,6 @@ body .studio-case p + p {
   padding-block: 20px;
   list-style: none;
 }
-.service-faq summary::-webkit-details-marker {
-  display: none;
-}
-.service-faq summary::after {
-  content: '+';
-  font: 400 1.5rem/1 system-ui;
-  color: var(--sea);
-}
-.service-faq details[open] summary::after {
-  content: '−';
-}
 .service-faq p {
   padding: 0 0 22px;
 }

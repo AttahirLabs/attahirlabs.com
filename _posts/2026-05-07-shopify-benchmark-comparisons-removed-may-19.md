@@ -37,7 +37,7 @@ Use a comparable period from your own store, record what changed and set a targe
 <p class="blog-cta-eyebrow">Shopify Help Center</p>
 <h2 id="next-action">Set a target in Analytics</h2>
 <p>Use Shopify’s instructions to choose the metric, date range and target you want to follow.</p>
-<a data-resource-link href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/overview-dashboard/targets" rel="noopener" target="_blank">See how to set a target<span aria-hidden="true"></span></a>
+<a data-resource-link href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/overview-dashboard/targets" rel="noopener" target="_blank">See how to set a target</a>
 </aside>
 
 <section class="references" id="sources">
