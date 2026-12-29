@@ -338,9 +338,10 @@ assert.deepEqual(
   [...rail.matchAll(/data-chapter="([^"]+)"/g)].map((m) => m[1]),
   published,
 );
+assert.doesNotMatch(rail, /data-demo-index|Try it|Try more discounts/i);
 assert.deepEqual(
-  [...rail.matchAll(/data-demo-index="(\d)"/g)].map((m) => Number(m[1])),
-  [0, 1, 2, 3],
+  [...rail.matchAll(/data-install="([^"]+)"/g)].map((m) => m[1]),
+  published.flatMap((slug) => [slug, slug]),
 );
 assert.doesNotMatch(rail, /data-stop=|id="(?:rail|play|jump)"|tour-skip|tour-index/);
 assert.doesNotMatch(rail, /AccessShield|WarrantyTracker|Only M goes on sale|quartz|slab|HTSUS/i);
@@ -348,11 +349,11 @@ assert.match(
   rail,
   /id="pricing"[^]*?import costs[^<]+target margin[^]*?data-exercise="margin"[^]*?\$28 left · 35% margin.[^]*?\$86\.67 for 40%/,
 );
-assert.match(rail, /StockClearance<em>[^]*?Shopify app[^<]+slow sellers[^<]+clearance sale[^]*?id="demo"/);
+assert.match(rail, /StockClearance<\/a><em>[^]*?Shopify app[^<]+slow sellers[^<]+clearance sale[^]*?id="demo"/);
 const handles = ['stockclearance', 'shelflife', 'tariffshield', 'storechangelog'];
 assert.deepEqual(
   [...rail.matchAll(/href="https:\/\/apps\.shopify\.com\/([^"?]+)/g)].map((m) => m[1]),
-  handles,
+  handles.flatMap((handle) => [handle, handle]),
 );
 for (const [i, stop] of captions.entries()) {
   const intro = tour.chapter(tour.atSecond(stop.title)),

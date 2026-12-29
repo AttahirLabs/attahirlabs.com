@@ -84,7 +84,7 @@ body[data-view='home'] {
 .app-title a:hover {
   color: var(--mint);
 }
-.app-info p {
+.home-apps .app-info p {
   font-size: clamp(1.045rem, 1.35vw, 1.25rem);
   color: var(--grey);
   margin: 22px 0;
@@ -93,18 +93,6 @@ body[data-view='home'] {
 }
 .app-actions {
   margin-top: auto;
-  display: flex;
-  column-gap: clamp(22px, 2.4vw, 42px);
-  flex-wrap: wrap;
-}
-.app-actions a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 0.7em;
-  color: var(--mint);
-  font-weight: 750;
-  font-size: 1rem;
 }
 .app-info small {
   margin-top: 10px;
@@ -381,12 +369,6 @@ body[data-view='home'] {
   .home-tools {
     column-gap: 5vw;
   }
-  .app-actions {
-    column-gap: 18px;
-  }
-  .app-actions a {
-    font-size: 0.95rem;
-  }
   .home-tools a {
     column-gap: 14px;
   }
@@ -424,14 +406,11 @@ body[data-view='home'] {
     flex-direction: column;
     gap: 8px;
   }
-  .app-info p {
-    margin: 16px 0 10px;
+  .home-apps .app-info p {
+    margin: 16px 0 20px;
   }
   .app-info small {
     margin-top: 6px;
-  }
-  .app-actions a {
-    gap: 8px;
   }
   .upcoming-links {
     gap: 18px;

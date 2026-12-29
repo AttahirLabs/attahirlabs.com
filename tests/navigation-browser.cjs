@@ -41,10 +41,10 @@ const site = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
         for (const value of ['S', 'M', 'L']) {
           await tap('[data-size="' + value + '"]');
           assert.equal(await q('#saving').innerText(), '25% off size ' + value);
-          const install = new URL(await q('.demo-install').getAttribute('href'));
+          const install = new URL(await q('#demo .cta').getAttribute('href'));
           assert.equal(install.origin + install.pathname, 'https://apps.shopify.com/stockclearance');
           assert(!install.searchParams.has('size'));
-          await tap('[data-continue]');
+          await tap('#demo [data-continue]');
           await p.waitForURL('**/apps/stockclearance/?size=' + value + '#walkthrough');
           await p.waitForFunction(
             () =>
@@ -120,6 +120,10 @@ const site = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
       await p.waitForURL(site + '/blog/');
       await tap('footer a[href="/contact"]');
       await p.waitForURL(site + '/contact');
+      if (phone && enabled) {
+        assert(await q('header a[href="/web-design/start/"]').isHidden());
+        await tap('[data-menu-toggle]');
+      }
       await tap('header a[href="/web-design/start/"]');
       await p.waitForURL(site + '/web-design/start/');
       assert(await q('form[data-project-inquiry]').isVisible());

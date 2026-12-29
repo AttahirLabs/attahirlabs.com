@@ -3,15 +3,18 @@ const esc = (value) =>
     /[&<>"']/g,
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
   );
-export function navyHomeAppInfo(product) {
-  const p = product;
-  const route = `/apps/${p.slug}/`;
+// The product name leads to details. Each visible scene or card has one install action.
+function installLink(p, tour = false) {
   const listing = `${p.listing}?utm_source=attahirlabs&utm_medium=website&utm_campaign=${p.slug}&utm_content=homepage_public_apps`;
-  const fullLabel = p.ctaLabel || (p.availabilityNotice ? `View ${p.name} on Shopify` : `Install ${p.name}`);
-  const label = p.homeCtaLabel || fullLabel;
-  const install = `<a class="text-link listing-link" href="${esc(listing)}" target="_blank" rel="noopener"${label !== fullLabel ? ` aria-label="${esc(label)}: ${esc(p.name)}"` : ''}>${esc(label)}</a>`;
+  const label = tour ? 'Install on Shopify' : `Install ${p.name}`;
+  const context = tour ? ` data-analytics-placement="hero" aria-label="${label} (${esc(p.name)})"` : '';
+  return `<a class="${tour ? 'cta' : 'al-action'}"${context} href="${esc(listing)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+}
+
+export function navyHomeAppInfo(p) {
+  const route = `/apps/${p.slug}/`;
   const summary = p.homeSummary || p.summary;
-  const actions = `<div class="app-actions"><a class="text-link" href="${route}">Explore ${esc(p.name)}</a>${install}</div>`;
+  const actions = `<div class="app-actions">${installLink(p)}</div>`;
   const job = {
     stockclearance: 'Slow sellers',
     shelflife: 'Expiry dates',
@@ -35,6 +38,12 @@ export function syncNavyHome(html, catalog) {
   ) {
     throw new Error('The navy homepage needs one product region for every public catalog app');
   }
+  const bySlug = new Map(catalog.products.map((p) => [p.slug, p]));
+  html = html.replace(/(<div class="[^"]+" data-install="([a-z0-9-]+)">)[\s\S]*?<\/div>/g, (_, open, slug) => {
+    const product = bySlug.get(slug);
+    if (!product) throw new Error(`Unknown public app in tour: ${slug}`);
+    return `${open}${installLink(product, true)}</div>`;
+  });
   for (const p of catalog.products) {
     const start = `<!-- navy-app:${p.slug}:start -->`;
     const end = `<!-- navy-app:${p.slug}:end -->`;

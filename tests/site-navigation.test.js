@@ -43,7 +43,7 @@ for(const page of pages) {
   } else {
     for (const link of [...tools,...products.map(s=>'/apps/'+s+'/')]) assert.ok(html.includes(`href="${link}"`),page);
   }
-  assert.ok(/href="\/assets\/district\/site\.css\?v=\d+/.test(html), page);
+  assert.ok(/href="\/assets\/district\/site\.css\?v=[0-9a-f]{12}"/.test(html), page);
   assert.ok(/src="\/assets\/district\/site\.js\?v=\d+/.test(html), page);
   assert.ok(!html.includes('href="/site-nav.css'),page);
 }

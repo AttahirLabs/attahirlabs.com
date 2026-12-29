@@ -59,7 +59,7 @@ for (const slug of slugs) {
 }
 assert.equal(rooms.size, slugs.length, 'each app has its own setting');
 assert.equal(
-  (read('index.html').match(/data-demo-index=/g) || []).length,
+  (read('index.html').match(/data-chapter=/g) || []).length,
   products.length,
   'only published apps in tour',
 );

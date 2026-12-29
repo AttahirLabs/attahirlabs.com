@@ -23,14 +23,15 @@ for(const slug of products){
  for(const m of html.matchAll(/(?:src|href)="(\/assets\/[^"?]+)(?:\?[^"]*)?"/g))assert.ok(fs.existsSync('.'+m[1]),`${slug}: missing asset ${m[1]}`);
  assert.ok(html.indexOf('/assets/district/product.css')>html.indexOf('/assets/district/site.css')&&html.includes('/assets/district/site.css'),'theme overrides load last');
 }
-for (const [slug, cta, evidence] of [
- ['accessshield', 'Get notified when AccessShield launches', ['&lt;label for=&quot;contact-email&quot;&gt;', 'screen reader']],
- ['warrantytracker', 'Notify me at launch', ['Order 1042', 'January 11, 2027', 'Awaiting photo']]
+for (const [slug, evidence] of [
+ ['accessshield', ['&lt;label for=&quot;contact-email&quot;&gt;', 'screen reader']],
+ ['warrantytracker', ['Order 1042', 'January 11, 2027', 'Awaiting photo']]
 ]) {
  const page = fs.readFileSync(`apps/${slug}/index.html`, 'utf8');
  const example = page.match(/<section class="walkthrough"[\s\S]+?<\/section>/)[0];
  for (const text of evidence) assert.ok(example.includes(text), `${slug}: missing worked example detail ${text}`);
- assert.ok(example.includes(`href="#notify">${cta}</a>`), `${slug}: the example must link to its launch form`);
+ assert.equal((page.match(/href="#notify"/g) || []).length, 1, `${slug}: one shortcut to the launch form`);
+ assert.match(page.slice(page.indexOf(example) + example.length), /^\s*<section id="notify"/, `${slug}: show the form immediately after the example`);
  const signup = page.match(/<section id="notify"[\s\S]+?<\/section>/)[0];
  assert.ok(signup.includes(`name="app" value="${slug}"`), `${slug}: the form must name the correct app`);
 }

@@ -79,11 +79,11 @@
     event.preventDefault();
     if (!validate()) return;
     const draft = draftFromForm();
+    copyButton.hidden = false;
     status.textContent = 'Your email app should open a draft. Review and send it there. If it does not open, use “Copy enquiry instead”.';
     window.location.href = draft.url;
   });
 
-  copyButton.hidden = false;
   copyButton.addEventListener('click', async () => {
     if (!validate()) return;
     const draft = draftFromForm();

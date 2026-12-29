@@ -176,13 +176,15 @@ function browser({ values = {}, nativeValid = true, clipboard = 'success', searc
   }
   const rejected = browser({ nativeValid: false });
   rejected.submit();
+  assert.equal(rejected.copyButton.hidden, true);
   await rejected.copy();
   assert.equal(rejected.validityChecks(), 2, 'email, service and other native validation gate both actions');
   assert.equal(rejected.navigations.length + rejected.writes.length, 0);
 
   const valid = browser();
-  assert.equal(valid.copyButton.hidden, false, 'copy action is enabled only after its handler is installed');
+  assert.equal(valid.copyButton.hidden, true, 'the only initial action prepares the draft');
   assert.equal(valid.submit(), true);
+  assert.equal(valid.copyButton.hidden, false, 'the copy fallback follows a validated draft');
   assert.equal(valid.navigations.length, 1);
   assert.equal(new URL(valid.navigations[0]).pathname, 'support@attahirlabs.com');
   assert.ok(new URL(valid.navigations[0]).searchParams.get('body').includes('visitor@example.com'));

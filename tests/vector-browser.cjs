@@ -105,7 +105,10 @@ if (shots) mkdirSync(shots, { recursive: true });
             assert(await p.locator('[data-paper]').isVisible());
             assert(await p.locator('.sheet-fields').isHidden());
           }
-          if (route === '/') assert(await p.locator('[data-continue]').isVisible());
+          if (route === '/') {
+            assert(await p.locator('#demo [data-continue]').isVisible());
+            assert.equal(await p.locator('#stage [data-install] a:visible').count(), 4);
+          }
         }
         if (shots && js)
           await p.screenshot({

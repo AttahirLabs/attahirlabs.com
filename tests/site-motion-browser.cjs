@@ -155,10 +155,10 @@ async function checkControls(page, touch) {
     assert(await page.locator('#site-menu a[href="/blog/"]').isVisible());
     await page.locator('[data-menu-toggle]').tap();
   } else {
-    const link = page.locator('.al-project');
+    const link = page.locator('.hero-copy .al-action');
     await link.hover({ position: { x: 13, y: 17 } });
     await page.waitForFunction(() => {
-      const a = document.querySelector('.al-project');
+      const a = document.querySelector('.hero-copy .al-action');
       return (
         Math.abs(parseInt(a.style.getPropertyValue('--light-x')) - 13) < 2 &&
         Number(getComputedStyle(a, '::before').opacity) > 0.9
@@ -166,11 +166,11 @@ async function checkControls(page, touch) {
     });
     await link.hover({ position: { x: 67, y: 17 } });
     await page.waitForFunction(
-      () => parseInt(document.querySelector('.al-project').style.getPropertyValue('--light-x')) > 63,
+      () => parseInt(document.querySelector('.hero-copy .al-action').style.getPropertyValue('--light-x')) > 63,
     );
     await page.mouse.down();
     await page.waitForFunction(
-      () => Number(getComputedStyle(document.querySelector('.al-project')).scale) < 0.99,
+      () => Number(getComputedStyle(document.querySelector('.hero-copy .al-action')).scale) < 0.99,
     );
     await page.mouse.move(1, 1);
     await page.mouse.up();
@@ -190,7 +190,7 @@ async function checkControls(page, touch) {
   else await summary.press('Enter');
   assert(await summary.evaluate((s) => s.parentElement.open));
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const link = page.locator('.al-project');
+  const link = page.locator('.hero-copy .al-action');
   if (!touch) await link.hover();
   assert(
     await link.evaluate(
@@ -222,7 +222,7 @@ async function checkControls(page, touch) {
     );
     await navigate(page, () => page.goBack(), '/tools/', 'back');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await navigate(page, () => page.locator('.al-project').click(), '/web-design/start/', 'reduce');
+    await navigate(page, () => page.locator('#site-menu a[href="/web-design/start/"]').click(), '/web-design/start/', 'reduce');
     await page.close();
 
     const legacy = await open(browser, 1280, true);

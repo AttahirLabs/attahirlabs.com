@@ -110,7 +110,7 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
         assert(hidden, 'The offscreen chapter must stay out of the tab order');
       }
       const card = live.locator('[data-app="tariffshield"]');
-      await card.getByRole('link', { name: 'Explore TariffShield', exact: true }).click();
+      await card.getByRole('link', { name: 'TariffShield', exact: true }).click();
       await live.waitForURL('**/apps/tariffshield/');
       const toggles = live.locator('.sandbox-choice');
       // Check the first paint of both states before any transition has time to finish.

@@ -201,17 +201,6 @@ body .al-footer .al-brand {
 #site-menu > div > a:is(:hover, :focus-visible, [aria-current], [data-section]) {
   color: var(--al-accent);
 }
-#site-menu .al-project {
-  justify-content: center;
-  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
-  border-radius: 7px;
-  padding: 0.65em 1.1em;
-  min-height: 44px;
-}
-#site-menu .al-project:hover {
-  color: var(--al-accent);
-  border-color: currentColor;
-}
 #site-menu :is(.apps-dropdown, .tools-dropdown) {
   display: none;
   position: absolute;
@@ -487,9 +476,6 @@ body .al-action.dark:hover {
   #site-menu > div {
     display: none;
   }
-  #site-menu .al-project {
-    min-height: 41px;
-  }
   #site-menu .al-disclosure,
   #site-menu [id$='-links'] {
     display: none;
@@ -517,9 +503,6 @@ body .al-action.dark:hover {
     width: 100%;
     min-height: 56px;
   }
-  .al-menu[aria-expanded='true'] + #site-menu .al-project {
-    margin-top: 12px;
-  }
 }
 @media (max-width: 640px) {
   :root {
@@ -546,10 +529,6 @@ body .al-action.dark:hover {
     gap: 14px;
     font-size: 0.85rem;
   }
-  #site-menu .al-project {
-    padding: 9px 12px;
-    gap: 10px;
-  }
 }
 @media (max-width: 374px) {
   .al-header .al-width {
@@ -557,12 +536,6 @@ body .al-action.dark:hover {
   }
   body .al-header .al-brand {
     font-size: 21px;
-  }
-  #site-menu .al-project {
-    font-size: 13px;
-    padding-inline: 8px;
-    gap: 6px;
-    white-space: nowrap;
   }
   .al-footer .al-bottom {
     font-size: 0.82rem;
@@ -589,11 +562,6 @@ body .al-action.dark:hover {
   }
   #site-menu > div {
     display: flex;
-  }
-  #site-menu .al-project {
-    position: absolute;
-    top: 12px;
-    right: var(--pad);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -743,7 +711,7 @@ body[data-view] :is(button:disabled, [aria-disabled='true']) {
 body[data-view] :is(button, summary, a[href]):not(:disabled, [aria-disabled='true']):active {
   opacity: 0.82;
 }
-body[data-view] :is(.al-link, .text-link, .outbound, .try, .demo-install, .chapter-actions a, .sc .video,
+body[data-view] :is(.al-link, .inquiry-copy,
     .back-up, .guide-return, .inquiry-back, .tool-back, .video-back, .tool-do, .cta-link) {
   text-decoration-line: underline;
   text-decoration-color: var(--action-ink, color-mix(in srgb, currentColor 36%, transparent));
@@ -774,18 +742,18 @@ body[data-view] :is(a, button):not(:disabled, [aria-disabled='true']):is(:active
     transition-property: border-color, box-shadow, scale, opacity;
     transition-duration: var(--quick), 200ms, 220ms, var(--quick);
   }
-  body[data-view] :is(button, .cta, .al-action, .al-project, .store, .btn, .button,
+  body[data-view] :is(button, .cta, .al-action, .store, .btn, .button,
       [data-resource-link], [data-app-store-cta]):not(:disabled, [aria-disabled='true']):active {
     scale: var(--press);
     transition-duration: 70ms;
   }
-  body[data-view] :is(.al-project, .al-action, .cta, .store, .btn, .button, .inquiry-submit,
+  body[data-view] :is(.al-action, .cta, .store, .btn, .button, .inquiry-submit,
       [data-resource-link], [data-app-store-cta], .signup-row button, .workflow-row, .guide-tile,
       .tool-directory a, .service-list a, .home-tools a) {
     position: relative;
     --spotlight: 1;
   }
-  body[data-view] :is(.al-project, .al-action, .cta, .store, .btn, .button, .inquiry-submit,
+  body[data-view] :is(.al-action, .cta, .store, .btn, .button, .inquiry-submit,
       [data-resource-link], [data-app-store-cta], .signup-row button, .workflow-row, .guide-tile,
       .tool-directory a, .service-list a, .home-tools a)::before {
     content: '';
@@ -800,7 +768,7 @@ body[data-view] :is(a, button):not(:disabled, [aria-disabled='true']):is(:active
   :is(.tool-directory a, .home-tools a, .service-list a, .guide-tile, .in-progress .workflow-row) {
     --shine: #00897212;
   }
-  :is(.al-dark .workflow-row, .al-project, .outline, .al-action.dark, .signup-row button, .inquiry-submit) {
+  :is(.al-dark .workflow-row, .al-action.dark, .signup-row button, .inquiry-submit) {
     --shine: #67ffda21;
   }
   :is(#site-menu > div > a, .al-footer a:not(.al-brand), .product-links a, .shortcuts a,
@@ -850,9 +818,9 @@ body[data-view] :is(a, button):not(:disabled, [aria-disabled='true']):is(:active
     scroll-behavior: smooth;
   }
   @media (hover: hover) and (pointer: fine) {
-    body[data-view] :is(button, .al-project, .al-action, .cta, .store,
+    body[data-view] :is(button, .al-action, .cta, .store,
         [data-resource-link], [data-app-store-cta]):not(:disabled, [aria-disabled='true'], :focus-visible,
-        .al-disclosure, .al-menu, .try, .show-all, [data-reset]):hover {
+        .al-disclosure, .al-menu, .inquiry-copy, .show-all, [data-reset]):hover {
       box-shadow: 0 4px 12px #0418241f, inset 0 0 0 1px #3bb39788;
     }
     :is(.app-card, .app-info):has(a:hover) :is(.app-title img, .app-icon),

@@ -140,15 +140,8 @@ body .in-progress h2 {
   padding-bottom: 23px;
 }
 .app-actions {
-  display: flex;
-  align-items: center;
-  gap: 0 28px;
-  flex-wrap: wrap;
   margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
 }
-.outbound,
 .tool-do {
   color: var(--ink);
   display: inline-flex;
@@ -157,10 +150,6 @@ body .in-progress h2 {
   min-height: 44px;
   font-weight: 730;
   text-decoration: none;
-}
-.outbound:hover,
-.outbound:focus-visible {
-  color: var(--sea);
 }
 .in-progress {
   padding-block: calc(var(--space) * 0.86);
@@ -313,11 +302,6 @@ body .in-progress h2 {
   .app-icon {
     width: 46px;
     height: 46px;
-  }
-  .app-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: 10px;
   }
   .app-description {
     padding-bottom: 16px;
