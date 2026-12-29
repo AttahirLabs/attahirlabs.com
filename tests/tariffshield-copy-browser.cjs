@@ -50,11 +50,18 @@ const tariff = catalog.products.find(p => p.slug === 'tariffshield');
             await details.locator('summary').click();
             assert.ok(await details.locator('p').isVisible(), 'Native FAQ content must be accessible without JavaScript');
           }
-          for (const image of await page.locator('#screenshots img').all()) {
+          // The decorative product is separate from the two real screenshots.
+          const gallery = page.locator('#screenshots');
+          const prop = gallery.locator('.exhibit[aria-hidden="true"] img');
+          assert.equal(await prop.getAttribute('alt'), '');
+          assert.equal(await prop.getAttribute('src'), '/assets/district/products/tariffshield.webp');
+          assert.equal(await gallery.locator('img').count(), tariff.screenshots.length + 1);
+          const screens = await gallery.locator('figure a img').all();
+          assert.equal(screens.length, tariff.screenshots.length);
+          for (const [i, image] of screens.entries()) {
             await image.scrollIntoViewIfNeeded();
-            const imageAlt = await image.getAttribute('alt');
-            const imageSrc = await image.getAttribute('src');
-            assert.ok(tariff.screenshots.some(screen => screen.alt === imageAlt && screen.src === imageSrc));
+            assert.equal(await image.getAttribute('alt'), tariff.screenshots[i].alt);
+            assert.equal(await image.getAttribute('src'), tariff.screenshots[i].src);
           }
           assert.ok((await page.locator('#screenshots').innerText()).includes('rendered offline with fictional products'));
           assert.ok((await page.locator('.product-shot figcaption').innerText()).includes(tariff.heroScreenshot.caption));

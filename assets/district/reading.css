@@ -66,23 +66,12 @@ body[data-view] .tile-info p {
   padding: 18px 0 20px;
   color: var(--sea);
 }
-.tile-end span:last-child,
-.pick-note > span:last-child {
-  font: 500 1.45rem/1 system-ui;
-  color: var(--sea);
-}
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tile-photo img {
     transition: transform 0.7s var(--easing);
   }
-  :is(.tile-end, .pick-note) span:last-child {
-    transition: transform 0.37s var(--easing);
-  }
   :is(.guide-tile, .journal-pick):is(:hover, :focus-visible) .tile-photo img {
     transform: scale(1.043);
-  }
-  :is(.guide-tile, .journal-pick):is(:hover, :focus-visible) :is(.tile-end, .pick-note) span:last-child {
-    transform: translate(2px, -3px);
   }
   .guide-tile:is(:hover, :focus-visible) {
     border-color: var(--sea);

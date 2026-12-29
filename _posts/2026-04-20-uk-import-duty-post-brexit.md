@@ -44,7 +44,7 @@ Compare the commodity code, production steps and proof of origin with the agreem
 <p class="blog-cta-eyebrow">Verify your entry</p>
 <h2 id="next-action">Check the rules for this market</h2>
 <p>Use the original notices and confirm the treatment for your product, origin and entry date with a customs professional.</p>
-<a data-resource-link href="#sources">Go to official sources<span aria-hidden="true"></span></a>
+<a data-resource-link href="#sources">Go to official sources</a>
 </aside>
 
 <section class="references" id="sources">

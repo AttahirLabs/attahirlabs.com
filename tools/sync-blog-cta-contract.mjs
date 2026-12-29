@@ -154,7 +154,7 @@ function card(slug, related = false) {
   <div class="tile-info"><div class="guide-meta">${label(item)}</div>
     <${heading}>${esc(item.title)}</${heading}>
     ${related ? '' : `<p>${esc(item.description)}</p>`}
-    <div class="tile-end"><span>${esc(item.format || 'Guide')}</span><span aria-hidden="true">↗</span></div>
+    <div class="tile-end"><span>${esc(item.format || 'Guide')}</span></div>
   </div>
 </a>`;
 }
@@ -246,7 +246,7 @@ function article(slug) {
     <meta property="article:published_time" content="${item.published}">
     <meta property="article:modified_time" content="${item.modified}">
     ${schema(data)}${faqSchema(raw)}
-    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261226">
+    <link rel="stylesheet" href="/blog/blog-cta.css?v=20261229">
 </head>
 <body data-page="article">
 <header class="al-header"></header>
@@ -255,7 +255,7 @@ function article(slug) {
   <div class="guide-hero al-dark">
     <div class="al-width">
       <div>
-        <a href="/blog/" class="guide-return">← All guides</a>
+        <a href="/blog/" class="guide-return">All guides</a>
         <div class="guide-meta">${label(item)}</div>
         <h1>${esc(item.title)}</h1>
         <p class="al-lead" id="quick-answer">${esc(item.intro)}</p>
@@ -270,7 +270,7 @@ function article(slug) {
         <summary>In this guide</summary>
         <ol>${toc}</ol>
       </details>
-      <a class="back-up" href="#main">Back to top ↑</a>
+      <a class="back-up" href="#main">Back to top</a>
     </aside>
     <div class="post-content">
       ${mark.open}
@@ -280,7 +280,7 @@ ${raw}
       <!-- guide-sources -->
 ${references.get(slug)}
       <!-- /guide-sources -->
-      <a class="back-up mobile-up" href="#main">Back to top ↑</a>
+      <a class="back-up mobile-up" href="#main">Back to top</a>
     </div>
   </div>
 </article>
@@ -337,7 +337,7 @@ function journal() {
       </div>
       <a href="${guidePath(primary)}" class="journal-pick" data-description="${esc(item.description)}" data-label="${esc(categories[item.category])}" data-time="${item.minutes}" data-format="${esc(item.format || 'Guide')}" data-topic="${item.category}" data-terms="${esc(item.keywords || '')}">
         <div class="tile-photo">${image(item, '(max-width:620px) 32vw, (max-width:840px) 39vw, (max-width:1500px) 44vw, 650px')}</div>
-        <div class="pick-note"><span>Editor’s pick</span><h2>${esc(item.title)}</h2><span aria-hidden="true">↗</span></div>
+        <div class="pick-note"><span>Editor’s pick</span><h2>${esc(item.title)}</h2></div>
       </a>
     </div>
   </div>

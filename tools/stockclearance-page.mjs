@@ -1,4 +1,4 @@
-import { productHeading } from './design-components.mjs';
+import { productHeading, productStage } from './design-components.mjs';
 // Ship complete examples as HTML, then enhance the controls in the browser.
 const examples = [
   {
@@ -117,7 +117,7 @@ export function stockClearancePage(p, { cta, esc, install, details }) {
       ${productHeading(p)}
       <h1><span>${esc(lead)}.</span> <span>${esc(rest.replace(' at full price.', ''))}</span> <em>at full price.</em></h1>
       <p class="lede">${esc(p.description)}</p>
-      <div class="ctas"><a class="store" target="_blank" rel="noopener" href="${esc(install(p, 'app_page_hero'))}">Install on Shopify <span aria-hidden="true">↗</span></a>
+      <div class="ctas"><a class="store" target="_blank" rel="noopener" href="${esc(install(p, 'app_page_hero'))}">Install on Shopify</a>
       <a class="video" href="#price-preview-video"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8 16 12 10 16Z" fill="currentColor" stroke="none"/></svg>45-second demo</a></div>
       <p class="note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>Free plan available. Scans and previews leave prices unchanged.</p>
     </div>
@@ -135,10 +135,10 @@ ${calculator()}
 ${details}
 <section id="features"><div class="shell"><p class="kicker">Features</p><h2>Run a sale on your terms.</h2>
 <div class="three" data-reveal>${p.features.map(([title, text]) => `<article><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('')}</div></div></section>
-<section id="screenshots"><div class="shell"><p class="kicker">Inside the app</p><h2>Explore six clearance examples.</h2><p>${esc(p.screenshotNotice)}</p>
+<section id="screenshots"><div class="shell"><div class="section-head scene-intro">${productStage(p)}<p class="kicker">Inside the app</p><h2>Explore six clearance examples.</h2><p>${esc(p.screenshotNotice)}</p></div>
 <div class="gallery">${images}</div></div></section>
 <section id="pricing"><div class="shell pair" data-reveal><div><p class="kicker">Pricing</p><h2>${esc(p.pricingHeading)}</h2><p>${esc(p.pricingDescription)}</p></div>
-<div><h3>Free plan</h3><ul>${p.plans[0].features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><a class="store" href="${esc(install(p, 'app_page_cta'))}" target="_blank" rel="noopener">View on Shopify ↗</a></div></div></section>
+<div><h3>Free plan</h3><ul>${p.plans[0].features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><a class="store" href="${esc(install(p, 'app_page_cta'))}" target="_blank" rel="noopener">View on Shopify</a></div></div></section>
 <section id="faq"><div class="shell pair" data-reveal><div><p class="kicker">Common questions</p><h2>Before you install StockClearance.</h2><p>A campaign supports up to 2,048 selected variants, subject to your store’s settings. <a href="${esc(p.guide)}">${esc(p.guideLabel)}</a>.</p></div>
 <div>${p.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}</div></div></section>
 <section id="next"><div class="shell pair" data-reveal><div><h2>Find your first slow seller.</h2><p>Start with a scan. Review the prices before you approve a sale.</p>

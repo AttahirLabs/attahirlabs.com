@@ -14,6 +14,9 @@ function examplePanel(step) {
 export function productHeading(p) {
   return `<div class="product-brand"><img class="${p.slug === 'shelflife' ? 'shelflife-hero-icon' : 'product-icon'}" src="${p.icon}" alt="${escapeHTML(p.iconAlt || '')}" width="48" height="48"><span>${escapeHTML(p.name)}</span></div>`;
 }
+export function productStage(p) {
+  return `<div class="exhibit" aria-hidden="true"><img src="/assets/district/products/${p.slug}.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></div>`;
+}
 export function walkthrough(p) {
   const items = p.demo || p.steps;
   const panels = items
@@ -34,7 +37,7 @@ export function walkthrough(p) {
     })
     .join('\n');
   return `<section class="walkthrough" id="walkthrough"><div class="container"${p.screenshots ? ' id="screenshots"' : ''}>
-    <div class="section-head"><div class="al-kicker">${p.listing ? 'Inside the app' : 'Worked example'}</div>
+    <div class="section-head scene-intro">${productStage(p)}<div class="al-kicker">${p.listing ? 'Inside the app' : 'Worked example'}</div>
       <h2>${escapeHTML(p.walkthroughTitle)}</h2>
       <p class="section-copy">${escapeHTML(p.walkthroughDescription)}</p>
     </div>

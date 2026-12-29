@@ -39,7 +39,7 @@ Secure the email accounts that control recovery, turn on two-step authentication
 <p class="blog-cta-eyebrow">Shopify Help Center</p>
 <h2 id="next-action">Review your account security</h2>
 <p>Check Shopify’s instructions for securing your account, protecting access and recognizing suspicious messages.</p>
-<a data-resource-link href="https://help.shopify.com/en/manual/privacy-and-security/account-security" rel="noopener" target="_blank">Read Shopify’s security guidance<span aria-hidden="true"></span></a>
+<a data-resource-link href="https://help.shopify.com/en/manual/privacy-and-security/account-security" rel="noopener" target="_blank">Read Shopify’s security guidance</a>
 </aside>
 
 <section class="references" id="sources">

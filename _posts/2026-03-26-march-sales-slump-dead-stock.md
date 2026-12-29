@@ -51,7 +51,7 @@ Compare each variant’s remaining selling window with its recent sales. Choose 
 <p class="blog-cta-eyebrow"><img src="/assets/icons/stockclearance-suite.png" srcset="/assets/icons/stockclearance-144.webp 1x" width="44" height="44" alt="" loading="lazy">StockClearance for Shopify</p>
 <h2 id="next-action">Which size should go on sale?</h2>
 <p>Scan inventory and find slow sellers with the free plan. Preview a markdown for just one size and check the minimum price before approving a campaign. Check campaign access in the app.</p>
-<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_cta" rel="noopener" target="_blank">Install StockClearance<span aria-hidden="true"></span></a>
+<a data-app-store-cta href="https://apps.shopify.com/stockclearance?utm_source=attahirlabs&utm_medium=website&utm_campaign=stockclearance&utm_content=dead_stock_guide_cta" rel="noopener" target="_blank">Install StockClearance</a>
 </aside>
 
 <section class="references" id="sources">

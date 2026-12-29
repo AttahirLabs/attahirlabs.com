@@ -116,6 +116,7 @@ if (check) {
       for (const name of [
         'commerce',
         'navigation',
+        'site-motion',
         'product-examples',
         'guide-library',
         'worksheets',

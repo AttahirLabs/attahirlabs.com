@@ -54,21 +54,6 @@ body .directory-intro .al-title {
   font-size: clamp(0.92rem, 1.2vw, 1.1rem);
   color: var(--grey);
 }
-.workflow-row::after,
-.outbound::after,
-.tool-do::after {
-  content: '↗';
-  font: 400 1.2em/1 system-ui;
-  transition: transform 0.3s var(--easing);
-}
-.workflow-row::after {
-  color: var(--mint);
-}
-.workflow-row:hover::after,
-.outbound:hover::after,
-.tool-directory a:hover .tool-do::after {
-  transform: translate(2px, -2px);
-}
 .workflow-row:hover {
   color: var(--mint);
 }
@@ -104,8 +89,10 @@ body .in-progress h2 {
   height: auto;
   transition: transform 0.7s var(--easing);
 }
-.app-photo:hover img {
-  transform: scale(1.025);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app-photo:hover img {
+    transform: scale(1.025);
+  }
 }
 .app-ident {
   display: flex;
@@ -190,7 +177,6 @@ body .in-progress h2 {
   border-color: #b4c9bf;
 }
 .in-progress .workflow-row:hover,
-.in-progress .workflow-row::after,
 .in-progress .workflow-row span:last-child {
   color: var(--sea);
 }
@@ -314,9 +300,6 @@ body .in-progress h2 {
   .workflow-row span:last-child {
     font-size: 0.92rem;
   }
-  .workflow-row::after {
-    font-size: 1.05rem;
-  }
   .workflow-links {
     margin-top: 22px;
   }
@@ -341,15 +324,11 @@ body .in-progress h2 {
   }
   .in-progress .workflow-row {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
   }
   .in-progress .workflow-row span:last-child {
     margin-left: 0;
     grid-column: 1;
-  }
-  .in-progress .workflow-row::after {
-    grid-row: 1/3;
-    grid-column: 2;
   }
   .tool-directory a {
     grid-template-columns: 28px 1fr;
@@ -366,16 +345,12 @@ body .in-progress h2 {
 @media (max-width: 374px) {
   .workflow-row {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
   }
   .workflow-row span:last-child {
     margin-left: 0;
     grid-column: 1;
-  }
-  .workflow-row::after {
-    grid-row: 1/3;
-    grid-column: 2;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

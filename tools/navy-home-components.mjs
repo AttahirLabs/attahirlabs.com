@@ -3,17 +3,15 @@ const esc = (value) =>
     /[&<>"']/g,
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
   );
-const arrow = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-
 export function navyHomeAppInfo(product) {
   const p = product;
   const route = `/apps/${p.slug}/`;
   const listing = `${p.listing}?utm_source=attahirlabs&utm_medium=website&utm_campaign=${p.slug}&utm_content=homepage_public_apps`;
   const fullLabel = p.ctaLabel || (p.availabilityNotice ? `View ${p.name} on Shopify` : `Install ${p.name}`);
   const label = p.homeCtaLabel || fullLabel;
-  const install = `<a class="text-link listing-link" href="${esc(listing)}" target="_blank" rel="noopener"${label !== fullLabel ? ` aria-label="${esc(label)}: ${esc(p.name)}"` : ''}>${esc(label)} ${arrow('diagonal')}</a>`;
+  const install = `<a class="text-link listing-link" href="${esc(listing)}" target="_blank" rel="noopener"${label !== fullLabel ? ` aria-label="${esc(label)}: ${esc(p.name)}"` : ''}>${esc(label)}</a>`;
   const summary = p.homeSummary || p.summary;
-  const actions = `<div class="app-actions"><a class="text-link" href="${route}">Explore ${esc(p.name)} ${arrow('arrow')}</a>${install}</div>`;
+  const actions = `<div class="app-actions"><a class="text-link" href="${route}">Explore ${esc(p.name)}</a>${install}</div>`;
   const job = {
     stockclearance: 'Slow sellers',
     shelflife: 'Expiry dates',

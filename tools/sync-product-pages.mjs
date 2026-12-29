@@ -19,7 +19,7 @@ const list = (items) => `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join('')}<
 const install = (p, where = 'app_page_hero') =>
   `${p.listing}?utm_source=attahirlabs&utm_medium=website&utm_campaign=${p.slug}&utm_content=${where}`;
 const cta = (p, where) =>
-  `<a class="al-action btn btn-primary" href="${esc(install(p, where))}" rel="noopener" target="_blank">${esc(p.ctaLabel || `Install ${p.name}`)}<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>`;
+  `<a class="al-action btn btn-primary" href="${esc(install(p, where))}" rel="noopener" target="_blank">${esc(p.ctaLabel || `Install ${p.name}`)}</a>`;
 const intro = (k, h, p = '') =>
   `<div class="section-head"><div class="al-kicker">${esc(k)}</div><h2>${esc(h)}</h2>${p ? `<p class="section-copy">${esc(p)}</p>` : ''}</div>`;
 const section = (id, content, classes = '') =>

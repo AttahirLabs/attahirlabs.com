@@ -3,7 +3,7 @@ const scene = {
   shelflife: 'product-batch-tracking-and-fefo-for-shopify',
   storechronicle: 'schedule-shopify-markdowns-with-a-minimum-price',
   accessshield: 'is-shopify-ada-compliant-2026',
-  warrantytracker: 'shopify-warranty-management-what-merchants-need-to-track',
+  warrantytracker: 'store-change-log',
 };
 const choices = (title, values, initial) => `<div class="sandbox-choice" hidden>
   <span>${title}</span><div role="group" aria-label="${title}">${values.map(([v, t]) => `<button type="button" aria-pressed="${v === initial}" data-option="${v}">${t}</button>`).join('')}</div>

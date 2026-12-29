@@ -3,7 +3,7 @@ import { applyCTAContract } from './cta-components.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { searchMetadata } from './search-metadata.mjs';
-const version = '20261226';
+const version = '20261229';
 // The tour ships independently from the shared site shell.
 const tourVersion = (file) =>
   createHash('sha256')
@@ -68,7 +68,7 @@ function header(relative) {
     .join('');
   const action = service
     ? '<a class="al-project" href="/contact">Contact</a>'
-    : '<a class="al-project" href="/web-design/start/">Start a project <span aria-hidden="true">↗</span></a>';
+    : '<a class="al-project" href="/web-design/start/">Start a project</a>';
   return `<header class="al-header"${home ? ' id="top"' : ''}>
   <div class="al-width">${brand}
     <button type="button" class="al-menu" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" hidden><span></span><span></span></button>
@@ -136,16 +136,17 @@ function resources(route, withSheet, relative) {
   const hasTourExample = /^apps\/(?:shelflife|tariffshield|storechronicle)\/index\.html$/.test(relative);
   const css = (name) => {
     const revision = name === 'district/tour' ? tourStyle
-      : name === 'district/product' && hasTourExample ? tourVersion('product.css') : version;
+      : name === 'district/product' ? tourVersion('product.css') : version;
     return `<link rel="stylesheet" href="/assets/${name}.css?v=${revision}">`;
   };
   const js = (name) => {
     if (name === 'district/home')
       return `<link rel="modulepreload" href="/assets/district/journey.js">\n<script type="module" blocking="render" src="/assets/district/home.js?v=${tourScript}"></script>`;
-    // Prepare the selected example before the first frame of a cross-page transition.
-    const sample = name === 'district/product' && hasTourExample;
-    const shell = name === 'district/site' && ['journal', 'article', 'product', 'home', 'apps'].includes(route);
-    return `<script defer${sample || shell ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${sample ? tourVersion('product.js') : version}"></script>`;
+    // On every route the direction must be set before pagereveal. Only the
+    // three linked examples need their selected demo state on first paint.
+    const sample = name === 'district/product';
+    const beforePaint = name === 'district/site' || (sample && hasTourExample);
+    return `<script defer${beforePaint ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${sample ? tourVersion('product.js') : version}"></script>`;
   };
   return [
     '<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">',
