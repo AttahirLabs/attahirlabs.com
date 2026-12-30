@@ -52,7 +52,7 @@
     </nav>
     <div class="policy-body">
         <p><strong>Effective Date: September 20, 2026</strong></p>
-        <p>Last updated November 23, 2026 to describe the read-only ShelfLife connection to ChatGPT.</p>
+        <p>Last updated December 30, 2026 to describe how ShelfLife and StockClearance work together.</p>
 
         <p>At Attahir Labs, we are committed to protecting the privacy of the merchants who use our Shopify applications. This Privacy Policy describes how we collect, use, share, and retain information when you visit our website or install or use our Shopify apps. The app-specific sections below describe StockClearance, TariffShield, ShelfLife, and StoreChronicle; existing AccessShield disclosures also remain below.</p>
 
@@ -76,6 +76,7 @@
         <h3 id="stockclearance">StockClearance</h3>
         <p>StockClearance uses product and variant identifiers, titles, images, vendor and product type, inventory quantities, prices, and available unit costs. With authorized order access, order dates, IDs, line items, quantities, cancellation status, and line-item revenue support inventory analytics. Available order history depends on Shopify access.</p>
         <p>Stored records include inventory analysis, scan history, dead/slow/seasonal classifications, clearance rules, discount and collection references, price snapshots, action status, and reporting figures. Configured scans, optional weekly digests, and merchant-selected clearance actions use these records. Operational measurement records successful actions and usage using protected store identifiers and operation references.</p>
+        <p>For optional expiry forecasts, see <a href="#expiry-sharing">Connecting ShelfLife and StockClearance</a>.</p>
         <section aria-labelledby="stockclearance-chatgpt">
             <h4 id="stockclearance-chatgpt">Optional ChatGPT connection</h4>
             <p>When you connect StockClearance to ChatGPT, you authorize access to the installed Shopify store and permissions shown on the consent screen. The connection can share your store domain, currency, scan freshness, supported catalog names, product and variant identifiers, titles, SKUs, inventory quantities, observed prices, available costs, clearance opportunities, campaign summaries and recorded campaign outcomes. Missing data remains unavailable. We do not provide customer records, individual order records, Shopify access tokens or staff session tokens through these tools.</p>
@@ -93,6 +94,12 @@
         <p>ShelfLife stores product and variant references, batch and lot identifiers, titles and SKUs, supplier information, locations, quantities, unit costs and currency, manufacture and expiry dates, status, and notes you enter or import. These support expiry checks, waste and activity reports, FEFO picking guidance, supplier reporting, and traceability workflows. Merchants maintain batch quantities.</p>
         <p>We also store alert preferences and recipients, expiry and delivery records, import receipts, app settings, feedback, and account/session information. Expiry emails and weekly digests are opt-in. Measurement records can include activity timestamps, operation and import counts, protected store and subscription identifiers, trial and plan observations, and test/development classifications. The first-party measurement ledger is separate from optional Google Analytics delivery.</p>
         <p>Where you enable supported Shopify sync or app-owned actions, ShelfLife may write expiry, location, and quantity summaries to app-owned Shopify variant metafields or use app-owned product markers. Configuration and effect records support verification, retry, and reversal of those actions. ShelfLife remains the batch database of record.</p>
+        <section aria-labelledby="expiry-sharing">
+            <h4 id="expiry-sharing">Connecting ShelfLife and StockClearance</h4>
+            <p>Each app can check whether the other is installed on the same Shopify store using a temporary, signed store identifier. The store owner chooses whether to connect them. If you choose to install and connect, your approval is valid for 15 minutes. Setup finishes automatically when you open the other app as the same owner during that time.</p>
+            <p>Once you authorize the connection, ShelfLife shares the store domain and time zone, product and variant identifiers, quantities, expiry dates, selling deadlines and eligibility for markdowns with StockClearance. StockClearance combines these details with its inventory and sales analysis to estimate what may remain unsold and help you plan clearance campaigns. It can start an inventory scan if needed. Customer details, supplier notes and lot names are excluded from this exchange.</p>
+            <p>We keep store-specific records of the connection, including the time and protected identifiers used to verify your choice. You can disconnect in either app’s settings to stop further sharing. Reconnecting requires a new owner approval. See <a href="/terms#expiry-sharing">how disconnecting affects active campaigns</a>.</p>
+        </section>
         <p>ShelfLife does not require Shopify shopper order or customer-profile data for these batch workflows. This does not exclude merchant account details, alert addresses, or information you choose to put into a batch record or support message.</p>
         <section aria-labelledby="shelflife-chatgpt">
             <h4 id="shelflife-chatgpt">Read-only ChatGPT connection</h4>

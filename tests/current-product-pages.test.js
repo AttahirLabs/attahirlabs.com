@@ -86,6 +86,19 @@ assert.deepEqual(chronicle.screenshots.map(s => path.basename(s.src)), ['price-i
 assert.match(chroniclePage, /actor is unknown/i);
 assert.doesNotMatch(chroniclePage, /data-release-signup|App Store listing in preparation|Get notified|\$9|\$19|\$90|\$190|seven-day read-only|ChatGPT/);
 const terms = read('terms.html');
+const pairDisclosure = privacy.split('id="expiry-sharing">')[1]?.split('</section>')[0];
+const pairTerms = terms.split('id="expiry-sharing">')[1]?.split('</p>')[0];
+for (const doc of [privacy, terms]) assert.equal(doc.split('id="expiry-sharing"').length, 2);
+for (const copy of [pairDisclosure, pairTerms]) {
+  assert.match(copy, /same (Shopify store|owner)/);
+  assert.match(copy, /15 minutes/);
+}
+assert.match(pairDisclosure, /Customer details, supplier notes and lot names are excluded/);
+assert.match(pairDisclosure, /disconnect in either app/);
+assert.match(pairDisclosure, /href="\/terms#expiry-sharing"/);
+assert.match(pairTerms, /standalone installation leaves sharing off/);
+assert.match(terms, /href="\/privacy#expiry-sharing"/);
+
 const chronicleTerms = terms.match(/<h2 id="storechronicle">9\. StoreChronicle Change History and Restoration<\/h2>([\s\S]*?)<h2 id="termination">10\. Termination<\/h2>/)?.[1];
 assert.ok(chronicleTerms, 'StoreChronicle retains a scoped terms section');
 assert.match(chronicleTerms, /single Free plan/);
@@ -97,7 +110,7 @@ assert.match(chronicleTerms, /requires confirmation before attempting a change/)
 assert.match(chronicleTerms, /Whole-store, order, and theme restoration are not offered/);
 assert.match(chronicleTerms, /href="\/privacy#storechronicle"/);
 assert.doesNotMatch(chronicleTerms, /\bStandard\b|\bPro\b|paid plans|downgrade|grace period|seven days|selected plan/);
-assert.match(terms, /Last updated: October 13, 2026/);
+assert.match(terms, /Last updated: December 30, 2026/);
 for (const page of ['index.html', 'apps/index.html']) {
   const html = read(page);
   const card = elementsWithAttribute(html, 'data-app').find(entry => entry.value === 'storechronicle')?.html;
