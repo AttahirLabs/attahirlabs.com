@@ -7,6 +7,13 @@ const {pathToFileURL} = require('node:url');
   const root = path.resolve(__dirname, '..');
   const {publicPages} = await import(pathToFileURL(path.join(root, 'tools/build-static.mjs')));
   const {applyCTAContract} = await import(pathToFileURL(path.join(root, 'tools/cta-components.mjs')));
+  const legacy = '<a href="#apps">Explore the apps ➡️</a><a href="#start">Start a project ↗</a>' +
+    '<a href="/blog/">← Back to Blog</a><button type="submit">Send →</button><p>Orders → Export</p>';
+  const clean = '<a href="/apps/">Explore the apps</a><a href="/web-design/start/">Start a project</a>' +
+    '<a href="/blog/">Back to Blog</a><button type="submit">Send</button><p>Orders → Export</p>';
+  assert.equal(applyCTAContract(legacy, 'index.html'), clean);
+  assert.equal(applyCTAContract(clean, 'index.html'), clean);
+
   const pages = publicPages(root);
   let links = 0;
   let projectLinks = 0;
@@ -27,7 +34,7 @@ const {pathToFileURL} = require('node:url');
         assert.equal(url.pathname, '/web-design/start/', `${relative}: ${label} opens the actual form`);
         assert.equal(url.hash, '');
       }
-      if (/^Explore (?:all |the )?apps(?:\s*[↗→])?$/i.test(label)) {
+      if (/^Explore (?:all |the )?apps$/i.test(label)) {
         assert.equal(url.pathname, '/apps/', `${relative}: app exploration goes to the apps page`);
         assert.equal(url.hash, '');
       }
@@ -58,6 +65,16 @@ const {pathToFileURL} = require('node:url');
     assert.deepEqual(url.searchParams.getAll('service'), [service], `${label}: carry the selected service`);
     assert.equal(url.hash, '');
   }
+  // Both the inline screenshot and the full-size link must update together.
+  const design = fs.readFileSync(path.join(root, 'web-design/index.html'), 'utf8');
+  const preview = design.match(/<section\b[^>]*id="studio-case"[\s\S]*?<figure\b[^>]*>\s*<a href="([^"]+)"/)?.[1];
+  assert.ok(preview, 'web design includes an app directory preview');
+  const image = new URL(preview, 'https://attahirlabs.com');
+  const bytes = fs.readFileSync(path.join(root, image.pathname));
+  const version = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  assert.equal(image.searchParams.get('v'), version, 'refresh the preview URL when replacing its contents');
+  assert.ok(design.includes(`<img src="${preview}"`));
+
   const formPage = fs.readFileSync(path.join(root, 'web-design/start/index.html'), 'utf8');
   assert.match(formPage, /<form\b[^>]*data-project-inquiry/);
   for (const name of ['name', 'email', 'service', 'brief']) assert.match(formPage, new RegExp(`<(?:input|select|textarea)\\b[^>]*name="${name}"[^>]*required`));

@@ -4,6 +4,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const siteVersion = require('node:crypto').createHash('sha256').update(read('assets/district/site.js')).digest('hex').slice(0, 12);
 const pages = execFileSync(process.execPath, ['tools/build-static.mjs','--list'], {cwd: root, encoding:'utf8'})
   .split('\n').filter(file => file.endsWith('.html'));
 const products = ['stockclearance','shelflife','tariffshield','storechronicle','accessshield','warrantytracker'];
@@ -44,7 +45,7 @@ for(const page of pages) {
     for (const link of [...tools,...products.map(s=>'/apps/'+s+'/')]) assert.ok(html.includes(`href="${link}"`),page);
   }
   assert.ok(/href="\/assets\/district\/site\.css\?v=[0-9a-f]{12}"/.test(html), page);
-  assert.ok(/src="\/assets\/district\/site\.js\?v=\d+/.test(html), page);
+  assert.ok(html.includes(`src="/assets/district/site.js?v=${siteVersion}"`), page);
   assert.ok(!html.includes('href="/site-nav.css'),page);
 }
 assert.ok(count>=95);

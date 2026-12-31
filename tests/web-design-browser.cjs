@@ -83,6 +83,14 @@ const server = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891),
       await loc('[aria-controls="alder"]').click();
       await loc('#studio-case img').scrollIntoViewIfNeeded();
       await p.waitForFunction(() => document.querySelector('#studio-case img').naturalWidth > 0);
+      assert.ok(
+        await loc('#studio-case img').evaluate(
+          (image) =>
+            image.src === image.closest('a').href &&
+            image.naturalWidth === Number(image.getAttribute('width')) &&
+            image.naturalHeight === Number(image.getAttribute('height')),
+        ),
+      );
       for (const id of ['daystem', 'lamsa']) {
         const vid = loc('#' + id + '-walkthrough video');
         await vid.scrollIntoViewIfNeeded();

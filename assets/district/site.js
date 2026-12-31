@@ -382,7 +382,7 @@
         if (!hint?.classList.contains('table-hint')) {
           hint = document.createElement('span');
           hint.className = 'table-hint';
-          hint.textContent = 'Scroll sideways to see the full table →';
+          hint.textContent = 'Scroll sideways to see the full table';
           box.before(hint);
         }
         hint.classList.toggle('is-wide', wide);

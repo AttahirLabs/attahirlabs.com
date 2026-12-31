@@ -15,7 +15,9 @@ const layoutStyles = new Map(
     'district/' + name, assetVersion(name + '.css'),
   ]),
 );
-const tourScript = assetVersion('home.js');
+const scripts = new Map(
+  ['site', 'home', 'product'].map((name) => ['district/' + name, assetVersion(name + '.js')]),
+);
 const { products, unlistedApps } = JSON.parse(
   fs.readFileSync(new URL('../data/public-apps.json', import.meta.url)),
 );
@@ -143,13 +145,14 @@ function resources(route, withSheet, relative) {
     return `<link rel="stylesheet" href="/assets/${name}.css?v=${revision}">`;
   };
   const js = (name) => {
+    const revision = scripts.get(name) || version;
     if (name === 'district/home')
-      return `<link rel="modulepreload" href="/assets/district/journey.js">\n<script type="module" blocking="render" src="/assets/district/home.js?v=${tourScript}"></script>`;
+      return `<link rel="modulepreload" href="/assets/district/journey.js">\n<script type="module" blocking="render" src="/assets/district/home.js?v=${revision}"></script>`;
     // On every route the direction must be set before pagereveal. Only the
     // three linked examples need their selected demo state on first paint.
     const sample = name === 'district/product';
     const beforePaint = name === 'district/site' || (sample && hasTourExample);
-    return `<script defer${beforePaint ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${sample ? assetVersion('product.js') : version}"></script>`;
+    return `<script defer${beforePaint ? ' blocking="render"' : ''} src="/assets/${name}.js?v=${revision}"></script>`;
   };
   return [
     '<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">',

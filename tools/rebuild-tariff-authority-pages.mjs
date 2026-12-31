@@ -461,7 +461,7 @@ ${page.faq
 </div>`
     : "";
   return `<article class="post-content" data-tariff-authority-state="review-required">
-<a class="back-link" href="/blog/">← Back to Blog</a>
+<a class="back-link" href="/blog/">Back to Blog</a>
 <p class="post-meta">${page.meta || "Authority status update · July 25, 2026"}</p>
 <h1>${page.title}</h1>
 <p class="lead">${page.description}</p>

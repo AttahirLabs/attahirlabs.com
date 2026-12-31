@@ -12,16 +12,42 @@ const files = new Set(
 );
 const { products, unlistedApps } = require('../data/public-apps.json');
 const slugs = [...products.map((p) => p.slug), ...unlistedApps.map((p) => p.path.split('/')[2])];
-const arrow =
-  /[\u2190-\u21ff\u27f0-\u27ff➔➜➝➞➟➠➡›»‹«]|&(?:#(?:x21[9A-F][\da-f]|859\d|860\d)|[luprd]+arr);|#(?:diagonal|arrow)\b|\\(?:219[0-9a-f]|27a[0-9a-f])\b/i;
+const { hasArrow } = require('./helpers/cta-icons.cjs');
+for (const icon of [
+  '↗︎',
+  '➡️',
+  '⬇️',
+  '👉',
+  '&rarr;',
+  '&#8599;',
+  '&#x27a1;&#xfe0f;',
+  '\\2192',
+  '<use href="#refresh"/>',
+  '<i class="icon-arrow-up">',
+])
+  assert.ok(hasArrow(icon), icon);
+const controlsIn = /<(a|button|summary)\b[^>]*>[\s\S]*?<\/\1>/gi;
+// Older page generators can also supply links to the shared shell.
+for (const source of [
+  'data/cinematic-journey.inc',
+  'tools/studio-components.mjs',
+  'tools/publish-tariff-activity-20260817.mjs',
+  'tools/rebuild-tariff-authority-pages.mjs',
+]) {
+  assert.ok(!hasArrow(read(source)), source + ' contains a decorative arrow');
+}
 const styles = new Set();
 let pages = 0;
 let controls = 0;
 for (const page of files) {
   if (!page.endsWith('.html')) continue;
-  const html = read(page);
-  if (html.includes('data-view="redirect"')) continue;
   pages++;
+  const html = read(page);
+  for (const [control] of html.matchAll(controlsIn)) {
+    assert.ok(!hasArrow(control), page + ' has an arrow on a control: ' + control.slice(0, 160));
+    controls++;
+  }
+  if (html.includes('data-view="redirect"')) continue;
   assert.match(
     html,
     /<style data-navigation-motion>@media\(prefers-reduced-motion:no-preference\)\{@view-transition\{navigation:auto;/,
@@ -33,15 +59,12 @@ for (const page of files) {
     page,
   );
   for (const [, sheet] of html.matchAll(/<link\b[^>]*href="\/([^"]+?\.css)\b/g)) styles.add(sheet);
-  for (const [control] of html.matchAll(/<(a|button|summary)\b[^>]*>[\s\S]*?<\/\1>/gi)) {
-    assert.doesNotMatch(control, arrow, page + ' has an arrow on a control');
-    controls++;
-  }
 }
 for (const sheet of styles) {
   // Keep direction meaningful in the price-history diagram, outside any control.
   const css = read(sheet).replace(/\.trail div \+ div::before\s*{[^}]*}/g, '');
-  for (const [value] of css.matchAll(/\bcontent\s*:\s*[^;}]+/gi)) assert.doesNotMatch(value, arrow, sheet);
+  for (const [value] of css.matchAll(/\bcontent\s*:\s*[^;}]+/gi))
+    assert.ok(!hasArrow(value), sheet + ' ' + value);
 }
 const rooms = new Set();
 const productStyles = read('assets/district/product.css');
