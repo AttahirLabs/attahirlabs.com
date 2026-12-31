@@ -102,6 +102,10 @@ const url = base + '/blog/';
         return y > 50 && y < innerHeight * 0.55;
       });
       const table = find('.table-scroll').first();
+      assert.equal(
+        await table.evaluate((e) => e.previousElementSibling.textContent),
+        'Scroll sideways to see the full table',
+      );
       if (await table.evaluate((e) => e.scrollWidth > e.clientWidth + 2)) {
         assert.equal(await table.getAttribute('tabindex'), '0');
         await table.focus();

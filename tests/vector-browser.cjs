@@ -4,6 +4,7 @@ const { readFileSync, readdirSync, mkdirSync } = require('node:fs');
 const path = require('node:path');
 const pw = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const assert = require('node:assert/strict');
+const { arrowGlyph } = require('./helpers/cta-icons.cjs');
 const engine = process.env.ENGINE || 'chromium';
 const base = 'http://127.0.0.1:' + (process.env.SITE_TEST_PORT || 8891);
 const root = path.join(__dirname, '..', '_site');
@@ -55,7 +56,7 @@ if (shots) mkdirSync(shots, { recursive: true });
       try {
         await p.setViewportSize({ width, height: width < 440 ? 844 : 950 });
         await p.goto(base + route);
-        const results = await p.evaluate(async () => {
+        const results = await p.evaluate(async (arrow) => {
           await document.fonts.ready;
           const images = await Promise.all(
             [...document.images].map(async (img) => {
@@ -66,6 +67,21 @@ if (shots) mkdirSync(shots, { recursive: true });
               return !img.naturalWidth ? img.currentSrc || img.src : '';
             }),
           );
+          // Include generated controls, accessible labels and CSS decorations.
+          const arrows = [];
+          const selector =
+            'a, button, summary, [role="button"], input[type="submit"], input[type="button"], .table-hint';
+          for (const control of document.querySelectorAll(selector)) {
+            const label = [control.textContent, control.getAttribute('aria-label'), control.title];
+            if (control.tagName === 'INPUT') label.push(control.value);
+            for (const item of [control, ...control.querySelectorAll('*')]) {
+              label.push(
+                getComputedStyle(item, '::before').content,
+                getComputedStyle(item, '::after').content,
+              );
+            }
+            if (label.some((value) => arrow.test(value))) arrows.push(control.outerHTML.slice(0, 160));
+          }
           const broken = images.filter(Boolean);
           const locators = [
             'main',
@@ -79,12 +95,19 @@ if (shots) mkdirSync(shots, { recursive: true });
           const repeats = ids.filter((id, n) => ids.indexOf(id) !== n);
           return {
             overflow: document.documentElement.scrollWidth > innerWidth + 1,
+            arrows,
             broken,
             missing,
             repeats,
           };
-        });
-        if (results.overflow || results.broken.length || results.missing.length || results.repeats.length)
+        }, arrowGlyph);
+        if (
+          results.overflow ||
+          results.arrows.length ||
+          results.broken.length ||
+          results.missing.length ||
+          results.repeats.length
+        )
           faults.push(tag + ' ' + JSON.stringify(results));
         if (route === '/' && (await p.locator('#route.is-tour').isVisible()))
           faults.push(tag + ' reduced-motion tour must be hidden');

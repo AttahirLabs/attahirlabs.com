@@ -229,7 +229,7 @@ function referencesMarkup(page) {
 }
 
 function articleMarkup(page) {
-  return `<article class="post-content" data-tariff-authority-state="review-required"><a class="back-link" href="/blog/">← Back to Blog</a><p class="post-meta">${page.meta}</p><h1>${page.title}</h1>${page.body}${faqMarkup(page)}<div class="callout"><p><strong>${warning}</strong></p><p>Classification, product scope, origin, entry time, base duty, Chapter 99 treatment, quota or certification facts, and exceptions can change the result. Missing fact? Keep the number in review.</p></div>${referencesMarkup(page)}<p><strong>Disclaimer:</strong> Informational content only. Verify the current HTSUS and CBP instructions or use a licensed customs broker for an entry-specific decision.</p></article>`;
+  return `<article class="post-content" data-tariff-authority-state="review-required"><a class="back-link" href="/blog/">Back to Blog</a><p class="post-meta">${page.meta}</p><h1>${page.title}</h1>${page.body}${faqMarkup(page)}<div class="callout"><p><strong>${warning}</strong></p><p>Classification, product scope, origin, entry time, base duty, Chapter 99 treatment, quota or certification facts, and exceptions can change the result. Missing fact? Keep the number in review.</p></div>${referencesMarkup(page)}<p><strong>Disclaimer:</strong> Informational content only. Verify the current HTSUS and CBP instructions or use a licensed customs broker for an entry-specific decision.</p></article>`;
 }
 
 function replaceMeta(html, attribute, value, replacement) {
@@ -281,7 +281,7 @@ for (const page of pages) {
   fs.writeFileSync(target, transform(template, page));
 }
 
-const newCards = pages.slice(1).map((page) => `<div class="post-card has-image"><a href="/blog/${page.slug}/"><img alt="${escapeAttribute(page.alt)}" class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/${page.slug}/hero.jpg" width="3840"/><div class="post-meta"><span class="post-tag">Tariffs</span>${page.cardMeta || '<span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">New</span> August 17, 2026 · 8 min read'}</div><div class="post-title">${page.title}</div><p class="post-excerpt">${page.description}</p><span class="read-more">Read the guide →</span></a></div>`).join("\n");
+const newCards = pages.slice(1).map((page) => `<div class="post-card has-image"><a href="/blog/${page.slug}/"><img alt="${escapeAttribute(page.alt)}" class="post-card-image" decoding="async" height="2160" loading="lazy" src="/assets/blog/${page.slug}/hero.jpg" width="3840"/><div class="post-meta"><span class="post-tag">Tariffs</span>${page.cardMeta || '<span class="post-tag" style="background:rgba(239,68,68,0.15);color:#ef4444;">New</span> August 17, 2026 · 8 min read'}</div><div class="post-title">${page.title}</div><p class="post-excerpt">${page.description}</p><span class="read-more">Read the guide</span></a></div>`).join("\n");
 const indexPath = path.join(root, "blog/index.html");
 let index = fs.readFileSync(indexPath, "utf8");
 index = index.replace(/<a class="featured-link" href="\/blog\/de-minimis-threshold-2026\/">[\s\S]*?<\/a>/, `<a class="featured-link" href="/blog/de-minimis-threshold-2026/"><div class="featured-label">Breaking ruling</div><div class="featured-title">The $800 Exemption Stays Suspended</div><div class="featured-copy">The trade court upheld the de minimis suspension. Here’s what changed, what didn’t, and why low value still isn’t a tariff rate.</div></a>`);

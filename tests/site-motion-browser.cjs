@@ -1,5 +1,6 @@
 // Use only the built local site. No trackers, app installs or form submissions.
 const assert = require('node:assert/strict');
+const { hasArrow } = require('./helpers/cta-icons.cjs');
 const { products, unlistedApps } = require('../data/public-apps.json');
 const routes = [...products.map((p) => '/apps/' + p.slug + '/'), ...unlistedApps.map((p) => p.path)];
 const engine = process.env.ENGINE || 'chromium';
@@ -164,6 +165,10 @@ async function checkControls(page, touch) {
         Number(getComputedStyle(a, '::before').opacity) > 0.9
       );
     });
+    const hovered = await link.evaluate((a) =>
+      [a.outerHTML, getComputedStyle(a, '::before').content, getComputedStyle(a, '::after').content].join(' '),
+    );
+    assert.ok(!hasArrow(hovered), 'hover should keep the install label free of arrows');
     await link.hover({ position: { x: 67, y: 17 } });
     await page.waitForFunction(
       () => parseInt(document.querySelector('.hero-copy .al-action').style.getPropertyValue('--light-x')) > 63,
